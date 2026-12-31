@@ -10,38 +10,36 @@ Design Spec：docs/m15_site_design_spec.md
 import json
 import re
 from pathlib import Path
-from bs4 import BeautifulSoup
 
-ROOT = Path('/workspace')
+ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'm15_site'
 SRC = SITE / 'index.html'
 REL = ROOT / 'docs' / 'site' / 'apk_release.json'
 
 
-def clean_node(el):
-    for tag in el.find_all(True):
-        for k in list(tag.attrs):
-            if k.startswith('data-page-node-id') or k.startswith('data-pnid'):
-                del tag.attrs[k]
-    return el
+def clean_attrs(html_fragment):
+    return re.sub(r'\s+data-(?:page-node-id|pnid[^=]*)="[^"]*"', '', html_fragment)
 
 
 def extract_assets():
-    soup = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
-    style = max(soup.find_all('style'), key=lambda x: len(x.get_text())).get_text()
-    m = re.search(r'--hero:url\("data:image/webp;base64,([A-Za-z0-9+/=]+)"\)', style)
+    text = SRC.read_text(encoding='utf-8')
+    m = re.search(r'--hero:url\("data:image/webp;base64,([A-Za-z0-9+/=]+)"\)', text)
     if not m:
         raise RuntimeError('内嵌 WebP 视觉锚点缺失，无法生成官网')
     hero = m.group(1)
-    tables = soup.find_all('table')
-    if len(tables) < 2 or len(tables[0].find_all('tr')) < 88:
+    tables = re.findall(r'<table\b[^>]*>(.*?)</table>', text, re.S)
+    if len(tables) < 2:
         raise RuntimeError('交付版 88 仓致谢表或开源义务表缺失')
-    def body_rows(table):
-        body = table.find('tbody')
-        return (body or table).find_all('tr', recursive=(body is None))
-    credits = '\n'.join(str(clean_node(tr)) for tr in body_rows(tables[0]))
-    licenses = '\n'.join(str(clean_node(tr)) for tr in body_rows(tables[1]))
-    return hero, credits, licenses
+    def body_rows(table_html):
+        body = re.search(r'<tbody\b[^>]*>(.*?)</tbody>', table_html, re.S)
+        scope = body.group(1) if body else table_html
+        return ['<tr>' + clean_attrs(row) + '</tr>'
+                for row in re.findall(r'<tr\b[^>]*>(.*?)</tr>', scope, re.S)]
+    credits_rows = body_rows(tables[0])
+    licenses_rows = body_rows(tables[1])
+    if len(credits_rows) < 88:
+        raise RuntimeError('88 仓致谢行不足：%d' % len(credits_rows))
+    return hero, '\n'.join(credits_rows), '\n'.join(licenses_rows)
 
 
 TEMPLATE = r'''<!DOCTYPE html>
