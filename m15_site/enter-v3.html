@@ -52,7 +52,10 @@ body.scrolled .nav{background:rgba(9,10,14,.96);border-bottom-color:var(--line);
 .nav-links{display:flex;gap:24px;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .nav-links::-webkit-scrollbar{display:none}
 .nav-links a{color:var(--muted);font-size:14px;padding:8px 0;border-bottom:1px solid transparent;transition:color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)}
-.nav-links a:hover{color:var(--fg);border-color:var(--gold-dim)}
+.nav-links a:hover,.nav-links a.active{color:var(--gold-hi);border-color:var(--gold)}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.34),transparent);transform:translate3d(0,0,0);transition:transform 420ms var(--ease);pointer-events:none}
+.btn-primary:hover::after{transform:translate3d(320%,0,0)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--r-1);border:1px solid var(--line2);color:var(--gold-hi);background:rgba(9,10,14,.55);font-family:var(--sans);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform var(--dur-2) var(--ease),background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease)}
 .btn:hover{transform:translateY(-2px);background:rgba(216,180,118,.14);border-color:var(--gold);color:var(--gold-hi)}
 .btn:active{transform:scale(.97)}
@@ -74,11 +77,20 @@ body.scrolled .nav{background:rgba(9,10,14,.96);border-bottom-color:var(--line);
 .tag.pc{border-color:rgba(167,160,148,.35);color:var(--muted);background:rgba(167,160,148,.06)}
 .note-box{margin-top:20px;padding:14px 16px;border-left:2px solid var(--gold-dim);background:rgba(216,180,118,.05);font-size:13px;color:var(--muted)}
 
-/* Hero：全出血电影主视觉 + 7:5 非对称 + 粒子光感 */
+/* 动效令牌：仅 transform/opacity，reduced-motion 全关 */
+@keyframes kenburns{0%{transform:scale(1.03) translate3d(0,0,0)}100%{transform:scale(1.12) translate3d(-1.6%,-1.2%,0)}}
+@keyframes glowBreath{0%{opacity:.55}100%{opacity:1}}
+@keyframes heroIn{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
+.progress-line{position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold-hi));transform-origin:left center;transform:scaleX(var(--prog,0));pointer-events:none}
+
+/* Hero：全出血电影主视觉 + 7:5 非对称 + 动态推镜/光晕/粒子光感 */
 .hero{position:relative;min-height:calc(100svh - var(--nav-h));min-height:calc(100dvh - var(--nav-h));display:flex;align-items:center;overflow:hidden;background:var(--bg)}
-.hero .bg-layer{background-image:url('assets/hero-warroom.webp?59894ba8');background-position:68% 38%;transform:translate3d(0,calc(var(--py) * .6),0) scale(1.04)}
+.hero .bg-layer{background-image:url('assets/hero-warroom.webp?59894ba8');background-position:68% 38%;animation:kenburns 22s ease-in-out infinite alternate;will-change:transform}
 .hero .veil{background:linear-gradient(96deg,rgba(9,10,14,.90) 0%,rgba(9,10,14,.72) 32%,rgba(9,10,14,.16) 66%,rgba(9,10,14,.42) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 48% at 74% 26%,rgba(216,180,118,.14),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 48% at 74% 26%,rgba(216,180,118,.18),transparent 70%);animation:glowBreath 7s ease-in-out infinite alternate}
+.hero-kicker,.hero h1,.hero-en,.hero-claim,.hero-lead,.hero-cta,.hero-side{animation:heroIn 420ms var(--ease) both}
+.hero-kicker{animation-delay:60ms}.hero h1{animation-delay:140ms}.hero-en{animation-delay:210ms}
+.hero-claim{animation-delay:280ms}.hero-lead{animation-delay:350ms}.hero-cta{animation-delay:420ms}.hero-side{animation-delay:480ms}
 .embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .hero-grid{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding-top:96px;padding-bottom:72px}
 .hero-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:24px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
@@ -156,14 +168,16 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 
 /* 实景画廊：让生成的大气画面真正被看见 */
 .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
-.gcard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-2);aspect-ratio:4/3;background-size:cover;background-position:center;transition:transform var(--dur-3) var(--ease),border-color var(--dur-3) var(--ease)}
+.gcard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-2);aspect-ratio:4/3;transition:transform var(--dur-3) var(--ease),border-color var(--dur-3) var(--ease)}
+.gcard-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 480ms var(--ease);will-change:transform}
 .gcard:hover{transform:translateY(-4px);border-color:var(--line2)}
+.gcard:hover .gcard-bg{transform:scale(1.08)}
 .gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,10,14,.92) 0%,rgba(9,10,14,.12) 56%,transparent 100%)}
 .gcard .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
 .gcard h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;line-height:1.3}
 .gcard p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
 
-.reveal{opacity:0;transform:translateY(16px);transition:opacity var(--dur-4) var(--ease),transform var(--dur-4) var(--ease)}
+.reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity var(--dur-5) var(--ease),transform var(--dur-5) var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:1024px){
   .wrap,.nav-in{padding:0 24px}
@@ -178,7 +192,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
   .brand-name{font-size:18px}.seal{width:32px;height:32px;flex-basis:32px;font-size:18px}
   /* Hero：上半 52svh 完整露出主视觉，下半承载标题与 CTA */
   .hero{align-items:flex-end}
-  .hero .bg-layer{inset:0 0 auto;height:52svh;background-position:62% 34%;transform:none!important}
+  .hero .bg-layer{inset:0 0 auto;height:52svh;background-position:62% 34%;animation-duration:18s}
   .hero .veil{background:linear-gradient(0deg,var(--bg) 0%,rgba(9,10,14,.80) 14%,rgba(9,10,14,.12) 62%,rgba(9,10,14,.26) 100%)}
   .hero::after{background:radial-gradient(60% 42% at 62% 26%,rgba(216,180,118,.20),transparent 72%)}
   .hero-grid{display:block;padding-top:calc(52svh - var(--nav-h) - 28px);padding-bottom:36px}
@@ -196,7 +210,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
   .eyebrow{font-size:10px;letter-spacing:.16em}
   .sec-title{font-size:28px;line-height:1.28}
   .triad-lead{font-size:22px;line-height:1.45;margin-bottom:24px}
-  .triad .bg-layer{inset:0;opacity:.42;background-position:76% 50%;transform:none!important}
+  .triad .bg-layer{inset:0;opacity:.42;background-position:76% 50%}
   .triad .veil{background:linear-gradient(180deg,rgba(9,10,14,.86),rgba(9,10,14,.94))}
   .triad-item{padding:18px 0;grid-template-columns:32px 1fr;gap:10px}
   .h3{font-size:20px}
@@ -206,7 +220,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
   .gcard{flex:0 0 84%;aspect-ratio:4/3;scroll-snap-align:start}
   .gcard h3{font-size:18px}
   /* 下载 / 大厅 / 页尾：顶部实景图带，避免整屏压黑 */
-  .download .bg-layer,.hall .bg-layer{inset:0 0 auto;height:210px;opacity:.72;transform:none!important}
+  .download .bg-layer,.hall .bg-layer{inset:0 0 auto;height:210px;opacity:.72}
   .download .veil,.hall .veil{background:linear-gradient(180deg,rgba(9,10,14,.24) 0%,rgba(9,10,14,.80) 58%,var(--bg) 100%)}
   .style-grid{display:block}
   .style-grid .panel{margin-bottom:24px}
@@ -218,14 +232,15 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
   .metric .n{font-size:24px}
   .two-col{grid-template-columns:1fr}
   .footer{padding:64px 0 36px}
-  .footer .bg-layer{inset:0 0 auto;height:220px;opacity:.55;transform:none!important}
+  .footer .bg-layer{inset:0 0 auto;height:220px;opacity:.55}
   .footer .veil{background:linear-gradient(180deg,rgba(9,10,14,.30),var(--bg2) 100%)}
   .footer-cta h2{font-size:28px}
   body{padding-bottom:env(safe-area-inset-bottom)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}.embers{display:none}.bg-layer{transform:none!important}
+  .reveal{opacity:1;transform:none}.embers{display:none}.bg-layer,.hero .bg-layer{animation:none!important;transform:none!important}
+  .hero-kicker,.hero h1,.hero-en,.hero-claim,.hero-lead,.hero-cta,.hero-side{animation:none!important;opacity:1;transform:none}
 }
 </style>
 </head>
@@ -238,6 +253,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
     </nav>
     <a class="btn btn-primary btn-sm" href="https://github.com/AYK521-1314/geweisha/releases/download/m17-android-latest/geweisha-android-v0.1.0.apk">Android 下载 ↓</a>
   </div>
+  <div class="progress-line" aria-hidden="true"></div>
 </header>
 
 <main id="top">
@@ -275,7 +291,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 <section class="sec triad" id="name">
   <div class="bg-layer" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">01 / THE NAME</span><h2 class="sec-title">三字之义，即一局之形</h2></div>
+    <div class="sec-head"><span class="eyebrow">01 / THE NAME</span><h2 class="sec-title reveal">三字之义，即一局之形</h2></div>
     <div class="triad reveal">
       <p class="triad-lead">不是对既有名称的复刻，而是从「兵、戈、帷、幄、杀」拆出一套开源同人卡牌自己的语气：以器载骨，以谋定势，以牌成局。</p>
       <div class="triad-list">
@@ -289,11 +305,11 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 
 <section class="sec" id="gallery">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">ATMOSPHERE / 视觉实景</span><h2 class="sec-title">兵戈、帷幄与牌局</h2></div>
+    <div class="sec-head"><span class="eyebrow">ATMOSPHERE / 视觉实景</span><h2 class="sec-title reveal">兵戈、帷幄与牌局</h2></div>
     <div class="gallery-grid reveal">
-      <div class="gcard" style="background-image:url('assets/hall-codex.webp?59894ba8')"><div class="cap"><h3>名将谱 · 殿宇</h3><p>默认掌中群英大厅与名将谱风格的东方军谋氛围</p></div></div>
-      <div class="gcard" style="background-image:url('assets/blade-light.webp?59894ba8')"><div class="cap"><h3>兵戈为骨</h3><p>冷冽青铜与暗红旌旗，规则层与渲染层分离</p></div></div>
-      <div class="gcard" style="background-image:url('assets/card-table.webp?59894ba8')"><div class="cap"><h3>杀牌为局</h3><p>常用牌堆与牌局光影，手机装完即可开局</p></div></div>
+      <div class="gcard reveal"><div class="gcard-bg" style="background-image:url('assets/hall-codex.webp?59894ba8')"></div><div class="cap"><h3>名将谱 · 殿宇</h3><p>默认掌中群英大厅与名将谱风格的东方军谋氛围</p></div></div>
+      <div class="gcard reveal"><div class="gcard-bg" style="background-image:url('assets/blade-light.webp?59894ba8')"></div><div class="cap"><h3>兵戈为骨</h3><p>冷冽青铜与暗红旌旗，规则层与渲染层分离</p></div></div>
+      <div class="gcard reveal"><div class="gcard-bg" style="background-image:url('assets/card-table.webp?59894ba8')"></div><div class="cap"><h3>杀牌为局</h3><p>常用牌堆与牌局光影，手机装完即可开局</p></div></div>
     </div>
   </div>
 </section>
@@ -302,7 +318,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
   <div class="bg-layer" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
   <canvas class="embers" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">02 / DOWNLOAD · 端别分流</span><h2 class="sec-title">手机装本体，电脑取全量</h2></div>
+    <div class="sec-head"><span class="eyebrow">02 / DOWNLOAD · 端别分流</span><h2 class="sec-title reveal">手机装本体，电脑取全量</h2></div>
     <div class="download-grid">
       <div class="panel panel-mobile reveal">
         <span class="tag mob">手机端主入口 · 直接安装，无需电脑</span>
@@ -346,7 +362,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 <section class="sec hall" id="hall">
   <div class="bg-layer" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">03 / HALL &amp; VISUALS</span><h2 class="sec-title">大厅视觉与动皮分层</h2></div>
+    <div class="sec-head"><span class="eyebrow">03 / HALL &amp; VISUALS</span><h2 class="sec-title reveal">大厅视觉与动皮分层</h2></div>
     <div class="style-grid reveal">
       <div class="panel">
         <h3 class="h3">名将谱风格（HeroCodexEdition）优先</h3>
@@ -371,7 +387,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 
 <section class="sec" id="metrics">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">04 / VERIFIED COUNTS</span><h2 class="sec-title">全维度实测实数</h2></div>
+    <div class="sec-head"><span class="eyebrow">04 / VERIFIED COUNTS</span><h2 class="sec-title reveal">全维度实测实数</h2></div>
     <div class="metrics reveal">
       <div class="metric"><span class="n">3,371</span><span class="l">角色 / 规则层</span><span class="s">三国 2,282 ＋ 跨 IP 1,089</span></div>
       <div class="metric"><span class="n">2,207</span><span class="l">官方并集条目</span><span class="s">1,515 历史人物</span></div>
@@ -388,7 +404,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 
 <section class="sec" id="downloader">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">05 / IN-APP DOWNLOADER</span><h2 class="sec-title">App 内分片续传资源下载器</h2></div>
+    <div class="sec-head"><span class="eyebrow">05 / IN-APP DOWNLOADER</span><h2 class="sec-title reveal">App 内分片续传资源下载器</h2></div>
     <div class="two-col reveal">
       <div class="panel">
         <h3 class="h3">资源五层，基础层随 APK</h3>
@@ -416,7 +432,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 
 <section class="sec" id="credits">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">06 / ATTRIBUTION</span><h2 class="sec-title">88 个纳入仓致谢名单</h2></div>
+    <div class="sec-head"><span class="eyebrow">06 / ATTRIBUTION</span><h2 class="sec-title reveal">88 个纳入仓致谢名单</h2></div>
     <p class="muted">88 个纳入仓三处同源署名（<a href="credits.html">官网致谢页</a> ⇄ <code>m1_hall/config/credits.txt</code> ⇄ <code>docs/LEGAL_NOTICE.md</code>）逐仓保留作者、仓库、许可证与原始链接；逐仓许可证全文见 <a href="https://github.com/AYK521-1314/geweisha/tree/main/licenses">licenses/</a> 与 <a href="https://github.com/AYK521-1314/geweisha/blob/main/licenses/INDEX.tsv">licenses/INDEX.tsv</a>。<b>59 个排除分发仓不列致谢</b>、不进公开包。</p>
     <div class="table-wrap reveal">
       <table>
@@ -518,7 +534,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 
 <section class="sec" id="license">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">07 / OPEN SOURCE OBLIGATIONS</span><h2 class="sec-title">开源义务与源码公开清单</h2></div>
+    <div class="sec-head"><span class="eyebrow">07 / OPEN SOURCE OBLIGATIONS</span><h2 class="sec-title reveal">开源义务与源码公开清单</h2></div>
     <p class="muted">本仓库自研代码与构建脚本采用 GNU GPL v3.0（见根目录 <a href="https://github.com/AYK521-1314/geweisha/blob/main/LICENSE">LICENSE</a>，全文复制自项目既有许可证文件）；各纳入仓素材按其自身许可证与作者声明使用，完整清单见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/authorized_pack_catalog.tsv">docs/authorized_pack_catalog.tsv</a>（147 行＝88 纳入 / 59 排除）与 <code>licenses/</code>。AGPL-3.0 仓按网络条款公开完整对应源码并保留三处同源署名。</p>
     <div class="table-wrap reveal">
       <table>
@@ -565,28 +581,53 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root=document.documentElement,ticking=false;
   function onScroll(){
-    document.body.classList.toggle('scrolled',window.scrollY>40);
-    if(!reduce && window.innerWidth>1024){
-      var py=Math.min(110,window.scrollY*0.08);
+    var y=window.scrollY,max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    document.body.classList.toggle('scrolled',y>40);
+    root.style.setProperty('--prog',(y/max).toFixed(4));
+    if(!reduce){
+      var py=Math.min(innerWidth>1024?110:48,y*(innerWidth>1024?0.08:0.05));
       root.style.setProperty('--py',py+'px');
     }
     ticking=false;
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  addEventListener('resize',onScroll,{passive:true});
   onScroll();
+  // 章节导航高亮：滚动到哪一区，顶部对应锚点点亮
+  if('IntersectionObserver'in window){
+    var navs={},links=document.querySelectorAll('.nav-links a');
+    links.forEach(function(a){navs[a.getAttribute('href').slice(1)]=a});
+    var so=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){
+        links.forEach(function(a){a.classList.remove('active')});
+        if(navs[e.target.id])navs[e.target.id].classList.add('active');
+      }});
+    },{rootMargin:'-35% 0px -55% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s)});
+  }
   var nodes=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver'in window)||reduce){nodes.forEach(function(n){n.classList.add('in')});}
   else{
     var io=new IntersectionObserver(function(es){
-      es.forEach(function(e,i){if(e.isIntersecting){e.target.style.transitionDelay=(i*60)+'ms';e.target.classList.add('in');io.unobserve(e.target);}});
-    },{threshold:0.18});
+      es.forEach(function(e,i){if(e.isIntersecting){e.target.style.transitionDelay=(Math.min(i,6)*70)+'ms';e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:0.02,rootMargin:'0px 0px 120px 0px'});
     nodes.forEach(function(n){io.observe(n)});
+    // 兜底：快速滚动/跳锚点时，接近视口的节点立即显示，避免出现空白屏
+    function revealVisible(){
+      nodes.forEach(function(n){
+        if(n.classList.contains('in'))return;
+        var r=n.getBoundingClientRect();
+        if(r.top<innerHeight+140&&r.bottom>-140)n.classList.add('in');
+      });
+    }
+    addEventListener('scroll',revealVisible,{passive:true});
+    setTimeout(revealVisible,1200);
   }
   if(!reduce){
     var canvases=document.querySelectorAll('canvas.embers');
-    var dpr=Math.min(2,devicePixelRatio||1),count=innerWidth>1024?48:24;
+    var dpr=Math.min(2,devicePixelRatio||1),count=innerWidth>1024?56:32;
     var particles=[];
-    for(var i=0;i<count;i++)particles.push({x:Math.random(),y:Math.random(),r:0.9+Math.random()*1.6,vy:0.00018+Math.random()*0.00045,vx:(Math.random()-.5)*0.00018,a:0.25+Math.random()*0.45,p:Math.random()*6.283});
+    for(var i=0;i<count;i++)particles.push({x:Math.random(),y:Math.random(),r:1.2+Math.random()*2.2,vy:0.00024+Math.random()*0.00052,vx:(Math.random()-.5)*0.00022,a:0.35+Math.random()*0.5,p:Math.random()*6.283,ember:(i%7===0)});
     var start=performance.now(),visible=true;
     document.addEventListener('visibilitychange',function(){visible=!document.hidden});
     function frame(now){
@@ -603,7 +644,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
           var y=((q.y-t*q.vy)%1+1)%1,x=((q.x+t*q.vx+Math.sin(t*0.7+q.p)*0.004)%1+1)%1;
           var alpha=q.a*(0.55+0.45*Math.sin(t*1.4+q.p));
           ctx.beginPath();ctx.arc(x*w,y*h,q.r*dpr,0,6.283);
-          ctx.fillStyle='rgba(216,180,118,'+alpha.toFixed(3)+')';ctx.fill();
+          ctx.fillStyle=(q.ember?'rgba(224,107,82,':'rgba(216,180,118,')+alpha.toFixed(3)+')';ctx.fill();
         }
       });
     }
