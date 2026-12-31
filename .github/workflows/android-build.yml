@@ -1,15 +1,21 @@
 name: M17 Android APK Build (1.14.2)
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'GitHub Release tag（留空则仅上传 Actions artifact）'
+        description: 'GitHub Release tag（留空默认 m17-android-latest）'
         required: false
-        default: ''
+        default: 'm17-android-latest'
 
 permissions:
   contents: write
+
+concurrency:
+  group: m17-android
+  cancel-in-progress: false
 
 jobs:
   android:
@@ -21,6 +27,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 34
+        run: |
+          SDKMGR="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+          "$SDKMGR" "platforms;android-34" "build-tools;34.0.0"
       - name: Build release APK
         working-directory: src
         env:
@@ -29,29 +40,50 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          ./gradlew -c settings.android.gradle assembleRelease --no-daemon
+          ./gradlew -c settings.android.gradle assembleRelease --no-daemon --console=plain
       - name: Record APK size and SHA256
         id: apk
         run: |
-          APK="$(find src/android/build/outputs/apk -type f -name '*.apk' -print -quit)"
-          if [ -z "$APK" ]; then echo "::error::APK not produced"; exit 1; fi
+          RAW="$(find src/android/build/outputs/apk -type f -name '*.apk' -print -quit)"
+          if [ -z "$RAW" ]; then echo "::error::APK not produced"; exit 1; fi
+          APK="geweisha-android-v0.1.0.apk"
+          cp "$RAW" "$APK"
           SZ="$(stat -c%s "$APK")"
           SHA="$(sha256sum "$APK" | awk '{print $1}')"
           echo "path=$APK" >> "$GITHUB_OUTPUT"
           echo "size=$SZ" >> "$GITHUB_OUTPUT"
           echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
           echo "### M17 Android 构建" >> "$GITHUB_STEP_SUMMARY"
+          echo "- libGDX: 1.14.2（Android 后端与原生库 1.14.2）；Gradle wrapper: $(sed -n 's/.*gradle-\([0-9.]*\)-bin.zip.*/\1/p' src/gradle/wrapper/gradle-wrapper.properties)" >> "$GITHUB_STEP_SUMMARY"
           echo "- APK: \`$APK\` / $SZ B / SHA256 \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- 签名：按仓库 secrets 注入，未配置则为未签名 release" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 真机 30 分钟 120fps 验收：未执行" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: m17-android-apk
           path: ${{ steps.apk.outputs.path }}
       - name: Attach to GitHub Release
-        if: github.event.inputs.release_tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${{ github.event.inputs.release_tag }}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "M17 原生安装包（Android APK / iOS 未签名 IPA）"
-          gh release upload "$TAG" "${{ steps.apk.outputs.path }}" --clobber
+          TAG="${{ github.event.inputs.release_tag || 'm17-android-latest' }}"
+          APK="${{ steps.apk.outputs.path }}"
+          SZ="${{ steps.apk.outputs.size }}"
+          SHA="${{ steps.apk.outputs.sha256 }}"
+          NOTES="$(mktemp)"
+          cat > "$NOTES" <<EOF
+          ## 戈帷杀 M17 Android APK（核心程序＋默认掌中群英大厅＋基础资源）
+
+          - 文件：\`$(basename "$APK")\` · $SZ B
+          - SHA256：\`$SHA\`
+          - 客户端：Java + libGDX 1.14.2 横屏原生；Android Gradle Plugin 8.7.3
+          - 全量资源（本体 9,445,494,357 B / 扩展 7,668,814,455 B）由 App 内分片续传下载器按需拉取，不塞进 APK
+          - 口径：原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）；真机 30 分钟 120fps 验收未执行
+          - 签名：按仓库 secrets 注入，未配置则为未签名 release（需自行签名安装）
+          - iOS IPA：尚未产出，本 Release 不挂直链
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" --title "戈帷杀 M17 Android APK (latest)" --notes-file "$NOTES" "$APK"
+          fi
