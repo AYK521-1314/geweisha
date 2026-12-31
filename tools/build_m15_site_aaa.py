@@ -526,7 +526,9 @@ def main():
             .replace('__APK_URL__', rel['url'])
             .replace('__RELEASE_URL__', rel['release_url']))
     (SITE / 'index.html').write_text(html, encoding='utf-8')
-    print('generated index.html', len(html), 'chars, APK', size, 'B, sha', rel['sha256'][:16])
+    # 全新路径入口：绕过个别浏览器/代理对根路径的旧缓存（忽略 query 的中间层也能命中新页）
+    (SITE / 'enter-v3.html').write_text(html, encoding='utf-8')
+    print('generated index.html + enter-v3.html', len(html), 'chars, APK', size, 'B, sha', rel['sha256'][:16])
 
 
 if __name__ == '__main__':
