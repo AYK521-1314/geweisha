@@ -1,0 +1,58 @@
+{
+  "schema": "M18-hall-orig-skin-v1",
+  "default_theme": "orig_guofeng",
+  "libgdx": "1.14.2",
+  "texture_format": "RGBA8888",
+  "cc0_base": {
+    "frame": "cc0/gdevelop_jade_dynasty_ui/jd_41_jade_dynasty_toast.png",
+    "jade_corners": "cc0/gdevelop_jade_dynasty_ui/jd_13_jade_dynasty_info_dialog.png",
+    "emblem": "cc0/gdevelop_jade_dynasty_ui/jd_28_jade_dynasty_health_orb.png",
+    "license": "CC0-1.0",
+    "author": "GDevelop",
+    "page_url": "https://gdevelop.io/zh-cn/asset-store/free/jade-dynasty-ui-jade-dynasty-ui",
+    "license_file": "licenses/hall/CC0-1.0.txt",
+    "derivation": "仅裁取无文字 9-slice 边条、阶梯角与玉角，剥离底座英文示例与关闭按钮"
+  },
+  "files": {
+    "manifest.json": {
+      "sha256": "d0fe940964b2051763f35ed4d9abeec0514673aaf97c300629088255f144aa41",
+      "bytes": 1751,
+      "license": "CC0-1.0 (derived from GDevelop Jade Dynasty UI)"
+    },
+    "orig_guofeng.atlas": {
+      "sha256": "15fad6eca2fb872f6905a5816d5519725a1b79fcb8b8316c47570250d5e32077",
+      "bytes": 533,
+      "license": "CC0-1.0 (derived from GDevelop Jade Dynasty UI)"
+    },
+    "orig_guofeng.json": {
+      "sha256": "81c8ae43ae36eb336b92dfba011c523ac48f586a07fb698d73334dcc2418624d",
+      "bytes": 493,
+      "license": "CC0-1.0 (derived from GDevelop Jade Dynasty UI)"
+    },
+    "orig_guofeng.png": {
+      "sha256": "2c74b736297f18611765b0064867987a4b1727cd0a58cf682a43f1ee9be655b1",
+      "bytes": 22161,
+      "license": "CC0-1.0 (derived from GDevelop Jade Dynasty UI)"
+    }
+  },
+  "nine_patch_insets": {
+    "panel": [
+      34,
+      34,
+      26,
+      26
+    ],
+    "button": [
+      22,
+      22,
+      14,
+      14
+    ],
+    "chip": [
+      16,
+      16,
+      12,
+      12
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 {
   "schema": "M14-1A-public-ui-style-registry",
   "date": "2026-12-30",
-  "defaultStyle": "palm_hall",
-  "defaultSubTheme": "经典主题",
+  "defaultStyle": "orig_guofeng",
+  "defaultSubTheme": "原创国风默认大厅",
   "distribution": {
     "basePack": "实测 9445494357 B（8.797 GiB，48546 条目；SHA256 d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a）",
     "fullExtensionPack": "实测 7668814455 B（7.142 GiB，95548 条目；SHA256 c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82）；随授权源并入按实测回填，不写死 20G、不隐藏差额",
@@ -24,9 +24,26 @@
   },
   "styles": [
     {
-      "id": "palm_hall",
-      "label": "掌中群英大厅（默认）",
+      "id": "orig_guofeng",
+      "label": "原创国风默认大厅（默认）",
       "default": true,
+      "stage": "1600x900 (16:9 横屏本体内置)",
+      "sourceRepo": "原创国风主视觉(Agnes 免费模型) + GDevelop/Jade Dynasty UI(CC0-1.0)",
+      "license": "Original work / CC0-1.0",
+      "distribution": "随本体 APK 内置（default_theme = orig_guofeng）",
+      "layout": "顶栏/左主视觉/中主功能/右运营位/底栏",
+      "subThemes": [
+        "玄墨"
+      ],
+      "assets": [
+        "src/android-build/hall_assets/hall_orig/"
+      ],
+      "audit": "docs/hall_asset_license_audit.tsv"
+    },
+    {
+      "id": "palm_hall",
+      "label": "掌中群英大厅",
+      "default": false,
       "stage": "1103x514 (21:9 移动端横屏基准)",
       "sourceRepo": "tangyeyu/shousha-ui-wumingsha",
       "license": "GPL-3.0",
@@ -128,5 +145,6 @@
       ],
       "lobbyScene": "hall(YJModeScene)"
     }
-  ]
+  ],
+  "default_theme": "orig_guofeng"
 }

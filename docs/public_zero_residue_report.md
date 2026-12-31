@@ -2,7 +2,7 @@
 
 - 核查日期：2026-12-30
 - 官方索引：`assets_m2/res` 已交换资源 SHA256/CRC32 全集（3544 条）
-- 扫描目标：`src/android-build/fonts` ＋ UI 风格层 8 文件
+- 扫描目标：`/workspace/public_packs/imported` ＋ UI 风格层 8 文件
 
 | 重 | 检查项 | 命中 |
 |---|---|---|

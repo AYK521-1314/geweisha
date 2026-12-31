@@ -44,6 +44,7 @@ android {
         main {
             assets.srcDir("${buildDir}/generated/core_assets")
             assets.srcDir(rootProject.file('fonts')) // font/NotoSansCJKsc-M1.otf
+            assets.srcDir(rootProject.file('hall_assets')) // hall_orig/ M18 原创国风默认大厅 + CC0 9-slice skin
             jniLibs.srcDir(nativeDir)
         }
     }

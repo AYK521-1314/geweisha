@@ -15,15 +15,16 @@ import java.util.List;
  */
 public final class UiStyleSwitcher {
     public static final String CONFIG_REL = "m1_hall/config/ui_style.txt";
-    public static final String DEFAULT_STYLE = "palm_hall";
-    public static final String DEFAULT_SUB_THEME = "经典主题";
+    public static final String DEFAULT_STYLE = "orig_guofeng";
+    public static final String DEFAULT_SUB_THEME = "原创国风默认大厅";
 
     public static final List<String> STYLE_IDS = List.of(
-            "palm_hall", "classic_table", "hero_codex", "online_table", "tenyear_hall", "multi_hall", "spirit_hall");
+            "orig_guofeng", "palm_hall", "classic_table", "hero_codex", "online_table", "tenyear_hall", "multi_hall", "spirit_hall");
 
     /** id|公开显示名|子主题（逗号分隔）。默认掌中群英大厅 4 主题。 */
     public static final List<String> STYLE_DEFS = List.of(
-            "palm_hall|掌中群英大厅(默认)|经典主题,至臻黑金,龙腾万里,花朝月夕",
+            "orig_guofeng|原创国风默认大厅(默认)|原创国风默认大厅",
+            "palm_hall|掌中群英大厅|经典主题,至臻黑金,龙腾万里,花朝月夕",
             "classic_table|经典牌局风格|经典",
             "hero_codex|名将谱风格|名将谱",
             "online_table|线上对战风格|线上经典版,线上重制版",

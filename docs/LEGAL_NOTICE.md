@@ -97,3 +97,11 @@
 | weeeek/SNH48Kill | weeeek | GPL-3.0 | https://github.com/weeeek/SNH48Kill |
 | donle/sgs | donle | GPL-3.0 | https://github.com/donle/sgs |
 | baisebaoma/jianyu | baisebaoma | GPL-3.0 | https://github.com/baisebaoma/jianyu |
+
+## M18 默认大厅新增来源（3 项，原 88 仓署名不变）
+
+| 来源 | 作者 | 许可证 | 链接 |
+|---|---|---|---|
+| GDevelop/Jade Dynasty UI | GDevelop | CC0-1.0 | https://gdevelop.io/zh-cn/asset-store/free/jade-dynasty-ui-jade-dynasty-ui |
+| Noto Sans CJK SC (OFL 子集) | Google / Adobe | OFL-1.1 | https://github.com/notofonts/noto-cjk |
+| 原创国风主视觉(Agnes 免费模型) | 戈帷杀项目原创 | Original work / CC0-1.0 dedication | https://api.agnes-ai.cn/v1/images/generations |
