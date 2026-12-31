@@ -18,6 +18,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Regenerate site from APK release metadata
+        run: |
+          python3 -m pip install --quiet beautifulsoup4
+          python3 tools/build_m15_site_premium.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true

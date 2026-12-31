@@ -139,3 +139,25 @@ jobs:
           else
             gh release create "$TAG" --title "戈帷杀 M17 Android APK (latest)" --notes-file "$NOTES" "$APK"
           fi
+      - name: Sync APK size and SHA256 back to site metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('docs/site/apk_release.json')
+          d = json.loads(p.read_text(encoding='utf-8'))
+          d['bytes'] = int('${{ steps.apk.outputs.size }}')
+          d['sha256'] = '${{ steps.apk.outputs.sha256 }}'
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+          git config user.name 'geweisha-ci'
+          git config user.email 'geweisha@users.noreply.github.com'
+          git add docs/site/apk_release.json
+          if ! git diff --cached --quiet; then
+            git commit -m "CI: 同步最新 APK 体积与 SHA256"
+            git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/AYK521-1314/geweisha.git"
+            git push origin HEAD:main
+          fi
