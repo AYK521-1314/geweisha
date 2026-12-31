@@ -2,9 +2,9 @@
   "schema": "M15-public-download-manifest",
   "date": "2026-12-31",
   "policy": "按 M14-1 导入后跨库 blob SHA256 去重实测回填；随授权源并入按实测回填，不写死 8.194 GiB、不隐藏差额",
-  "sourceCatalog": "docs/authorized_pack_catalog.tsv (77 纳入仓 / 46 排除仓)",
+  "sourceCatalog": "docs/authorized_pack_catalog.tsv (88 纳入仓 / 59 排除仓)",
   "reconciliation": {
-    "note": "77 纳入仓 zip 离线库 43,772,688,930 B；跨库 blob SHA256 去重 179161 blob / 20,614,055,113 B；八批·四条维度交叉补采后按「仅当全部来源仓都在排除名单才排除」重建"
+    "note": "88 纳入 / 59 排除（147 行）zip 离线库 43,772,688,930 B；跨库 blob SHA256 去重 179161 blob / 20,614,055,113 B；八批·四条维度交叉补采后按「仅当全部来源仓都在排除名单才排除」重建"
   },
   "excludedAllSources": {
     "blobs": 34974,
@@ -101,5 +101,5 @@
   "slug": "geweisha",
   "package": "com.geweisha.game",
   "naming_basis": "公开近似查重定稿；官方商标近似库未核验，风险留档，不作确权声明",
-  "note": "M15 官网静态目录（正式定名戈帷杀 / geweisha）；当前实测值，随授权源并入按实测回填；尚未建公开仓库、未上线 Pages；CI 未产出前不挂 APK/IPA 下载链接。"
+  "note": "M15 官网静态目录（正式定名戈帷杀 / geweisha）；当前实测值，随授权源并入按实测回填；公开仓 AYK521-1314/geweisha 已建立，Pages 已上线；CI 未产出前不挂 APK/IPA 下载链接。"
 }
