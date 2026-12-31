@@ -307,7 +307,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
       <h1>戈帷杀</h1>
       <div class="hero-en">GEWEISHA · BINGE WEIWO · KAIYUAN TONGREN</div>
       <p class="hero-claim">兵戈为骨 · 帷幄为谋 · 杀牌为局</p>
-      <p class="hero-lead">手机端主入口：完整核心本体 APK，装完即可游玩基础对局；其余 16 GiB 素材由 App 内分片续传下载器按需/一键拉取，全程不需要电脑、不需要手动合并分卷。</p>
+      <p class="hero-lead">手机端主入口：完整核心本体 APK，装完即可进入原生大厅、切换大厅视觉；其余 16 GiB 素材由 App 内分片续传下载器按需/一键拉取，完整对局逻辑 Android 适配中，全程不需要电脑、不需要手动合并分卷。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#download">手机端主入口 · Android 下载 ↓</a>
         <a class="btn" href="#credits">88 仓致谢名单</a>
@@ -350,7 +350,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
     <div class="gallery-grid reveal">
       <div class="gcard reveal"><div class="gcard-bg" style="background-image:url('assets/hall-codex.webp?__ART_VER__')"></div><div class="cap"><h3>名将谱 · 殿宇</h3><p>默认掌中群英大厅与名将谱风格的东方军谋氛围</p></div></div>
       <div class="gcard reveal"><div class="gcard-bg" style="background-image:url('assets/blade-light.webp?__ART_VER__')"></div><div class="cap"><h3>兵戈为骨</h3><p>冷冽青铜与暗红旌旗，规则层与渲染层分离</p></div></div>
-      <div class="gcard reveal"><div class="gcard-bg" style="background-image:url('assets/card-table.webp?__ART_VER__')"></div><div class="cap"><h3>杀牌为局</h3><p>常用牌堆与牌局光影，手机装完即可开局</p></div></div>
+      <div class="gcard reveal"><div class="gcard-bg" style="background-image:url('assets/card-table.webp?__ART_VER__')"></div><div class="cap"><h3>杀牌为局</h3><p>常用牌堆与牌局光影，核心资源随 APK 内嵌</p></div></div>
     </div>
   </div>
 </section>
@@ -365,7 +365,7 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
         <span class="tag mob">手机端主入口 · 直接安装，无需电脑</span>
         <h3 class="dl-title">Android 完整核心本体</h3>
         <div class="dl-name">__APK_FILE__ · 包名 com.geweisha.game</div>
-        <p>内含核心程序 JAR、<b>默认掌中群英大厅全套 UI</b>、基础立绘 / 卡牌框 / 字体 / 音效 / 常用牌堆与 88 仓署名，手机装完即可完整游玩基础对局。其余 16 GiB 资源由 App 内分片续传下载器按需或一键拉取。</p>
+        <p>内含核心程序 JAR、<b>默认掌中群英大厅全套 UI</b>、基础立绘 / 卡牌框 / 字体 / 音效 / 常用牌堆与 88 仓署名，手机装完即可进入原生大厅并切换大厅视觉（完整对局逻辑 Android 适配中）。其余 16 GiB 资源由 App 内分片续传下载器按需或一键拉取。</p>
         <div class="dl-meta">
           <div><span class="l">APK 体积</span><span class="v num">__APK_BYTES__ B（__APK_MB__ MB）</span></div>
           <div><span class="l">签名模式</span><span class="v">固定公开自签（可覆盖升级）</span></div>
