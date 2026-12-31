@@ -3,7 +3,7 @@
     "body_pack": "PASS",
     "full_extension_pack": "PASS",
     "apk_release": "PASS",
-    "core_classes": 1066
+    "core_classes": 1074
   },
   "merged_and_index": "PASS",
   "sampled_chunks": [

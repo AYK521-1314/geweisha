@@ -1,8 +1,8 @@
 {
   "tag": "m17-android-latest",
   "file": "geweisha-android-v0.1.0.apk",
-  "bytes": 405423768,
-  "sha256": "9a7d249d3ec6622b856586d16ed43683837d4e5c330daf665a29b0a6462b86ca",
+  "bytes": 405427732,
+  "sha256": "df23e347b3b63e52774f9ec88751cba1b42ad38eac3a0046f6bf09a27288eade",
   "url": "https://github.com/AYK521-1314/geweisha/releases/download/m17-android-latest/geweisha-android-v0.1.0.apk",
   "release_url": "https://github.com/AYK521-1314/geweisha/releases/tag/m17-android-latest",
   "signing_mode": "repository-pinned-self-signed",

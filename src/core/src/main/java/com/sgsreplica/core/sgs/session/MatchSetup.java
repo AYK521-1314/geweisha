@@ -86,12 +86,8 @@ public final class MatchSetup {
     public static List<Hero> resolveHeroes(List<Integer> pickedGeneralIds, int playerCount, long seed) {
         gameConfig(playerCount, seed);
         List<Hero> pool = StandardHeroes.all();
-        List<Hero> lookupPool = new ArrayList<>(pool);
-        lookupPool.addAll(com.sgsreplica.core.sgs.ai.FengHuoHeroes.all());
-        lookupPool.addAll(com.sgsreplica.core.sgs.ai.LinShanHeroes.all());
-        lookupPool.addAll(com.sgsreplica.core.sgs.ai.YinLeiHeroes.all());
-        lookupPool.addAll(com.sgsreplica.core.sgs.ai.ShenHeroes.all());
-        lookupPool.addAll(com.sgsreplica.core.sgs.ai.ShenHeroes.shenWu13());
+        // 可上场全池：标准 26 + 风/火/林/山/阴/雷/神 + B2 扩展 379 池（客户端选将统一从这里取）
+        List<Hero> lookupPool = playablePool();
         List<Hero> picked = new ArrayList<>();
         Set<Integer> used = new LinkedHashSet<>();
         if (pickedGeneralIds != null) {
@@ -107,6 +103,7 @@ public final class MatchSetup {
                 }
             }
         }
+        // 先标准 26 将，再用扩展池补满（选将后余位确定性补齐）
         List<Hero> remaining = new ArrayList<>();
         for (Hero h : pool) {
             if (!used.contains(h.getGeneralId())) {
@@ -114,16 +111,59 @@ public final class MatchSetup {
             }
         }
         Collections.shuffle(remaining, new Random(seed ^ 0x5DEECE66DL));
+        List<Hero> extra = new ArrayList<>();
+        for (Hero h : lookupPool) {
+            if (!used.contains(h.getGeneralId()) && !containsId(remaining, h.getGeneralId())
+                    && !containsId(picked, h.getGeneralId())) {
+                extra.add(h);
+            }
+        }
+        Collections.shuffle(extra, new Random(seed ^ 0x9E3779B97F4A7C15L));
         for (Hero h : remaining) {
             if (picked.size() >= playerCount) {
                 break;
             }
             picked.add(h);
         }
+        for (Hero h : extra) {
+            if (picked.size() >= playerCount) {
+                break;
+            }
+            picked.add(h);
+        }
         if (picked.size() != playerCount) {
-            throw new IllegalStateException("标准 26 将池不足以填满人数 " + playerCount);
+            throw new IllegalStateException("可上场武将池不足以填满人数 " + playerCount);
         }
         return picked;
+    }
+
+    private static boolean containsId(List<Hero> list, int id) {
+        for (Hero h : list) {
+            if (h.getGeneralId() == id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 客户端选将 / 图鉴用可上场全池（标准 26 + 风火林山阴雷神 + B2 扩展池，按 generalId 去重）。 */
+    public static List<Hero> playablePool() {
+        List<Hero> out = new ArrayList<>();
+        Set<Integer> seen = new LinkedHashSet<>();
+        List<Hero> all = new ArrayList<>();
+        all.addAll(StandardHeroes.all());
+        all.addAll(com.sgsreplica.core.sgs.ai.FengHuoHeroes.all());
+        all.addAll(com.sgsreplica.core.sgs.ai.LinShanHeroes.all());
+        all.addAll(com.sgsreplica.core.sgs.ai.YinLeiHeroes.all());
+        all.addAll(com.sgsreplica.core.sgs.ai.ShenHeroes.all());
+        all.addAll(com.sgsreplica.core.sgs.ai.ShenHeroes.shenWu13());
+        all.addAll(com.sgsreplica.core.sgs.ai.B2Pack9Heroes.mixedPool379());
+        for (Hero h : all) {
+            if (seen.add(h.getGeneralId())) {
+                out.add(h);
+            }
+        }
+        return Collections.unmodifiableList(out);
     }
 
     public int getPlayerCount() {

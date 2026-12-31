@@ -39,6 +39,55 @@ public final class GeweishaBridge {
         return sync(() -> game.codex == null ? "[]" : game.codex.heroesJson());
     }
 
+    // ================= V1 扩展插槽（设置 → 扩展管理） =================
+
+    /** 已安装扩展清单 + 状态条（JSON 字符串）。 */
+    @JavascriptInterface
+    public String extState() {
+        try {
+            return launcher.extStateJson();
+        } catch (Throwable t) {
+            return "{\"status\":{},\"list\":[],\"error\":\"" + t.getMessage() + "\"}";
+        }
+    }
+
+    /** 打开系统文件选择器选扩展包 ZIP（探测完成后经 onExt 回调）。 */
+    @JavascriptInterface
+    public void extPickZip() {
+        launcher.runOnUiThread(() -> launcher.extPickZip());
+    }
+
+    /** 安装勾选的扩展（逗号分隔的扩展名；进度/结果经 onExt 回调）。 */
+    @JavascriptInterface
+    public void extInstall(String namesCsv) {
+        launcher.extInstall(namesCsv);
+    }
+
+    @JavascriptInterface
+    public void extCancel() {
+        launcher.extCancel();
+    }
+
+    @JavascriptInterface
+    public void extSetEnabled(String name, boolean on) {
+        launcher.extSetEnabled(name, on);
+    }
+
+    @JavascriptInterface
+    public void extMove(String name, int delta) {
+        launcher.extMove(name, delta);
+    }
+
+    @JavascriptInterface
+    public void extUninstall(String name) {
+        launcher.extUninstall(name);
+    }
+
+    @JavascriptInterface
+    public void extRollback(String name) {
+        launcher.extRollback(name);
+    }
+
     private String sync(java.util.function.Supplier<String> task) {
         String[] out = new String[] {""};
         CountDownLatch latch = new CountDownLatch(1);

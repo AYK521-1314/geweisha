@@ -24,7 +24,7 @@ BAD_TEXT = re.compile(r"(sanguosha\.com|yjcm-feihuo|三国杀|一将成名|冥�
 ANCHORS = {
     "body_pack": (9445494357, "d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a"),
     "full_extension_pack": (7668814455, "c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82"),
-    "apk_release": (405423768, "9a7d249d3ec6622b856586d16ed43683837d4e5c330daf665a29b0a6462b86ca"),
+    "apk_release": (405427732, "df23e347b3b63e52774f9ec88751cba1b42ad38eac3a0046f6bf09a27288eade"),
 }
 
 
@@ -197,7 +197,7 @@ def main():
     results["overall"] = "PASS" if all(
         v == "PASS" for k, v in results.items()
         if k not in ("anchors", "sampled_chunks", "range_206_detail", "fallback_stdout", "l1_public_url")
-    ) and all(v == "PASS" for k, v in anchors.items() if k != "core_classes") and core_classes == 1066 else "FAIL"
+    ) and all(v == "PASS" for k, v in anchors.items() if k != "core_classes") and core_classes == 1074 else "FAIL"
     out = ROOT / "docs" / "m20c_acceptance.json"
     out.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(results, ensure_ascii=False, indent=2))

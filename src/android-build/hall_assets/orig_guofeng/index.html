@@ -412,6 +412,35 @@ html.compact .skin-thumb{width:60px;height:72px}
 .fn-bar i{display:block;height:100%;background:linear-gradient(90deg,#C8A45C,#EBD09A)}
 .fn-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
 
+/* ===== V1 扩展插槽：扩展管理 ===== */
+.ext-status{margin:104px 48px 0;height:54px;display:flex;align-items:center;gap:18px;font-size:18px;
+  color:#d8bd88;letter-spacing:.05em;border-bottom:1px dashed rgba(200,164,92,.2)}
+.ext-body{position:absolute;left:48px;right:48px;top:170px;bottom:92px;display:flex;flex-direction:column;
+  gap:14px;overflow-y:auto;padding-right:8px}
+.ext-pane h3{font-size:22px;color:#EBD09A;letter-spacing:.08em;margin:4px 0 10px;font-weight:700}
+.ext-list{display:flex;flex-direction:column;gap:10px}
+.ext-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:10px;
+  border:1px solid rgba(200,164,92,.26);background:linear-gradient(150deg,rgba(34,25,18,.95),rgba(13,9,7,.97))}
+.ext-item .ext-name{font-size:22px;font-weight:700;color:#F0E4C8;letter-spacing:.04em;min-width:220px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ext-item .ext-meta{display:flex;flex-direction:column;gap:2px;font-size:15px;color:#a99778;min-width:210px}
+.ext-item .ext-src{font-size:14px;color:#8f7f65}
+.ext-item .ext-ops{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.ext-item .ext-ops .gw-btn{height:40px;padding:0 16px;font-size:16px}
+.ext-switch{height:40px;padding:0 18px;border-radius:20px;font-size:16px;cursor:pointer;font-family:var(--serif);
+  border:1px solid rgba(200,164,92,.42);background:rgba(20,13,9,.85);color:#EBD09A}
+.ext-switch.on{background:linear-gradient(160deg,#F5DFAE,#C8A45C 60%,#9a7638);color:#2b1a0b;font-weight:700}
+.ext-check{width:26px;height:26px;accent-color:#C8A45C;cursor:pointer}
+.ext-import{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ext-hint{font-size:15px;color:#a49376;line-height:1.6;max-width:1180px}
+.ext-probe-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.ext-progress{margin-top:10px;padding:14px 18px;border:1px solid rgba(200,164,92,.3);border-radius:10px;
+  background:rgba(20,14,10,.9)}
+.ext-progress .fn-bar{margin:10px 0}
+html.compact .ext-status{margin-top:92px;height:46px;font-size:16px}
+html.compact .ext-body{top:150px;bottom:80px}
+html.compact .ext-item{padding:10px 14px}
+
 </style>
 </head>
 <body>
@@ -804,6 +833,37 @@ html.compact .skin-thumb{width:60px;height:72px}
   <div class="gw-body"><div class="fn-scroll" id="fnBody"></div></div>
   <div class="gw-foot"><span id="fnFoot">本地存档 · 离线同人版本</span><span>v0.1.0 · 免费非商业</span></div>
 </div>
+<div class="gw-overlay" id="stageExt" style="display:none">
+  <header class="gw-head"><h2>扩展管理</h2><span class="gw-sub" id="extSub">无名杀扩展格式导入 · 只存本机 · 安装后不自动启用</span>
+    <button class="gw-back" data-gw-back>返回大厅</button></header>
+  <div class="ext-status" id="extStatus">已启用 0 个 / 已安装 0 个 / 已用空间 0 B</div>
+  <div class="ext-body">
+    <div class="ext-pane">
+      <h3>已安装扩展</h3>
+      <div id="extList" class="ext-list"></div>
+      <div class="ext-import">
+        <button class="gw-btn" id="extPick">导入扩展包（ZIP）</button>
+        <span class="ext-hint" id="extHint">只解压 ZIP 里的 extension/&lt;扩展名&gt;/ 段（自动剥外层壳，跳过 game/character/image/audio 等主体目录）；先解到临时目录再原子改名，覆盖前自动备份可回滚；启用/停用后重进对局生效。</span>
+      </div>
+    </div>
+    <div class="ext-pane" id="extProbePane" style="display:none">
+      <h3 id="extProbeTitle">选择要安装的扩展</h3>
+      <div class="ext-probe-head"><button class="gw-btn ghost" id="extAll">全选 / 取消</button>
+        <span class="ext-hint" id="extProbeSum"></span></div>
+      <div id="extProbeList" class="ext-list"></div>
+      <div class="ext-import">
+        <button class="gw-btn" id="extInstall">安装所选</button>
+        <button class="gw-btn ghost" id="extProbeCancel">取消</button>
+      </div>
+    </div>
+    <div class="ext-progress" id="extProgressBox" style="display:none">
+      <div id="extProgressText">正在安装…</div>
+      <div class="fn-bar"><i id="extProgressBar" style="width:0%"></i></div>
+      <button class="gw-btn ghost" id="extProgressCancel">取消安装</button>
+    </div>
+  </div>
+  <div class="gw-foot"><span>扩展属用户自备内容：只落本机、不上传、不分发、不连官服</span><span>v0.1.0 · V1 扩展插槽</span></div>
+</div>
 <div class="gw-toast" id="gwToast"></div>
 
 </div></div>
@@ -812,7 +872,7 @@ html.compact .skin-thumb{width:60px;height:72px}
 
 (function(){
   var BR = window.GeweishaBridge;
-  var ids = ['stage1','stage2','stage3','stageCodex','stageSkins','stageFn'];
+  var ids = ['stage1','stage2','stage3','stageCodex','stageSkins','stageFn','stageExt'];
   var cur = 'stage1';
   var toastTimer = null;
 
@@ -1507,10 +1567,209 @@ html.compact .skin-thumb{width:60px;height:72px}
     b.addEventListener('click', function(){ show('stage1'); syncTop(); });
   });
 
+  // ================= V1 扩展插槽：扩展管理 =================
+  var EXT = { list:[], status:{}, probe:null, sel:{}, busy:false, delArm:'' };
+  function extFmt(b){
+    b=+b||0;
+    if(b>=1073741824) return (b/1073741824).toFixed(2)+' GB';
+    if(b>=1048576) return (b/1048576).toFixed(2)+' MB';
+    if(b>=1024) return (b/1024).toFixed(1)+' KB';
+    return b+' B';
+  }
+  function extTime(ms){
+    if(!ms) return '—';
+    var d=new Date(+ms);
+    function p(n){ return n<10?'0'+n:''+n; }
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  function extRender(){
+    var L=EXT.list||[], st=EXT.status||{};
+    var sb=document.getElementById('extStatus');
+    if(sb) sb.textContent='已启用 '+(st.enabled||0)+' 个 / 已安装 '+(st.installed||L.length)+' 个 / 已用空间 '+extFmt(st.usedBytes)+' / 上次导入 '+(st.lastInstallAt?extTime(st.lastInstallAt):'—');
+    var box=document.getElementById('extList');
+    if(!box) return;
+    if(!L.length){
+      box.innerHTML='<div class="fn-empty">尚未安装任何扩展。点击下方「导入扩展包」，选择你自备的无名杀扩展 ZIP；只解压 extension/ 段，进入列表后由你决定是否启用。</div>';
+      return;
+    }
+    var h='';
+    L.forEach(function(e){
+      h+='<div class="ext-item"><span class="ext-name" title="'+e.name+'">'+e.name+'</span>'+
+        '<span class="ext-meta"><span>'+extFmt(e.bytes)+' · '+e.files+' 文件</span>'+
+        '<span class="ext-src">来源：'+(e.source||'本机')+' · 导入 '+extTime(e.installedAt)+'</span></span>'+
+        '<span class="ext-ops">'+
+        '<button class="ext-switch'+(e.enabled?' on':'')+'" data-ext-act="toggle" data-arg="'+e.name+'">'+(e.enabled?'已启用':'已停用')+'</button>'+
+        '<button class="gw-btn ghost" data-ext-act="up" data-arg="'+e.name+'">上移</button>'+
+        '<button class="gw-btn ghost" data-ext-act="down" data-arg="'+e.name+'">下移</button>'+
+        (e.rollback?'<button class="gw-btn ghost" data-ext-act="rollback" data-arg="'+e.name+'">恢复上一版</button>':'')+
+        '<button class="gw-btn ghost" data-ext-act="uninstall" data-arg="'+e.name+'">'+(EXT.delArm===e.name?'再点一次确认':'删除')+'</button>'+
+        '</span></div>';
+    });
+    box.innerHTML=h;
+  }
+  function extRenderProbe(){
+    var pr=EXT.probe; if(!pr) return;
+    var h='', sum=0, n=0;
+    (pr.items||[]).forEach(function(it){
+      if(EXT.sel[it.name]){ sum+=it.bytes; n++; }
+      h+='<div class="ext-item"><input class="ext-check" type="checkbox" data-ext-probe="'+it.name+'"'+
+        (EXT.sel[it.name]?' checked':'')+(it.hasEntry?'':' disabled')+'>'+
+        '<span class="ext-name">'+it.name+(it.installed?' <small style="color:#c98a7a">（已安装·覆盖）</small>':'')+'</span>'+
+        '<span class="ext-meta"><span>'+extFmt(it.bytes)+' · '+it.files+' 文件</span>'+
+        (it.hasEntry?'':'<span class="ext-src" style="color:#c98a7a">缺少 extension.js（不可安装）</span>')+'</span></div>';
+    });
+    document.getElementById('extProbeList').innerHTML=h;
+    document.getElementById('extProbeSum').textContent='已选 '+n+' 个 · 需 '+extFmt(sum)+' · 识别前缀：'+(pr.prefix||'无')+'（自动剥壳）';
+  }
+  function extOpenProbe(){
+    var pr=EXT.probe; if(!pr||!pr.items) return;
+    document.getElementById('extProbePane').style.display='block';
+    document.getElementById('extProbeTitle').textContent='选择要安装的扩展（'+pr.items.length+' 个）';
+    EXT.sel={};
+    extRenderProbe();
+    document.getElementById('extPick').style.display='none';
+  }
+  function openExt(){
+    show('stageExt');
+    document.getElementById('extProbePane').style.display='none';
+    document.getElementById('extProgressBox').style.display='none';
+    document.getElementById('extPick').style.display='inline-block';
+    EXT.probe=null; EXT.delArm='';
+    extRender();
+    if(!BR){
+      document.getElementById('extHint').innerHTML='当前为桌面预览：仅 Android 客户端支持调用系统文件选择器导入扩展（接口已按 extPickZip / extState / extInstall 就绪）。';
+      return;
+    }
+    try{
+      var s=call('extState',[]);
+      if(s){ var d=JSON.parse(s); EXT.list=d.list||[]; EXT.status=d.status||{}; extRender(); }
+    }catch(e){}
+  }
+  function extAct(act, arg){
+    if(act==='toggle'){
+      var e=(EXT.list||[]).filter(function(x){ return x.name===arg; })[0];
+      if(e){
+        if(BR){ call('extSetEnabled',[arg, !e.enabled]); return; }
+        e.enabled=!e.enabled; extRender(); return;
+      }
+    }
+    if(act==='up'){ if(BR){ call('extMove',[arg,-1]); return; } extLocalMove(arg,-1); return; }
+    if(act==='down'){ if(BR){ call('extMove',[arg,1]); return; } extLocalMove(arg,1); return; }
+    if(act==='uninstall'){
+      if(EXT.delArm!==arg){ EXT.delArm=arg; extRender(); setTimeout(function(){ if(EXT.delArm===arg){ EXT.delArm=''; extRender(); } },2600); return; }
+      EXT.delArm='';
+      if(BR){ call('extUninstall',[arg]); return; }
+      EXT.list=(EXT.list||[]).filter(function(x){ return x.name!==arg; }); extRender(); return;
+    }
+    if(act==='rollback'){ if(BR) call('extRollback',[arg]); return; }
+  }
+  function extLocalMove(name, delta){
+    var i=-1, L=EXT.list||[];
+    for(var k=0;k<L.length;k++){ if(L[k].name===name){ i=k; break; } }
+    var j=i+delta;
+    if(i<0||j<0||j>=L.length) return;
+    var t=L[i]; L[i]=L[j]; L[j]=t; extRender();
+  }
+  (function bindExt(){
+    var se=document.getElementById('stageExt');
+    if(!se) return;
+    se.addEventListener('click', function(e){
+      var t=e.target;
+      if(t.id==='extPick'){ if(!BR){ toast('桌面预览不支持导入，请在 Android 客户端使用'); return; } call('extPickZip',[]); return; }
+      if(t.id==='extInstall'){
+        var names=Object.keys(EXT.sel||{});
+        if(!names.length){ toast('请先勾选要安装的扩展'); return; }
+        if(EXT.busy){ toast('正在导入中…'); return; }
+        EXT.busy=true;
+        document.getElementById('extProgressBox').style.display='block';
+        document.getElementById('extProgressText').textContent='正在安装 '+names.length+' 个扩展…';
+        document.getElementById('extProgressBar').style.width='0%';
+        call('extInstall',[names.join(',')]);
+        return;
+      }
+      if(t.id==='extAll'){
+        var pr=EXT.probe; if(!pr) return;
+        var all=(pr.items||[]).filter(function(x){ return x.hasEntry; });
+        var allOn=all.length>0 && all.every(function(x){ return EXT.sel[x.name]; });
+        EXT.sel={};
+        if(!allOn) all.forEach(function(x){ EXT.sel[x.name]=true; });
+        extRenderProbe(); return;
+      }
+      if(t.id==='extProbeCancel'){
+        EXT.probe=null;
+        document.getElementById('extProbePane').style.display='none';
+        document.getElementById('extPick').style.display='inline-block';
+        return;
+      }
+      if(t.id==='extProgressCancel'){ call('extCancel',[]); toast('正在取消安装并清理临时目录…'); return; }
+      var ab=t.closest?t.closest('[data-ext-act]'):null;
+      if(ab){ extAct(ab.getAttribute('data-ext-act'), ab.getAttribute('data-arg')); return; }
+      if(t.getAttribute&&t.getAttribute('data-ext-probe')){
+        var nm=t.getAttribute('data-ext-probe');
+        if(t.checked) EXT.sel[nm]=true; else delete EXT.sel[nm];
+        extRenderProbe();
+      }
+    });
+    se.addEventListener('change', function(e){
+      var t=e.target;
+      if(t&&t.getAttribute&&t.getAttribute('data-ext-probe')){
+        var nm=t.getAttribute('data-ext-probe');
+        if(t.checked) EXT.sel[nm]=true; else delete EXT.sel[nm];
+        extRenderProbe();
+      }
+    });
+    // 更多面板追加「扩展管理」入口
+    var s2=document.getElementById('stage2');
+    var grid=s2?s2.querySelector('.mp-grid'):null;
+    if(grid){
+      var it=document.createElement('a');
+      it.className='g-item'; it.href='javascript:void(0)';
+      it.innerHTML='<span class="gi"><b>扩</b></span><em>扩展管理</em>';
+      it.addEventListener('click', function(e){ e.stopPropagation(); openExt(); });
+      grid.appendChild(it);
+    }
+  })();
+
   window.Geweisha = {
     onReturn: function(){ show('stage1'); syncTop(); },
     toast: toast,
-    show: show
+    show: show,
+    onExt: function(ev){
+      if(!ev) return;
+      if(ev.type==='probe'){ EXT.probe=ev.data||{items:[]}; extOpenProbe(); return; }
+      if(ev.type==='state'){
+        var d=ev.data||{}; EXT.list=d.list||[]; EXT.status=d.status||{}; extRender(); return;
+      }
+      if(ev.type==='progress'){
+        var p=ev.data||{};
+        document.getElementById('extProgressBox').style.display='block';
+        var pct=p.total>0?Math.min(100,Math.round(p.done*100/p.total)):0;
+        document.getElementById('extProgressBar').style.width=pct+'%';
+        document.getElementById('extProgressText').textContent='正在安装：'+(p.name||'准备中')+' · '+extFmt(p.done)+' / '+extFmt(p.total)+' · '+(p.files||0)+'/'+(p.totalFiles||0)+' 文件';
+        return;
+      }
+      if(ev.type==='done'){
+        var r=ev.data||{};
+        document.getElementById('extProgressBox').style.display='none';
+        EXT.busy=false; EXT.probe=null; EXT.sel={};
+        document.getElementById('extProbePane').style.display='none';
+        document.getElementById('extPick').style.display='inline-block';
+        if(r.cancelled){ toast('已取消安装，临时目录已清理'); }
+        else {
+          var msg=(r.installed||[]).length?('安装完成：'+(r.installed||[]).join('、')):'未安装任何扩展';
+          if((r.failed||[]).length) msg+='；失败：'+(r.failed||[]).join('；');
+          if((r.skipped||[]).length) msg+='；已拒绝非法条目 '+(r.skipped||[]).length+' 个';
+          toast(msg);
+        }
+        extRender();
+        return;
+      }
+      if(ev.type==='error'){
+        document.getElementById('extProgressBox').style.display='none';
+        EXT.busy=false;
+        toast(ev.message||'操作失败');
+      }
+    }
   };
   show('stage1');
   syncTop();
