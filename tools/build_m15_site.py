@@ -134,7 +134,7 @@ site_man['name'] = '戈帷杀'
 site_man['slug'] = 'geweisha'
 site_man['package'] = 'com.geweisha.game'
 site_man['naming_basis'] = '公开近似查重定稿；官方商标近似库未核验，风险留档，不作确权声明'
-site_man['note'] = 'M15 官网静态目录（正式定名戈帷杀 / geweisha）；当前实测值，随授权源并入按实测回填；尚未建公开仓库、未上线 Pages；CI 未产出前不挂 APK/IPA 下载链接。'
+site_man['note'] = 'M15 官网静态目录（正式定名戈帷杀 / geweisha）；当前实测值，随授权源并入按实测回填；公开仓 AYK521-1314/geweisha 已建立，Pages 已上线；CI 未产出前不挂 APK/IPA 下载链接。'
 (site / 'manifest.json').write_text(json.dumps(site_man, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 # licenses/ 逐仓许可证全文（按内容 SHA256 去重存储，INDEX.tsv 保留逐仓归属）
