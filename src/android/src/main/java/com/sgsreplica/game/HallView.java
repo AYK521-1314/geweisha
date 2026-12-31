@@ -502,8 +502,7 @@ final class HallView {
 
     private boolean tapLegacy(float tx, float ty) {
         if (ui.hit(tx, ty, 424, 720, 300, 58)) {
-            g.setTheme(AndroidHallGame.DEFAULT_THEME);
-            g.go(AndroidHallGame.Page.HALL);
+            g.backToHall();
             return true;
         }
         String[] styles = AndroidHallGame.STYLES;

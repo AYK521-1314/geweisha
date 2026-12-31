@@ -45,6 +45,18 @@ public final class AndroidHallGame implements ApplicationListener {
     BattleView battle;
     CodexView codex;
 
+    /** WebView 宿主回调：默认原创大厅由样张 v2 原样 HTML/CSS 渲染，原生只承接对局与主题切换。 */
+    public interface Host {
+        void showHallWebView(boolean show);
+        void returnToHall();
+    }
+    private static volatile Host host;
+    private static volatile boolean webHallVisible = true;
+
+    public static void setHost(Host h) {
+        host = h;
+    }
+
     Page page = Page.HALL;
     String themeName = DEFAULT_THEME;
     String infoTitle = "";
@@ -184,6 +196,44 @@ public final class AndroidHallGame implements ApplicationListener {
         }
     }
 
+    // ================= WebView 样张大厅桥接 =================
+
+    /** 样张大厅点击模式页签：切到原生层并启动 core MatchSession 真实对局。 */
+    public void startMatchFromWeb(String modeName, int playerCount) {
+        webHallVisible = false;
+        if (host != null) host.showHallWebView(false);
+        startBattle(modeName, playerCount);
+    }
+
+    /** 样张主题页选卡：orig_guofeng 回到样张 WebView，其余 7 套切换原生开源主题。 */
+    public void selectThemeFromWeb(String name) {
+        if (DEFAULT_THEME.equals(name)) {
+            setTheme(DEFAULT_THEME);
+            webHallVisible = true;
+            if (host != null) host.showHallWebView(true);
+        } else {
+            webHallVisible = false;
+            if (host != null) host.showHallWebView(false);
+            setTheme(name);
+        }
+    }
+
+    /** 资源校验（供 WebView「资源校验」按钮调用）。 */
+    public String resourceCheckForWeb() {
+        runResourceCheck();
+        return resourceCheckNote;
+    }
+
+    /** 原生对局/开源主题页点击「返回大厅」：回到样张 WebView 大厅。 */
+    public void backToHall() {
+        page = Page.HALL;
+        themeName = DEFAULT_THEME;
+        if (host != null) {
+            webHallVisible = true;
+            host.returnToHall();
+        }
+    }
+
     // ================= 主循环 =================
 
     @Override
@@ -252,6 +302,7 @@ public final class AndroidHallGame implements ApplicationListener {
     }
 
     private void handleInput() {
+        if (webHallVisible && host != null) return;
         if (!Gdx.input.justTouched()) return;
         tmp.set(Gdx.input.getX(), Gdx.input.getY(), 0f);
         viewport.unproject(tmp);

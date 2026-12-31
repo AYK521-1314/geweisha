@@ -370,7 +370,7 @@ final class BattleView {
         // 顶栏按钮
         if (ui.hit(tx, ty, 18, 8, 134, 48)) {
             stop();
-            g.go(AndroidHallGame.Page.HALL);
+            g.backToHall();
             return true;
         }
         if (ui.hit(tx, ty, 1580, 8, 154, 48)) {
@@ -381,7 +381,7 @@ final class BattleView {
         }
         if (ui.hit(tx, ty, 1746, 8, 154, 48)) {
             stop();
-            g.go(AndroidHallGame.Page.HALL);
+            g.backToHall();
             return true;
         }
         // 结束面板按钮
@@ -392,7 +392,7 @@ final class BattleView {
             }
             if (ui.hit(tx, ty, 1000, 650, 320, 64)) {
                 stop();
-                g.go(AndroidHallGame.Page.HALL);
+                g.backToHall();
                 return true;
             }
             return true;
@@ -403,7 +403,7 @@ final class BattleView {
         if (ui.hit(tx, ty, 1570, 808, 290, 56)) { doEndTurn(); return true; }
         if (ui.hit(tx, ty, 1570, 900, 290, 56)) {
             stop();
-            g.go(AndroidHallGame.Page.HALL);
+            g.backToHall();
             return true;
         }
         // 手牌

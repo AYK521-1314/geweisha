@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>戈帷杀 · 原创国风大厅</title>
+<style data-page-node-id="3VuKteds4CIqGl499ugX4b" data-pnid-children="3CeryxAJmeeY6jL2lTbok6">
+:root{
+  --ink:#14100E; --ink2:#0b0806; --ink3:#1c1612;
+  --cinnabar:#8C2A22; --cinnabar-hi:#b3453a;
+  --gold:#C8A45C; --gold-hi:#EBD09A; --gold-dim:rgba(200,164,92,.38);
+  --jade:#6E9B8E;
+  --cream:#F0E4C8; --sand:#bfb08f; --muted:#8f816b;
+  --line:rgba(200,164,92,.30);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#070504;color:var(--cream);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:0}
+a{color:inherit;text-decoration:none}
+
+/* ============ 文档外壳 ============ */
+.doc-head{max-width:1200px;margin:0 auto;padding:36px 24px 8px}
+.doc-head .dh-kicker{font-size:13px;letter-spacing:.28em;color:var(--gold);opacity:.85}
+.doc-head h1{font-size:30px;font-weight:700;margin-top:10px;letter-spacing:.04em;
+  background:linear-gradient(100deg,#F6E4BC,#C8A45C 55%,#8a6a34);-webkit-background-clip:text;background-clip:text;color:transparent}
+.doc-head p{margin-top:10px;font-size:14px;line-height:1.9;color:var(--sand)}
+.shot{max-width:1920px;margin:26px auto 0;padding:0 16px}
+.shot-label{font-size:13px;letter-spacing:.18em;color:var(--muted);margin:0 0 10px 6px}
+.stage-wrap{position:relative;width:100%;overflow:hidden;border-radius:12px;
+  box-shadow:0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(200,164,92,.18)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:top left;
+  overflow:hidden;background:var(--ink2);color:var(--cream);font-family:var(--serif)}
+
+/* ============ 大厅背景 ============ */
+.lb-bg{position:absolute;inset:0}
+.lb-bg svg{width:100%;height:100%;display:block}
+.lb-vig{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,4,3,.72) 0%,rgba(5,4,3,.12) 12%,rgba(5,4,3,0) 40%,rgba(5,4,3,.35) 76%,rgba(5,4,3,.88) 100%)}
+
+/* ============ 顶栏 ============ */
+.lb-top{position:absolute;left:0;top:0;width:1920px;height:96px;z-index:6;
+  display:flex;align-items:center;padding:0 24px;gap:18px;
+  background:linear-gradient(180deg,rgba(8,5,4,.94),rgba(8,5,4,.55) 70%,rgba(8,5,4,0))}
+.ava{position:relative;width:74px;height:74px;flex:0 0 auto;border-radius:8px;
+  background:linear-gradient(150deg,#2e1f14,#140d08);border:1.5px solid rgba(216,180,106,.75);
+  display:grid;place-items:center;box-shadow:inset 0 0 18px rgba(0,0,0,.6), 0 6px 18px rgba(0,0,0,.5)}
+.ava b{font-size:30px;font-weight:700;color:#efe0c0}
+.ava .lv{position:absolute;left:-4px;bottom:-8px;height:22px;padding:0 7px;border-radius:11px;
+  background:linear-gradient(120deg,#EBD09A,#C8A45C);color:#2a1a0c;font-size:12px;font-weight:700;
+  display:grid;place-items:center;letter-spacing:.04em;font-style:normal}
+.tb-id{display:flex;flex-direction:column;justify-content:center;gap:6px;margin-right:6px}
+.tb-name{font-size:30px;font-weight:700;color:#F4E7CA;letter-spacing:.06em;display:flex;align-items:center;gap:12px;line-height:1}
+.tb-name .tag-free{font-size:11px;font-weight:400;letter-spacing:.12em;color:#d8c08c;
+  border:1px solid rgba(200,164,92,.4);border-radius:3px;padding:3px 7px;background:rgba(200,164,92,.08)}
+.mini-chips{display:flex;gap:8px}
+.mini-chips b{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:600;color:#e6cd9a;background:rgba(20,12,8,.7);border:1px solid rgba(200,164,92,.42)}
+.mini-chips b.hot::after{content:"";position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;
+  background:#d8452f;box-shadow:0 0 6px rgba(216,69,47,.8)}
+.tb-fix{height:36px;padding:0 14px;border-radius:5px;font-size:14px;letter-spacing:.06em;color:#e3cd9f;
+  border:1px solid rgba(200,164,92,.4);background:rgba(30,20,13,.75);display:flex;align-items:center;gap:8px;margin-left:8px}
+.tb-fix svg{width:16px;height:16px;stroke:#d9bd85;fill:none;stroke-width:1.6;stroke-linecap:round}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:22px}
+.cur{display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 4px;border-radius:20px;
+  background:rgba(12,8,6,.62);border:1px solid rgba(200,164,92,.22)}
+.cur .ci{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;font-style:normal}
+.cur .ci.c1{background:radial-gradient(circle at 35% 30%,#d8d2c4,#6f6a5c);color:#2a2418}
+.cur .ci.c2{background:radial-gradient(circle at 35% 30%,#9fd0c0,#2f5a52);color:#0d1f1b}
+.cur .ci.c3{background:radial-gradient(circle at 35% 30%,#e9c48a,#8a4a24);color:#2a1206}
+.cur span{font-size:20px;font-weight:600;color:#f2e4c4;letter-spacing:.02em;min-width:52px;font-variant-numeric:tabular-nums}
+.cur .plus{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;
+  color:#2a1a0c;background:linear-gradient(140deg,#EBD09A,#C8A45C);font-weight:700}
+.tb-sm{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:56px}
+.tb-sm i{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:17px;
+  color:#e6cd9a;background:rgba(30,20,13,.8);border:1px solid rgba(200,164,92,.42)}
+.tb-sm em{font-style:normal;font-size:12px;color:#c9b58d;letter-spacing:.04em}
+.tb-sm b{position:absolute;right:8px;top:-2px;width:9px;height:9px;border-radius:50%;background:#d8452f;box-shadow:0 0 6px rgba(216,69,47,.85)}
+.tb-shop{height:46px;padding:0 26px;border-radius:6px;font-size:20px;font-weight:700;letter-spacing:.14em;color:#2b1a0b;
+  background:linear-gradient(160deg,#F5DFAE,#C8A45C 55%,#9a7638);border:1px solid rgba(255,238,198,.6);
+  box-shadow:0 6px 18px rgba(0,0,0,.45)}
+
+/* ============ 左活动栏 ============ */
+.rail-left{position:absolute;left:16px;top:112px;z-index:4;display:flex;flex-direction:column;gap:6px;width:98px}
+.rail-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;border-radius:8px}
+.rail-item:hover{background:rgba(200,164,92,.08)}
+.ri-ico{width:52px;height:52px;transform:rotate(45deg);border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#3a2716,#1d120a);border:1.4px solid rgba(214,178,106,.62);
+  box-shadow:inset 0 0 14px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.4)}
+.ri-ico b{transform:rotate(-45deg);font-size:24px;font-weight:700;color:#eed6a6;line-height:1}
+.rail-item em{font-style:normal;font-size:14px;letter-spacing:.04em;color:#e6d5b2;text-shadow:0 1px 4px rgba(0,0,0,.9);white-space:nowrap}
+.rail-item .rd{position:absolute;right:16px;top:2px;width:10px;height:10px;border-radius:50%;background:#d8452f;
+  box-shadow:0 0 8px rgba(216,69,47,.85);z-index:2}
+.grow-card{position:absolute;left:16px;bottom:126px;width:252px;z-index:4;padding:14px 16px;border-radius:8px;
+  background:linear-gradient(150deg,rgba(30,22,15,.92),rgba(13,9,7,.94));border:1px solid rgba(200,164,92,.3);
+  box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.grow-card .gc-t{font-size:17px;color:#f0dcae;display:flex;align-items:center;gap:8px;letter-spacing:.04em}
+.grow-card .gc-t i{width:6px;height:6px;border-radius:50%;background:#7fb3a4;box-shadow:0 0 8px rgba(127,179,164,.8)}
+.grow-card .gc-s{margin-top:7px;font-size:13px;color:#a99778}
+.gc-bar{margin-top:9px;height:6px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+.gc-bar i{display:block;height:100%;width:60%;border-radius:3px;background:linear-gradient(90deg,#8f6a34,#EBD09A)}
+.grow-card .rd{position:absolute;right:10px;top:10px;width:9px;height:9px;border-radius:50%;background:#d8452f}
+
+/* ============ 品牌标题 ============ */
+.brand-lock{position:absolute;left:196px;top:158px;z-index:3;pointer-events:none}
+.brand-lock .bk{font-size:19px;letter-spacing:.34em;color:#e2c48e;margin-bottom:12px}
+.brand-lock h1{font-size:128px;line-height:1;font-weight:800;letter-spacing:.08em;
+  background:linear-gradient(180deg,#FFF3D6 6%,#F0CE90 40%,#C08F46 72%,#8a652c);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.75))}
+.brand-lock .rule{width:110px;height:2px;margin:18px 0 14px;background:linear-gradient(90deg,#EBD09A,rgba(200,164,92,0))}
+.brand-lock p{font-size:20px;letter-spacing:.14em;color:#e3d2ad;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+
+/* ============ 右运营栏 ============ */
+.rail-right{position:absolute;right:18px;top:104px;z-index:4;width:236px;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.rr-two{display:flex;gap:14px}
+.rr-btn{position:relative;width:86px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.rr-btn i{width:56px;height:56px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:23px;font-weight:700;
+  color:#eed6a6;background:linear-gradient(150deg,#3a2716,#1b110a);border:1.4px solid rgba(214,178,106,.55);
+  box-shadow:inset 0 0 14px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.4)}
+.rr-btn em{font-style:normal;font-size:13px;color:#d9c69d;letter-spacing:.03em;text-shadow:0 1px 4px rgba(0,0,0,.95);white-space:nowrap}
+.rr-act{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px}
+.rr-act .ri-ico{width:58px;height:58px}
+.rr-act em{font-style:normal;font-size:14px;color:#eed6a6;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+.rr-act .rd{position:absolute;right:6px;top:-2px;width:10px;height:10px;border-radius:50%;background:#d8452f;box-shadow:0 0 8px rgba(216,69,47,.85)}
+.rr-promo{position:relative;width:236px;height:92px;border-radius:9px;overflow:hidden;display:flex;align-items:center;gap:12px;padding:0 14px;
+  background:linear-gradient(150deg,rgba(104,28,20,.95),rgba(40,14,10,.96));border:1px solid rgba(232,196,118,.5);
+  box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.rr-promo .pp{width:56px;height:56px;border-radius:8px;flex:0 0 auto;background:linear-gradient(150deg,#c8a45c,#6b4a22);display:grid;place-items:center;
+  font-size:26px;font-weight:700;color:#2a1a0c;border:1px solid rgba(255,238,198,.55)}
+.rr-promo .pt{font-size:21px;font-weight:700;color:#F7E7C2;letter-spacing:.06em;line-height:1.25}
+.rr-promo .ps{margin-top:4px;font-size:12px;color:#f0b98a;letter-spacing:.04em}
+.rr-promo .ps b{color:#ffd9a8}
+.rr-tag{position:absolute;right:8px;top:-8px;font-size:11px;letter-spacing:.1em;color:#2a1a0c;font-weight:700;
+  background:linear-gradient(120deg,#F5DFAE,#C8A45C);padding:2px 7px;border-radius:3px}
+.rr-bottom{position:absolute;right:20px;bottom:122px;z-index:4;display:flex;align-items:center;gap:12px}
+.rr-bottom .acc{font-size:14px;color:#e8c896;letter-spacing:.06em;text-shadow:0 1px 4px rgba(0,0,0,.9);
+  padding:5px 12px;border-radius:14px;background:rgba(12,8,5,.55);border:1px solid rgba(200,164,92,.28)}
+.rr-bottom .ling{position:relative;width:60px;height:60px;transform:rotate(45deg);border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#4a2d16,#20130a);border:1.4px solid rgba(214,178,106,.68);margin-right:8px}
+.rr-bottom .ling b{transform:rotate(-45deg);font-size:25px;color:#f0d9a8}
+.rr-bottom .ling .rd{position:absolute;right:-4px;top:-4px;width:11px;height:11px;border-radius:50%;background:#d8452f;box-shadow:0 0 8px rgba(216,69,47,.85)}
+
+/* ============ 模式页签 ============ */
+.mode-tag{position:absolute;left:470px;top:734px;z-index:4;display:flex;align-items:center;gap:12px;height:58px;padding:0 16px 0 8px;
+  border-radius:30px;background:rgba(14,9,6,.78);border:1px solid rgba(200,164,92,.38);backdrop-filter:blur(4px)}
+.mode-tag .mt-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;color:#2a1a0c;
+  background:linear-gradient(150deg,#EBD09A,#C8A45C)}
+.mode-tag b{font-size:17px;color:#f2deb2;letter-spacing:.05em;display:block;line-height:1.2}
+.mode-tag em{font-style:normal;font-size:12px;color:#b9a37c;letter-spacing:.03em;display:block;margin-top:2px}
+.modes-bar{position:absolute;left:466px;top:806px;width:1124px;height:92px;z-index:4;display:flex;align-items:flex-end;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.mode-tab{position:relative;flex:1;height:82px;display:grid;place-items:center;font-size:31px;font-weight:600;letter-spacing:.12em;
+  color:#f0d9a8;background:linear-gradient(180deg,rgba(74,24,16,.94),rgba(38,13,10,.96));
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 100%,0 100%);
+  border-top:1px solid rgba(226,192,124,.45);transition:filter .18s}
+.mode-tab:hover{filter:brightness(1.25)}
+.mode-tab.main{flex:0 0 300px;height:100px;z-index:2;margin:0 -8px;font-size:41px;font-weight:800;color:#2a1a0c;
+  background:linear-gradient(180deg,#F8E6BC 0%,#DDB56C 46%,#B0823E 100%);
+  clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 100%,0 100%);
+  text-shadow:0 1px 0 rgba(255,240,210,.55)}
+.mode-tab.main::after{content:"";position:absolute;inset:6px 10px auto 10px;height:2px;background:rgba(255,247,224,.7);opacity:.7}
+.mode-tab .hd{position:absolute;right:18px;top:10px;width:8px;height:8px;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px rgba(255,210,122,.9)}
+
+/* ============ 底栏 ============ */
+.lb-bottom{position:absolute;left:0;top:972px;width:1920px;height:108px;z-index:6;
+  display:flex;align-items:center;padding:0 22px;
+  background:linear-gradient(0deg,rgba(6,4,3,.98),rgba(12,8,6,.9) 72%,rgba(12,8,6,0));
+  border-top:1px solid rgba(200,164,92,.18)}
+.bb-chat{position:relative;width:52px;height:52px;border-radius:10px;flex:0 0 auto;margin-right:12px;
+  border:1px solid rgba(200,164,92,.42);background:rgba(22,15,10,.85);display:grid;place-items:center}
+.bb-chat svg{width:26px;height:26px;stroke:#e3cd9f;fill:none;stroke-width:1.6;stroke-linejoin:round}
+.bb-chat .rd{position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:#d8452f}
+.bb-nav{flex:1;display:flex;align-items:stretch}
+.bb-item{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;
+  font-size:26px;letter-spacing:.14em;color:#e8d6b0;border-left:1px solid rgba(200,164,92,.16);transition:color .18s}
+.bb-item:first-child{border-left:0}
+.bb-item:hover{color:#fff1cf}
+.bb-item svg{width:30px;height:30px;stroke:#d9bd85;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bb-item .rd{position:absolute;left:50%;margin-left:18px;top:2px;width:9px;height:9px;border-radius:50%;background:#d8452f;box-shadow:0 0 6px rgba(216,69,47,.85)}
+
+/* ============ 第 2 屏：更多菜单 ============ */
+.dim{position:absolute;inset:0;z-index:2;background:rgba(5,3,2,.45)}
+.more-panel{position:absolute;right:56px;top:96px;width:1360px;height:804px;z-index:5;border-radius:12px;padding:30px 46px;
+  background:linear-gradient(160deg,rgba(22,16,12,.94),rgba(10,7,5,.96));border:1px solid rgba(200,164,92,.3);
+  box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.mp-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(200,164,92,.2)}
+.mp-head .mpt{font-size:34px;font-weight:700;letter-spacing:.16em;
+  background:linear-gradient(180deg,#F8E7C0,#C8A45C 70%,#9a7638);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mp-head .mpc{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:22px;color:#d9c193;
+  border:1px solid rgba(200,164,92,.35);background:rgba(20,13,9,.8)}
+.mp-sec{display:flex;gap:40px;margin-top:26px}
+.mp-k{flex:0 0 76px;font-size:17px;letter-spacing:.14em;color:#C8A45C;padding-top:10px;display:flex;align-items:flex-start;gap:8px}
+.mp-k::before{content:"";width:4px;height:16px;margin-top:2px;border-radius:2px;background:linear-gradient(180deg,#EBD09A,#8C2A22)}
+.mp-grid{flex:1;display:flex;flex-wrap:wrap;gap:14px 10px}
+.g-item{position:relative;width:124px;height:128px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  background:rgba(255,255,255,.022);border:1px solid rgba(200,164,92,.14);transition:border-color .18s, background .18s}
+.g-item:hover{border-color:rgba(230,196,120,.55);background:rgba(200,164,92,.08)}
+.g-item .gi{width:52px;height:52px;transform:rotate(45deg);border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#3a2716,#1d120a);border:1.3px solid rgba(214,178,106,.55)}
+.g-item .gi b{transform:rotate(-45deg);font-size:23px;color:#eed6a6;font-weight:700}
+.g-item em{font-style:normal;font-size:17px;letter-spacing:.06em;color:#e6d4b0}
+.g-item .rd{position:absolute;right:12px;top:10px;width:9px;height:9px;border-radius:50%;background:#d8452f;box-shadow:0 0 6px rgba(216,69,47,.85)}
+.mp-note{margin-top:22px;font-size:13px;color:#8d7f68;letter-spacing:.04em}
+
+/* ============ 第 3 屏：主题切换页 ============ */
+.theme-head{position:absolute;left:96px;top:112px;right:96px;display:flex;align-items:flex-end;justify-content:space-between;z-index:3}
+.theme-head h2{font-size:54px;font-weight:800;letter-spacing:.1em;line-height:1;
+  background:linear-gradient(180deg,#FFF1D0,#E3C27E 46%,#A47C3A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.theme-head .sub{margin-top:14px;font-size:19px;letter-spacing:.1em;color:#b3a284}
+.theme-head .sub b{color:#e6cc96;font-weight:600}
+.theme-meta{display:flex;gap:12px}
+.chip{height:34px;padding:0 14px;border-radius:17px;display:flex;align-items:center;gap:8px;font-size:13px;
+  letter-spacing:.1em;color:#d6c091;border:1px solid rgba(200,164,92,.34);background:rgba(200,164,92,.07)}
+.chip i{width:7px;height:7px;border-radius:50%}
+.chip.g i{background:#e3c37f}.chip.k i{background:var(--jade)}.chip.w i{background:#d98545}
+.theme-grid{position:absolute;left:96px;top:220px;width:1728px;display:grid;grid-template-columns:repeat(4,408px);gap:28px 24px;z-index:3}
+.tcard{position:relative;height:320px;border-radius:10px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(28,22,18,.95),rgba(13,9,7,.97));
+  border:1px solid rgba(200,164,92,.22);box-shadow:0 18px 40px rgba(0,0,0,.42)}
+.tcard.is-default{border-color:rgba(232,196,118,.7);box-shadow:0 20px 46px rgba(0,0,0,.5), 0 0 0 1px rgba(232,196,118,.25), 0 0 40px rgba(200,164,92,.14)}
+.tcard .thumb{position:relative;height:218px;overflow:hidden;display:grid;place-items:center}
+.thumb-art{width:70%;height:76%;opacity:.9}
+.tcard .tbody{padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between}
+.tcard .tname{font-size:23px;font-weight:700;letter-spacing:.08em;color:#f0e0bf}
+.tcard .tsub{margin-top:5px;font-size:13px;letter-spacing:.06em;color:#9b8b6f}
+.badge{font-size:11px;letter-spacing:.12em;padding:4px 9px;border-radius:3px;font-weight:700;white-space:nowrap}
+.badge.def{color:#2b1c0d;background:linear-gradient(120deg,#F2D9A2,#C8A45C)}
+.badge.keep{color:#bfe0d4;background:rgba(42,86,78,.6);border:1px solid rgba(150,205,190,.4)}
+.badge.rev{color:#f3c79a;background:rgba(140,74,32,.55);border:1px solid rgba(240,170,105,.42)}
+.tcard .chk{position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(140deg,#F2D9A2,#C8A45C);color:#2a1a0d;font-size:15px;font-weight:700}
+.th-orig{background:radial-gradient(120% 90% at 50% 10%, #7e2a1e 0%, #2a110c 46%, #0b0806 100%)}
+.th-orig .thumb-art{color:#d9b478}
+.th-palm{background:radial-gradient(120% 90% at 50% 10%, #2f5a52 0%, #142a27 46%, #080d0c 100%)}
+.th-palm .thumb-art{color:#8fc3b4}
+.th-classic{background:radial-gradient(120% 90% at 50% 10%, #c9b48c 0%, #6d5f47 46%, #1a1611 100%)}
+.th-classic .thumb-art{color:#3a2f20}
+.th-codex{background:radial-gradient(120% 90% at 50% 10%, #6b5a2a 0%, #2a2312 46%, #0c0a06 100%)}
+.th-codex .thumb-art{color:#d8b96e}
+.th-online{background:radial-gradient(120% 90% at 50% 10%, #2c3f66 0%, #141d30 46%, #070a10 100%)}
+.th-online .thumb-art{color:#93a9cf}
+.th-tenyear{background:radial-gradient(120% 90% at 50% 10%, #57303f 0%, #24141c 46%, #0b0709 100%)}
+.th-tenyear .thumb-art{color:#c79aa8}
+.th-multi{background:radial-gradient(120% 90% at 50% 10%, #7a3a22 0%, #2e160e 46%, #0c0705 100%)}
+.th-multi .thumb-art{color:#e0a271}
+.th-spirit{background:radial-gradient(120% 90% at 50% 10%, #2a5a4e 0%, #12261f 46%, #060d0a 100%)}
+.th-spirit .thumb-art{color:#7fc7a9}
+.theme-ops{position:absolute;left:96px;right:96px;bottom:110px;z-index:4;display:flex;justify-content:space-between;align-items:center}
+.theme-ops .hint{font-size:15px;color:#a49376;letter-spacing:.05em}
+.theme-ops .btn-def{height:52px;padding:0 26px;border-radius:7px;font-size:17px;letter-spacing:.12em;color:#2b1a0b;font-weight:700;
+  background:linear-gradient(160deg,#F5DFAE,#C8A45C 55%,#9a7638);border:1px solid rgba(255,238,198,.55)}
+
+/* ============ 规格区 ============ */
+.spec{max-width:1180px;margin:56px auto 0;padding:0 24px 90px}
+.spec h3{font-size:22px;letter-spacing:.08em;color:#EFD5A0;margin:40px 0 16px;
+  padding-left:14px;border-left:3px solid var(--cinnabar)}
+.spec p,.spec li{font-size:14px;line-height:1.95;color:#b8a98c}
+.spec ul{padding-left:20px}
+.spec table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+.spec th,.spec td{text-align:left;padding:10px 12px;border:1px solid rgba(200,164,92,.18);vertical-align:top}
+.spec th{background:rgba(200,164,92,.08);color:#e6cd9a;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+.spec td{color:#bda98a}
+.spec code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#e2c58e;
+  background:rgba(200,164,92,.09);padding:1px 6px;border-radius:4px}
+.note{margin-top:14px;padding:14px 18px;border-radius:8px;background:rgba(140,42,34,.14);
+  border:1px solid rgba(200,110,90,.3);font-size:13.5px;line-height:1.9;color:#dcc0ac}
+.foot{max-width:1180px;margin:0 auto;padding:0 24px 60px;font-size:12.5px;color:#7d6f5b;line-height:1.9}
+
+/* ============ 以下为 APK 内嵌追加：不改动上方任何一行样张 CSS ============ */
+@font-face{font-family:"GeweishaSerif";src:url("../font/NotoSerifSC-GB2312.otf") format("opentype");
+  font-weight:100 900;font-style:normal;font-display:block}
+:root{--serif:"GeweishaSerif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif}
+html,body{width:100%;height:100%;overflow:hidden;background:#070504;user-select:none;-webkit-user-select:none}
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#070504}
+.stage-wrap{position:relative;width:1920px;height:1080px;margin:0;padding:0;border-radius:0;
+  box-shadow:none;flex:0 0 auto;transform-origin:center center;overflow:hidden}
+.stage{display:none}
+.stage.active{display:block}
+
+/* 武将谱 / 皮肤鉴赏：沿用样原色板与 .lb-top/.lb-bottom/.more-panel 体系 */
+.gw-overlay{position:absolute;inset:0;z-index:8;background:linear-gradient(160deg,rgba(20,16,14,.98),rgba(7,5,4,.98))}
+.gw-head{position:absolute;left:0;top:0;width:1920px;height:96px;z-index:3;display:flex;align-items:center;
+  padding:0 32px;gap:24px;background:linear-gradient(180deg,rgba(8,5,4,.96),rgba(8,5,4,.55) 70%,rgba(8,5,4,0));
+  border-bottom:1px solid rgba(200,164,92,.18)}
+.gw-head h2{font-size:40px;font-weight:800;letter-spacing:.12em;
+  background:linear-gradient(180deg,#FFF1D0,#E3C27E 46%,#A47C3A);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.gw-head .gw-sub{font-size:17px;color:#b3a284;letter-spacing:.08em;margin-left:8px}
+.gw-back{margin-left:auto;height:48px;padding:0 26px;border-radius:6px;font-size:19px;letter-spacing:.12em;
+  color:#2b1a0b;font-weight:700;background:linear-gradient(160deg,#F5DFAE,#C8A45C 55%,#9a7638);
+  border:1px solid rgba(255,238,198,.55)}
+.gw-body{position:absolute;left:48px;top:122px;right:48px;bottom:132px;display:flex;gap:28px}
+.gw-grid{flex:0 0 1280px;display:grid;grid-template-columns:repeat(5,242px);grid-auto-rows:170px;gap:16px;
+  overflow-y:auto;padding:4px 8px 12px 4px}
+.gw-card{position:relative;border-radius:9px;overflow:hidden;cursor:pointer;padding:10px;
+  background:linear-gradient(150deg,rgba(34,25,18,.95),rgba(13,9,7,.97));
+  border:1px solid rgba(200,164,92,.26);display:flex;align-items:center;gap:10px}
+.gw-card:hover,.gw-card.sel{border-color:rgba(235,208,154,.85);background:rgba(200,164,92,.1)}
+.gw-card img{width:112px;height:146px;object-fit:cover;border-radius:6px;border:1px solid rgba(200,164,92,.45);
+  background:#150e09}
+.gw-card .gw-meta{display:flex;flex-direction:column;gap:7px;min-width:0}
+.gw-card .gw-n{font-size:26px;font-weight:700;color:#F0E4C8;letter-spacing:.06em}
+.gw-card .gw-f{font-size:15px;color:#d8bd88;letter-spacing:.06em}
+.gw-card .gw-s{font-size:14px;color:#a99778;line-height:1.5}
+.gw-detail{flex:1;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:16px;
+  background:linear-gradient(160deg,rgba(30,22,16,.95),rgba(10,7,5,.98));
+  border:1px solid rgba(200,164,92,.32);box-shadow:0 18px 44px rgba(0,0,0,.5);overflow:hidden}
+.gw-detail .gw-art{width:100%;height:600px;object-fit:contain;border-radius:8px;
+  border:1px solid rgba(200,164,92,.35);background:#0d0907}
+.gw-detail .gw-title{font-size:36px;font-weight:700;color:#EBD09A;letter-spacing:.1em}
+.gw-detail .gw-line{font-size:18px;color:#cbb894;letter-spacing:.06em;text-align:center;line-height:1.7}
+.gw-detail .gw-skill{font-size:20px;color:#f0dcae;letter-spacing:.08em;text-align:center}
+.gw-foot{position:absolute;left:0;bottom:0;width:1920px;height:96px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 36px;border-top:1px solid rgba(200,164,92,.18);
+  background:linear-gradient(0deg,rgba(6,4,3,.98),rgba(12,8,6,.9) 72%,rgba(12,8,6,0));
+  font-size:16px;color:#a49376;letter-spacing:.06em}
+.gw-toast{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);z-index:20;
+  padding:14px 34px;border-radius:8px;font-size:20px;letter-spacing:.06em;color:#F0E4C8;
+  background:rgba(20,14,10,.96);border:1px solid rgba(200,164,92,.55);
+  box-shadow:0 12px 32px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .22s}
+.gw-toast.on{opacity:1}
+
+</style>
+</head>
+<body>
+<svg data-page-node-id="svLhiG2AjAdpUkzqqcTOeu" aria-hidden="true" height="0" width="0" style="position:absolute">
+  <symbol data-page-node-id="oFco2TPrFHfllkPHVxSDqr" id="hallSil" viewBox="0 0 300 200">
+    <path data-page-node-id="C26WDT6cHO1VTgNi6v8s2E" d="M28 40h244v12H28z"/>
+    <rect data-page-node-id="OqIskrL7xxvn1iRrMWQ5dz" height="144" rx="2" width="12" x="34" y="40"/>
+    <rect data-page-node-id="Zwnd8xHxZ8HbMOCOi91XW1" height="144" rx="2" width="12" x="254" y="40"/>
+    <rect data-page-node-id="hhGWePtNCvYQylqgvct5YA" height="106" width="46" x="74" y="74"/>
+    <rect data-page-node-id="uyCkVkQpraJy3WnZEtq5sb" height="124" width="46" x="127" y="56"/>
+    <rect data-page-node-id="il9j7G1mh26elYCj5FRVa6" height="106" width="46" x="180" y="74"/>
+    <rect data-page-node-id="jYUw5AcxJuqKVanH7nXmZ3" height="12" rx="3" width="188" x="56" y="174"/>
+  </symbol>
+</svg>
+<div class="viewport"><div class="stage-wrap" id="stageWrap">
+<div data-page-node-id="VaXBpaffoLyGHsjqgQxWK2" class="stage" id="stage1">
+      <!--pnid:MOmbXxNATiGVIm3aFlTdX0--><!-- 原创主视觉背景 -->
+      <div data-page-node-id="kMthgb1IdsKkAMLVS7pTsK" class="lb-bg art" data-asset="hall_bg_main" data-size="1920x1080（2x：3840x2160）">
+        <svg data-page-node-id="W3aQJc0LW7j2RMGwe44HD3" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs data-page-node-id="vprSEYDmq9TBFMQFkNwcbV">
+            <radialGradient data-page-node-id="b8rztNzXKOSmbMkcxOm5kO" cx="36%" cy="42%" id="gBgA" r="64%">
+              <stop data-page-node-id="dKUgYtbwmCsdud43hDIZy8" offset="0" stop-color="#a3271c" stop-opacity=".85"/>
+              <stop data-page-node-id="opkRsCtQ9iHfu9WFqNJKyd" offset=".45" stop-color="#58140e" stop-opacity=".58"/>
+              <stop data-page-node-id="ZWcYeU8REyRGz4YjQiK5bj" offset="1" stop-color="#050403" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient data-page-node-id="kL8bY9MrnS1dJeyI1TYH6k" id="gBlade" x1="0" x2="1" y1="1" y2="0">
+              <stop data-page-node-id="A57kbszCw7Jxn89uhuBJGg" offset="0" stop-color="#241809"/><stop data-page-node-id="ILewYkS138TBp1a6qRypa9" offset=".45" stop-color="#8f6c34"/>
+              <stop data-page-node-id="M4o0DalqQh1alkVsmCfJ67" offset=".7" stop-color="#c8a45c"/><stop data-page-node-id="CALPi4LQ8UduFU1NAd8D6T" offset="1" stop-color="#5a4320"/>
+            </linearGradient>
+            <linearGradient data-page-node-id="RT6Mm06MICJKtG2Gu3xfEP" id="gShaft" x1="0" x2="1" y1="1" y2="0">
+              <stop data-page-node-id="tu7q3UFvH0oq1cxvotYTBf" offset="0" stop-color="#120c08"/><stop data-page-node-id="bcTgOvndMgNiw5tccNO1zM" offset="1" stop-color="#3d2614"/>
+            </linearGradient>
+            <linearGradient data-page-node-id="wa28eWCWm8bAY5q68Dk0Zi" id="gFlag" x1="0" x2="1" y1="0" y2="1">
+              <stop data-page-node-id="oZiSnuFLvta9Wg4h1oyiKP" offset="0" stop-color="#8e2119"/><stop data-page-node-id="k8SywsZNC4h7KO6oKJobzH" offset=".6" stop-color="#5a130f"/><stop data-page-node-id="gbFATK5ct5KhZ9fcBUnmIZ" offset="1" stop-color="#2a0a08"/>
+            </linearGradient>
+          </defs>
+          <rect data-page-node-id="loJCc6loq3ewX1nlwWdUYv" fill="#0a0705" height="1080" width="1920"/>
+          <rect data-page-node-id="GmsZyb5SWW3gU1CGuhZu5O" fill="url(#gBgA)" height="1080" width="1920"/>
+
+          <!--pnid:sZ3XaW9kd8n4Sz2y75u29g--><!-- 远城剪影 -->
+          <path data-page-node-id="2Jgu5gIrlNiVxkLoU2Eb3s" d="M0 792l150-86 128 44 176-118 206 92 198-64 236 74 188-104 232 96 200-44 186 84v314H0z" fill="#150c08" opacity=".92"/>
+          <path data-page-node-id="Jd3DV6zCpA2jxXPRZFyzN6" d="M0 850l220-64 240 30 260-44 280 44 260-32 300 30 360-18v284H0z" fill="#0d0806" opacity=".9"/>
+
+          <!--pnid:gt1pwdBTp7TN0mOi1tDp48--><!-- 朱红战旗（左） -->
+          <g data-page-node-id="LkatiIEsEIVNkbJnhj55Hj">
+            <path data-page-node-id="df38FS4vZExDZpbRXTa1iX" d="M356 0c34 128 128 214 232 286 74 52 104 112 92 182-136-48-278-142-338-268z" fill="url(#gFlag)" opacity=".9"/>
+            <path data-page-node-id="MHftl8KjbkgTXEJ50MhTW4" d="M356 0c34 128 128 214 232 286" fill="none" opacity=".45" stroke="#d8a24e" stroke-width="3"/>
+            <path data-page-node-id="5G8cWrcZxG1UkYjN3tE2g9" d="M320 30c40 118 130 208 224 274" fill="none" opacity=".6" stroke="#5a130f" stroke-width="6"/>
+          </g>
+          <!--pnid:Tgae1IgAv1BFLeGdieH1j2--><!-- 战旗（右） -->
+          <g data-page-node-id="amXXQXZebYNqO7WEKRLHDz" opacity=".82">
+            <path data-page-node-id="ZIoJZDstxIrbszYRQpDc3R" d="M1600 0c-58 130-176 214-292 278-52 30-72 78-62 130 132-52 272-148 380-262z" fill="#3f0e0b"/>
+            <path data-page-node-id="Ge85Slpr3RD7nimzWfSYkc" d="M1600 30c-58 128-172 208-282 268" fill="none" opacity=".5" stroke="#b4542e" stroke-width="4"/>
+          </g>
+
+          <!--pnid:6D3BC2nBOD21QW2QAe2YCc--><!-- 玉璧暗纹环 -->
+          <g data-page-node-id="FUpmJa0Q1UgLqWBaCzuZco" fill="none" stroke="#C8A45C">
+            <circle data-page-node-id="cAvN3KSGOnHIwebS39i7Ak" cx="760" cy="500" opacity=".13" r="372" stroke-width="2"/>
+            <circle data-page-node-id="LQlATQs1PSdbzEv39jAOHq" cx="760" cy="500" opacity=".09" r="330" stroke-width="1.4"/>
+            <circle data-page-node-id="c4HGPJAS53zqofJiyLA48k" cx="760" cy="500" opacity=".07" r="120" stroke-width="1.2"/>
+          </g>
+
+          <!--pnid:cCxpdtpvIGvdoQjXQa6BcM--><!-- 斜贯巨戈 -->
+          <g data-page-node-id="c4d17iPKDrMTfZnowyMI3B" opacity=".92" transform="rotate(-24 1300 700)">
+            <rect data-page-node-id="kdaSjCga3lZ6R08pq3Cop9" fill="url(#gShaft)" height="34" rx="12" width="1050" x="720" y="690"/>
+            <rect data-page-node-id="TIcTkMKowSWc052ng3Js77" fill="#2c1a0e" height="58" rx="9" width="66" x="760" y="678"/>
+            <rect data-page-node-id="fXXFueKLuGPduN4vVfpAEd" fill="#c8a45c" height="7" opacity=".5" rx="3.5" width="54" x="766" y="684"/>
+            <path data-page-node-id="ZKlkxIn5eQA91VicOMDYBY" d="M1800 646l74 30 44 40-62 34-64 26-34-56-18-52z" fill="url(#gBlade)"/>
+            <path data-page-node-id="26PxWoxLjFdTBeZWlNuDyj" d="M1816 660l52 26 30 30-42 22-40 16-22-50z" fill="#f3d79b" opacity=".3"/>
+            <path data-page-node-id="BzotCvc11FmuHtVjb1MkV2" d="M1742 706l26 26-26 26-10-26z" fill="#8c2a22" opacity=".85"/>
+            <path data-page-node-id="QBiPUSvHBtrSFS4TNnOelR" d="M1756 758c4 30-2 52-12 74" fill="none" opacity=".7" stroke="#8c2a22" stroke-width="8"/>
+          </g>
+
+          <!--pnid:t6yvky4p9AXHj6vqA6xE3B--><!-- 铁索 -->
+          <g data-page-node-id="Thgy9yF5P3Y9V4OOhApiFg" fill="none" opacity=".8" stroke="#291710" stroke-width="11">
+            <path data-page-node-id="bQADGYD3pziu3Dd8VgcU4t" d="M1060 902c64-64 148-74 214-22s170 62 244 0 180-62 254-8"/>
+          </g>
+
+          <!--pnid:hTte4yyFKm6kC8wvKnPNgM--><!-- 插戟剪影 -->
+          <g data-page-node-id="AMYtrECLEn3ep6pOBdTGc9" fill="#170e09" opacity=".95">
+            <rect data-page-node-id="KaVPtAytF98b4LV9f32f2V" height="242" width="10" x="148" y="838"/>
+            <path data-page-node-id="OLNgYitlgiPP0gwvRkq9zE" d="M153 792l24 48h-48z"/>
+            <rect data-page-node-id="xuR2zPWQcejkxgKBzYMNG7" height="210" width="8" x="232" y="870"/>
+            <path data-page-node-id="3HrBmMccnUfhWFtfKgECDx" d="M236 832l20 40h-40z"/>
+            <rect data-page-node-id="NXw4cbCB9IMcBRxI9fc5yG" height="200" width="9" x="1820" y="880"/>
+            <path data-page-node-id="e5jnlX3fFuXEtAuT5CIraA" d="M1824 846l20 38h-40z"/>
+          </g>
+
+          <!--pnid:FvBmx5IuF8rHqMX4gtxxtS--><!-- 火星与金尘 -->
+          <g data-page-node-id="vjwB3PffPdfAIAUpMEEWye" fill="#ffbf6e">
+            <circle data-page-node-id="YL4OZyXpxiAFzB1iFefzXV" cx="220" cy="240" opacity=".8" r="3"/><circle data-page-node-id="pmbm0E0PlfM6xgwfMxRAiU" cx="480" cy="420" opacity=".55" r="2.2"/>
+            <circle data-page-node-id="vqzcpEcCLDZBdll5GxbU1R" cx="360" cy="620" opacity=".5" r="2.6"/><circle data-page-node-id="saMevz0krO8lm1P3xv2G4v" cx="760" cy="180" opacity=".6" r="2.4"/>
+            <circle data-page-node-id="SdxIZvTRhWdKvPJvBJwCOq" cx="980" cy="520" opacity=".45" r="2"/><circle data-page-node-id="RohDPJyXYFbWNNV1w8W6ji" cx="1280" cy="300" opacity=".6" r="3"/>
+            <circle data-page-node-id="pfna0Hk4uaXYD1FWGBd87b" cx="1460" cy="640" opacity=".5" r="2.2"/><circle data-page-node-id="Zu7pa7g3H3SRFgjrbe2oR8" cx="1620" cy="220" opacity=".5" r="2.6"/>
+            <circle data-page-node-id="gQHZj24yfptvizFoj82l4e" cx="1740" cy="500" opacity=".4" r="2"/><circle data-page-node-id="bbtSW3B2Lui8BSq0cbA5HD" cx="880" cy="860" opacity=".45" r="2.4"/>
+            <circle data-page-node-id="BRY3c0kEdkzJ960PGJ72Q7" cx="560" cy="780" opacity=".4" r="2"/><circle data-page-node-id="KS15TCBKrhfn5L8Kxlwp3r" cx="1240" cy="920" opacity=".4" r="2.6"/>
+            <circle data-page-node-id="hEhJd3VQbZsBSp69oWKe8R" cx="660" cy="300" opacity=".4" r="1.8"/><circle data-page-node-id="RsW9kXb0XxHjNdGeSPK21P" cx="1420" cy="120" opacity=".5" r="2"/>
+          </g>
+        </svg>
+      </div>
+      <div data-page-node-id="EWPlhnWXYUQYEp6DK76aW6" class="lb-vig"></div>
+
+      <!--pnid:bSZNeiSTfmozmSXtQeDapF--><!-- 顶栏 -->
+      <header data-page-node-id="JLMZANZFx9Q0KRGi40E3f2" class="lb-top">
+        <div data-page-node-id="oAOd8bRXnIPp20y2KEDujE" class="ava"><b data-page-node-id="XLx8ARitlh7M1L2E6dWFNO"><!--pnid:UXVVtFQ6ogNCsctFUvOJGo-->旅</b><i data-page-node-id="DUwbmBlD56m5fq2BEPmoAQ" class="lv"><!--pnid:O7Tq3Te5bQiKcnHVK8KrUV-->Lv.12</i></div>
+        <div data-page-node-id="nGa632qo6cUwCnZJEpJnlh" class="tb-id">
+          <div data-page-node-id="Nbq0iR903QWf14U0kCHIgw" class="tb-name"><!--pnid:W01H2EfTzZ5zViEfMp8C1T-->旅人 <span data-page-node-id="JAxnQrJy7qoLI1hSfjy7GI" class="tag-free"><!--pnid:Sf8PAeUPWR9ILB0TYGOB6R-->免费 · 非商业 · 开源</span></div>
+          <div data-page-node-id="wdHR6wvtRkVGLT5zIJg5Cq" class="mini-chips"><b data-page-node-id="ETI7bJiMwomSkRgPVlxVon" class="hot"><!--pnid:aXywP1q0rATKqLWtJh6qLt-->令</b><b data-page-node-id="2v2g1XLH4AWpU598qu649s"><!--pnid:iIVFZRcml4KZNvyVilNX5U-->册</b><b data-page-node-id="pn8pn9JVpbygzqBOKX6IjD" class="hot"><!--pnid:4L2sPbalrf346JcLh6qB7d-->赏</b><b data-page-node-id="Hr8j0s1E6j1e8Vg1TgpZIe"><!--pnid:LEBdj1lUhc9bnMfbpxG66h-->位</b></div>
+        </div>
+        <button data-page-node-id="MvFOSHXtPYf36mpd5qZMnN" class="tb-fix">
+          <svg data-page-node-id="sYfd0gew2SceWG2XMa5Qci" viewBox="0 0 24 24"><path data-page-node-id="BTW9yx8PUJnA9Hwx95Xe3j" d="M4 12a8 8 0 0113.6-5.7L20 8.6M20 4.6v4h-4M20 12a8 8 0 01-13.6 5.7L4 15.4M4 19.4v-4h4"/></svg><!--pnid:B7HxHZa6Cumf8kMUPMdXIx-->资源校验
+        </button>
+        <div data-page-node-id="aJ2eoeCL4pRrro3XbE1Hix" class="tb-right">
+          <div data-page-node-id="jI6gi0R5qzReZie7MCKtnF" class="cur"><i data-page-node-id="vIJ8ah37j2VCZ0zo7dNqip" class="ci c1"><!--pnid:DfMF1UaRpAU9wWhyekLJ8u-->钱</i><span data-page-node-id="89enwBgX84TpGna9rBzwro"><!--pnid:ThXLNUd2OAcFG17Z328xGe-->15,055</span><b data-page-node-id="W71lpIPEr7bB2YtOKM7CvE" class="plus"><!--pnid:OS4hYnFHAWt7C3nzK6RFFh-->+</b></div>
+          <div data-page-node-id="0nleuhtT3mHUnuCPyaqer4" class="cur"><i data-page-node-id="YDDGuyjrahyUJ5cv8VPKhm" class="ci c2"><!--pnid:roh5DGS6fOLwlD74qaJH3n-->璧</i><span data-page-node-id="AIHydrhDhkRvqUWLnVYYWn"><!--pnid:dIvhj1zmOJD15Y6yEQlNfs-->89</span><b data-page-node-id="V2ut9qsYWPMV1X4DgsMNab" class="plus"><!--pnid:tRIUqsnCdnCJUtu76q8eQN-->+</b></div>
+          <div data-page-node-id="0YEk8RQ4UDUGFuYqAVNmli" class="cur"><i data-page-node-id="3nIOmbehzwIvMqWpyokCj1" class="ci c3"><!--pnid:MNQHbduLG6D26WG49a0QLO-->魂</i><span data-page-node-id="Dh9pstZVT2VCrS8ymBBOJW"><!--pnid:GRwLOHrskVnp5EAk6LGH2L-->0</span><b data-page-node-id="QRAhhMcmeK8uyGvKXz36fu" class="plus"><!--pnid:qEnIlJiDTshrZu1vJte9DF-->+</b></div>
+          <div data-page-node-id="IkCpgp0LcpsKLQost98dZE" class="tb-sm"><i data-page-node-id="fRUb0b7Ozz3wuJPalOHw3r"><!--pnid:7HiM6o7L9HmGACq9W7czRw-->俸</i><em data-page-node-id="78ZV9WJoUdLv5yjoCCCZd2"><!--pnid:Hhz474xvOzX9v0U179kihf-->月俸</em><b data-page-node-id="4TOBohIIiDEWGvEq5Z6X2a"></b></div>
+          <div data-page-node-id="nL9vuDxq1JxCZFz4odXiqr" class="tb-sm"><i data-page-node-id="O4YaXxHWhxMPgUn8j7n9Ft"><!--pnid:7u9oYhS2PJEFfD1CzCIxWX-->信</i><em data-page-node-id="ZFFgnr4jUgEH9PWLrCXV1N"><!--pnid:OuE7vNTmC9UeECxQTlSLXK-->信件</em><b data-page-node-id="xy9DSUALZmMUJZoE1rvaZL"></b></div>
+          <button data-page-node-id="vqLrFpAHD391aANOF4p0Ja" class="tb-shop"><!--pnid:JaBTSoUg5BwNduvKcUpqU8-->商城</button>
+        </div>
+      </header>
+
+      <!--pnid:Ui9Bi8vMw11mWocTsHqkIX--><!-- 左活动栏 -->
+      <nav data-page-node-id="rXOfPH6YMGEvax9PuieynX" class="rail-left">
+        <a data-page-node-id="rA6qhtoVocboH5SCJRj0my" class="rail-item" href="javascript:void(0)"><span data-page-node-id="7lxLRq8eVnPt0Vu68bjoUw" class="ri-ico"><b data-page-node-id="OO2oPbx3fEPVD1c68RqArH"><!--pnid:Dbj4nIAMZI9NVtdIIXXNyT-->季</b></span><em data-page-node-id="lKPUXcaeGD0NGAGSADmXWY"><!--pnid:Z3PLGq7qehTNrlQGlUkYyY-->赛季</em><i data-page-node-id="JA5jg9mkTBRqY1p2MrfKH8" class="rd"></i></a>
+        <a data-page-node-id="4YzfLciIxqypLeFUdXbAgK" class="rail-item" href="javascript:void(0)"><span data-page-node-id="u5ZbSoT6WIWtWErbF5Klvx" class="ri-ico"><b data-page-node-id="RWdO7RfxCw0biY5tf4zcGP"><!--pnid:MPWGjEEHqTPX09tlxewcmh-->礼</b></span><em data-page-node-id="2a66gZrjyXqB3pmDrDYQYE"><!--pnid:vAIe6ABzbHfymoJaYDc3w9-->回归礼</em><i data-page-node-id="2NLSdfOjX2CBCjOXCCKtja" class="rd"></i></a>
+        <a data-page-node-id="aXiL9zEuxRKgqVJWMBtYT4" class="rail-item" href="javascript:void(0)"><span data-page-node-id="vvIqQpsJ8HmZL1Uve33gwX" class="ri-ico"><b data-page-node-id="tpXsiJnPgoIKjg8Br4RdsF"><!--pnid:qcQVc12xKL22rKtWuilPft-->赛</b></span><em data-page-node-id="RDYFGYbX2gxAo4EXGVUoxP"><!--pnid:eaiFEluAQ26rQu4Km4ZD5h-->全民赛</em></a>
+        <a data-page-node-id="uBEahFYv1Ut2Bc4K1TgvnT" class="rail-item" href="javascript:void(0)"><span data-page-node-id="EvEyR4jZtfHmWfQ3k6eSqR" class="ri-ico"><b data-page-node-id="2qSt3RQM2elTsAFZtcDgrh"><!--pnid:H7Qn0Kyw4eE5HABNbDVITN-->录</b></span><em data-page-node-id="MDriTaubfXLqpBFJQLChJx"><!--pnid:hEafrjLzxYKIdZcTafSunj-->将星录</em><i data-page-node-id="jWzZdEqVmMju6IoUF7awwb" class="rd"></i></a>
+        <a data-page-node-id="Ie9OzrQiWizGsrCkdWtEvh" class="rail-item" href="javascript:void(0)"><span data-page-node-id="oq2av1OVL4i0l2cbe0eCdi" class="ri-ico"><b data-page-node-id="mv498U2LldTKLDXrJQA3Xk"><!--pnid:rj3doELwf5cQAe2vcGRG5y-->报</b></span><em data-page-node-id="f4BoI3K6XErwW9uMZ4qhCd"><!--pnid:C6OAtOGy6UTunroR4KsaXp-->年度战报</em></a>
+      </nav>
+      <div data-page-node-id="3JXZSvNfVUBy7GsJ1zRT8O" class="grow-card">
+        <i data-page-node-id="1EggzmBGJXqRgzlh7Ne1FF" class="rd"></i>
+        <div data-page-node-id="qju1FYtR3Ac2gsfANJh94i" class="gc-t"><i data-page-node-id="bMqiajpu3MrPd7xzuj0BZS"></i><!--pnid:8DT03VUJwO7xecGjZBDbMT-->成长之路（进行中）</div>
+        <div data-page-node-id="AVii0dMHcHlpTRtsgezenX" class="gc-s"><!--pnid:43671HnuVMdcQGhsYj9EaG-->等级达到 20 级 · Lv.12 / 20</div>
+        <div data-page-node-id="W04AvYui5aH0Ci2jSn2N70" class="gc-bar"><i data-page-node-id="oI9Q9KLSUD244jAS4NOK0G"></i></div>
+      </div>
+
+      <!--pnid:0ur3fnK2ZzLfbJhlWYRmau--><!-- 品牌标题（原创锁形） -->
+      <div data-page-node-id="Zx0Pe8RMSFtSLd4in0v2qv" class="brand-lock">
+        <div data-page-node-id="Sf0P6XXAGSddAtw7A1HcFu" class="bk"><!--pnid:HcabTN71j3zJDzWsRzUb9m-->兵戈为骨 · 帷幄为谋</div>
+        <h1 data-page-node-id="uT6WNh6o6ZyqKoPg1MeEZL"><!--pnid:nyLsWh2Hi69bAIjBl7Lter-->戈帷杀</h1>
+        <div data-page-node-id="mZ6vcOD8M7WP5ftCQwx1oN" class="rule"></div>
+        <p data-page-node-id="YWuuSK2GCVeuWWYFHNiKBJ"><!--pnid:aOZBJVlnCwQtpi25iltjKU-->原创国风卡牌策略 · 杀牌为局</p>
+      </div>
+
+      <!--pnid:oSUXAigsQX5emrwzdWUrZQ--><!-- 右运营栏 -->
+      <aside data-page-node-id="xU4l6P5lEEmtfTsnGMO2X1" class="rail-right">
+        <div data-page-node-id="3giDOxUzOsmpQmgmMjqown" class="rr-two">
+          <a data-page-node-id="vq1ASOb1cm2byuiCRyaKsz" class="rr-btn" href="javascript:void(0)"><i data-page-node-id="ARZOqsx0ZQrzKMjm4jdZa0"><!--pnid:VwfieffWgB4mOGAiHtyiEz-->馈</i><em data-page-node-id="LA6diuPtxEICE5Us7qH72Q"><!--pnid:trO2hZyAxEIRepcc2TRUr8-->累计馈赠</em></a>
+          <a data-page-node-id="zJXn9HP2R7mlIl4KVJ70jw" class="rr-btn" href="javascript:void(0)"><i data-page-node-id="Ba165it3fqR1HKYUKKDOw7"><!--pnid:CXw1rezZgRVfQGtGKj1QO2-->贤</i><em data-page-node-id="pIFmzh4XTm5hKQ0FEG3YNh"><!--pnid:G8S5Y64gWKddfVPXd7INvu-->觅贤</em></a>
+        </div>
+        <a data-page-node-id="8GvqzQVcrRya4TKbRHV5yx" class="rr-act" href="javascript:void(0)"><span data-page-node-id="4e3c0qv5cqdKVRlVPJ7b9m" class="ri-ico"><b data-page-node-id="sCa8eaT1tds7kV9P6hxcD4"><!--pnid:d5xoRDHeMANgKwW7LfkLiY-->活</b></span><em data-page-node-id="tzzWAInsXcJYGF1r796wA3"><!--pnid:TrfTFUCDLlxaASev3bMeHF-->活动</em><i data-page-node-id="1g0opmgVIZvXu1xseroYOh" class="rd"></i></a>
+        <a data-page-node-id="14D1cLpTR9iV3tP11zxywB" class="rr-promo" href="javascript:void(0)">
+          <b data-page-node-id="xpvhyhz5cPD0MoNiqN1z5m" class="rr-tag"><!--pnid:FuCRGPhIGSiwhcbpwB6kYH-->限时</b>
+          <span data-page-node-id="IzpIto2Vu00olHYdZGYdwl" class="pp"><!--pnid:qwuhYSoHPoXba0KdBZhtO7-->礼</span>
+          <div data-page-node-id="7gyXXwxPUqf3ZTXfSUccJG">
+            <div data-page-node-id="Z2otNcVe8vCVDZtD0ygME6" class="pt"><!--pnid:1HTJL6LGEFOHHeZo8w6YS0-->帷幄礼</div>
+            <div data-page-node-id="jVhgOWeCOakyIYr7R1sl9z" class="ps"><!--pnid:Pk6ud3q26Esni52Bhjq7hH-->限定外观 · <b data-page-node-id="Eg1rdsMdeYWHMCuZzC60ol"><!--pnid:hZZqPh25J0RYBGrU6Wmjfz-->即将结束</b></div>
+          </div>
+        </a>
+      </aside>
+
+      <!--pnid:TjpMX9E1rUOTakRv1qR2ki--><!-- 模式区 -->
+      <div data-page-node-id="AkTjlAu4mS7jp9dsxtbQhx" class="mode-tag">
+        <span data-page-node-id="uHAn2GlXwWq1jspp6vTUUW" class="mt-ico"><!--pnid:RtybKe5PtCHgC8YBZZuy5z-->2v2</span>
+        <div data-page-node-id="bkzyKJjVaX5oaqYERh6Be7"><b data-page-node-id="pd2FpP1ZgoKfuURO5xSBVT"><!--pnid:Qjvl6krmdE4xZvsDndF8yk-->玉璧场 · 双将竞技</b><em data-page-node-id="lZGXw6FeRrv4knY0S1KgaT"><!--pnid:stFxAP2GwXn9Iru12XgVpc-->12月30日 – 1月17日</em></div>
+      </div>
+      <nav data-page-node-id="rZCOQNOkDV4fiMvGR9hhQY" class="modes-bar">
+        <a data-page-node-id="ybKCzm1slJQ6Bri7LFjy2r" class="mode-tab" href="javascript:void(0)"><!--pnid:zrYNPiWTIgkBVmXB0jiZtb-->历练场</a>
+        <a data-page-node-id="fg0yi7SwP0X33VUWWIQdYd" class="mode-tab" href="javascript:void(0)"><!--pnid:visj9wi9TEfXIBcE9xcGGM-->玉璧场</a>
+        <a data-page-node-id="bOGUN8ixjkb3HBWuEwWGzw" class="mode-tab main" href="javascript:void(0)"><!--pnid:zXmP3UZ62UywZbMyqwUrKL-->排位赛</a>
+        <a data-page-node-id="v6pRpt4pm5dvUb4GAcLOeY" class="mode-tab" href="javascript:void(0)"><!--pnid:Bl7nkmqjuxuLoSXH8AWynF-->经典场</a>
+        <a data-page-node-id="oY1Dbk7LeTIkXLAwFCPgW3" class="mode-tab" href="javascript:void(0)"><!--pnid:uPGQPLR470veVrslPinfNj-->开房间</a>
+      </nav>
+      <div data-page-node-id="Jw3WDLwdOISm4kl9SFxxmL" class="rr-bottom">
+        <span data-page-node-id="Qp9Sil52OhHK2RgdBKF5QE" class="acc"><!--pnid:vLJdmPtIrtwhPpBRwpCUzs-->新途加速升级~</span>
+        <a data-page-node-id="BAY1AqVW5PxLXx7tWfk8W7" class="ling" href="javascript:void(0)"><b data-page-node-id="YIqR7EUK5bq4NggUZIGZVj"><!--pnid:QEEdDr9OnDahORsJuwFyrP-->令</b><i data-page-node-id="660iDqMyi6EBoGKYkH0Kr6" class="rd"></i></a>
+      </div>
+
+      <!--pnid:h8JwDCC5G2UUj4Ey1P1Cm9--><!-- 底栏 -->
+      <footer data-page-node-id="auA2PSabmf5goiDG4CSEzp" class="lb-bottom">
+        <button data-page-node-id="Lbw1swoPlFH3hG99sS5BRb" aria-label="聊天" class="bb-chat">
+          <svg data-page-node-id="bGTbB6LUGdVuf4wYq1ckeZ" viewBox="0 0 24 24"><path data-page-node-id="QZ0TFSikMPNywXJWwsv96O" d="M4 5h16v11H9l-5 4z"/><path data-page-node-id="UIbOCr3vaLKTh3dg1lIZSF" d="M8 9h8M8 12.5h5"/></svg>
+          <i data-page-node-id="iQdF8BTRw7HYhFNgZCuEmb" class="rd"></i>
+        </button>
+        <nav data-page-node-id="Fex1VoTtTfg3nXqGwSpOYB" class="bb-nav">
+          <a data-page-node-id="qpCSaZ1WmXGccK2aPqUXMd" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="F0qlenHFhAow0tCM3oSUNY" viewBox="0 0 24 24"><path data-page-node-id="1JXSsHuAMqW87xuRciEwgi" d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><path data-page-node-id="UlEP8goDrlvljJAGkJYcIv" d="M9.5 12l2 2 3.5-4"/></svg><!--pnid:Pf7rv8WokKBoo41tOqD4K4-->官阶<i data-page-node-id="RPDitGqfsrnshNuGphwR84" class="rd"></i></a>
+          <a data-page-node-id="yVs6Dp6bT9P4xm84Dfhxwv" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="qsT4PjMhMN7E2DjXWu2u0u" viewBox="0 0 24 24"><path data-page-node-id="avRxbdJ9RSiyd4ebDpqut5" d="M5 20V9l7-5 7 5v11"/><path data-page-node-id="er3GmsCVqnhY4r9mkxMYeJ" d="M9 20v-7h6v7"/></svg><!--pnid:3s8o0KkOJxE1fnFgbTUDpK-->武将<i data-page-node-id="6gPsozgF18zNrqsWD1B1nh" class="rd"></i></a>
+          <a data-page-node-id="CpyNieSucF4yz4YwXYq1PC" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="vDPw4poKdKk1uajgIGMWZN" viewBox="0 0 24 24"><path data-page-node-id="igKSehqAu9IzXnqhInGLjY" d="M6 4h12l-1 5-5 2 5 2 1 7H6v-7l5-2-5-2z"/></svg><!--pnid:6W5aLMOATBkUvoCQAFj8R7-->皮肤<i data-page-node-id="EeAL6dAbmjO7qZ7q0DAQvS" class="rd"></i></a>
+          <a data-page-node-id="WsnWYtm45yQa66QBN4BBPL" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="g3OP0Jno2lFbS0pgvQrtHv" viewBox="0 0 24 24"><path data-page-node-id="uGcnAKbrBDoUcF9fydpp3c" d="M12 3c3 4 5 6.4 5 9.4a5 5 0 01-10 0C7 9.4 9 7 12 3z"/><path data-page-node-id="BBxLKmDHjRktnltHeCAWc5" d="M12 20v1.6"/></svg><!--pnid:qdADctKroWX0XAw0iJLWxR-->将灵</a>
+          <a data-page-node-id="8xphaxCyfOi5M3mI5reMs7" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="1p6wbxD1oqRhq1JfR2AwGE" viewBox="0 0 24 24"><rect data-page-node-id="t4ReczEgaYL2L7c65GEwMz" height="18" rx="2" width="10" x="7" y="3"/><path data-page-node-id="JB6Bar23RTqJHCuBY1v7FR" d="M10 8h4M10 12h4"/></svg><!--pnid:HiX8tloX9SjHL0yKaEcBkR-->招募<i data-page-node-id="6cy1ivub4BldS61lpkqiij" class="rd"></i></a>
+          <a data-page-node-id="gpYVnH9IGG3L6MqyUHx5Qs" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="wDqUBKFq5jNU6rKi4bC4ZC" viewBox="0 0 24 24"><path data-page-node-id="r4AfM8uYzzpkErFhLbDpoE" d="M6 21V4"/><path data-page-node-id="ka1MVSStxM5o8HPyhFB2Q4" d="M6 5h11l-2.6 4L17 13H6"/><path data-page-node-id="Qw1cHNeSVeRoEsxFgQbAAx" d="M3 21h7"/></svg><!--pnid:MsUr9OLzGLRAzuAqMNS6T7-->公会</a>
+          <a data-page-node-id="3L3gTxdfkWjItSFAwyQOlz" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="aghOR9fK1OzoEC2xxUe461" viewBox="0 0 24 24"><path data-page-node-id="g7UhbKoifo9QS8owYhqVbe" d="M5 9h14l-1 10a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path data-page-node-id="r8de4Ixsto4VOE25FKNukp" d="M9 9V7a3 3 0 016 0v2"/></svg><!--pnid:FOwKxpCiN2OE1QTf6NdOlf-->包裹</a>
+          <a data-page-node-id="qwgK3vWCphfd6ntc3pVd7H" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="ci94Nb8Hgnlvbid38WJ6iR" viewBox="0 0 24 24"><path data-page-node-id="s12M9Aw70QO7zPueHW3Kvx" d="M12 5v14M5 12h14"/></svg><!--pnid:1eNwWqubgVvofiHFg3y3H0-->更多<i data-page-node-id="LJLsT2Ns5ESim1jXFWfLWq" class="rd"></i></a>
+        </nav>
+      </footer>
+    </div>
+<div data-page-node-id="bh6PW5lxy1oTQGJ1FBTs63" class="stage" id="stage2">
+      <div data-page-node-id="fNYUaRK7feGRz8gYNPKzQr" class="lb-bg" style="filter:brightness(.4) saturate(.8)">
+        <svg data-page-node-id="uNGPZmFKO2ADUA62Kak33X" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs data-page-node-id="IjBJ8g7qumhDDZDogoTtxF">
+            <radialGradient data-page-node-id="ZBIUeWpAC6HnnqdZMQ6skL" cx="36%" cy="42%" id="gBgB" r="64%">
+              <stop data-page-node-id="GzTROkfWFnMHwwu6V3Azz6" offset="0" stop-color="#a3271c" stop-opacity=".8"/>
+              <stop data-page-node-id="SdzoXBo1UqX4lafrPdP1pt" offset=".5" stop-color="#58140e" stop-opacity=".5"/>
+              <stop data-page-node-id="NYLlWXn78aKWudERJgOR9w" offset="1" stop-color="#050403" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect data-page-node-id="wjxZ5jfaIfD4a60zuFM8Ig" fill="#0a0705" height="1080" width="1920"/>
+          <rect data-page-node-id="7Ep5PMQ2ajrSRiWBicUFtc" fill="url(#gBgB)" height="1080" width="1920"/>
+          <path data-page-node-id="EzymUbR9aQuJyaqdxzkfyx" d="M0 792l150-86 128 44 176-118 206 92 198-64 236 74 188-104 232 96 200-44 186 84v314H0z" fill="#150c08" opacity=".9"/>
+        </svg>
+      </div>
+      <div data-page-node-id="KtBBEs0eIr4YJyvpT5w64z" class="dim"></div>
+
+      <div data-page-node-id="YWEludPoBXBmtFhCbkJbin" class="more-panel">
+        <div data-page-node-id="KMPqQ0Z7MOX4yIUqhuDdZr" class="mp-head">
+          <span data-page-node-id="O5ZwR2uF9O38uvnzXPk4l5" class="mpt"><!--pnid:AVJxOb4JbWzEUpxpkTRD1R-->更多</span>
+          <button data-page-node-id="txHG9zAMEpXPR2qCx69b2i" aria-label="关闭" class="mpc"><!--pnid:pdvfsIXWPyRr8DAkKMmudN-->×</button>
+        </div>
+        <div data-page-node-id="fflfcSQGRuvqiplGoMWzZO" class="mp-sec">
+          <div data-page-node-id="DS3xQqpZcwCmlEzGSP1jZa" class="mp-k"><!--pnid:lN5MY6SFAqnrEnzA11Jajx-->我的</div>
+          <div data-page-node-id="tZVIwCjzTjKoqpvJnkovBx" class="mp-grid">
+            <a data-page-node-id="VdJyMbUoWYtnNCnf2ms9Ec" class="g-item" href="javascript:void(0)"><span data-page-node-id="iFxTH8zqWyEO5qsy14apAo" class="gi"><b data-page-node-id="CQMReK5bvztZGaz0ox32n3"><!--pnid:L6u1a2gx7FUhU9L2wsJkIe-->印</b></span><em data-page-node-id="WsCdbSpMEsKcgX2tmus7rW"><!--pnid:LNyV2OfiEs3sDe70SudJnL-->将印</em></a>
+            <a data-page-node-id="SiYphGoUtJBBVjVwVCw7HT" class="g-item" href="javascript:void(0)"><span data-page-node-id="YpFC13DqLd4cYYOsAZXpG8" class="gi"><b data-page-node-id="V9UggyTRxpqEuJVOimvOap"><!--pnid:yg4frCARaczZA3QtzryyOY-->形</b></span><em data-page-node-id="fWjXgkL1F0LWrS3mInrWQm"><!--pnid:lsVz4BMnorUJsyM5ZaVFVm-->形象</em></a>
+            <a data-page-node-id="HPDh1FVBRICEDzslBXcElf" class="g-item" href="javascript:void(0)"><span data-page-node-id="HZZz7dwZMGM2xTo14p6P8v" class="gi"><b data-page-node-id="QTA7r7MOD3vTuFbMkSjIy7"><!--pnid:z34jA5buHGE0tbLaMkcSYZ-->章</b></span><em data-page-node-id="gCu8KosNTlZ9FLxbG7W1Sz"><!--pnid:f6X4jOlgPhdPMZVl2h1DvM-->徽章</em></a>
+            <a data-page-node-id="DR3vpZPLWZA1gd3u9CSegM" class="g-item" href="javascript:void(0)"><span data-page-node-id="o7hJ44uk57d1Ys3MGeusKC" class="gi"><b data-page-node-id="Zeah0rfsHKuXLeacMqxmgp"><!--pnid:QhhaIrTK1NLAcMZnfgFaWM-->功</b></span><em data-page-node-id="Qnn5EzanuMWP09xG87tfr3"><!--pnid:fJh6Xjb7M9rjdTUSL9zlWr-->战功</em></a>
+            <a data-page-node-id="tAoRRIR439CMPAezNuu5mC" class="g-item" href="javascript:void(0)"><span data-page-node-id="SD0H76gKdgluSgQ1QfTTqV" class="gi"><b data-page-node-id="oYL9AtlsiGKUhgR6Gqgezk"><!--pnid:flsdbLnFS9wHmvz1MvJA24-->绩</b></span><em data-page-node-id="me0loo722didMaFlaT1RWE"><!--pnid:n8Gv24B81sAKhKi0Fzoefu-->战绩</em></a>
+          </div>
+        </div>
+        <div data-page-node-id="ewflArILyDAnczxiyGoyYa" class="mp-sec">
+          <div data-page-node-id="yQKcEGOQkPIHPT4MCcLtAh" class="mp-k"><!--pnid:lUS5ov6GbJLKEWRprFcOZF-->社交</div>
+          <div data-page-node-id="NVH8h9sGObB6e1xmY2Eb6X" class="mp-grid">
+            <a data-page-node-id="6vSmlk8YbXPxSdQED6evZd" class="g-item" href="javascript:void(0)"><span data-page-node-id="DAAoCd5y4H06a1SsD8YKiG" class="gi"><b data-page-node-id="nX5Qv5NsEDF0vLmkDn9msw"><!--pnid:hVyyUoCR1LiGdzcKkkgiuH-->友</b></span><em data-page-node-id="u0AWyzFWeGRJlKbFFkiiyo"><!--pnid:JllNwPbWnv8mDknxKNSWnN-->好友</em><i data-page-node-id="c6NAlW3u2wK8aai1QHslv9" class="rd"></i></a>
+            <a data-page-node-id="V6sdB69odbP36A5pVDoFT2" class="g-item" href="javascript:void(0)"><span data-page-node-id="Y6gzEeca6fQWodLvnC0HKl" class="gi"><b data-page-node-id="XQI06YvT70dILVdbxo5e3R"><!--pnid:xZFB4e6kLrl93UU6B6pLzc-->师</b></span><em data-page-node-id="JRCQBLa9ScU43UZmJWoxbQ"><!--pnid:vJydSJUChldl6C6vprimAi-->师徒</em></a>
+            <a data-page-node-id="E6xiRAkzKkCJwbAfFOIIzE" class="g-item" href="javascript:void(0)"><span data-page-node-id="ekgZnEpN43FNk3lfhAwv6K" class="gi"><b data-page-node-id="l8SorKIMZTTYs9ZW0ySfVh"><!--pnid:ME2K7hZjc9ATHQJRDpBqoz-->榜</b></span><em data-page-node-id="3gvIe2uFpTImmub5CEWw02"><!--pnid:tj9NemWe6uI4Y7twRg6JDO-->排行榜</em></a>
+          </div>
+        </div>
+        <div data-page-node-id="Ha7JrKQWz5Cyd1phKmM2gU" class="mp-sec">
+          <div data-page-node-id="0Uqtk6T9poKW96Ov4bNmdG" class="mp-k"><!--pnid:wZNCJCneHfLHRMtQUPQpZg-->系统</div>
+          <div data-page-node-id="3lHrxXRD0Z6tmvJlr1s7ih" class="mp-grid">
+            <a data-page-node-id="5Z4DmNwz961B2GlwWoNXPf" class="g-item" href="javascript:void(0)"><span data-page-node-id="rpmmddydbOUNvLWR85hSYh" class="gi"><b data-page-node-id="xb78pm60suEL0Wlzp7FLQ3"><!--pnid:ZF21Gc2yXAZWDgfuVzU5mT-->群</b></span><em data-page-node-id="6eSrnBo2SdUhUZf0yvm7R6"><!--pnid:4BZuVI6Y2zjmugjPxf6f69-->社群</em></a>
+            <a data-page-node-id="xo4tqCp9A4iejjN0Ulwg1k" class="g-item" href="javascript:void(0)"><span data-page-node-id="V3wYABtx8AY0hDhLcOIgNd" class="gi"><b data-page-node-id="oUA7X8G1NN4eePKavOGOIb"><!--pnid:hB0iXtsiSDN8nfwedrnaph-->告</b></span><em data-page-node-id="J0fUwFbvGD6BbKkVYkkAxd"><!--pnid:IyxaKvEBCghA3rTJoNcV8L-->公告</em><i data-page-node-id="dJ0xS86UkUlIenFOpoBG7E" class="rd"></i></a>
+            <a data-page-node-id="43lkLRtrL9amNwsy3yspTT" class="g-item" href="javascript:void(0)"><span data-page-node-id="ersjtTpogmaBbpD7hGgAl9" class="gi"><b data-page-node-id="9MNx2g09wP735L3iUxj2Wa"><!--pnid:AXYxmL641CZDePflrnBdAZ-->赛</b></span><em data-page-node-id="fsq3OERcP7HFZIYFzRqEf8"><!--pnid:TQHztaNIynnmYSSKaqokQl-->赛事</em></a>
+            <a data-page-node-id="gsvIeCuzpVjXM98k9UAVdt" class="g-item" href="javascript:void(0)"><span data-page-node-id="BqKbuwH63ozJYMabWBBusS" class="gi"><b data-page-node-id="fVDghW8SzuE9bKvb9FdbqF"><!--pnid:Qi1M32E7PjaOiiPAFWaQAV-->铺</b></span><em data-page-node-id="ZOIoqPXpls0rOUS5XQY59Q"><!--pnid:1wzDgwTPpIDFx4EgWAnvEn-->商城</em></a>
+            <a data-page-node-id="W0ZnVuntnurl8sYnbQOZmu" class="g-item" href="javascript:void(0)"><span data-page-node-id="xBPxObsjkPA9KzoSjdiQhP" class="gi"><b data-page-node-id="Z17IgvU0LHmC0kOYq7zbRS"><!--pnid:x6M6PgfH9KhvkCHZjRe3pz-->码</b></span><em data-page-node-id="XZErRVTyfsd3VZc9yx0e1o"><!--pnid:hLrqO13qK87gno6aJm44th-->兑换码</em></a>
+            <a data-page-node-id="u4qk3AXsDFvNnRGDthALaH" class="g-item" href="javascript:void(0)"><span data-page-node-id="4adJnW3uXuJxoddOoJOIUO" class="gi"><b data-page-node-id="8MSePm6rVSYBkrkqnr6ADH"><!--pnid:yhEm7lZHe5dsLCyxRXlMWi-->馈</b></span><em data-page-node-id="qbj4upGhvF1GHPOJx6Xje5"><!--pnid:RNd9q9Oe04YNOZvB16nrIv-->反馈</em></a>
+            <a data-page-node-id="KUvIhkk1DGRzwlDQ7fDn30" class="g-item" href="javascript:void(0)"><span data-page-node-id="EMUoNTjVyCJ3yiFwj7nHIz" class="gi"><b data-page-node-id="XdF1ztZn6jpKNVpbreylPY"><!--pnid:n6Ibdm5IwfwfW5wgpTDcyA-->设</b></span><em data-page-node-id="x6csCxRZSqDDmFNoWu5rHL"><!--pnid:AvsLPhcs9lDXrp4bVdZhQi-->设置</em></a>
+            <a data-page-node-id="JTVXVhLANHhMugB04YJhw0" class="g-item" href="javascript:void(0)"><span data-page-node-id="SEYLiwGF6ENKlOFcD7K3Qm" class="gi"><b data-page-node-id="oSR0rsaub9g2R2dke3Lkq0"><!--pnid:8rgDkSNSG6SQTi2vmZplM4-->号</b></span><em data-page-node-id="6CYCtNMqFMnv1piytJrWhc"><!--pnid:vqMpr80NE773Z0Mma26sTs-->账号</em></a>
+            <a data-page-node-id="jnjCMooEfrJjahbv2y0Xua" class="g-item" href="javascript:void(0)"><span data-page-node-id="9xk6dihmnYx1BwAiXQKxsn" class="gi"><b data-page-node-id="yY6VVwLnTwljCS7AHEVWY9"><!--pnid:0Vy0evL6RH0sx8vsbLbsKK-->隐</b></span><em data-page-node-id="5uI4G06oLb08uJkrmNBsHt"><!--pnid:OFY8DfTbzzgbV7JMiSb8Cc-->隐私</em></a>
+          </div>
+        </div>
+        <div data-page-node-id="3x8TT3zqTA3pNml2SjD5bR" class="mp-note"><!--pnid:S0y14CZskfMyFqfVlsACra-->原创对应说明：官方「会员 / 绑定手机 / 企微特权」分别替换为「徽章 / 账号 / 社群」；本作不设真实充值，商城仅消耗游戏内货币。</div>
+      </div>
+
+      <footer data-page-node-id="vnLqTOWJKPPGZn6ro2Ufkf" class="lb-bottom">
+        <button data-page-node-id="aixymedpmdoOtaKHyYW9Vs" aria-label="聊天" class="bb-chat">
+          <svg data-page-node-id="xgD0tvq7es8eI3coRANepl" viewBox="0 0 24 24"><path data-page-node-id="axUfIbF91cGt5hCLzUQX14" d="M4 5h16v11H9l-5 4z"/><path data-page-node-id="Jc59TjLhRKbc8o2fmkHBRd" d="M8 9h8M8 12.5h5"/></svg>
+        </button>
+        <nav data-page-node-id="G7V2i9k4CSR4syuW2xWrOa" class="bb-nav">
+          <a data-page-node-id="LBvIajaF4cVGgOtiVtmdqk" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="6bxQxV0ZBfj4CSlrcoYOLt" viewBox="0 0 24 24"><path data-page-node-id="PHAvQdwOMrz38k9v98bNvr" d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><path data-page-node-id="m2mt80AKMrOChJbFLnZy5X" d="M9.5 12l2 2 3.5-4"/></svg><!--pnid:W0xerx1AQTs6Uc4Mw26T3k-->官阶<i data-page-node-id="wB9qMCxoAeMNFg6hOk6VUd" class="rd"></i></a>
+          <a data-page-node-id="niLAmVGVICAO3RlOZhd2qP" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="7MAso0P9CnLOFFCKne75Ns" viewBox="0 0 24 24"><path data-page-node-id="AETkv4i8PKopGlTT7EXa6k" d="M5 20V9l7-5 7 5v11"/><path data-page-node-id="L9q5UwhrlFIR263Gh5FQwf" d="M9 20v-7h6v7"/></svg><!--pnid:4QJ27RyxFguwYSxaJGKLKj-->武将<i data-page-node-id="gEKNy2oabXrnpfsRPwxw5y" class="rd"></i></a>
+          <a data-page-node-id="jaS9uNtsYdDkAwJPSuLxo6" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="VeSPm65PDiRNZikQ65FxAS" viewBox="0 0 24 24"><path data-page-node-id="BXWCIaT9Gumcuq6F3dUdwC" d="M6 4h12l-1 5-5 2 5 2 1 7H6v-7l5-2-5-2z"/></svg><!--pnid:u0weA3gVIIcML1GyHB4mOl-->皮肤<i data-page-node-id="mqwLU52wUUwQRVMpljJ1pZ" class="rd"></i></a>
+          <a data-page-node-id="VYKXbE7AMj06TNQ1jbOKCV" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="sB2TMRfft2gNxlacKZTM2l" viewBox="0 0 24 24"><path data-page-node-id="cvmWt2kMmqTRZ6qOZaKrko" d="M12 3c3 4 5 6.4 5 9.4a5 5 0 01-10 0C7 9.4 9 7 12 3z"/><path data-page-node-id="lsLk3Gn562UaKtjzzEjKtf" d="M12 20v1.6"/></svg><!--pnid:BKE4XaSNfNZqlLQPqcviEl-->将灵</a>
+          <a data-page-node-id="S3i2MlKP71cRjSaurFbOvy" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="WBXVezNPlHhVHsbocpSWIb" viewBox="0 0 24 24"><rect data-page-node-id="SovMu3wWamUKp4IEYS2jlW" height="18" rx="2" width="10" x="7" y="3"/><path data-page-node-id="dDe6fCZvmEKolJ4UKNVsSO" d="M10 8h4M10 12h4"/></svg><!--pnid:WS1w3QZ2zP5JvlXU6oPWdl-->招募<i data-page-node-id="fMhfOpymbNNp8ENsdvWLbd" class="rd"></i></a>
+          <a data-page-node-id="WwY8wMiDPoEX6SDjCLEg5V" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="8IYpQLhlZMH56cdqwahRUu" viewBox="0 0 24 24"><path data-page-node-id="Mt74HLkcCJUAfXZy2auntk" d="M6 21V4"/><path data-page-node-id="z77R7rWFhLQ5A974qrFK15" d="M6 5h11l-2.6 4L17 13H6"/><path data-page-node-id="2pFA23FUXlPXW2Tb17aC5j" d="M3 21h7"/></svg><!--pnid:hKrDuzwCMXmU1RVggoxcls-->公会</a>
+          <a data-page-node-id="nO6PABIrEwupsQ9kvCuoqN" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="LSrB8GEjIvyxzDe3mV9MTt" viewBox="0 0 24 24"><path data-page-node-id="psYBwfx2T3c8LLptTJLkq3" d="M5 9h14l-1 10a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path data-page-node-id="Q9PmVe85C6NN8ItyJ2weox" d="M9 9V7a3 3 0 016 0v2"/></svg><!--pnid:qLfFyU8baKbgxQ1i55kdSi-->包裹</a>
+          <a data-page-node-id="FDt5bYCeMHCCPpVjHUCo0d" class="bb-item" href="javascript:void(0)"><svg data-page-node-id="Al2WOY1H1cFFXlht1sQFMR" viewBox="0 0 24 24"><path data-page-node-id="WKA3JtbT7PGFlEF8xxSRiZ" d="M12 5v14M5 12h14"/></svg><!--pnid:SmpoQQ3NJIXpaxZRbeDPL8-->更多<i data-page-node-id="KSOqwHbiWW0PkyZmMBaSX2" class="rd"></i></a>
+        </nav>
+      </footer>
+    </div>
+<div data-page-node-id="MDg8isNFHay7bU5ADKfnJl" class="stage" id="stage3">
+      <div data-page-node-id="RBqE3gV1pDoD0QWgTmZeof" class="lb-bg" style="filter:brightness(.62)">
+        <svg data-page-node-id="o4t44f84Srx1wzIvMzlcqG" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs data-page-node-id="kTYFFDf9yUG3oEumvxB1AU">
+            <radialGradient data-page-node-id="mc97jIZJdLNYMPXGLWBQ5q" cx="50%" cy="10%" id="gBgC" r="80%">
+              <stop data-page-node-id="N6UXs8Gc51ethIIbn2TfL8" offset="0" stop-color="#3a130d"/><stop data-page-node-id="u3KKpz7cZMEij3qqjAgdlk" offset=".6" stop-color="#140d09"/><stop data-page-node-id="iH5LuhemryAQju1cOhiu0L" offset="1" stop-color="#070504"/>
+            </radialGradient>
+          </defs>
+          <rect data-page-node-id="440rNNe90LykuS9mP6J5HN" fill="#0a0705" height="1080" width="1920"/>
+          <rect data-page-node-id="MxibnTcHOEm9Wrruai3Z6J" fill="url(#gBgC)" height="1080" width="1920"/>
+        </svg>
+      </div>
+      <header data-page-node-id="zj77XFDyYUz4PHmrGQyaba" class="lb-top">
+        <div data-page-node-id="6ScwyIVeB0npOB9np4JXCN" class="ava"><b data-page-node-id="DgIz72DCTR0I7pjU3j0ay0"><!--pnid:0K4zI1OWmCEmqIqgypRnOy-->旅</b><i data-page-node-id="cNPlnScvLCpmN7mwuKm4aP" class="lv"><!--pnid:LmsPiIr5HuAvlkj3J4WmXq-->Lv.12</i></div>
+        <div data-page-node-id="kgedZ3xnx0Ya7EA53ID0Wd" class="tb-id"><div data-page-node-id="qhWRIySarrz8I74i6RgfFo" class="tb-name"><!--pnid:7XMLLsEEOAqbSE7hfmuWWL-->旅人 <span data-page-node-id="GR8tv2BVlgJtg6aaa6kSrv" class="tag-free"><!--pnid:8EKWLSs0xHLQdD7pB86Oeu-->免费 · 非商业 · 开源</span></div></div>
+        <div data-page-node-id="JZpsD6L2baZw1iqP4XvuwV" class="tb-right"><button data-page-node-id="hyYLq8fRv5c35N6QAKheLd" class="tb-shop"><!--pnid:CWuS9uDD5WyGbsSVqf8CuO-->商城</button></div>
+      </header>
+
+      <div data-page-node-id="yPQDjFtMYIe4AeWBwqnuSc" class="theme-head">
+        <div data-page-node-id="1qp4PeT6JhmDaue0PHIiMx">
+          <h2 data-page-node-id="aDUv4Av1JjnZC1lfDSnBoA"><!--pnid:05Iqp1xQ6ep2w66PztrfGC-->主题 · 大厅外观</h2>
+          <div data-page-node-id="tBEGyJJBEwUEBDjZi2RhkQ" class="sub"><!--pnid:rpvu0wxjJSq0svGw2ukTQK-->当前默认：<b data-page-node-id="iRuF18XOhobJaofFAHsIx1"><!--pnid:Gelen0GBFA0386Y1DTwyhj-->原创国风（orig_guofeng）</b><!--pnid:9WzFWMFOKCCqpwqzCJ8onG-->　｜　合规开源 UI 保留 7 套，可随时切回</div>
+        </div>
+        <div data-page-node-id="rPRhFbYNI3FdDYAB8U30kx" class="theme-meta">
+          <span data-page-node-id="M7N9uLqbciz9YUZ7DYZkBN" class="chip g"><i data-page-node-id="IfSkiZswODfuwr5b1qCwDz"></i><!--pnid:DCxYmCUkuuCAEJMei9VVvm-->原创默认</span>
+          <span data-page-node-id="EnaKG7hRJpScMkfjnPSr7c" class="chip k"><i data-page-node-id="qfetVCjhQ90mjlLsFUZQ6u"></i><!--pnid:qr4QdA0b2Nr5kV0OQEArAb-->开源授权 KEEP</span>
+          <span data-page-node-id="NDhm2BMdvSPL3BCEn8AryM" class="chip w"><i data-page-node-id="BawMQZoXZChhmk1wcOv6Gl"></i><!--pnid:BRDaIG1n5HnLenLtGbRntP-->授权复检中</span>
+        </div>
+      </div>
+
+      <div data-page-node-id="JjRbypEXZ9RpaXzqMA9c6D" class="theme-grid">
+        <div data-page-node-id="6nFG7tCQcamPwGmtYNUPrd" class="tcard is-default">
+          <div data-page-node-id="5GI7VLS5MT6zxpYskqzKHX" class="thumb th-orig"><span data-page-node-id="qdzG3MleHkGdsDzBmWWEYY" class="chk"><!--pnid:HDOCsEOom9aslre35dNC91-->✓</span><svg data-page-node-id="zoRL8pR25nhmDDSdlekSM1" class="thumb-art"><use data-page-node-id="xxrLMFZ0chObxAkS1RrI3E" href="#hallSil"/></svg></div>
+          <div data-page-node-id="RaKDGwcGL0VVWpTyX3cXF8" class="tbody"><div data-page-node-id="wfriKqHuHvJjSO5VmpOfmJ"><div data-page-node-id="LzaYu4F2TlEhYqMEMeYlx1" class="tname"><!--pnid:1Zf9CxpZuhZruEay724xUO-->原创国风</div><div data-page-node-id="BScqnGnxHCldqvyj5uBatz" class="tsub"><!--pnid:bOdear43iPZZqRFzvJvbmY-->玄墨 · 朱砂 · 鎏金 · 玉青</div></div><span data-page-node-id="GXb86a4W9rj0mqBqr0lo1r" class="badge def"><!--pnid:SokulRDzDcJPZHijzCEJzu-->默认</span></div>
+        </div>
+        <div data-page-node-id="iLjQ6rkY5rf7WAVIbCHOYK" class="tcard">
+          <div data-page-node-id="TPPN1l5CMeAjvTD7iHGllo" class="thumb th-palm"><svg data-page-node-id="78BjnObwZwkjGjM8wPUd5N" class="thumb-art"><use data-page-node-id="cWnY4hO6hhq0IzJptTJIV7" href="#hallSil"/></svg></div>
+          <div data-page-node-id="gakIPDXMnP08fAnTgmpf8l" class="tbody"><div data-page-node-id="JlnKZg4WefSe4VZih5mliG"><div data-page-node-id="KnWJtK9zZfZCvhCVA0a8P4" class="tname"><!--pnid:qfL7Rg83AseGwtaR3qe5s7-->palmhall</div><div data-page-node-id="kEbvCS9DjOX5s1whQjXMPj" class="tsub"><!--pnid:FnvEyKCAe6zZsIzbPdB0OH-->掌中群英</div></div><span data-page-node-id="nGS1PrlvAviGvgz6qmJo15" class="badge rev"><!--pnid:xQOBZmWtTmGPclEI6lou20-->复检中</span></div>
+        </div>
+        <div data-page-node-id="NEyIjQaiv9DD6qAeS3LxQg" class="tcard">
+          <div data-page-node-id="ALvckSZVxsVMWWYOyg6thu" class="thumb th-classic"><svg data-page-node-id="LJaw7uJm87S8PPuTSeXlzp" class="thumb-art"><use data-page-node-id="YIubjgLdYK3dYkcW5jVA2Q" href="#hallSil"/></svg></div>
+          <div data-page-node-id="HetiyCdq25MN2ZX625O6HS" class="tbody"><div data-page-node-id="Vja7ELwjIWbD0L58UWvLQR"><div data-page-node-id="EuFLFVlahXuR0q080fpmMd" class="tname"><!--pnid:RjYv0g9W9hqoI1mGHxQh6P-->classictable</div><div data-page-node-id="4G3aMimpudAkXPeCUr9uxC" class="tsub"><!--pnid:sHexdkA0fQGlTX5ej9CxBl-->素宣牌桌</div></div><span data-page-node-id="MHqBUtVafXVvw5wWctBsuo" class="badge keep"><!--pnid:VxXwYLGsrLAV8LFL1lP9NY-->保留</span></div>
+        </div>
+        <div data-page-node-id="1dxPywRSG4REXVEcK5gIxx" class="tcard">
+          <div data-page-node-id="GytgRUGXJs1mQG6Kpseg4n" class="thumb th-codex"><svg data-page-node-id="yT2abyKhAOZkeBghRaq9B7" class="thumb-art"><use data-page-node-id="aTGPYdkISeevVjUrPftsy9" href="#hallSil"/></svg></div>
+          <div data-page-node-id="e64FTbRZP4EfBuGNyRh6j1" class="tbody"><div data-page-node-id="6E0j2Qme2TZp1z81eakU0v"><div data-page-node-id="THLQPSidlvDw5UU1UTvLIx" class="tname"><!--pnid:Jkf3ko0X53iBlvjfKRN3Lq-->herocodex</div><div data-page-node-id="Cs6TXJm5fBlDznuaSjRDke" class="tsub"><!--pnid:466YyjDWl8zKG58nEdSmWc-->名将谱</div></div><span data-page-node-id="6Q4HvnqG3M0oLYzSKpXwXF" class="badge keep"><!--pnid:VFcfOCHvuIAYIRhHVDeOt2-->保留</span></div>
+        </div>
+        <div data-page-node-id="nqKbxEY2UlpD7hw7scZE3v" class="tcard">
+          <div data-page-node-id="vxBPALrHhzrpCrDjUJ6dKs" class="thumb th-online"><svg data-page-node-id="Nczc2SXovJh9MejpihyeYm" class="thumb-art"><use data-page-node-id="wVejRpqXT0TUpFv5NBvHe5" href="#hallSil"/></svg></div>
+          <div data-page-node-id="1NywldNa3q3AoGzuGpZys7" class="tbody"><div data-page-node-id="3wZrK5xpmYXPubtis4w8cE"><div data-page-node-id="xYfA8qWljCyDAVrZd2WP9u" class="tname"><!--pnid:9gjHr5e4hazrpjKM28r63x-->onlinetable</div><div data-page-node-id="JPKnVVkHzAHTvGd13wdBj3" class="tsub"><!--pnid:LlBt7n21N4xUjfrB1ZeqZs-->联机牌桌</div></div><span data-page-node-id="K9NiHlXc4yWf6V6VuurIWX" class="badge keep"><!--pnid:UDu9dXuzvglmorh7ejNCHn-->保留</span></div>
+        </div>
+        <div data-page-node-id="4lwg4yzxsKWN7KAMy7osbd" class="tcard">
+          <div data-page-node-id="We49c62JnIxDCIdgnri7CK" class="thumb th-tenyear"><svg data-page-node-id="rlKZiH4laDdrNt52EA8dSH" class="thumb-art"><use data-page-node-id="HCs1KS2iZIbyunowCDrfR5" href="#hallSil"/></svg></div>
+          <div data-page-node-id="WzgqpzAqvpefJdcIUANmTC" class="tbody"><div data-page-node-id="5OAdAYZ4i45nNqptAjniBz"><div data-page-node-id="U6OLh90hkRURsjdAbdpNVQ" class="tname"><!--pnid:TjIu9M8GEetWN8M9vN7ghT-->tenyearhall</div><div data-page-node-id="xlu7UUOlXCEH6Uya0uNco1" class="tsub"><!--pnid:SS0IOQE6Qbgm7LREyecBFz-->十载华章</div></div><span data-page-node-id="k2oBLpgBCgRBb85ZDG3fZh" class="badge keep"><!--pnid:SNoZNIWkAW2de5Y9vvg7Aq-->保留</span></div>
+        </div>
+        <div data-page-node-id="wFGXN1UyBCSqUQrJMJPUlE" class="tcard">
+          <div data-page-node-id="bgosW8y6kgDeFp0NjIj6HT" class="thumb th-multi"><svg data-page-node-id="gXYDJvpIcu83Xa6eBdKqZB" class="thumb-art"><use data-page-node-id="YB7U7pQoskVo0lYDvPMRlJ" href="#hallSil"/></svg></div>
+          <div data-page-node-id="h8k6m9YUc3DYRD8wHXidwT" class="tbody"><div data-page-node-id="HVtILkHCRcJGavXqzNp34H"><div data-page-node-id="VZe0JTOsMhQTgHqJYzITb4" class="tname"><!--pnid:mWJZ9aAGI1Kjfs6eghLDzt-->multihall</div><div data-page-node-id="3jlBUMRmwK8elXEgOMyrro" class="tsub"><!--pnid:pFGENA2kGrPe44qIRCbnEA-->赤铜军帐</div></div><span data-page-node-id="JFu4xyLrlD5F2FsHaSJDsR" class="badge keep"><!--pnid:2g82pcfvUKoakft2JKnRKi-->保留</span></div>
+        </div>
+        <div data-page-node-id="WHSigYlpSL9V56m2Q33Vlg" class="tcard">
+          <div data-page-node-id="z2zcsm48TwBM5i52p9heCw" class="thumb th-spirit"><svg data-page-node-id="gpsU65CfYthc7QuaaAvZDy" class="thumb-art"><use data-page-node-id="sXk1JbAYuFgSmQPFCUUv4T" href="#hallSil"/></svg></div>
+          <div data-page-node-id="5SuVY7aKKDiW0f9RfkuSl1" class="tbody"><div data-page-node-id="mdUI2BymyojMP0SoUR2iYK"><div data-page-node-id="P6iOIoXmBQaiP7DRtblZwo" class="tname"><!--pnid:7GJkzJLvatEectzUCTZA43-->spirithall</div><div data-page-node-id="tgB2f611zRcxuAuGg9otid" class="tsub"><!--pnid:6etuUFii0t8RGnxNtmy4Wt-->碧玉灵境</div></div><span data-page-node-id="ush7SqTRZWv77pMv7YlK9s" class="badge keep"><!--pnid:pgqPbAKjsrRsfzJH86db6L-->保留</span></div>
+        </div>
+      </div>
+
+      <div data-page-node-id="5tlaltv8CVWDKbAUQbBcKU" class="theme-ops">
+        <span data-page-node-id="VqS6JENkrOJHRsVaPCvQx8" class="hint"><!--pnid:FN8yM8bX7oGoTRaw94d1pF-->在大厅内双击也可切换主题 · 7 套开源 UI 原样保留，不占本体内置体积</span>
+        <button data-page-node-id="c1Pz3VOL7pSQNkCGDFYps2" class="btn-def"><!--pnid:tHs1aViKo3KYOGO1URlGYU-->切回原创默认</button>
+      </div>
+
+      <footer data-page-node-id="YV401RzpCN43gbw6IIhsgP" class="lb-bottom" style="border-top:0; background:linear-gradient(0deg,rgba(6,4,3,.95),rgba(6,4,3,0))">
+        <div data-page-node-id="NRkApW7ali9UdgTKROwIrz" style="display:flex; align-items:center; gap:12px; font-size:14px; color:#8f816b; letter-spacing:.08em"><!--pnid:rqQnTLXG1t9jO5XvfPOYOi-->
+          v0.1.0 · GPL-3.0 · 88 仓致谢见官网
+        </div>
+      </footer>
+    </div>
+
+<div class="gw-overlay" id="stageCodex" style="display:none">
+  <header class="gw-head"><h2>武将谱</h2><span class="gw-sub">26 名标准武将 · 真实技能 · 授权开源立绘</span>
+    <button class="gw-back" data-gw-back>返回大厅</button></header>
+  <div class="gw-body"><div class="gw-grid" id="codexGrid"></div>
+    <div class="gw-detail"><img class="gw-art" id="codexArt" alt=""><div class="gw-title" id="codexName"></div>
+      <div class="gw-line" id="codexFaction"></div><div class="gw-skill" id="codexSkills"></div></div></div>
+  <div class="gw-foot"><span>点击卡片查看立绘与技能</span><span>v0.1.0 · 免费非商业 · 88 仓开源资源署名</span></div>
+</div>
+<div class="gw-overlay" id="stageSkins" style="display:none">
+  <header class="gw-head"><h2>皮肤鉴赏</h2><span class="gw-sub">26 套开源卡面原画 · 逐张可放大查看</span>
+    <button class="gw-back" data-gw-back>返回大厅</button></header>
+  <div class="gw-body"><div class="gw-grid" id="skinGrid"></div>
+    <div class="gw-detail"><img class="gw-art" id="skinArt" alt=""><div class="gw-title" id="skinName"></div>
+      <div class="gw-line" id="skinSub"></div></div></div>
+  <div class="gw-foot"><span>卡面来自授权开源资源包，逐文件可溯源</span><span>v0.1.0 · 免费非商业</span></div>
+</div>
+<div class="gw-toast" id="gwToast"></div>
+
+</div></div>
+<script>
+
+(function(){
+  var BR = window.GeweishaBridge;
+  var ids = ['stage1','stage2','stage3','stageCodex','stageSkins'];
+  var cur = 'stage1';
+  var toastTimer = null;
+
+  function toast(msg){
+    var t=document.getElementById('gwToast');
+    t.textContent=msg; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){t.classList.remove('on');}, 2600);
+  }
+  function show(id){
+    if(ids.indexOf(id)<0) id='stage1';
+    ids.forEach(function(x){
+      var e=document.getElementById(x);
+      if(!e) return;
+      e.style.display = (x===id) ? 'block' : 'none';
+      e.classList.toggle('active', x===id);
+    });
+    cur=id;
+  }
+  function fit(){
+    var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    document.getElementById('stageWrap').style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function call(name, args){
+    try{ if(BR && typeof BR[name]==='function') return BR[name].apply(BR,args||[]); }
+    catch(e){ toast('调用原生失败：'+e); }
+    return null;
+  }
+  function textOf(el){ return (el && el.textContent || '').trim(); }
+
+  // 模式页签 → 真实对局
+  var s1=document.getElementById('stage1');
+  var modes=s1.querySelectorAll('.modes-bar .mode-tab');
+  var modeCount={'历练场':4,'玉璧场':5,'排位赛':5,'经典场':5};
+  modes.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.stopPropagation();
+      var name=textOf(a);
+      if(name==='开房间'){ toast('离线版本不提供房间码联机，请选择左侧场次直接开局'); return; }
+      call('startMatch',[name, modeCount[name]||5]);
+    });
+  });
+
+  // 资源校验
+  var fix=s1.querySelector('.tb-fix');
+  if(fix) fix.addEventListener('click', function(e){
+    e.stopPropagation();
+    var r=call('resourceCheck',[]);
+    toast(r || '资源校验完成');
+  });
+
+  // 底栏入口
+  s1.querySelectorAll('.bb-item').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.stopPropagation();
+      var name=textOf(a).replace(/[^\u4e00-\u9fa5]/g,'');
+      if(name==='武将'){ showCodex(); }
+      else if(name==='皮肤'){ showSkins(); }
+      else if(name==='更多'){ show('stage2'); }
+      else { toast(name+'：离线同人版本暂未开放此入口'); }
+    });
+  });
+  s1.querySelector('.bb-chat').addEventListener('click', function(e){
+    e.stopPropagation(); toast('离线版本无世界频道聊天');
+  });
+
+  // 左/右活动栏
+  s1.querySelectorAll('.rail-item, .rr-btn, .rr-act, .rr-promo, .ling, .tb-shop, .tb-sm, .grow-card, .rr-bottom .acc').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.stopPropagation();
+      var name=textOf(a);
+      if(name.indexOf('将星录')>=0){ showCodex(); return; }
+      toast(name.slice(0,16)+'：离线同人版本不含线上运营活动');
+    });
+  });
+
+  // 双击大厅 → 主题页
+  var dbl=0;
+  s1.addEventListener('dblclick', function(){ show('stage3'); });
+
+  // 更多面板
+  var s2=document.getElementById('stage2');
+  var mpc=s2.querySelector('.mpc');
+  if(mpc) mpc.addEventListener('click', function(e){ e.stopPropagation(); show('stage1'); });
+  s2.querySelectorAll('.g-item').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.stopPropagation();
+      var n=textOf(a);
+      if(n.indexOf('战绩')>=0 || n.indexOf('战功')>=0){ showCodex(); return; }
+      toast(n+'：离线同人版本暂未开放');
+    });
+  });
+
+  // 主题页：默认卡与原样 7 套开源主题
+  var s3=document.getElementById('stage3');
+  var cards=s3.querySelectorAll('.tcard');
+  cards.forEach(function(c, i){
+    c.style.cursor='pointer';
+    c.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(i===0){ call('selectTheme',['orig_guofeng']); show('stage1'); return; }
+      var tn=textOf(c.querySelector('.tname'));
+      call('selectTheme',[tn]);
+    });
+  });
+  var defBtn=s3.querySelector('.btn-def');
+  if(defBtn) defBtn.addEventListener('click', function(e){
+    e.stopPropagation(); call('selectTheme',['orig_guofeng']); show('stage1');
+  });
+
+  // 武将谱 / 皮肤鉴赏数据（与原生 CodexView 同源）
+  var heroes=null;
+  function loadHeroes(){
+    if(heroes) return heroes;
+    var raw=call('getCodexJson',[]);
+    if(raw){ try{ heroes=JSON.parse(raw); }catch(e){ heroes=[]; } }
+    return heroes || [];
+  }
+  function fillGrid(kind){
+    var data=loadHeroes();
+    var grid=document.getElementById(kind==='skins'?'skinGrid':'codexGrid');
+    grid.innerHTML='';
+    if(!data.length){
+      grid.innerHTML='<div style="grid-column:1/-1;padding:40px;font-size:22px;color:#bfb08f">未读取到武将资源</div>';
+      return;
+    }
+    data.forEach(function(h, idx){
+      var d=document.createElement('div');
+      d.className='gw-card'+(idx===0?' sel':'');
+      var img=document.createElement('img');
+      img.src=kind==='skins'?h.card:h.avatar;
+      img.alt=h.name;
+      var m=document.createElement('div'); m.className='gw-meta';
+      var n=document.createElement('div'); n.className='gw-n'; n.textContent=h.name;
+      var f=document.createElement('div'); f.className='gw-f'; f.textContent=h.faction+' · 体力 '+h.hp;
+      var s=document.createElement('div'); s.className='gw-s'; s.textContent=h.skills.join(' / ');
+      m.appendChild(n); m.appendChild(f); m.appendChild(s);
+      d.appendChild(img); d.appendChild(m);
+      d.addEventListener('click', function(){
+        grid.querySelectorAll('.gw-card').forEach(function(x){x.classList.remove('sel');});
+        d.classList.add('sel');
+        selectHero(kind,h);
+      });
+      grid.appendChild(d);
+    });
+    selectHero(kind,data[0]);
+  }
+  function selectHero(kind,h){
+    if(!h) return;
+    if(kind==='skins'){
+      document.getElementById('skinArt').src=h.card||'';
+      document.getElementById('skinName').textContent=h.name+' · 开源卡面';
+      document.getElementById('skinSub').textContent=h.faction+' 势力 · 体力 '+h.hp+' · '+h.skills.join(' / ');
+    }else{
+      document.getElementById('codexArt').src=h.avatar||'';
+      document.getElementById('codexName').textContent=h.name;
+      document.getElementById('codexFaction').textContent=h.faction+' 势力 · 体力 '+h.hp;
+      document.getElementById('codexSkills').textContent='技能：'+h.skills.join(' · ');
+    }
+  }
+  function showCodex(){ fillGrid('codex'); show('stageCodex'); }
+  function showSkins(){ fillGrid('skins'); show('stageSkins'); }
+  document.querySelectorAll('[data-gw-back]').forEach(function(b){
+    b.addEventListener('click', function(){ show('stage1'); });
+  });
+
+  // 原生返回大厅回调
+  window.Geweisha = {
+    onReturn: function(){ show('stage1'); },
+    toast: toast,
+    show: show
+  };
+  show('stage1');
+})();
+
+</script>
+</body>
+</html>

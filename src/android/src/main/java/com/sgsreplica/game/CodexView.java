@@ -61,6 +61,35 @@ final class CodexView {
         }
     }
 
+    /** 供 WebView 武将谱/皮肤鉴赏渲染：与原生 CodexView 同源的 26 将 JSON。 */
+    public String heroesJson() {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < heroes.size(); i++) {
+            if (i > 0) sb.append(',');
+            Hero h = heroes.get(i);
+            String faction = h.getCountry() == 0 ? "群" : COUNTRY_NAME[h.getCountry()];
+            String avatar = avatarPath(i);
+            String card = cardPath(i);
+            sb.append("{\"id\":").append(h.getGeneralId())
+              .append(",\"name\":\"").append(esc(h.getName())).append('"')
+              .append(",\"faction\":\"").append(faction).append('"')
+              .append(",\"hp\":").append(h.getHpLimit())
+              .append(",\"skills\":[");
+            String[] sk = skillsOf(h.getGeneralId());
+            for (int k = 0; k < sk.length; k++) {
+                if (k > 0) sb.append(',');
+                sb.append('"').append(esc(sk[k])).append('"');
+            }
+            sb.append("],\"avatar\":\"").append(avatar == null ? "" : "../" + avatar)
+              .append("\",\"card\":\"").append(card == null ? "" : "../" + card).append("\"}");
+        }
+        return sb.append(']').toString();
+    }
+
+    private static String esc(String s) {
+        return s == null ? "" : s.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
     int availableHeroPortraits() {
         int n = 0;
         for (int i = 0; i < heroes.size(); i++) {

@@ -1,4 +1,4 @@
-// M17 Android 模块：继续保持 libGDX 1.14.2，不走 WebView 套壳、不做竖屏。
+// M17/M18 Android 模块：libGDX 1.14.2 原生对局引擎 + WebView 1:1 承载原创样张 v2 大厅，横屏。
 // 由独立构建目录 src/android-build/settings.gradle 挂载，避免根 build.gradle 的 java 插件与 AGP 冲突。
 apply plugin: 'com.android.application'
 
