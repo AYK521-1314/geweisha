@@ -115,3 +115,9 @@
 - **展示层改名**：`m15_site/index.html`、`m15_site/credits.html`、`m15_site/manifest.json` 与三处同源署名（`docs/LEGAL_NOTICE.md`、`m1_hall/config/credits.txt`、`docs/site/credits.html`）同步定名；**只改展示层与映射表**，core 规则语义、1692 单测、四锚点、`b2Pack1TraceSha256=056b2e3751fdc8ad9da16b0892ab33bebf5dd76e3fd2b2e5c8f4c9e52a9256e1` 与既有哈希基线全不动，不重打包、不动本体/扩展切分。
 - **验收**：四重零残留对官方 3,544 索引 **0 命中 PASS**；`check_core_pure.sh` PASS（core 1066 class 无 libGDX 引用）；1692/1692 单测 BUILD SUCCESSFUL；受保护文件 10,766 OK / 16 个既有授权差异；清单 **147 行＝88 纳入 / 59 排除**；三处同源署名对齐 88 仓、59 排除仓不列致谢；官网无 APK/IPA 下载链接、无「原生 120fps 已验证」。
 - **建仓与 Pages：未执行**（`gh` 未登录、本环境无公开仓库与 Pages 权限）；`m15_site/` 静态目录已就绪，待用户授权建仓后部署。M16 锁死，120Hz 30 分钟真机验收维持未执行。
+
+## 公开仓推送准备与 Deploy key 待办（2026-12-31 11:50）
+- 目标公开仓 `https://github.com/AYKS21-1314/geweisha.git`；本地已 `git init -b main` 并按要求补根目录 `LICENSE`（GPL-3.0 全文 35,147 B，复制自 `licenses/8ceb4b9ee5adedde__LICENSE`，非网页模板）、改写 `README.md`、`.gitignore`、根 `index.html`（重定向至 `m15_site/index.html`）与 `.github/workflows/pages.yml`。
+- 合规首发 commit `c804b06`：**1 commit / 826 文件 / 41.15 MB 原始**（不含 zip/jar/apk/ipa/png/jpg/mp3/skel/atlas；离线去重池 33G 与 dist 16G 不进 Git，官网下载改指 Releases 入口）。四重零残留 0 命中 PASS、`check_core_pure.sh` PASS。
+- **推送受阻（如实）**：`gh` 未登录、无 PAT/SSH 凭据，`GIT_TERMINAL_PROMPT=0 git push -u origin main` 报 `fatal: could not read Username for 'https://github.com': terminal prompts disabled`；仓库首页许可证/描述与 Pages 地址尚未产生。
+- **Deploy key 方案**：已生成专用 ed25519 部署公钥（`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEi5bk36+/f8LGQu7+XRYTymVwGBbr3sH71Wdj9NzEnB geweisha-deploy-key`），待用户在仓库 Settings → Deploy keys / Add new 粘贴并**勾选 Allow write access** 后，沙箱切换 SSH 远端推送；Pages 待推送后在 Settings → Pages 选 GitHub Actions（`.github/workflows/pages.yml`）。
