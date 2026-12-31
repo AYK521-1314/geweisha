@@ -1,0 +1,33 @@
+// M17 Android 独立构建根：不加载受保护的 src/build.gradle（其 subprojects{apply plugin:'java'} 与 AGP 不兼容）。
+// CI 用法：cd src/android-build && ./gradlew assembleRelease
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id 'com.android.application' version '9.5.3' apply false
+}
+rootProject.name = 'geweisha-android'
+include ':core', ':game', ':m10', ':android'
+project(':core').projectDir = file('../core')
+project(':game').projectDir = file('../game')
+project(':m10').projectDir = file('../m10')
+project(':android').projectDir = file('../android')
+
+// 复刻受保护根 build.gradle 为桌面模块提供的 ext 与仓库（不修改根文件本身）。
+gradle.beforeProject { p ->
+    p.repositories {
+        google()
+        mavenCentral()
+    }
+    if (p.name in ['core', 'game', 'm10']) {
+        p.ext.gdxVersion = '1.14.2'
+        p.ext.lwjglVersion = '3.3.3'
+        p.group = 'com.sgsreplica'
+        p.version = '0.1.0'
+        p.repositories { mavenCentral() }
+    }
+}

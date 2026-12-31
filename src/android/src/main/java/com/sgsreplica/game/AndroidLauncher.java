@@ -18,8 +18,9 @@ public final class AndroidLauncher extends AndroidApplication {
         try {
             android.view.Window window = getWindow();
             if (window != null && android.os.Build.VERSION.SDK_INT >= 30) {
-                window.getAttributes().setPreferredRefreshRate(120f);
-                window.setAttributes(window.getAttributes());
+                android.view.WindowManager.LayoutParams lp = window.getAttributes();
+                lp.preferredRefreshRate = 120f;
+                window.setAttributes(lp);
             }
         } catch (RuntimeException ignored) {
             // 60Hz 设备自动回落稳定 60fps。

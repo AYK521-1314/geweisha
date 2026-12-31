@@ -1,14 +1,18 @@
 // M17 Android 模块：继续保持 libGDX 1.14.2，不走 WebView 套壳、不做竖屏。
-// 根 build.gradle 对桌面子项目统一施加 java 插件；AGP 与之不兼容，此处先移除。
-def desktopJava = plugins.findPlugin('java')
-if (desktopJava != null) {
-    plugins.remove(desktopJava)
-}
+// 由独立构建目录 src/android-build/settings.gradle 挂载，避免根 build.gradle 的 java 插件与 AGP 冲突。
 apply plugin: 'com.android.application'
+
+// game 模块为桌面端打包了 LWJGL/natives-desktop 依赖；Android APK 不需要桌面原生库，
+// 在此排除桌面传递依赖，避免 META-INF/INDEX.LIST 与桌面 .so/.dll 污染 APK（不改受保护的 game/build.gradle）。
+configurations.all {
+    exclude group: 'org.lwjgl'
+    exclude group: 'com.badlogicgames.gdx', module: 'gdx-backend-lwjgl3'
+    exclude group: 'com.badlogicgames.gdx', module: 'gdx-freetype-platform'
+}
 
 android {
     namespace 'com.sgsreplica.game'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId 'com.geweisha.game'
         minSdk 24
@@ -41,6 +45,13 @@ android {
             if (System.getenv('ANDROID_KEYSTORE_BASE64')) {
                 signingConfig signingConfigs.release
             }
+        }
+    }
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', '**/*.gwt.xml']
+            // game 模块的桌面 fat jar 内含 gdx 资源副本，与直接依赖的 gdx.jar 重复；同内容取首份。
+            pickFirsts += ['**/*']
         }
     }
 }

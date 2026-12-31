@@ -47,7 +47,7 @@
 - **libGDX issue #7884**（创建 2026-11-15，open）：Xcode 27 + iOS 27 下 1.14.2 启动崩溃，需含 PR #7823 的 snapshot；最新正式版仍为 1.14.2。
 - **PR #7823**（2026-09-04 10:20:54Z 合并 master，15 个改动文件）：全部位于 `backends/gdx-backend-robovm*`（2 个后端各 7 文件）与 `tests/gdx-tests-iosrobovm`（2 文件），`core/android/lwjgl3` 零改动。
 - **裁定**：不全项目升 snapshot，按平台分版本——`core / android / 桌面端` 继续锁 **libGDX 1.14.2**（避开 LWJGL 3.4.3 桌面兼容与 `gdx64.dll` SmartScreen 误报）；仅 `ios` 模块两项依赖锁定 **timestamped 版本 `1.14.3-20261229.212302-47`**（`gdx-backend-robovm`、`gdx-backend-robovm-metalangle`，Sonatype 已核实存在），避免 SNAPSHOT 动态解析漂移，并在 `src/ios/build.gradle` 增加 Sonatype snapshots 仓库 `https://central.sonatype.com/repository/maven-snapshots/`。
-- **受保护构建配置不变**：`src/settings.gradle` 与 `src/build.gradle` 均在 `protected_sha/ALL_PROTECTED.sha256` 内、未改动；新增独立 `src/settings.ios.gradle` / `src/settings.android.gradle`，CI 以 `./gradlew -c settings.ios.gradle ios:createIPA` / `./gradlew -c settings.android.gradle assembleRelease` 构建，杜绝桌面/Linux 离线单测被 RoboVM/AGP 插件污染。
+- **受保护构建配置不变**：`src/settings.gradle` 与 `src/build.gradle` 均在 `protected_sha/ALL_PROTECTED.sha256` 内、未改动；iOS 用独立 `src/settings.ios.gradle`（`./gradlew -c settings.ios.gradle ios:createIPA`）；Android 因 Gradle 9.8.2 移除 `-c` 且 AGP 9.x 与受保护根 `subprojects{apply plugin:'java'}` 冲突，改由独立构建目录 `src/android-build/settings.gradle` 挂载 `core/game/m10/android`（`cd src/android-build && ../gradlew assembleRelease`），杜绝桌面/Linux 离线单测被 RoboVM/AGP 插件污染。
 
 ### 6.2 固化快照（防上游快照漂移）
 Maven metadata `lastUpdated=20261229212302`；本沙箱下载时间 **2026-12-31T02:40:58Z（10:40:58 GMT+8）**：
@@ -68,7 +68,7 @@ CI 首跑在 `macos-14` 上再次下载并 `sha256sum -c` 校验上述两个值�
 | 工作流 | 环境 | 命令与产物 |
 |---|---|---|
 | `.github/workflows/ios-build.yml` | `macos-14`（公开仓库免费） | `iosSkipSigning=true` / `CODE_SIGNING_ALLOWED=NO` → `./gradlew -c settings.ios.gradle ios:createIPA`；产出未签名 IPA，附 AltStore / Sideloadly 自签说明；若报 `code object is not signed at all` 则改用 ad-hoc 签名（`CODE_SIGN_IDENTITY="-"`、`CODE_SIGNING_REQUIRED=NO`，仍不用付费开发者账号）；上传 Actions artifact 并转 GitHub Releases，记录体积与 SHA256 |
-| `.github/workflows/android-build.yml` | `ubuntu-latest` + Android SDK | `./gradlew -c settings.android.gradle assembleRelease`；密钥仅由 secrets 注入，记录 APK 体积与 SHA256，与 IPA 一并挂 Releases |
+| `.github/workflows/android-build.yml` | `ubuntu-latest` + Android SDK 36 | `cd src/android-build && ../gradlew assembleRelease`（libGDX 1.14.2 / AGP 9.5.3）；优先 secrets 签名，未配置则 CI 临时自签（不落仓库），记录 APK 体积与 SHA256 并挂 `m17-android-latest` Release |
 
 **CI 首跑前置条件**：所在仓库为**公开仓库**（`macos-14` 公开仓库免费）、`permissions: contents: write`、trigger 含 `workflow_dispatch`（三者已在 `.github/workflows/ios-build.yml` 配置；当前 `/workspace` 未建公开 Git 仓库、`gh` 未登录，故未首跑）。
 
