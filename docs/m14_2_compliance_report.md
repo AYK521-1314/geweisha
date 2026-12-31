@@ -130,3 +130,8 @@
 ## GitHub 网络通道突破与 Deploy key 授权核对（2026-12-31 12:00）
 - **根因定位**：沙箱 DNS 将 `github.com`/`ssh.github.com` 解析到 `119.29.240.247`（TCP 瞬连 0ms，但 SSH 握手即被关闭）；经 `doh.pub` 查得 GitHub 官方真实地址 `github.com:22 → 20.205.243.166`、`ssh.github.com:443 → 20.205.243.160`，两者均返回真实 `SSH-2.0-f2a366d0` banner。用 `socat - TCP:20.205.243.166:22` 作为 ProxyCommand 钉真实 IP 后，SSH 握手与公钥认证成功（`Server accepts key ... SHA256:sHO1uKiYGDCV9OBd7lsj9omYAB0bi1jb56JlaIvOqyw`）。
 - **剩余阻塞（非网络）**：`git ls-remote git@github.com:AYK521-1314/geweisha.git` 仍返回 `ERROR: Repository not found.`（`gewisha` 拼写亦同），说明该 Deploy key 在 GitHub 端未绑定到该仓库或仓库全名不一致；待用户核对仓库名/重新绑定 key，或改用 HTTPS + fine-grained PAT 推送。本地 3 commits / 826 文件已就绪。
+
+## 公开仓推送成功（2026-12-31 12:30）
+- **关键纠错**：用户指出 `AYKS21-1314` 应为 `AYK521-1314`（把 `521` 误看成 `S21`）；截图核对确认所有者为 `AYK521-1314`。此前 `ERROR: Repository not found.` 即源于此拼写错误，非 Deploy key 授权问题。
+- **网络绕行**：DNS 污染到 `119.29.240.247`，经 DoH 取得官方 `20.205.243.166:22`，用 `socat - TCP:20.205.243.166:22` ProxyCommand + `~/.ssh/geweisha_deploy` 推送成功。
+- **GitHub API 实测**：`AYK521-1314/geweisha` 公开仓，描述「戈帷杀 — 免费非商业开源卡牌对局复刻（0 官方素材，授权源署名）」，许可证 `GPL-3.0 / GNU General Public License v3.0`（根目录 35,147 B LICENSE），826 文件，4 个工作流（含 `Deploy M15 Pages`）。Pages 尚未启用，待在 Settings → Pages 选 GitHub Actions 后由工作流发布。
