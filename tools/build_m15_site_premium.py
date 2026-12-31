@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+"""生成戈帷杀高质感官网 m15_site/index.html。
+
+输入：交付版 index.html（内嵌 WebP 视觉锚点 + 88 仓致谢表 + 开源义务表）
+      docs/site/apk_release.json（云端 CI 最新 APK 实测体积与 SHA256）
+输出：覆盖 m15_site/index.html；其余站点文件（CNAME/.nojekyll/credits.html/
+      manifest.json/favicon.ico/404.html/robots.txt）完全不动。
+Design Spec：docs/m15_site_design_spec.md
+"""
+import json
+import re
+from pathlib import Path
+from bs4 import BeautifulSoup
+
+ROOT = Path('/workspace')
+SITE = ROOT / 'm15_site'
+SRC = SITE / 'index.html'
+REL = ROOT / 'docs' / 'site' / 'apk_release.json'
+
+
+def clean_node(el):
+    for tag in el.find_all(True):
+        for k in list(tag.attrs):
+            if k.startswith('data-page-node-id') or k.startswith('data-pnid'):
+                del tag.attrs[k]
+    return el
+
+
+def extract_assets():
+    soup = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
+    style = max(soup.find_all('style'), key=lambda x: len(x.get_text())).get_text()
+    m = re.search(r'--hero:url\("data:image/webp;base64,([A-Za-z0-9+/=]+)"\)', style)
+    if not m:
+        raise RuntimeError('内嵌 WebP 视觉锚点缺失，无法生成官网')
+    hero = m.group(1)
+    tables = soup.find_all('table')
+    if len(tables) < 2 or len(tables[0].find_all('tr')) < 88:
+        raise RuntimeError('交付版 88 仓致谢表或开源义务表缺失')
+    def body_rows(table):
+        body = table.find('tbody')
+        return (body or table).find_all('tr', recursive=(body is None))
+    credits = '\n'.join(str(clean_node(tr)) for tr in body_rows(tables[0]))
+    licenses = '\n'.join(str(clean_node(tr)) for tr in body_rows(tables[1]))
+    return hero, credits, licenses
+
+
+TEMPLATE = r'''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090A0E">
+<meta name="description" content="戈帷杀 — 兵戈为骨、帷幄为谋、杀牌为局。Java + libGDX 1.14.2 横屏原生开源同人卡牌，手机端主入口完整核心本体 APK，电脑端全量资源包，88 仓逐仓署名，免费非商业。">
+<meta property="og:title" content="戈帷杀 · 兵戈帷幄 · 开源同人卡牌">
+<meta property="og:description" content="手机端主入口 / 仅电脑端资源包；88 仓授权署名与开源义务公示。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico">
+<title>戈帷杀 · 兵戈帷幄 · 开源同人卡牌</title>
+<style>
+:root{
+  --bg:#090A0E; --bg2:#0E1118; --panel:#121622; --panel2:#171C2A;
+  --gold:#D8B476; --gold-hi:#F4DCA9; --gold-dim:#8F7446;
+  --red:#B64533; --red-hi:#E06B52; --jade:#63B89C;
+  --fg:#EFEAE0; --muted:#A7A094; --soft:#736E65;
+  --line:rgba(216,180,118,.22); --line2:rgba(216,180,118,.48);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-1:6px; --r-2:12px; --r-3:20px;
+  --dur-1:120ms; --dur-2:180ms; --dur-3:240ms; --dur-4:320ms; --dur-5:420ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --hero:url("data:image/webp;base64,__HERO__");
+  --nav-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 24px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none;transition:color var(--dur-2) var(--ease)}
+a:hover{color:var(--gold-hi)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+code,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;word-break:break-all}
+code{font-size:.84em;color:var(--gold-hi)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 48px}
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin:0 0 40px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.sec-title{font-family:var(--serif);font-size:clamp(31px,3.2vw,49px);line-height:1.24;letter-spacing:-.02em;margin:0}
+.h3{font-family:var(--serif);font-size:clamp(20px,1.8vw,25px);line-height:1.3;margin:0 0 12px}
+.muted{color:var(--muted)}.soft{color:var(--soft)}
+p{margin:0 0 16px;max-width:75ch}
+.small{font-size:13px;line-height:1.6}
+.dim{color:var(--gold-dim)}
+
+/* 固定导航：唯一 top:0 sticky 层，实底不透明，避免滚动穿透 */
+.nav{position:sticky;top:0;z-index:50;height:var(--nav-h);background:rgba(9,10,14,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav-in{max-width:1440px;margin:0 auto;padding:0 48px;height:100%;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--fg);flex:0 0 auto}
+.brand:hover{color:var(--fg)}
+.seal{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--gold-hi);font-family:var(--serif);font-size:20px;font-weight:700;line-height:1;background:linear-gradient(135deg,rgba(182,69,51,.28),rgba(216,180,118,.10))}
+.brand-name{font-family:var(--serif);font-size:20px;letter-spacing:.08em;line-height:1}
+.brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gold-dim);display:block;margin-top:3px}
+.nav-links{display:flex;gap:24px;align-items:center;flex:1;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--muted);font-size:14px;padding:8px 0;border-bottom:1px solid transparent;transition:color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)}
+.nav-links a:hover{color:var(--fg);border-color:var(--gold-dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-1);border:1px solid var(--line2);color:var(--gold-hi);background:transparent;font-family:var(--sans);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:transform var(--dur-2) var(--ease),background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.btn:hover{transform:translateY(-2px);background:rgba(216,180,118,.10);border-color:var(--gold);color:var(--gold-hi)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.btn-primary{background:var(--gold);border-color:var(--gold);color:#14100A;font-weight:700}
+.btn-primary:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:#14100A;box-shadow:0 0 0 1px var(--gold) inset,0 4px 18px rgba(216,180,118,.22)}
+.btn-sm{min-height:38px;padding:0 14px;font-size:13px}
+
+/* Hero：全出血视觉锚点 + 7:5 非对称，唯一焦点＝品牌大字 + 内嵌画面 */
+.hero{position:relative;min-height:calc(100svh - var(--nav-h));min-height:calc(100dvh - var(--nav-h));display:flex;align-items:center;overflow:hidden;background:var(--bg)}
+.hero-bg{position:absolute;inset:0;background-image:var(--hero);background-size:cover;background-position:center 42%;pointer-events:none}
+.hero-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(9,10,14,.94) 0%,rgba(9,10,14,.84) 34%,rgba(9,10,14,.42) 68%,rgba(9,10,14,.72) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.hero-grid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding-top:96px;padding-bottom:64px}
+.hero-kicker{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--gold);margin-bottom:24px}
+.hero h1{font-family:var(--serif);font-size:clamp(64px,8vw,112px);line-height:1.18;letter-spacing:.06em;margin:0 0 8px;color:var(--fg);text-shadow:0 2px 32px rgba(0,0,0,.45)}
+.hero-en{font-family:var(--mono);font-size:13px;letter-spacing:.34em;color:var(--gold-dim);margin-bottom:28px}
+.hero-claim{font-family:var(--serif);font-size:clamp(20px,2vw,31px);line-height:1.35;color:var(--gold-hi);margin:0 0 20px}
+.hero-lead{max-width:46ch;color:var(--fg);font-size:16px;margin-bottom:32px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-side{border-left:1px solid var(--line);padding-left:32px}
+.hero-side .eyebrow{margin-bottom:16px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:14px;padding:10px 0;border-bottom:1px solid rgba(216,180,118,.12)}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right;color:var(--fg)}
+.scroll-cue{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold-dim);margin-top:32px;display:inline-block}
+
+/* 三字之义：编辑式大字，非对称 7:5 */
+.triad{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.triad-lead{font-family:var(--serif);font-size:clamp(31px,3vw,49px);line-height:1.3;letter-spacing:-.02em;margin:0}
+.triad-list{display:flex;flex-direction:column;gap:0}
+.triad-item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+.triad-item:last-child{border-bottom:1px solid var(--line)}
+.triad-no{font-family:var(--mono);font-size:13px;color:var(--gold-dim);padding-top:6px}
+
+/* 端别分流下载：左 7 手机主入口 / 右 5 仅电脑端 */
+.download-grid{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-2);padding:32px;transition:transform var(--dur-3) var(--ease),border-color var(--dur-3) var(--ease)}
+.panel:hover{transform:translateY(-3px);border-color:var(--line2)}
+.panel-mobile{border-color:var(--line2);background:linear-gradient(160deg,rgba(216,180,118,.09),rgba(18,22,34,.96) 42%)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:4px 10px;border:1px solid var(--line2);border-radius:var(--r-1);color:var(--gold-hi);margin-bottom:16px}
+.tag.mob{border-color:var(--gold);background:rgba(216,180,118,.12)}
+.tag.pc{border-color:rgba(167,160,148,.35);color:var(--muted);background:rgba(167,160,148,.06)}
+.dl-title{font-family:var(--serif);font-size:clamp(25px,2.4vw,39px);line-height:1.25;margin:0 0 8px}
+.dl-name{font-family:var(--mono);font-size:13px;color:var(--gold-hi);margin-bottom:20px}
+.dl-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:20px 0;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dl-meta .l{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.dl-meta .v{font-size:14px;color:var(--fg)}
+.pack-block{padding:20px 0;border-top:1px solid var(--line)}
+.pack-block:first-of-type{border-top:0;padding-top:0}
+.pack-title{font-family:var(--serif);font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pack-metrics{font-size:13px;color:var(--muted);margin-bottom:6px}
+.note-box{margin-top:20px;padding:14px 16px;border-left:2px solid var(--gold-dim);background:rgba(216,180,118,.05);font-size:13px;color:var(--muted)}
+
+/* 风格矩阵与数字实数 */
+.style-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px}
+.style-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{font-family:var(--mono);font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:var(--r-1);color:var(--muted)}
+.pill.hi{border-color:var(--gold);color:var(--gold-hi);background:rgba(216,180,118,.10)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-2);overflow:hidden}
+.metric{background:var(--panel);padding:24px}
+.metric .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(25px,2.6vw,39px);line-height:1.2;color:var(--gold-hi);display:block}
+.metric .l{font-size:13px;color:var(--muted);display:block;margin-top:8px}
+.metric .s{font-size:12px;color:var(--soft);display:block;margin-top:4px}
+.bullets{margin:0;padding:0 0 0 20px}
+.bullets li{margin:8px 0;color:var(--fg)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+
+/* 表格：细分隔线情报列表，右对齐等宽数字 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-2);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid rgba(216,180,118,.12);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold);background:var(--panel2);white-space:nowrap;position:sticky;top:0}
+tbody tr:hover{background:rgba(216,180,118,.04)}
+tbody tr:last-child td{border-bottom:0}
+td a{word-break:break-all}
+.num-cell{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-word}
+
+/* 页尾 */
+.footer{border-top:1px solid var(--line);padding:64px 0 48px;background:var(--bg2)}
+.footer-cta{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.footer-cta h2{font-family:var(--serif);font-size:clamp(31px,3vw,49px);line-height:1.24;margin:0}
+.footer-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--soft);font-family:var(--mono);border-top:1px solid var(--line);padding-top:24px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity var(--dur-4) var(--ease),transform var(--dur-4) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .wrap,.nav-in{padding:0 24px}
+  .hero-grid,.triad,.download-grid,.style-grid{grid-template-columns:1fr;gap:32px}
+  .hero-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:24px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .sec{padding:64px 0}
+}
+@media (max-width:640px){
+  .wrap,.nav-in{padding:0 16px}
+  .nav-links{gap:16px}
+  .nav-in .btn-sm{display:none}
+  .hero-grid{padding-top:48px;padding-bottom:48px}
+  .hero h1{font-size:64px}
+  .panel{padding:24px}
+  .dl-meta{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="戈帷杀首页"><span class="seal" aria-hidden="true">戈</span><span><span class="brand-name">戈帷杀</span><span class="brand-sub">GEWEISHA · OPEN SOURCE</span></span></a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#name">释义</a><a href="#download">下载</a><a href="#hall">大厅</a><a href="#metrics">实数</a><a href="#downloader">下载器</a><a href="#credits">致谢名单</a><a href="#license">开源义务</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="__APK_URL__">Android 下载 ↓</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="戈帷杀首屏">
+  <div class="hero-bg" aria-hidden="true"></div><div class="hero-veil" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker">JAVA + LIBGDX 1.14.2 · 横屏原生 · 开源同人卡牌</div>
+      <h1>戈帷杀</h1>
+      <div class="hero-en">GEWEISHA · BINGE WEIWO · KAIYUAN TONGREN</div>
+      <p class="hero-claim">兵戈为骨 · 帷幄为谋 · 杀牌为局</p>
+      <p class="hero-lead">手机端主入口：完整核心本体 APK，装完即可游玩基础对局；其余 16 GiB 素材由 App 内分片续传下载器按需/一键拉取，全程不需要电脑、不需要手动合并分卷。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download">手机端主入口 · Android 下载 ↓</a>
+        <a class="btn" href="#credits">88 仓致谢名单</a>
+      </div>
+      <span class="scroll-cue">SCROLL TO EXPLORE · 01 / 08</span>
+    </div>
+    <div class="hero-side">
+      <div class="eyebrow">CURRENT RELEASE</div>
+      <dl style="margin:0">
+        <div class="kv"><dt>客户端</dt><dd>Java + libGDX 1.14.2</dd></div>
+        <div class="kv"><dt>包名</dt><dd><code>com.geweisha.game</code></dd></div>
+        <div class="kv"><dt>核心 APK</dt><dd class="num">__APK_MB__ MB</dd></div>
+        <div class="kv"><dt>授权署名</dt><dd class="num">88 纳入 / 59 排除</dd></div>
+        <div class="kv"><dt>许可</dt><dd>GPL-3.0 源码全公开</dd></div>
+        <div class="kv"><dt>原则</dt><dd>免费非商业 · 0 官方素材</dd></div>
+      </dl>
+      <p class="small muted" style="margin-top:20px">公开仓 <a href="https://github.com/AYK521-1314/geweisha">AYK521-1314/geweisha</a> · 由 GitHub Actions 从 <code>main</code> 的 <code>m15_site/</code> 目录发布 · 域名 <code>geweisha.online</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="name">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">01 / THE NAME</span><h2 class="sec-title">三字之义，即一局之形</h2></div>
+    <div class="triad reveal">
+      <p class="triad-lead">不是对既有名称的复刻，而是从「兵、戈、帷、幄、杀」拆出一套开源同人卡牌自己的语气：以器载骨，以谋定势，以牌成局。</p>
+      <div class="triad-list">
+        <div class="triad-item"><span class="triad-no">01</span><div><h3 class="h3">兵戈为骨</h3><p class="muted small">横屏原生、逻辑 60Hz 固定步长与帧间姿态插值，规则层与渲染层分离，所有判定可复现。</p></div></div>
+        <div class="triad-item"><span class="triad-no">02</span><div><h3 class="h3">帷幄为谋</h3><p class="muted small">默认掌中群英大厅＋名将谱风格优先，七套 UI 风格按需切换，信息层次清晰可读。</p></div></div>
+        <div class="triad-item"><span class="triad-no">03</span><div><h3 class="h3">杀牌为局</h3><p class="muted small">核心对局与常用牌堆完整内嵌手机 APK；88 仓逐仓署名，59 排除分发仓不列入。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="download">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">02 / DOWNLOAD · 端别分流</span><h2 class="sec-title">手机装本体，电脑取全量</h2></div>
+    <div class="download-grid">
+      <div class="panel panel-mobile reveal">
+        <span class="tag mob">手机端主入口 · 直接安装，无需电脑</span>
+        <h3 class="dl-title">Android 完整核心本体</h3>
+        <div class="dl-name">__APK_FILE__ · 包名 com.geweisha.game</div>
+        <p>内含核心程序 JAR、<b>默认掌中群英大厅全套 UI</b>、基础立绘 / 卡牌框 / 字体 / 音效 / 常用牌堆与 88 仓署名，手机装完即可完整游玩基础对局。其余 16 GiB 资源由 App 内分片续传下载器按需或一键拉取。</p>
+        <div class="dl-meta">
+          <div><span class="l">APK 体积</span><span class="v num">__APK_BYTES__ B（__APK_MB__ MB）</span></div>
+          <div><span class="l">签名模式</span><span class="v">固定公开自签（可覆盖升级）</span></div>
+          <div><span class="l">版本栈</span><span class="v">libGDX 1.14.2 · AGP 9.5.3 · minSdk 24</span></div>
+          <div><span class="l">资源上限</span><span class="v">远小于 Releases 2 GiB 单资产上限</span></div>
+        </div>
+        <div style="margin-bottom:12px"><span class="l small muted">APK SHA256</span><br><code>__APK_SHA__</code></div>
+        <div class="hero-cta" style="margin-top:20px">
+          <a class="btn btn-primary" href="__APK_URL__">下载 Android APK ↓</a>
+          <a class="btn" href="__RELEASE_URL__">Release 页</a>
+        </div>
+        <div class="note-box">正式安全签名可在仓库 Secrets 配置 <code>ANDROID_KEYSTORE_BASE64</code> 等 4 项后自动启用；当前公开自签证书固定不轮换，安装需在手机端允许未知来源。iOS IPA 尚未产出，本页不挂直链；真机 30 分钟 120fps 验收：未执行。</div>
+      </div>
+      <div class="panel reveal">
+        <span class="tag pc">仅电脑端资源包 · 手机端无需下载</span>
+        <h3 class="dl-title">全量离线资源包</h3>
+        <p class="muted small">供电脑端离线整合与二次分发核验；手机端请直接使用左侧 APK＋App 内下载器，不要手动合并分卷。</p>
+        <div class="pack-block">
+          <h4 class="pack-title">① 本体包 <span class="tag pc" style="margin:0">仅电脑端</span></h4>
+          <div class="pack-metrics num">9,445,494,357 B（8.797 GiB）· 48,546 条目</div>
+          <code>d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a</code>
+        </div>
+        <div class="pack-block">
+          <h4 class="pack-title">② 完整扩展包 <span class="tag pc" style="margin:0">仅电脑端</span></h4>
+          <div class="pack-metrics num">7,668,814,455 B（7.142 GiB）· 95,548 条目</div>
+          <code>c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82</code>
+        </div>
+        <p class="small muted">两包合计 <span class="num">17,114,308,812 B（15.939 GiB）</span>；当前实测值，随授权源并入按实测回填，不写死体积、不隐藏差额。不含无授权整合包素材，不合成 30+ GB 单包。</p>
+        <a class="btn btn-sm" href="https://github.com/AYK521-1314/geweisha/releases">前往 GitHub Releases ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hall">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">03 / HALL &amp; VISUALS</span><h2 class="sec-title">大厅视觉与动皮分层</h2></div>
+    <div class="style-grid reveal">
+      <div class="panel">
+        <h3 class="h3">名将谱风格（HeroCodexEdition）优先</h3>
+        <p class="muted">官网与大堂视觉优先展示名将谱风格，运行态显示名按公开命名映射做原创避让改名，作者与仓库署名不改名。默认大厅为掌中群英大厅 <code>palm_hall</code>，其余六套在设置内切换：</p>
+        <div class="style-pills">
+          <span class="pill hi">palm_hall · 默认</span><span class="pill">classic_table</span><span class="pill">hero_codex</span>
+          <span class="pill">online_table</span><span class="pill">tenyear_hall</span><span class="pill">multi_hall</span><span class="pill">spirit_hall</span>
+        </div>
+      </div>
+      <div>
+        <ul class="bullets">
+          <li><b>授权池实有 295 套骨骼动皮</b>：重分类后 <b>276 武将＋19 将灵</b>（精确命中 15 名将灵 / 19 套），对应三国 <b>180 名角色</b>有骨骼；原 25 套 Q 版专用目录骨骼与 57 官方将灵 0 命中，不混算。</li>
+          <li><b>官方动皮已核验下界 154 套</b>（11 篇官方公告纯文本，整体分母 <b>unresolved</b>）；其中官方动皮真缺口含将灵 <b>20 人 / 38 套</b>（57 将灵全量核对，另 22 人无动皮文本证据或跨 IP 联动，不摊派缺口）。</li>
+          <li><b>骨骼动效不全处统一标注「自研等效表现覆盖」</b>，不冒充官方动皮；全维度<b>尚未收齐、分母 unresolved</b>，不作全量结论。</li>
+          <li>原生端采用「原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）」，禁补帧/帧复制/MEMC；真机 30 分钟 120fps 验收：未执行。</li>
+        </ul>
+        <p class="small muted">离线元数据沿用 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/gap_ledger.tsv">docs/gap_ledger.tsv</a>、<a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/public_character_gap.tsv">docs/public_character_gap.tsv</a>、<a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/dynamic_skin_existence_index.tsv">docs/dynamic_skin_existence_index.tsv</a>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="metrics">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">04 / VERIFIED COUNTS</span><h2 class="sec-title">全维度实测实数</h2></div>
+    <div class="metrics reveal">
+      <div class="metric"><span class="n">3,371</span><span class="l">角色 / 规则层</span><span class="s">三国 2,282 ＋ 跨 IP 1,089</span></div>
+      <div class="metric"><span class="n">2,207</span><span class="l">官方并集条目</span><span class="s">1,515 历史人物</span></div>
+      <div class="metric"><span class="n">14,631</span><span class="l">立绘</span><span class="s">覆盖 2,601 角色</span></div>
+      <div class="metric"><span class="n">8,789</span><span class="l">静态皮肤</span><span class="s">覆盖 1,015 角色</span></div>
+      <div class="metric"><span class="n">28,117</span><span class="l">语音</span><span class="s">覆盖 1,746 角色</span></div>
+      <div class="metric"><span class="n">295</span><span class="l">授权池骨骼动皮</span><span class="s">276 武将＋19 将灵</span></div>
+      <div class="metric"><span class="n">88 / 59</span><span class="l">纳入 / 排除分发仓</span><span class="s">147 行同源清单</span></div>
+      <div class="metric"><span class="n">0</span><span class="l">官方素材 / 零残留命中</span><span class="s">官方 3,544 索引 0 命中</span></div>
+    </div>
+    <p class="small muted" style="margin-top:24px">本页数值均为当前实测值，随授权源并入按实测回填，不写死体积、不隐藏差额；分层缺项见下。</p>
+  </div>
+</section>
+
+<section class="sec" id="downloader">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">05 / IN-APP DOWNLOADER</span><h2 class="sec-title">App 内分片续传资源下载器</h2></div>
+    <div class="two-col reveal">
+      <div class="panel">
+        <h3 class="h3">资源五层，基础层随 APK</h3>
+        <ul class="bullets small">
+          <li><code>BASE</code> 基础层：核心 JAR＋默认掌中群英大厅全套 UI＋基础立绘/卡牌框/字体/音效/常用牌堆＋88 仓署名（随 APK）</li>
+          <li><code>HALLS_UI</code> 大厅 / UI 风格（按需增量）</li>
+          <li><code>PORTRAITS</code> 立绘 · <code>STATIC_SKINS</code> 静态皮肤</li>
+          <li><code>SKELETON_SKINS</code> 骨骼动皮 · <code>VOICES</code> 语音</li>
+          <li>支持按角色/风格增量与「一键下载全部」，全程不需要电脑、不需要手动合并分卷</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 class="h3">传输、校验与源切换</h3>
+        <ul class="bullets small">
+          <li>HTTP Range 分片（8 MiB）、SQLite 断点续传、5 次指数退避重试、Wi-Fi 提示、前台服务后台下载、进度与剩余量展示</li>
+          <li>主源可切换：<b>GitHub Releases 分卷</b>（≤1.9 GB/卷）/ <b>对象存储 CDN</b>，预留自定义源地址</li>
+          <li>分片 SHA256 ＋ 合并总 SHA256 对齐本体 <code>d716ca53…</code> 与扩展 <code>c9283c16…</code></li>
+          <li>流式解压、ETC2/ASTC 纹理与 LRU 缓存，不保留分卷与 zip 副本，避免解压导致存储翻倍</li>
+        </ul>
+        <a class="btn btn-sm" style="margin-top:16px" href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m17_resource_downloader_design.md">查看下载器方案 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="credits">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">06 / ATTRIBUTION</span><h2 class="sec-title">88 个纳入仓致谢名单</h2></div>
+    <p class="muted">88 个纳入仓三处同源署名（<a href="credits.html">官网致谢页</a> ⇄ <code>m1_hall/config/credits.txt</code> ⇄ <code>docs/LEGAL_NOTICE.md</code>）逐仓保留作者、仓库、许可证与原始链接；逐仓许可证全文见 <a href="https://github.com/AYK521-1314/geweisha/tree/main/licenses">licenses/</a> 与 <a href="https://github.com/AYK521-1314/geweisha/blob/main/licenses/INDEX.tsv">licenses/INDEX.tsv</a>。<b>59 个排除分发仓不列致谢</b>、不进公开包。</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>#</th><th>上游仓库</th><th>作者</th><th>许可证</th><th>原始链接</th></tr></thead>
+        <tbody>
+__TABLE_CREDITS__
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="license">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">07 / OPEN SOURCE OBLIGATIONS</span><h2 class="sec-title">开源义务与源码公开清单</h2></div>
+    <p class="muted">本仓库自研代码与构建脚本采用 GNU GPL v3.0（见根目录 <a href="https://github.com/AYK521-1314/geweisha/blob/main/LICENSE">LICENSE</a>，全文复制自项目既有许可证文件）；各纳入仓素材按其自身许可证与作者声明使用，完整清单见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/authorized_pack_catalog.tsv">docs/authorized_pack_catalog.tsv</a>（147 行＝88 纳入 / 59 排除）与 <code>licenses/</code>。AGPL-3.0 仓按网络条款公开完整对应源码并保留三处同源署名。</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th>许可证</th><th>仓数</th><th>本项目履行方式</th></tr></thead>
+        <tbody>
+__TABLE_LICENSE__
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box" style="margin-top:32px">
+      <b>边界与合规声明</b>：非商业、免费、无真实充值；不含任何官方原资产，不接入官方服务；四重零残留官方 3,544 索引 0 命中；zziyoo（子右）署名保留于 <code>docs/public_skeleton_spec.tsv</code> 来源列与三处同源致谢；正式名称以公开近似查重定稿，官方商标近似库未核验、风险留档，不作确权声明，最终以国家知识产权局商标局审查结论为准；真机 30 分钟 120fps 验收未执行；iOS IPA 尚未产出，不挂直链。
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta reveal">
+      <div><span class="eyebrow">08 / THE ENDGAME</span><h2>兵戈帷幄 · 一局见真章</h2></div>
+      <a class="btn btn-primary" href="__APK_URL__">下载 Android 完整核心本体 ↓</a>
+    </div>
+    <div class="footer-meta">
+      <span>戈帷杀 · GEWEISHA · com.geweisha.game</span>
+      <span>Java + libGDX 1.14.2 横屏原生</span>
+      <span>GPL-3.0</span>
+      <span>88 纳入 / 59 排除</span>
+      <a href="https://github.com/AYK521-1314/geweisha">GitHub ↗</a>
+      <a href="manifest.json">manifest.json</a>
+      <a href="credits.html">致谢页</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var nodes=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    nodes.forEach(function(n){n.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e,i){if(e.isIntersecting){e.target.style.transitionDelay=(i*60)+'ms';e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.18});
+  nodes.forEach(function(n){io.observe(n)});
+})();
+</script>
+</body>
+</html>
+'''
+
+
+def main():
+    rel = json.loads(REL.read_text(encoding='utf-8'))
+    hero, credits, licenses = extract_assets()
+    size = int(rel['bytes'])
+    html = (TEMPLATE
+            .replace('__HERO__', hero)
+            .replace('__TABLE_CREDITS__', credits)
+            .replace('__TABLE_LICENSE__', licenses)
+            .replace('__APK_FILE__', rel['file'])
+            .replace('__APK_BYTES__', format(size, ','))
+            .replace('__APK_MB__', '%.2f' % (size / 1e6))
+            .replace('__APK_SHA__', rel['sha256'])
+            .replace('__APK_URL__', rel['url'])
+            .replace('__RELEASE_URL__', rel['release_url']))
+    (SITE / 'index.html').write_text(html, encoding='utf-8')
+    print('generated index.html', len(html), 'bytes, APK', size, 'B, sha', rel['sha256'][:16])
+
+
+if __name__ == '__main__':
+    main()
