@@ -27,44 +27,24 @@ tasks.register('unpackCoreAssets') {
         }
     }
 }
-// libGDX 1.14.2 的原生库封装在 natives-*.jar 中，AGP 不会自动提取到 jniLibs；
-// 显式解出 arm64-v8a/armeabi-v7a 的 .so，避免运行时 UnsatisfiedLinkError 闪退。
-def jniOut = file("${buildDir}/generated/jniLibs")
-def gdxCache = new File(gradle.gradleUserHomeDir, 'caches/modules-2/files-2.1/com.badlogicgames.gdx')
-tasks.register('extractNatives') {
-    outputs.dir(jniOut)
-    doLast {
-        jniOut.mkdirs()
-        ['gdx-platform', 'gdx-freetype-platform'].each { mod ->
-            fileTree(dir: new File(gdxCache, mod), include: "**/${mod}-1.14.2-natives-*.jar").files.each { jar ->
-                def m = jar.name =~ /natives-([a-z0-9-]+)\.jar/
-                if (!m.find()) return
-                def abi = m.group(1)
-                if (!(abi in ['arm64-v8a', 'armeabi-v7a'])) return
-                copy {
-                    from zipTree(jar) // libgdx.so / libgnxtfreetype.so 位于 jar 根目录
-                    into new File(jniOut, abi)
-                    include '*.so'
-                }
-            }
-        }
-    }
-}
+// libGDX 1.14.2 原生库（Apache-2.0）随源码入库，CI 与本地字节级一致，
+// 不依赖 Gradle 缓存布局，避免运行时 UnsatisfiedLinkError 闪退。
+def nativeDir = rootProject.file('natives')
 tasks.matching {
-    it.name != 'unpackCoreAssets' && it.name != 'extractNatives' && (
+    it.name != 'unpackCoreAssets' && (
         it.name.startsWith('mergeRelease') || it.name.startsWith('generateRelease') ||
         it.name.startsWith('lint') || it.name.startsWith('packageRelease') || it.name == 'preBuild'
     )
 }.configureEach {
-    dependsOn 'unpackCoreAssets', 'extractNatives'
+    dependsOn 'unpackCoreAssets'
 }
 
 android {
     sourceSets {
         main {
             assets.srcDir("${buildDir}/generated/core_assets")
-            assets.srcDir(file('../game/src/main/resources')) // font/NotoSansCJKsc-M1.otf
-            jniLibs.srcDir(jniOut)
+            assets.srcDir(rootProject.file('fonts')) // font/NotoSansCJKsc-M1.otf
+            jniLibs.srcDir(nativeDir)
         }
     }
     namespace 'com.sgsreplica.game'
