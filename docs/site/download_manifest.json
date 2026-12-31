@@ -95,6 +95,6 @@
     "coreJars": 2,
     "java": "Java + libGDX 1.14.2 (Apache-2.0)",
     "mobile": "Android/iOS 横屏 16:9~21:9, 120Hz",
-    "defaultUiStyle": "palm_hall/经典主题"
+    "defaultUiStyle": "palm_hall/掌中群英大厅"
   }
 }

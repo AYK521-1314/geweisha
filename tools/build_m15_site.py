@@ -76,7 +76,7 @@ ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
 <h2>原生客户端形态</h2>
 <p>公开线与自用线统一锁定 <b>Java + libGDX 1.14.2 横屏原生</b>（Android APK ＋ iOS IPA）；不走 WebView 套壳、不用 LayaNative、不做竖屏。网页端仅作次要试玩入口，<b>不承诺 120Hz 原生帧率</b>。原生端采用「原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）」，以真机 GPU 实际绘制帧率为准，详见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m17_native_install_spec.md">docs/m17_native_install_spec.md</a>。</p>
 </div>
-<p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYK521-1314/geweisha</code> 已建立，Pages 指向 <code>main</code> 的 <code>/m15_site</code> 目录发布。本体包与完整扩展包均按当前实测回填，<b>当前实测值，随授权源并入按实测回填</b>，不写死体积、不隐藏差额。</p>
+<p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYK521-1314/geweisha</code> 已建立，由 GitHub Actions 从 <code>main</code> 的 <code>m15_site/</code> 目录发布。本体包与完整扩展包均为当前实测值，随授权源并入按实测回填，不写死体积、不隐藏差额。</p>
 
 <div class="card">
 <h2>大厅视觉：名将谱风格（HeroCodexEdition）优先</h2>
