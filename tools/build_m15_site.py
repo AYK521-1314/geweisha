@@ -47,7 +47,7 @@ th{background:#f5f5f5}code{word-break:break-all}a{color:#1a5fb4}nav a{margin-rig
 <nav><a href="index.html">下载区</a><a href="credits.html">素材来源、许可证与致谢</a></nav>
 <h1>戈帷杀 · 素材来源、许可证与致谢</h1>
 <p>「戈帷杀」以公开近似查重定稿（官方商标近似库未核验、风险留档，以国家知识产权局审查结论为准）。本作基于以下开源同人项目构建，按各自包内许可证与作者声明使用；运行态 UI 显示名已做原创避让改名，作者与仓库署名保持一致。AGPL-3.0 项目按网络条款公开完整对应源码并在此公示。</p>
-<p>与游戏内 <code>m1_hall/config/credits.txt</code>、<code>docs/LEGAL_NOTICE.md</code> 三处同源；逐仓许可证全文见 <code>../licenses/</code>。</p>
+<p>与游戏内 <code>m1_hall/config/credits.txt</code>、<code>docs/LEGAL_NOTICE.md</code> 三处同源；逐仓许可证全文见 <a href="https://github.com/AYK521-1314/geweisha/tree/main/licenses">licenses/</a>。</p>
 <h2>zziyoo（子右）署名</h2>
 <p><code>zziyoo/decadeUI</code> 的 94 个 <code>.skel</code> 与 95 个 <code>.atlas</code> 经跨库 blob SHA 去重与手杀/六风格合集完全重复，净增 0，不重复导入；骨骼台账来源列与本页均保留 zziyoo（子右）署名。</p>
 <p>纳入仓 __N__ 个（三国 __SG__ ＋ 跨 IP __CR__），排除分发仓 __EX__ 个不入公示。</p>
@@ -74,9 +74,9 @@ ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
 <h1>戈帷杀 · 官网下载区（两次到位）</h1>
 <div class="card">
 <h2>原生客户端形态</h2>
-<p>公开线与自用线统一锁定 <b>Java + libGDX 1.14.2 横屏原生</b>（Android APK ＋ iOS IPA）；不走 WebView 套壳、不用 LayaNative、不做竖屏。网页端仅作次要试玩入口，<b>不承诺 120Hz 原生帧率</b>。原生端采用「原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）」，以真机 GPU 实际绘制帧率为准，详见 <code>../docs/m17_native_install_spec.md</code>。</p>
+<p>公开线与自用线统一锁定 <b>Java + libGDX 1.14.2 横屏原生</b>（Android APK ＋ iOS IPA）；不走 WebView 套壳、不用 LayaNative、不做竖屏。网页端仅作次要试玩入口，<b>不承诺 120Hz 原生帧率</b>。原生端采用「原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）」，以真机 GPU 实际绘制帧率为准，详见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m17_native_install_spec.md">docs/m17_native_install_spec.md</a>。</p>
 </div>
-<p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYK521-1314/geweisha</code> 已建立，静态目录随 <code>main</code> 推送后由 Pages 工作流发布。本体包与完整扩展包均按当前实测回填，<b>当前实测值，随授权源并入按实测回填</b>，不写死体积、不隐藏差额。</p>
+<p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYK521-1314/geweisha</code> 已建立，Pages 指向 <code>main</code> 的 <code>/m15_site</code> 目录发布。本体包与完整扩展包均按当前实测回填，<b>当前实测值，随授权源并入按实测回填</b>，不写死体积、不隐藏差额。</p>
 
 <div class="card">
 <h2>大厅视觉：名将谱风格（HeroCodexEdition）优先</h2>
@@ -92,7 +92,7 @@ ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
 <li><b>骨骼动效不全处统一标注「自研等效表现覆盖」</b>，不冒充官方动皮；全维度<b>尚未收齐、分母 unresolved</b>，不作全量结论。</li>
 <li>分层实数：角色/规则层 <b>3,371</b>；官方并集 <b>2,207 条 / 1,515 历史人物</b>；立绘 <b>14,631 件 / 2,601 角色</b>；静态皮肤 <b>8,789 件 / 1,015 角色</b>；语音 <b>28,117 条 / 1,746 角色</b>。</li>
 </ul>
-<p class="muted">逐将六维缺项见 <code>../docs/public_character_gap.tsv</code>，分层总账见 <code>../docs/gap_ledger.tsv</code>，动皮存在性索引见 <code>../docs/dynamic_skin_existence_index.tsv</code>。</p>
+<p class="muted">逐将六维缺项见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/public_character_gap.tsv">docs/public_character_gap.tsv</a>，分层总账见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/gap_ledger.tsv">docs/gap_ledger.tsv</a>，动皮存在性索引见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/dynamic_skin_existence_index.tsv">docs/dynamic_skin_existence_index.tsv</a>。</p>
 </div>
 
 <div class="card">
@@ -112,7 +112,7 @@ ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
 <p>两包合计 zip <b>__TOTAL__（__TGB__）</b>；不含夜雨/倘若等无授权整合包素材、不合成 30+ GB 单包。</p>
 <div class="card">
 <h2>署名与开源许可证义务</h2>
-<p><b>__N__ 个纳入仓</b>三处同源署名（<a href="credits.html">官网致谢页</a> ⇄ <code>m1_hall/config/credits.txt</code> ⇄ <code>docs/LEGAL_NOTICE.md</code>）逐仓保留作者、仓库、许可证与原始链接；逐仓许可证全文见 <code>../licenses/</code> 与 <code>../licenses/INDEX.tsv</code>。按各包 GPL/LGPL/AGPL/MIT/CC 等许可证履行保留版权声明、同许可证分发与开放完整对应源码义务（含 AGPL-3.0 网络条款）；<b>__EX__ 个排除分发仓不列致谢</b>、不进公开包。</p>
+<p><b>__N__ 个纳入仓</b>三处同源署名（<a href="credits.html">官网致谢页</a> ⇄ <code>m1_hall/config/credits.txt</code> ⇄ <code>docs/LEGAL_NOTICE.md</code>）逐仓保留作者、仓库、许可证与原始链接；逐仓许可证全文见 <a href="https://github.com/AYK521-1314/geweisha/tree/main/licenses">licenses/</a> 与 <a href="https://github.com/AYK521-1314/geweisha/blob/main/licenses/INDEX.tsv">licenses/INDEX.tsv</a>。按各包 GPL/LGPL/AGPL/MIT/CC 等许可证履行保留版权声明、同许可证分发与开放完整对应源码义务（含 AGPL-3.0 网络条款）；<b>__EX__ 个排除分发仓不列致谢</b>、不进公开包。</p>
 </div>
 </html>
 '''
@@ -129,7 +129,7 @@ site.mkdir(exist_ok=True)
 (site / 'index.html').write_text(html_index, encoding='utf-8')
 (site / 'credits.html').write_text(html_credits, encoding='utf-8')
 site_man = dict(MAN)
-site_man['packs'] = {k: dict(v, file='../public_packs/dist/' + Path(v['file']).name) for k, v in MAN['packs'].items()}
+site_man['packs'] = {k: dict(v, download='https://github.com/AYK521-1314/geweisha/releases', local_file='public_packs/dist/' + Path(v['file']).name) for k, v in MAN['packs'].items()}
 site_man['name'] = '戈帷杀'
 site_man['slug'] = 'geweisha'
 site_man['package'] = 'com.geweisha.game'

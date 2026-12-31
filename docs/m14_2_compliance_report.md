@@ -135,3 +135,9 @@
 - **关键纠错**：用户指出 `AYKS21-1314` 应为 `AYK521-1314`（把 `521` 误看成 `S21`）；截图核对确认所有者为 `AYK521-1314`。此前 `ERROR: Repository not found.` 即源于此拼写错误，非 Deploy key 授权问题。
 - **网络绕行**：DNS 污染到 `119.29.240.247`，经 DoH 取得官方 `20.205.243.166:22`，用 `socat - TCP:20.205.243.166:22` ProxyCommand + `~/.ssh/geweisha_deploy` 推送成功。
 - **GitHub API 实测**：`AYK521-1314/geweisha` 公开仓，描述「戈帷杀 — 免费非商业开源卡牌对局复刻（0 官方素材，授权源署名）」，许可证 `GPL-3.0 / GNU General Public License v3.0`（根目录 35,147 B LICENSE），826 文件，4 个工作流（含 `Deploy M15 Pages`）。Pages 尚未启用，待在 Settings → Pages 选 GitHub Actions 后由工作流发布。
+
+## Pages 部署日志诊断与仓库侧清理（2026-12-31 12:38）
+- 实测 `https://ayks21-1314.github.io/geweisha/` 与 `https://ayk521-1314.github.io/geweisha/` 均 HTTP 404（`Site not found · GitHub Pages`）；`GET /repos/AYK521-1314/geweisha/pages` 返回 404，**Pages 站点尚未启用**。
+- 3 次 `Deploy M15 Pages` 均失败于 `actions/configure-pages@v5`，日志原文：`HttpError: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site`（提示 `consider exploring the enablement parameter for this action`）。根因是未在仓库 Settings → Pages 启用站点，非内容或权限问题。
+- 仓库侧清理：删除根 `index.html`（避免与 `m15_site/index.html` 混淆）与 `.github/workflows/pages.yml`（改用 Settings → Pages 的 **Deploy from a branch / main / /m15_site**，消除 Actions 红标）；`m15_site/` 与模板内 `../docs`、`../licenses` 文本改为仓库内对应文件链接，避免 Pages 只发布 `/m15_site` 时出现失效上级路径；`manifest.json` 下载字段改指 Releases。
+- README 路径核对：12 条引用全部与实存文件一致（含 `docs/public_name_mapping.tsv`、`docs/public_naming_map.json`、`.github/workflows/ios-build.yml`、`licenses/INDEX.tsv`、`src/scripts/check_core_pure.sh`）。
