@@ -10,7 +10,39 @@ configurations.all {
     exclude group: 'com.badlogicgames.gdx', module: 'gdx-freetype-platform'
 }
 
+// 手机端完整核心本体：解压随源码入库的授权基础资源分卷（默认大厅全套 UI、基础立绘/卡牌框/字体/音效/常用牌堆）
+// 与 88 仓署名，打进 APK assets/core/；其余 16 GiB 仍由 App 内分片续传下载器按需/一键拉取。
+def coreAssetDir = rootProject.file('core_assets')
+tasks.register('unpackCoreAssets') {
+    inputs.dir(coreAssetDir)
+    outputs.dir("${buildDir}/generated/core_assets")
+    doLast {
+        def out = file("${buildDir}/generated/core_assets")
+        out.mkdirs()
+        fileTree(dir: coreAssetDir, include: 'geweisha-core-part-*.zip').files.sort().each { zf ->
+            copy {
+                from zipTree(zf)
+                into out
+                duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+            }
+        }
+    }
+}
+tasks.matching {
+    it.name != 'unpackCoreAssets' && (
+        it.name.startsWith('mergeRelease') || it.name.startsWith('generateRelease') ||
+        it.name.startsWith('lint') || it.name.startsWith('packageRelease') || it.name == 'preBuild'
+    )
+}.configureEach {
+    dependsOn 'unpackCoreAssets'
+}
+
 android {
+    sourceSets {
+        main {
+            assets.srcDir("${buildDir}/generated/core_assets")
+        }
+    }
     namespace 'com.sgsreplica.game'
     compileSdk 36
     defaultConfig {

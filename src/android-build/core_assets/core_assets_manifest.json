@@ -1,0 +1,48 @@
+{
+  "schema": "M17-apk-core-assets-v1",
+  "source": "public_packs/dist/body_pack.zip (authorized cleaned pool)",
+  "rawBytes": 267803191,
+  "fileCount": 2911,
+  "partCount": 7,
+  "partBytes": [
+    40008676,
+    40783914,
+    41883618,
+    41966542,
+    41861657,
+    41959394,
+    19908293
+  ],
+  "partLimitBytes": 41943040,
+  "targetApkRangeMB": [
+    150,
+    300
+  ],
+  "prefixes": [
+    "DuYu1305__noname-HeroCodexEdition/image/background/",
+    "DuYu1305__noname-HeroCodexEdition/image/splash/",
+    "DuYu1305__noname-HeroCodexEdition/image/mode/",
+    "DuYu1305__noname-HeroCodexEdition/image/card/",
+    "DuYu1305__noname-HeroCodexEdition/image/pointer/",
+    "DuYu1305__noname-HeroCodexEdition/image/zhanfa/",
+    "DuYu1305__noname-HeroCodexEdition/font/",
+    "Buzzshock__decadeUI/shoushaUI/character/",
+    "Buzzshock__decadeUI/shoushaUI/skill/",
+    "Buzzshock__decadeUI/shoushaUI/sayplay/",
+    "Mogara__QQunyingce-v2/image/generals/",
+    "Mogara__QQunyingce-v2/image/big-card/",
+    "Mogara__QQunyingce-v2/image/card/",
+    "Mogara__QQunyingce-v2/image/system/",
+    "Mogara__QQunyingce-v2/image/mark/",
+    "Mogara__QQunyingce-v2/image/kingdom/",
+    "Mogara__QQunyingce-v2/image/equips/",
+    "Mogara__QQunyingce-v2/image/small-equips/",
+    "Mogara__QQunyingce-v2/image/compact/",
+    "RIsiSky__noname-yys/card/"
+  ],
+  "audioExtensions": [
+    ".mp3",
+    ".ogg",
+    ".wav"
+  ]
+}

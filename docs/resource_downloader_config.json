@@ -10,8 +10,18 @@
   },
   "apkPolicy": {
     "maxBytes": 2147483648,
-    "contains": ["core-jar", "palm_hall", "L0-base", "credits-88-repos", "offline-metadata-snapshot"],
-    "note": "APK 只含核心程序 JAR、默认掌中群英大厅与基础资源；不全量内嵌 17,114,308,812 B 资源，不牺牲本体完整性"
+    "targetRangeMB": [150, 300],
+    "contains": [
+      "core-jar",
+      "默认掌中群英大厅全套 UI（背景/启动/模式/卡面/指针/阵法 + 经典按钮与技能）",
+      "基础武将立绘与卡牌框/牌堆",
+      "中文字体与基础音效",
+      "credits-88-repos",
+      "offline-metadata-snapshot"
+    ],
+    "coreAssetsBuilder": "tools/build_apk_core_assets.py",
+    "coreAssetsParts": "src/android-build/core_assets/geweisha-core-part-*.zip (7 卷, 255.9 MiB, 零残留 0 命中)",
+    "note": "APK 内嵌 150～300 MB 完整核心本体，手机装完即可完整游玩基础对局；其余 16 GiB 由 App 内分片续传下载器按需/一键拉取，不塞进 APK、不要求电脑合并分卷"
   },
   "baselines": {
     "body": {

@@ -68,7 +68,7 @@ CI 首跑在 `macos-14` 上再次下载并 `sha256sum -c` 校验上述两个值�
 | 工作流 | 环境 | 命令与产物 |
 |---|---|---|
 | `.github/workflows/ios-build.yml` | `macos-14`（公开仓库免费） | `iosSkipSigning=true` / `CODE_SIGNING_ALLOWED=NO` → `./gradlew -c settings.ios.gradle ios:createIPA`；产出未签名 IPA，附 AltStore / Sideloadly 自签说明；若报 `code object is not signed at all` 则改用 ad-hoc 签名（`CODE_SIGN_IDENTITY="-"`、`CODE_SIGNING_REQUIRED=NO`，仍不用付费开发者账号）；上传 Actions artifact 并转 GitHub Releases，记录体积与 SHA256 |
-| `.github/workflows/android-build.yml` | `ubuntu-latest` + Android SDK 36 | `cd src/android-build && ../gradlew assembleRelease`（libGDX 1.14.2 / AGP 9.5.3）；优先 secrets 签名，未配置则 CI 临时自签（不落仓库），记录 APK 体积与 SHA256 并挂 `m17-android-latest` Release |
+| `.github/workflows/android-build.yml` | `ubuntu-latest` + Android SDK 36 | `cd src/android-build && ../gradlew assembleRelease`（libGDX 1.14.2 / AGP 9.5.3）；优先仓库 secrets 签名，未配置则用随源码固定公开自签证书 `src/android-build/signing/geweisha-public.jks`（证书不轮换、可覆盖升级，正式安全签名需配置 secrets），记录 APK 体积与 SHA256 并挂 `m17-android-latest` Release |
 
 **CI 首跑前置条件**：所在仓库为**公开仓库**（`macos-14` 公开仓库免费）、`permissions: contents: write`、trigger 含 `workflow_dispatch`（三者已在 `.github/workflows/ios-build.yml` 配置；当前 `/workspace` 未建公开 Git 仓库、`gh` 未登录，故未首跑）。
 

@@ -68,17 +68,13 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KS_ALIAS" >> "$GITHUB_ENV"
             echo "ANDROID_KEY_PASSWORD=$KS_KEY_PASS" >> "$GITHUB_ENV"
           else
-            PASS="$(openssl rand -hex 24)"
-            echo "::add-mask::$PASS"
-            keytool -genkeypair -v -keystore "$RUNNER_TEMP/geweisha-release.jks" \
-              -alias geweisha -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$PASS" -keypass "$PASS" \
-              -dname "CN=Geweisha Public Line, OU=Public Line, O=Geweisha, L=CN, ST=CN, C=CN" >/dev/null
-            echo "ANDROID_KEYSTORE_BASE64=$(base64 -w0 "$RUNNER_TEMP/geweisha-release.jks")" >> "$GITHUB_ENV"
-            echo "ANDROID_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            # 固定公开自签证书：证书与密钥不随构建轮换，保证 APK 可覆盖升级；
+            # 私钥公开仅提供可安装性与身份连续性，正式安全分发请配置仓库 secrets。
+            echo "ANDROID_KEYSTORE_BASE64=$(base64 -w0 src/android-build/signing/geweisha-public.jks)" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=geweisha-public-release" >> "$GITHUB_ENV"
             echo "ANDROID_KEY_ALIAS=geweisha" >> "$GITHUB_ENV"
-            echo "ANDROID_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
-            echo "signing_mode=ci-ephemeral-self-signed" >> "$GITHUB_OUTPUT"
+            echo "ANDROID_KEY_PASSWORD=geweisha-public-release" >> "$GITHUB_ENV"
+            echo "signing_mode=repository-pinned-self-signed" >> "$GITHUB_OUTPUT"
           fi
         id: signing
       - name: Build release APK
@@ -109,7 +105,7 @@ jobs:
           echo "### M17 Android 构建" >> "$GITHUB_STEP_SUMMARY"
           echo "- libGDX: 1.14.2；Gradle wrapper: $(sed -n 's/.*gradle-\([0-9.]*\)-bin.zip.*/\1/p' src/gradle/wrapper/gradle-wrapper.properties)；AGP: 9.5.3；compileSdk 36" >> "$GITHUB_STEP_SUMMARY"
           echo "- APK: \`$APK\` / $SZ B / SHA256 \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- 签名模式：${{ steps.signing.outputs.signing_mode }}（临时自签证书每次构建轮换，升级需覆盖/重装）" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 签名模式：${{ steps.signing.outputs.signing_mode }}（固定公开自签证书，不随构建轮换、可覆盖升级；正式安全签名请配置仓库 secrets）" >> "$GITHUB_STEP_SUMMARY"
           echo "- 真机 30 分钟 120fps 验收：未执行" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
@@ -131,7 +127,7 @@ jobs:
           - 文件：\`$(basename "$APK")\` · $SZ B
           - SHA256：\`$SHA\`
           - 客户端：Java + libGDX 1.14.2 横屏原生；Gradle 9.8.2；Android Gradle Plugin 9.5.3；compileSdk 36 / minSdk 24 / targetSdk 34
-          - 签名：${{ steps.signing.outputs.signing_mode }}（临时自签证书每次构建轮换，安装需在手机端允许未知来源；升级请覆盖/重装）
+          - 签名：${{ steps.signing.outputs.signing_mode }}（固定公开自签证书，不随构建轮换、可覆盖升级；安装需允许未知来源；正式安全签名请配置仓库 secrets）
           - 全量资源（本体 9,445,494,357 B / 扩展 7,668,814,455 B）由 App 内分片续传下载器按需拉取，不塞进 APK
           - 口径：原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）；真机 30 分钟 120fps 验收未执行
           - iOS IPA：尚未产出，本 Release 不挂直链
