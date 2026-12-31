@@ -52,11 +52,33 @@ EXTRA_CSS = """
   font-weight:100 900;font-style:normal;font-display:block}
 :root{--serif:"GeweishaSerif","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#070504;user-select:none;-webkit-user-select:none}
-.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#070504}
-.stage-wrap{position:relative;width:1920px;height:1080px;margin:0;padding:0;border-radius:0;
-  box-shadow:none;flex:0 0 auto;transform-origin:center center;overflow:hidden}
+.viewport{position:fixed;inset:0;overflow:hidden;background:#070504}
+.stage-wrap{position:absolute;left:0;top:0;width:1920px;height:var(--gwH,1080px);margin:0;padding:0;
+  border-radius:0;box-shadow:none;transform-origin:top left;overflow:hidden}
 .stage{display:none}
 .stage.active{display:block}
+
+/* ===== 宽屏铺满改造：宽度铺满视口、高度自适应、纵向锚边（不再 16:9 居中留黑边） ===== */
+:root{--gwH:1080px}
+.stage{width:1920px;height:var(--gwH,1080px)}
+.lb-top{top:0}
+.lb-bottom{top:auto;bottom:0}
+.mode-tag{top:auto;bottom:288px}
+.modes-bar{top:auto;bottom:182px}
+.grow-card{bottom:126px}
+.rr-bottom{bottom:122px}
+/* 品牌区随高度轻微浮动，超宽屏时不贴死顶部 */
+.brand-lock{top:max(126px,calc((var(--gwH,1080px) - 1080px) * .34 + 158px))}
+/* 更多面板：宽屏下居中 + 整体缩放，保证任何高度不溢出 */
+.more-panel{top:92px;height:805px;bottom:auto;left:50%;right:auto;margin-left:-680px;
+  overflow:hidden;transform-origin:top center;transform:scale(var(--gwMoreScale,1))}
+/* 主题页：标题/网格/操作条整体等比缩放并水平居中，不压底部操作条 */
+.theme-head{left:50%;right:auto;width:1728px;top:112px;transform-origin:top center;
+  transform:translateX(-50%) scale(var(--gwThemeScale,1))}
+.theme-grid{left:50%;top:220px;transform-origin:top center;
+  transform:translateX(-50%) scale(var(--gwThemeScale,1))}
+.theme-ops{left:50%;right:auto;width:1728px;bottom:110px;transform-origin:bottom center;
+  transform:translateX(-50%) scale(var(--gwThemeScale,1))}
 
 /* 武将谱 / 皮肤鉴赏：沿用样原色板与 .lb-top/.lb-bottom/.more-panel 体系 */
 .gw-overlay{position:absolute;inset:0;z-index:8;background:linear-gradient(160deg,rgba(20,16,14,.98),rgba(7,5,4,.98))}
@@ -146,10 +168,25 @@ JS = r"""
     cur=id;
   }
   function fit(){
-    var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
-    document.getElementById('stageWrap').style.transform='scale('+s+')';
+    var vw=window.innerWidth, vh=window.innerHeight;
+    var s=vw/1920, H=vh/s;
+    var minH=860, maxH=1500;
+    if(H<minH){ H=minH; s=vh/H; }
+    if(H>maxH){ H=maxH; s=vh/H; }
+    var root=document.documentElement;
+    root.style.setProperty('--gwH', H+'px');
+    var w=1920*s, h=H*s;
+    var ox=(vw-w)/2, oy=(vh-h)/2;
+    var wrap=document.getElementById('stageWrap');
+    wrap.style.width='1920px';
+    wrap.style.height=H+'px';
+    wrap.style.transform='translate('+ox+'px,'+oy+'px) scale('+s+')';
+    root.style.setProperty('--gwMoreScale', Math.min(1,(H-132)/805));
+    root.style.setProperty('--gwThemeScale', Math.min(1,(H-400)/668));
+    root.style.setProperty('--gwHpx', H);
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 60); });
   fit();
 
   function call(name, args){

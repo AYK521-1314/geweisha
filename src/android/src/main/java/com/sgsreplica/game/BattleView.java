@@ -89,10 +89,10 @@ final class BattleView {
     // ================= 绘制 =================
 
     void draw() {
-        if (!ui.drawCover("hall_orig/art/panel_battle.png", 0, 0, 1920, 1080)) {
-            ui.rect(0, 0, 1920, 1080, UiKit.INK);
+        if (!ui.drawCover("hall_orig/art/panel_battle.png", ui.offX, 0, ui.worldW, 1080)) {
+            ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
         }
-        ui.rect(0, 0, 1920, 1080, new Color(0.02f, 0.015f, 0.01f, 0.62f));
+        ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0.02f, 0.015f, 0.01f, 0.62f));
         if (snap == null) {
             ui.textC(f, 0.8f, UiKit.GOLD_HI, 960, 560, "正在进入对局…");
             return;
@@ -105,8 +105,8 @@ final class BattleView {
     }
 
     private void drawTopBar() {
-        ui.rect(0, 1080 - 64, 1920, 64, new Color(0.03f, 0.02f, 0.015f, 0.9f));
-        ui.sepLine(0, 64, 1920, new Color(0.784f, 0.643f, 0.361f, 0.25f));
+        ui.full(0, 64, new Color(0.03f, 0.02f, 0.015f, 0.9f));
+        ui.sepLine(ui.offX, 64, ui.worldW, new Color(0.784f, 0.643f, 0.361f, 0.25f));
         ui.panelTop(ui.buttonNp, 18, 10, 128, 44);
         ui.textC(f, 0.36f, UiKit.GOLD_HI, 82, 1080 - 39, "‹ 返回大厅");
         ui.text(f, 0.56f, UiKit.GOLD_HI, 170, 1080 - 42, modeName + " · " + playerCount + " 人身份局");

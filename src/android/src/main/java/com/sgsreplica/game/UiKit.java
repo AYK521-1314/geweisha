@@ -41,6 +41,9 @@ final class UiKit {
     final SpriteBatch batch;
     final GlyphLayout layout = new GlyphLayout();
     float bodyBase = 46f;
+    /** 宽屏铺满时设计稿在可见宽度内的水平居中偏移；worldW 为可见逻辑宽度（≥1920）。 */
+    float offX = 0f;
+    float worldW = SCREEN_W;
 
     Texture whiteTex;
     Texture fadeUpTex, fadeDownTex;
@@ -165,6 +168,11 @@ final class UiKit {
         batch.setColor(c);
         batch.draw(whiteTex, dx, SCREEN_H - dy - h, w, h);
         batch.setColor(Color.WHITE);
+    }
+
+    /** 以顶部为原点、横向铺满可见逻辑宽度（宽屏不留边）的色条。 */
+    void full(float dy, float h, Color c) {
+        rect(offX, SCREEN_H - dy - h, worldW, h, c);
     }
 
     /** libGDX 底部原点矩形。 */

@@ -78,11 +78,11 @@ final class HallView {
 
     private void drawBackground() {
         String[] art = {"hall_orig/art/hall_main.png", "hall_orig/art/hall_curtain.png", "hall_orig/art/hall_halberd.png"};
-        if (!ui.drawCover(art[carouselIndex], 0, 0, 1920, 1080)) {
-            ui.rect(0, 0, 1920, 1080, UiKit.INK);
+        if (!ui.drawCover(art[carouselIndex], ui.offX, 0, ui.worldW, 1080)) {
+            ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
         }
         // 整体压暗，保证文字可读
-        ui.rect(0, 0, 1920, 1080, new Color(0.02f, 0.015f, 0.01f, 0.34f));
+        ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0.02f, 0.015f, 0.01f, 0.34f));
         ui.vignetteTop(300, 0.78f);
         ui.vignetteBottom(420, 0.92f);
         // 左侧渐暗，托住品牌标题
@@ -108,8 +108,8 @@ final class HallView {
 
     private void drawTopBar() {
         // 顶栏底
-        ui.rect(0, 1080 - 96, 1920, 96, new Color(0.03f, 0.02f, 0.015f, 0.86f));
-        ui.sepLine(0, 96, 1920, new Color(0.784f, 0.643f, 0.361f, 0.22f));
+        ui.full(0, 96, new Color(0.03f, 0.02f, 0.015f, 0.86f));
+        ui.sepLine(ui.offX, 96, ui.worldW, new Color(0.784f, 0.643f, 0.361f, 0.22f));
         // 头像（印章 + 等级条，互不压字）
         ui.panelTop(ui.buttonNp, 24, 10, 68, 66);
         ui.textC(g.bodyFont, 0.80f, UiKit.GOLD_HI, 58, 1080 - 58, "旅");
@@ -241,8 +241,8 @@ final class HallView {
     }
 
     private void drawBottomBar() {
-        ui.rect(0, 0, 1920, 108, new Color(0.03f, 0.02f, 0.015f, 0.92f));
-        ui.sepLine(0, 972, 1920, new Color(0.784f, 0.643f, 0.361f, 0.28f));
+        ui.rect(ui.offX, 0, ui.worldW, 108, new Color(0.03f, 0.02f, 0.015f, 0.92f));
+        ui.sepLine(ui.offX, 972, ui.worldW, new Color(0.784f, 0.643f, 0.361f, 0.28f));
         // 聊天
         ui.panelTop(ui.buttonNp, 24, 998, 58, 56);
         ui.textC(g.bodyFont, 0.38f, UiKit.GOLD_HI, 53, 1080 - 1033, "聊");
@@ -356,10 +356,10 @@ final class HallView {
     /** 原有 7 套开源 UI 主题（KEEP）：保留背景与名称，一键切回默认大厅。 */
     void drawLegacyTheme() {
         String bg = g.legacyBackgroundPath();
-        if (bg == null || !ui.drawCover(bg, 0, 0, 1920, 1080)) {
-            ui.rect(0, 0, 1920, 1080, UiKit.INK);
+        if (bg == null || !ui.drawCover(bg, ui.offX, 0, ui.worldW, 1080)) {
+            ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
         }
-        ui.rect(0, 0, 1920, 1080, new Color(0f, 0f, 0f, 0.45f));
+        ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0f, 0f, 0f, 0.45f));
         ui.panelTop(ui.panelHiNp, 360, 200, 1200, 640);
         ui.text(g.titleFont, 0.48f, UiKit.GOLD_HI, 420, 1080 - 300, "原有开源 UI 主题");
         ui.text(g.bodyFont, 0.56f, UiKit.CREAM, 424, 1080 - 372, "KEEP 原样保留：" + g.themeName);

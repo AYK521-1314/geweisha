@@ -11,7 +11,8 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.utils.viewport.Viewport;
 
 /**
  * 戈帷杀 Android 原生客户端（libGDX 1.14.2，横屏 1920×1080 等比适配）。
@@ -37,7 +38,7 @@ public final class AndroidHallGame implements ApplicationListener {
 
     public enum Page { HALL, MORE, THEMES, INFO, LEGACY, CODEX, SKINS, BATTLE }
 
-    FitViewport viewport;
+    Viewport viewport;
     SpriteBatch batch;
     UiKit ui;
     BitmapFont bodyFont, titleFont;
@@ -74,7 +75,7 @@ public final class AndroidHallGame implements ApplicationListener {
     @Override
     public void create() {
         try {
-            viewport = new FitViewport(UiKit.SCREEN_W, UiKit.SCREEN_H, new com.badlogic.gdx.graphics.OrthographicCamera());
+            viewport = new FullViewport(UiKit.SCREEN_W, UiKit.SCREEN_H, new OrthographicCamera());
             batch = new SpriteBatch();
             ui = new UiKit(batch);
             ui.bodyBase = 46f;
@@ -249,6 +250,10 @@ public final class AndroidHallGame implements ApplicationListener {
         if (batch == null) return;
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
+        // 宽屏铺满：把 1920 设计稿整体在扩展后的可见宽度内居中，背景由各页按 worldW 铺满
+        float extW = Math.max(UiKit.SCREEN_W, viewport.getWorldWidth());
+        ui.worldW = extW;
+        ui.offX = -(extW - UiKit.SCREEN_W) / 2f; // 铺满背景的起点（宽屏时在 0 左侧）
         batch.begin();
         if (error != null) {
             if (bodyFont != null) {
@@ -306,7 +311,8 @@ public final class AndroidHallGame implements ApplicationListener {
         if (!Gdx.input.justTouched()) return;
         tmp.set(Gdx.input.getX(), Gdx.input.getY(), 0f);
         viewport.unproject(tmp);
-        // FitViewport 黑边外点击忽略
+        // 坐标系：世界 x 以 960 为设计中心，扩展到宽屏两侧；此处还原回 0..1920 设计坐标
+        // 世界坐标与 1920×1080 设计坐标一致，宽屏时世界左右各多出扩展区
         if (tmp.x < 0 || tmp.x > UiKit.SCREEN_W || tmp.y < 0 || tmp.y > UiKit.SCREEN_H) return;
         handleTapWorld(tmp.x, tmp.y);
     }
@@ -404,5 +410,44 @@ public final class AndroidHallGame implements ApplicationListener {
         if (bodyFont != null) bodyFont.dispose();
         if (titleFont != null) titleFont.dispose();
         if (batch != null) batch.dispose();
+    }
+
+    /**
+     * 高度铺满视口、宽度按屏幕比例扩展的自适应视口（替代 FitViewport 的黑边方案）。
+     *
+     * <p>世界高度恒为 1080，世界宽度 = 1080 × 屏幕宽高比（≥1920 时把 1920 设计稿居中显示）；
+     * 比 16:9 更方的屏幕则保持世界宽 1920、高度扩展，两种情况下 glViewport 都铺满整个屏幕。
+     */
+    static final class FullViewport extends Viewport {
+        private final float designW;
+        private final float designH;
+
+        FullViewport(float worldWidth, float worldHeight, OrthographicCamera camera) {
+            this.designW = worldWidth;
+            this.designH = worldHeight;
+            setCamera(camera);
+        }
+
+        @Override
+        public void update(int screenWidth, int screenHeight, boolean centerCamera) {
+            if (screenWidth <= 0 || screenHeight <= 0) return;
+            float ratio = (float) screenWidth / (float) screenHeight;
+            float worldH = designH;
+            float worldW = designW;
+            if (ratio >= designW / designH) {
+                worldH = designH;
+                worldW = designH * ratio;
+            } else {
+                worldW = designW;
+                worldH = designW / ratio;
+            }
+            setWorldSize(worldW, worldH);
+            setScreenBounds(0, 0, screenWidth, screenHeight);
+            OrthographicCamera cam = (OrthographicCamera) getCamera();
+            cam.viewportWidth = worldW;
+            cam.viewportHeight = worldH;
+            cam.position.set(designW / 2f, designH / 2f, 0f);
+            cam.update();
+        }
     }
 }

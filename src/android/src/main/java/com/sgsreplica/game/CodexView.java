@@ -125,7 +125,7 @@ final class CodexView {
     // ================= 武将谱 =================
 
     void drawCodex(float a) {
-        ui.rect(0, 0, 1920, 1080, new Color(0.02f, 0.015f, 0.01f, 0.82f));
+        ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0.02f, 0.015f, 0.01f, 0.82f));
         ui.panelTop(ui.panelHiNp, 90, 56, 1740, 968);
         ui.text(f, 1.05f, UiKit.GOLD_HI, 136, 1080 - 124, "武将谱");
         ui.text(f, 0.34f, UiKit.SAND, 330, 1080 - 120, "标准 26 将 · 点击查看立绘与技能 · 首次进入对局由系统分配武将");
@@ -187,7 +187,7 @@ final class CodexView {
     // ================= 皮肤页 =================
 
     void drawSkins(float a) {
-        ui.rect(0, 0, 1920, 1080, new Color(0.02f, 0.015f, 0.01f, 0.82f));
+        ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0.02f, 0.015f, 0.01f, 0.82f));
         ui.panelTop(ui.panelHiNp, 90, 56, 1740, 968);
         ui.text(f, 1.05f, UiKit.GOLD_HI, 136, 1080 - 124, "皮肤 · 开源立绘鉴赏");
         ui.text(f, 0.30f, UiKit.SAND, 660, 1080 - 120, "88 仓授权开源立绘（Mogara__QQunyingce-v2）· 点击查看大图");
