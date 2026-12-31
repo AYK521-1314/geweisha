@@ -76,7 +76,7 @@ ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
 <h2>原生客户端形态</h2>
 <p>公开线与自用线统一锁定 <b>Java + libGDX 1.14.2 横屏原生</b>（Android APK ＋ iOS IPA）；不走 WebView 套壳、不用 LayaNative、不做竖屏。网页端仅作次要试玩入口，<b>不承诺 120Hz 原生帧率</b>。原生端采用「原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）」，以真机 GPU 实际绘制帧率为准，详见 <code>../docs/m17_native_install_spec.md</code>。</p>
 </div>
-<p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYKS21-1314/geweisha</code> 已建立，静态目录随 <code>main</code> 推送后由 Pages 工作流发布。本体包与完整扩展包均按当前实测回填，<b>当前实测值，随授权源并入按实测回填</b>，不写死体积、不隐藏差额。</p>
+<p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYK521-1314/geweisha</code> 已建立，静态目录随 <code>main</code> 推送后由 Pages 工作流发布。本体包与完整扩展包均按当前实测回填，<b>当前实测值，随授权源并入按实测回填</b>，不写死体积、不隐藏差额。</p>
 
 <div class="card">
 <h2>大厅视觉：名将谱风格（HeroCodexEdition）优先</h2>
@@ -99,14 +99,14 @@ ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
 <h2>① 本体包</h2>
 <p>体积：<b>__BS__（__BGB__）</b>；条目 __BE__ 个（内容字节 __BBC__ B）。</p>
 <p>SHA256：<code>__BSHA__</code></p>
-<p>下载入口：<a href="https://github.com/AYKS21-1314/geweisha/releases">GitHub Releases</a>（包未挂 Releases 前不放直链；上述体积与 SHA256 为本地实测基线）。</p>
+<p>下载入口：<a href="https://github.com/AYK521-1314/geweisha/releases">GitHub Releases</a>（包未挂 Releases 前不放直链；上述体积与 SHA256 为本地实测基线）。</p>
 <p class="muted">核心程序 JAR ＋ 默认掌中群英大厅（首推名将谱风格视觉）＋ 静态立绘/字体/基础音效 ＋ 大厅/PVE/活动/代金券/将灵/官阶/会员闭环 ＋ 免费联机与时间基准。</p>
 </div>
 <div class="card">
 <h2>② 完整扩展包（本体以外全部资源，一次性打包）</h2>
 <p>体积：<b>__ES__（__EGB__）</b>；条目 __EE__ 个（内容字节 __EBC__ B）。</p>
 <p>SHA256：<code>__ESHA__</code></p>
-<p>下载入口：<a href="https://github.com/AYKS21-1314/geweisha/releases">GitHub Releases</a>（包未挂 Releases 前不放直链；上述体积与 SHA256 为本地实测基线）。</p>
+<p>下载入口：<a href="https://github.com/AYK521-1314/geweisha/releases">GitHub Releases</a>（包未挂 Releases 前不放直链；上述体积与 SHA256 为本地实测基线）。</p>
 <p class="muted">骨骼 __SKEL__ 件、音频 __AUD__ 条、静态图 __IMG__ 件、代码/规格 __CODE__ 件；其余全部大厅/UI 风格扩展包可在设置内切换；静态皮肤归本包。</p>
 </div>
 <p>两包合计 zip <b>__TOTAL__（__TGB__）</b>；不含夜雨/倘若等无授权整合包素材、不合成 30+ GB 单包。</p>
