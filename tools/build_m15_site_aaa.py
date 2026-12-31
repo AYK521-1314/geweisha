@@ -118,11 +118,11 @@ body.scrolled .nav{background:rgba(9,10,14,.96);border-bottom-color:var(--line);
 /* Hero：全出血电影主视觉 + 7:5 非对称 + 粒子光感 */
 .hero{position:relative;min-height:calc(100svh - var(--nav-h));min-height:calc(100dvh - var(--nav-h));display:flex;align-items:center;overflow:hidden;background:var(--bg)}
 .hero .bg-layer{background-image:url('assets/hero-warroom.webp?__ART_VER__');background-position:68% 38%;transform:translate3d(0,calc(var(--py) * .6),0) scale(1.04)}
-.hero .veil{background:linear-gradient(96deg,rgba(9,10,14,.95) 0%,rgba(9,10,14,.82) 34%,rgba(9,10,14,.34) 66%,rgba(9,10,14,.72) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 24%)}
+.hero .veil{background:linear-gradient(96deg,rgba(9,10,14,.90) 0%,rgba(9,10,14,.72) 32%,rgba(9,10,14,.16) 66%,rgba(9,10,14,.42) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 48% at 74% 26%,rgba(216,180,118,.14),transparent 70%)}
 .embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .hero-grid{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding-top:96px;padding-bottom:72px}
-.hero-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:24px}
+.hero-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:24px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .hero h1{font-family:var(--serif);font-size:clamp(68px,8.4vw,120px);line-height:1.18;letter-spacing:.08em;margin:0 0 6px;color:var(--fg);text-shadow:0 4px 40px rgba(0,0,0,.6)}
 .hero-en{font-family:var(--mono);font-size:12px;letter-spacing:.34em;color:var(--gold-dim);margin-bottom:28px}
 .hero-claim{font-family:var(--serif);font-size:clamp(21px,2.1vw,32px);line-height:1.36;color:var(--gold-hi);margin:0 0 20px}
@@ -195,6 +195,15 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
 .footer-cta h2{font-family:var(--serif);font-size:clamp(33px,3.4vw,52px);line-height:1.24;margin:0}
 .footer-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--soft);font-family:var(--mono);border-top:1px solid var(--line);padding-top:24px}
 
+/* 实景画廊：让生成的大气画面真正被看见 */
+.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.gcard{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-2);aspect-ratio:4/3;background-size:cover;background-position:center;transition:transform var(--dur-3) var(--ease),border-color var(--dur-3) var(--ease)}
+.gcard:hover{transform:translateY(-4px);border-color:var(--line2)}
+.gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,10,14,.92) 0%,rgba(9,10,14,.12) 56%,transparent 100%)}
+.gcard .cap{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.gcard h3{font-family:var(--serif);font-size:20px;margin:0 0 4px;line-height:1.3}
+.gcard p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+
 .reveal{opacity:0;transform:translateY(16px);transition:opacity var(--dur-4) var(--ease),transform var(--dur-4) var(--ease)}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:1024px){
@@ -205,9 +214,54 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
   .sec,.footer{padding:72px 0}
 }
 @media (max-width:640px){
-  .wrap,.nav-in{padding:0 16px}.nav-links{gap:16px}.nav-in .btn-sm{display:none}
-  .hero-grid{padding-top:48px;padding-bottom:48px}.hero h1{font-size:64px}
-  .panel{padding:24px}.dl-meta{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}
+  .wrap,.nav-in{padding:0 18px}
+  .nav-links{gap:14px}.nav-in .btn-sm{display:none}
+  .brand-name{font-size:18px}.seal{width:32px;height:32px;flex-basis:32px;font-size:18px}
+  /* Hero：上半 52svh 完整露出主视觉，下半承载标题与 CTA */
+  .hero{align-items:flex-end}
+  .hero .bg-layer{inset:0 0 auto;height:52svh;background-position:62% 34%;transform:none!important}
+  .hero .veil{background:linear-gradient(0deg,var(--bg) 0%,rgba(9,10,14,.80) 14%,rgba(9,10,14,.12) 62%,rgba(9,10,14,.26) 100%)}
+  .hero::after{background:radial-gradient(60% 42% at 62% 26%,rgba(216,180,118,.20),transparent 72%)}
+  .hero-grid{display:block;padding-top:calc(52svh - var(--nav-h) - 28px);padding-bottom:36px}
+  .hero-kicker{font-size:10px;letter-spacing:.14em;margin-bottom:14px}
+  .hero h1{font-size:54px;letter-spacing:.06em;margin-bottom:4px}
+  .hero-en{font-size:10px;letter-spacing:.20em;margin-bottom:16px}
+  .hero-claim{font-size:21px;margin-bottom:12px}
+  .hero-lead{font-size:14px;line-height:1.65;margin-bottom:22px}
+  .scroll-cue{display:none}
+  .hero-side{margin-top:28px;padding:16px 0 0;border-left:0;border-top:1px solid var(--line);background:none}
+  .hero-side .eyebrow{font-size:11px;margin-bottom:8px}
+  .kv{font-size:13px;padding:7px 0}
+  .sec{padding:64px 0}
+  .sec-head{gap:10px;margin-bottom:28px}
+  .eyebrow{font-size:10px;letter-spacing:.16em}
+  .sec-title{font-size:28px;line-height:1.28}
+  .triad-lead{font-size:22px;line-height:1.45;margin-bottom:24px}
+  .triad .bg-layer{inset:0;opacity:.42;background-position:76% 50%;transform:none!important}
+  .triad .veil{background:linear-gradient(180deg,rgba(9,10,14,.86),rgba(9,10,14,.94))}
+  .triad-item{padding:18px 0;grid-template-columns:32px 1fr;gap:10px}
+  .h3{font-size:20px}
+  /* 实景画廊：手机端横滑大图，画面完整可见 */
+  .gallery-grid{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 8px}
+  .gallery-grid::-webkit-scrollbar{display:none}
+  .gcard{flex:0 0 84%;aspect-ratio:4/3;scroll-snap-align:start}
+  .gcard h3{font-size:18px}
+  /* 下载 / 大厅 / 页尾：顶部实景图带，避免整屏压黑 */
+  .download .bg-layer,.hall .bg-layer{inset:0 0 auto;height:210px;opacity:.72;transform:none!important}
+  .download .veil,.hall .veil{background:linear-gradient(180deg,rgba(9,10,14,.24) 0%,rgba(9,10,14,.80) 58%,var(--bg) 100%)}
+  .style-grid{display:block}
+  .style-grid .panel{margin-bottom:24px}
+  .panel{padding:20px}
+  .dl-title{font-size:24px}
+  .dl-meta{grid-template-columns:1fr;gap:10px;margin:16px 0;padding:14px 0}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric{padding:16px}
+  .metric .n{font-size:24px}
+  .two-col{grid-template-columns:1fr}
+  .footer{padding:64px 0 36px}
+  .footer .bg-layer{inset:0 0 auto;height:220px;opacity:.55;transform:none!important}
+  .footer .veil{background:linear-gradient(180deg,rgba(9,10,14,.30),var(--bg2) 100%)}
+  .footer-cta h2{font-size:28px}
   body{padding-bottom:env(safe-area-inset-bottom)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -270,6 +324,17 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
         <div class="triad-item"><span class="triad-no">02</span><div><h3 class="h3">帷幄为谋</h3><p class="muted small">默认掌中群英大厅＋名将谱风格优先，七套 UI 风格按需切换，信息层次清晰可读。</p></div></div>
         <div class="triad-item"><span class="triad-no">03</span><div><h3 class="h3">杀牌为局</h3><p class="muted small">核心对局与常用牌堆完整内嵌手机 APK；88 仓逐仓署名，59 排除分发仓不列入。</p></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">ATMOSPHERE / 视觉实景</span><h2 class="sec-title">兵戈、帷幄与牌局</h2></div>
+    <div class="gallery-grid reveal">
+      <div class="gcard" style="background-image:url('assets/hall-codex.webp?__ART_VER__')"><div class="cap"><h3>名将谱 · 殿宇</h3><p>默认掌中群英大厅与名将谱风格的东方军谋氛围</p></div></div>
+      <div class="gcard" style="background-image:url('assets/blade-light.webp?__ART_VER__')"><div class="cap"><h3>兵戈为骨</h3><p>冷冽青铜与暗红旌旗，规则层与渲染层分离</p></div></div>
+      <div class="gcard" style="background-image:url('assets/card-table.webp?__ART_VER__')"><div class="cap"><h3>杀牌为局</h3><p>常用牌堆与牌局光影，手机装完即可开局</p></div></div>
     </div>
   </div>
 </section>
@@ -436,7 +501,7 @@ __TABLE_LICENSE__
       <span>Java + libGDX 1.14.2 横屏原生</span>
       <span>GPL-3.0</span>
       <span>88 纳入 / 59 排除</span>
-      <span>BUILD __ART_VER__ · SW 强制网络优先</span>
+      <span>BUILD __ART_VER__ · V4 实景版</span>
       <a href="https://github.com/AYK521-1314/geweisha">GitHub ↗</a>
       <a href="manifest.json">manifest.json</a>
       <a href="credits.html">致谢页</a>
@@ -467,9 +532,9 @@ __TABLE_LICENSE__
   }
   if(!reduce){
     var canvases=document.querySelectorAll('canvas.embers');
-    var dpr=Math.min(2,devicePixelRatio||1),count=innerWidth>1024?42:16;
+    var dpr=Math.min(2,devicePixelRatio||1),count=innerWidth>1024?48:24;
     var particles=[];
-    for(var i=0;i<count;i++)particles.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*1.5,vy:0.00018+Math.random()*0.00045,vx:(Math.random()-.5)*0.00018,a:0.15+Math.random()*0.45,p:Math.random()*6.283});
+    for(var i=0;i<count;i++)particles.push({x:Math.random(),y:Math.random(),r:0.9+Math.random()*1.6,vy:0.00018+Math.random()*0.00045,vx:(Math.random()-.5)*0.00018,a:0.25+Math.random()*0.45,p:Math.random()*6.283});
     var start=performance.now(),visible=true;
     document.addEventListener('visibilitychange',function(){visible=!document.hidden});
     function frame(now){
