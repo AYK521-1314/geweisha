@@ -23,6 +23,6 @@
   "zero_residue": "PASS",
   "site_sync": "PASS",
   "l1_public_url": "https://af87faa5b813cc9b7.app.workbuddy.host/geweisha_full.bin?sharecode=ZHPO33QJMH",
-  "l1_public_mirror_206": "PASS",
-  "overall": "PASS"
+  "l1_public_mirror_206": "FAIL(MemoryError: )",
+  "overall": "FAIL"
 }
