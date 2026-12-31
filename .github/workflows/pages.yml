@@ -1,31 +1,72 @@
 name: Deploy M15 Pages
+
 on:
   push:
     branches: [main]
+    paths:
+      - 'm15_site/**'
+      - 'docs/site/apk_release.json'
+      - 'tools/build_m15_site_aaa.py'
+      - 'tools/generate_site_art.py'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
+# 根治 deploy-pages@v4 的 artifact 竞态：
+# 1) 每次运行唯一 artifact 名，避免与内置 github-pages 同名及重跑累积；
+# 2) build / deploy 拆分为独立 job，留出 artifact 元数据可见时间；
+# 3) 部署前按 artifact_id 轮询确认可见，避免 upload 后 0.3s 查到 0 个。
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate site from APK release metadata
+        run: python3 tools/build_m15_site_aaa.py
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: geweisha-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: m15_site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Regenerate site from APK release metadata
+      - name: Wait for Pages artifact visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          ARTIFACT_NAME: geweisha-pages-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          python3 tools/build_m15_site_aaa.py
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: m15_site
+          for i in $(seq 1 30); do
+            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+                 --jq ".artifacts[] | select(.id == ${ARTIFACT_ID}) | .name" | grep -qx "$ARTIFACT_NAME"; then
+              echo "Artifact ${ARTIFACT_ID} (${ARTIFACT_NAME}) visible after $((i*3))s"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Pages artifact not visible within 90s"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: geweisha-pages-${{ github.run_id }}-${{ github.run_attempt }}
