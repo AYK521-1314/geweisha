@@ -20,9 +20,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Regenerate site from APK release metadata
         run: |
-          python3 -m venv /tmp/site-venv
-          /tmp/site-venv/bin/pip install --quiet beautifulsoup4
-          /tmp/site-venv/bin/python tools/build_m15_site_premium.py
+          (
+            set -e
+            python3 -m pip install --quiet --break-system-packages beautifulsoup4
+            python3 tools/build_m15_site_premium.py
+          ) > /tmp/site_regen.log 2>&1 || RC=$?
+          if [ "${RC:-0}" -ne 0 ]; then
+            echo "::error::SITE_REGEN_RC=${RC}"
+            tail -30 /tmp/site_regen.log | while IFS= read -r line; do echo "::error::$line"; done || true
+            exit "${RC}"
+          fi
       - uses: actions/configure-pages@v5
         with:
           enablement: true
