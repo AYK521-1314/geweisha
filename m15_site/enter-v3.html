@@ -352,8 +352,19 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
           <div class="pack-metrics num">7,668,814,455 B（7.142 GiB）· 95,548 条目</div>
           <code>c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82</code>
         </div>
-        <p class="small muted">两包合计 <span class="num">17,114,308,812 B（15.939 GiB）</span>；当前实测值，随授权源并入按实测回填，不写死体积、不隐藏差额。不含无授权整合包素材，不合成 30+ GB 单包。</p>
-        <a class="btn btn-sm" href="https://github.com/AYK521-1314/geweisha/releases">前往 GitHub Releases ↗</a>
+        <div class="pack-block">
+          <h4 class="pack-title">③ 合并单包 ZIP64 <span class="tag pc" style="margin:0">可选 · M20C</span></h4>
+          <div class="pack-metrics num">17,114,621,986 B · 144,094 条目 · 82 个按需分包</div>
+          <code>1633cab47bef1509432836ff7e8d9db4c7041ed8c3e91a2f48cbf8c98767648d</code>
+          <p class="small muted" style="margin:8px 0 0">合并前两包锚点 <code>d716ca53…</code> / <code>c9283c16…</code> 原样保留作溯源；合并仅重建统一 ZIP64 中央目录，单包 SHA256 按实测回填。默认安装<b>不触发全量下载</b>：按本体/武将/皮肤/语音/骨骼/UI 主题分 82 个连续区间分包，单次几十～几百 MB，标准档 8,754,797,278 B，高清档 8,340,723,556 B 可选；版本更新按 1 MiB 块只传差异。</p>
+        </div>
+        <p class="small muted">两包合计 <span class="num">17,114,308,812 B（15.939 GiB）</span>；当前实测值，随授权源并入按实测回填，不写死体积、不隐藏差额。不含无授权整合包素材。分层免费分发：L1 国内高速镜像 → L1b 免费香港 ECS → L2 Cloudflare R2 不限人数兜底，全部 0 元流量费；不可用时自动回落并提示「免费慢速通道，可只下所需分包」，不拒绝任何下载者。付费满速源留作有赞助后的可选项。</p>
+        <div class="pack-block" style="margin-top:14px">
+          <h4 class="pack-title">L1 免费单包镜像 <span class="tag" style="margin:0">已上线 · Range 206</span></h4>
+          <p class="small muted" style="margin:8px 0 0">镜像文件 <code>geweisha_full.bin</code> 与上方合并单包逐字节一致（SHA256 相同），HTTP Range 206 已实测通过；供 App 内下载器按需拉取，默认安装远程流量 0 B。免费通道不作唯一源，不可用时自动回落。</p>
+          <a class="btn btn-sm" style="margin-top:10px" href="https://af87faa5b813cc9b7.app.workbuddy.host/?sharecode=ZHPO33QJMH" rel="nofollow noopener">打开 L1 镜像与按需分包索引 ↗</a>
+        </div>
+        <a class="btn btn-sm" style="margin-top:12px" href="https://github.com/AYK521-1314/geweisha/releases">前往 GitHub Releases ↗</a>
       </div>
     </div>
   </div>
@@ -413,18 +424,20 @@ table td:nth-child(2),table td:nth-child(3){max-width:280px;word-break:break-wor
           <li><code>HALLS_UI</code> 大厅 / UI 风格（按需增量）</li>
           <li><code>PORTRAITS</code> 立绘 · <code>STATIC_SKINS</code> 静态皮肤</li>
           <li><code>SKELETON_SKINS</code> 骨骼动皮 · <code>VOICES</code> 语音</li>
-          <li>支持按角色/风格增量与「一键下载全部」，全程不需要电脑、不需要手动合并分卷</li>
+          <li><b>默认安装零远程下载</b>；用到哪个拉哪个，单次几十～几百 MB，全量 15.939 GiB 降级为可选入口，不首启强下</li>
+          <li>支持按角色/风格/类别增量与「一键下载全部」，全程不需要电脑、不需要手动合并分卷</li>
         </ul>
       </div>
       <div class="panel">
-        <h3 class="h3">传输、校验与源切换</h3>
+        <h3 class="h3">传输、校验与分层免费调度</h3>
         <ul class="bullets small">
           <li>HTTP Range 分片（8 MiB）、SQLite 断点续传、5 次指数退避重试、Wi-Fi 提示、前台服务后台下载、进度与剩余量展示</li>
-          <li>主源可切换：<b>GitHub Releases 分卷</b>（≤1.9 GB/卷）/ <b>对象存储 CDN</b>，预留自定义源地址</li>
-          <li>分片 SHA256 ＋ 合并总 SHA256 对齐本体 <code>d716ca53…</code> 与扩展 <code>c9283c16…</code></li>
-          <li>流式解压、ETC2/ASTC 纹理与 LRU 缓存，不保留分卷与 zip 副本，避免解压导致存储翻倍</li>
+          <li><b>L1</b> 免费国内单包镜像（Range 206）→ <b>L1b</b> 免费香港 ECS → <b>L2</b> Cloudflare R2 不限人数兜底；自动回落并提示「免费慢速通道」，不弹下载失败中断；<b>L3</b> 满速付费源待有赞助再启用</li>
+          <li>逐分包 SHA256 ＋ 合并总 SHA256 对齐实测单包 <code>1633cab47bef1509…</code>（溯源锚点 <code>d716ca53…</code> / <code>c9283c16…</code> 不动）</li>
+          <li>1 MiB 块级增量更新只传差异块；流式解压、ETC2/ASTC 纹理与 LRU 缓存，不保留分卷与 zip 副本，避免解压导致存储翻倍</li>
         </ul>
         <a class="btn btn-sm" style="margin-top:16px" href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m17_resource_downloader_design.md">查看下载器方案 ↗</a>
+        <a class="btn btn-sm" style="margin-top:16px" href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m20c_release_report.json">查看 M20C 实测报告 ↗</a>
       </div>
     </div>
   </div>

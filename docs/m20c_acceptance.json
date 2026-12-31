@@ -1,0 +1,28 @@
+{
+  "anchors": {
+    "body_pack": "PASS",
+    "full_extension_pack": "PASS",
+    "apk_release": "PASS",
+    "core_classes": 1066
+  },
+  "merged_and_index": "PASS",
+  "sampled_chunks": [
+    "chunk-0001",
+    "chunk-0042",
+    "chunk-0082"
+  ],
+  "on_demand_and_fallback": "PASS",
+  "fallback_stdout": "PASS: TieredSourceResolver 回落、提示与 URL 拼接 6 组断言全通过",
+  "core_tools_tests": "PASS",
+  "range_206_on_full_zip": "PASS",
+  "range_206_detail": {
+    "status": 206,
+    "content_range": "bytes 0-1023/17114621986",
+    "accept_ranges": "bytes"
+  },
+  "zero_residue": "PASS",
+  "site_sync": "PASS",
+  "l1_public_url": "https://af87faa5b813cc9b7.app.workbuddy.host/geweisha_full.bin?sharecode=ZHPO33QJMH",
+  "l1_public_mirror_206": "PASS",
+  "overall": "PASS"
+}

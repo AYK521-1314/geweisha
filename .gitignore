@@ -73,3 +73,6 @@ docs/batch8_author_sized.json
 docs/batch8_gitlab_discovery.json
 docs/batch8_github_search.json
 src/config/m2_font_cache/
+__pycache__/
+docs/m20c_zip_layout.json
+.cloudstudio

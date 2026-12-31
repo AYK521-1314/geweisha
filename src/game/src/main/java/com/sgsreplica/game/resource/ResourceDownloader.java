@@ -19,8 +19,9 @@ public interface ResourceDownloader {
         BASE, HALLS_UI, PORTRAITS, STATIC_SKINS, SKELETON_SKINS, VOICES
     }
 
-    /** 资源源类型：GitHub Releases 分卷 / 对象存储 CDN / 用户自定义源。 */
+    /** 资源源类型：M20C 分层免费源 + 历史分卷源 / 对象存储 / 用户自定义源。 */
     enum SourceKind {
+        WORKBUDDY_MIRROR, HK_ECS, CLOUDFLARE_R2,
         GITHUB_RELEASES, OBJECT_STORAGE_CDN, CUSTOM
     }
 
