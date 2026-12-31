@@ -1,0 +1,56 @@
+{
+  "schema": "M15-site-ai-art-v1",
+  "model": "agnes-image-2.5-flash",
+  "items": {
+    "hero-warroom": {
+      "file": "assets/hero-warroom.webp",
+      "width": 1248,
+      "height": 832,
+      "bytes": 51946,
+      "sha256": "364ba56a90e1d6a80a810096a62c2a7acdbdd7748757db760d31651761bc3b90",
+      "prompt_sha256": "80842239d8000bd7bfc343ed03c7e6abe18cb13b83096d1d5dcf4445b139f788",
+      "source": "agnes-image-2.5-flash (platform-api)",
+      "compliance": "original atmosphere art; no text, logo, UI, characters, or official assets"
+    },
+    "hall-codex": {
+      "file": "assets/hall-codex.webp",
+      "width": 1248,
+      "height": 832,
+      "bytes": 39832,
+      "sha256": "6bff682fd78a0073b00da4a5e60a2f8e36dd37d549e4444bab5be8c5d4f1b85a",
+      "prompt_sha256": "c44592d6abbabf991a22be9eb90260021e9e94fb6531ed6d88a745de9fd82660",
+      "source": "agnes-image-2.5-flash (platform-api)",
+      "compliance": "original atmosphere art; no text, logo, UI, characters, or official assets"
+    },
+    "strategy-map": {
+      "file": "assets/strategy-map.webp",
+      "width": 1248,
+      "height": 832,
+      "bytes": 124902,
+      "sha256": "b14cc6547956b5f3d05ba2976628086f9f2bb2e75a841e8abc13734c2755a576",
+      "prompt_sha256": "53b9e61b18a7355e6a541938762e0bbef195424d73bbc5ebbd3a9b430c2ef576",
+      "source": "agnes-image-2.5-flash (platform-api)",
+      "compliance": "original atmosphere art; no text, logo, UI, characters, or official assets"
+    },
+    "blade-light": {
+      "file": "assets/blade-light.webp",
+      "width": 1248,
+      "height": 832,
+      "bytes": 69012,
+      "sha256": "bc972e389df01e4a45c9f203c5a9fcdcfcb56851608508eb4310ecb249d0b404",
+      "prompt_sha256": "84c4fec495d3cf15f9e9f228b3141fe603fcf6cc291f9ccf733a118912f5189a",
+      "source": "agnes-image-2.5-flash (platform-api)",
+      "compliance": "original atmosphere art; no text, logo, UI, characters, or official assets"
+    },
+    "card-table": {
+      "file": "assets/card-table.webp",
+      "width": 1248,
+      "height": 832,
+      "bytes": 65058,
+      "sha256": "5ed1b07193630e133c2bc8793de5e64b2bf864a73bdb0e45d97c0335e6d2f1a3",
+      "prompt_sha256": "4a15cf7f25a2bdfed82dea6baca4575e70a4bc0fa92f613e98f3cdd120899567",
+      "source": "agnes-image-2.5-flash (platform-api)",
+      "compliance": "original atmosphere art; no text, logo, UI, characters, or official assets"
+    }
+  }
+}

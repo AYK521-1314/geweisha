@@ -50,3 +50,16 @@
 1. 首屏后续接入自研大厅实时截图，替换内嵌 WebP 的装饰层（需先产出无官方素材的实机画面）。
 2. 88 仓致谢表增客户端搜索过滤（保持静态 HTML 完整 DOM，前端过滤仅隐藏行）。
 3. Android 下载区在 CI 发布新 APK 后由 `tools/build_m15_site_premium.py` 自动重生成体积与 SHA256，避免人工回填误差。
+
+## 8 大厂质感升级（Agnes 原创氛围图 + 粒子光感 + 视差）
+
+联网调研参考：王者荣耀 UI 2.0（国风配色控制饱和度、金黄重点补色、菱圆传统饰形）、明日方舟官网（深色工业灰底、双语导航层级、细分隔线情报列表、衬线/无衬线对比）、崩坏：星穹铁道（深蓝星图底＋极细金线＋单一字重＋安静精密动效）、Rockstar Games（近黑电影底＋全屏主视觉＋大字号层级＋分区色调分层）、Awwwards 视差案例（≤15% 视口位移、禁 scroll-jacking）。
+
+新增资产（Agnes `agnes-image-2.5-flash` 生成，密钥仅走环境变量、提示词不落盘；五张统一「深墨＋古铜金＋暗红＋体积光＋浮尘火星」氛围，无人物/文字/Logo/UI/官方元素，四重零残留 0 命中）：
+- `m15_site/assets/hero-warroom.webp` — Hero 全出血青铜长戈与军帐沙盘主视觉
+- `m15_site/assets/strategy-map.webp` — 「三字之义」右侧舆图实景
+- `m15_site/assets/blade-light.webp` — 手机端下载区冷兵器光感
+- `m15_site/assets/hall-codex.webp` — 大厅视觉区卷轴殿宇氛围
+- `m15_site/assets/card-table.webp` — 页尾牌局实景
+
+新增交互与质感参数：Canvas 金色浮尘/火星粒子（桌面 42 / 移动 16，仅可见区绘制、visibilitychange 暂停、reduced-motion 关闭）；轻量滚动视差（`--py=min(110px, scrollY*0.08)`，仅 transform、桌面限定、移动端关闭）；导航首屏透明、滚动 40px 后实底毛玻璃；滚动揭示 `threshold .18 / once / 240ms / stagger 60ms`。生成器改为纯标准库零依赖 `tools/build_m15_site_aaa.py`，与 CI `apk_release.json` 闭环自动重生成。

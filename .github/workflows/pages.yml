@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Regenerate site from APK release metadata
         run: |
-          python3 tools/build_m15_site_premium.py
+          python3 tools/build_m15_site_aaa.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true
