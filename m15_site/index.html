@@ -9,9 +9,10 @@ ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
 </style>
 <nav><a href="index.html">下载区</a><a href="#assets">动皮与分层实数</a><a href="credits.html">素材来源、许可证与致谢</a><a href="manifest.json">实测清单</a></nav>
 <h1>戈帷杀 · 官网下载区（两次到位）</h1>
-<div class="card">
-<h2>原生客户端形态</h2>
-<p>公开线与自用线统一锁定 <b>Java + libGDX 1.14.2 横屏原生</b>（Android APK ＋ iOS IPA）；不走 WebView 套壳、不用 LayaNative、不做竖屏。网页端仅作次要试玩入口，<b>不承诺 120Hz 原生帧率</b>。原生端采用「原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）」，以真机 GPU 实际绘制帧率为准，详见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m17_native_install_spec.md">docs/m17_native_install_spec.md</a>。</p>
+<div class="card" id="android">
+<h2>Android 下载</h2>
+<p><b>可安装包</b>：<a href="https://github.com/AYK521-1314/geweisha/releases/download/m17-android-latest/geweisha-android-v0.1.0.apk">geweisha-android-v0.1.0.apk</a>（10,736,014 B / 10.24 MiB）· SHA256 <code>656e68e2645fa7c1f50cd4f732018169ca7ce387a2e8547aa4cdeeca5fa10310</code>；<a href="https://github.com/AYK521-1314/geweisha/releases/tag/m17-android-latest">Release 页</a>。APK 只含核心程序 JAR、默认掌中群英大厅与基础资源，全量资源由 App 内分片续传下载器按需拉取（<a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m17_resource_downloader_design.md">下载器方案</a>），不需要电脑、不需要手动合并分卷。</p>
+<p class="muted">Java + libGDX 1.14.2 横屏原生（Android APK / iOS IPA），不走 WebView 套壳、不用 LayaNative、不做竖屏；当前签名模式为 CI 临时自签（每次构建轮换，安装需在手机端允许未知来源，升级请覆盖/重装）。iOS IPA 尚未产出，本页不挂直链。原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值），真机 30 分钟 120fps 验收：未执行；详见 <a href="https://github.com/AYK521-1314/geweisha/blob/main/docs/m17_native_install_spec.md">docs/m17_native_install_spec.md</a>。</p>
 </div>
 <p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYK521-1314/geweisha</code> 已建立，由 GitHub Actions 从 <code>main</code> 的 <code>m15_site/</code> 目录发布。本体包与完整扩展包均为当前实测值，随授权源并入按实测回填，不写死体积、不隐藏差额。</p>
 

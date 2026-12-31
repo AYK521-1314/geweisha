@@ -72,4 +72,4 @@ CI 首跑在 `macos-14` 上再次下载并 `sha256sum -c` 校验上述两个值�
 
 **CI 首跑前置条件**：所在仓库为**公开仓库**（`macos-14` 公开仓库免费）、`permissions: contents: write`、trigger 含 `workflow_dispatch`（三者已在 `.github/workflows/ios-build.yml` 配置；当前 `/workspace` 未建公开 Git 仓库、`gh` 未登录，故未首跑）。
 
-**当前未达成（在 `docs/gap_ledger.tsv` 保持可见）**：Xcode 版本与启动验证结果、IPA/APK 体积与 SHA256 均尚未产生（本沙箱无 Xcode / Android SDK / macOS runner / 真机，且未建公开仓库与 Actions 首跑）；**120Hz 屏连续 30 分钟原生 120fps 真机验收未执行**，CI 与模拟器结果不得作为真机帧率证据。官网 `m15_site/` 不挂未构建的 APK/IPA 下载链接，不写「原生 120fps 已验证」；**仅当 CI 已产出并挂 Releases 后才开放对应 APK/IPA 下载入口**。
+**当前状态（在 `docs/gap_ledger.tsv` 保持可见）**：Android APK 已由云端 CI 产出并挂 `m17-android-latest` Release（`geweisha-android-v0.1.0.apk`，10,736,014 B，SHA256 `656e68e2645fa7c1f50cd4f732018169ca7ce387a2e8547aa4cdeeca5fa10310`，CI 临时自签）；Xcode 版本与启动验证结果、iOS IPA 体积与 SHA256 仍尚未产生（本沙箱无 Xcode / macOS runner / 真机）。**120Hz 屏连续 30 分钟原生 120fps 真机验收未执行**，CI 与模拟器结果不得作为真机帧率证据。官网 `m15_site/` 仅开放已产出的 APK 下载入口、不挂 IPA 直链，不写「原生 120fps 已验证」。
