@@ -24,7 +24,7 @@ BAD_TEXT = re.compile(r"(sanguosha\.com|yjcm-feihuo|三国杀|一将成名|冥�
 ANCHORS = {
     "body_pack": (9445494357, "d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a"),
     "full_extension_pack": (7668814455, "c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82"),
-    "apk_release": (296004987, "537f966f43648b8129ff2b8c0e38b6335a6be3e30fcedac92511cd63be7afe8d"),
+    "apk_release": (405423768, "9a7d249d3ec6622b856586d16ed43683837d4e5c330daf665a29b0a6462b86ca"),
 }
 
 

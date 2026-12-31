@@ -27,6 +27,7 @@ ROOT = Path("/workspace")
 ZIP = ROOT / "public_packs/dist/geweisha_full.zip"
 OUT = ROOT / "src/android-build/hall_assets/heroes"
 ART = OUT / "art"
+NAT = OUT / "nat"
 MANIFEST = ROOT / "docs/hero_library_manifest.json"
 PACK = "DuYu1305__noname-HeroCodexEdition"
 CHAR_DIR = PACK + "/character/"
@@ -47,6 +48,7 @@ FACTION = {
 
 MAX_SIDE = 472
 QUALITY = 82
+NAT_SIDE = 300
 MAX_DESC = 150
 ID_RE = re.compile(r"^[A-Za-z0-9_]+$")
 
@@ -171,7 +173,10 @@ def main() -> None:
     print("library heroes", len(entries), "with skills", sum(1 for e in entries if e["skills"]))
 
     ART.mkdir(parents=True, exist_ok=True)
+    NAT.mkdir(parents=True, exist_ok=True)
     for old in ART.glob("*.webp"):
+        old.unlink()
+    for old in NAT.glob("*.jpg"):
         old.unlink()
 
     def convert(e):
@@ -189,9 +194,17 @@ def main() -> None:
         im.save(buf, format="WEBP", quality=QUALITY, method=4)
         data = buf.getvalue()
         (ART / (e["id"] + ".webp")).write_bytes(data)
+        # 原生 CodexView 用 JPEG（libGDX 纹理解码不保证支持 WebP）
+        ni = im.copy()
+        ni.thumbnail((NAT_SIDE, NAT_SIDE), Image.LANCZOS)
+        nbuf = io.BytesIO()
+        ni.save(nbuf, format="JPEG", quality=82, optimize=True)
+        nb = nbuf.getvalue()
+        (NAT / (e["id"] + ".jpg")).write_bytes(nb)
+        e["_nat"] = len(nb)
         return e, len(data), len(raw)
 
-    total = src_total = 0
+    total = src_total = nat_total = 0
     done = 0
     with ThreadPoolExecutor(max_workers=8) as ex:
         for e, nbytes, nsrc in ex.map(convert, entries):
@@ -199,6 +212,7 @@ def main() -> None:
                 e["_skip"] = True
                 continue
             total += nbytes
+            nat_total += int(e.get("_nat", 0))
             src_total += nsrc
             done += 1
             if done % 300 == 0:
@@ -217,7 +231,7 @@ def main() -> None:
         })
         tsv.append("\t".join([
             e["id"], e["name"], e["faction"], str(e["hp"]),
-            "，".join(e["skills"]), f"heroes/art/{e['id']}.webp",
+            "，".join(e["skills"]), f"heroes/nat/{e['id']}.jpg",
         ]))
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -230,6 +244,7 @@ def main() -> None:
         "count": len(lib),
         "coreExcluded": len(CORE_SKIP),
         "artTotalBytes": total,
+        "nativeThumbBytes": nat_total,
         "srcTotalBytes": src_total,
         "rawToWebpRatio": round(total / max(1, src_total), 4),
         "artMaxSide": MAX_SIDE,
