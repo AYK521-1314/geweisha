@@ -9,6 +9,7 @@
 - 严格禁用范围：官方切图、官方版本样式（一将成名/手杀/OL/欢乐）、B 站定制扩展包、无逐文件许可证证据素材；唯一 REMOVE 为历史 `assets/web/` 15 件官方切图，已从大厅索引解绑、不随包分发。
 - Java core 1066 class、四锚点（`sk_b1.json` / `sk_heads.tsv` / `skills.tsv` / `version.json`）、`b2Pack1TraceSha256`、1692 单测、受保护 `SettingsPage.java` 与 `data/hall_layout.json` 全部未改。
 - 四重零残留扫描（官方 3,544 索引）：**0 命中 PASS**；`hall_orig/`、`licenses/hall/`、`src/android-build/natives/`、`src/android-build/fonts/` 单独扫描亦 0 命中。
+- 云端 Release APK：`geweisha-android-v0.1.0.apk` · **293,778,110 B（293.78 MB）** · SHA256 `3a35f36ecab822b25e2fc3570a2751f88445e774361a31b840744c308aa25c9b`，固定公开自签证书 `43e82a3ac43e642b706025a203b24136537b611c43ba806827f15d56438c01d5`；内含 67 件 `assets/hall_orig/` 默认大厅资源、4 个 libGDX/freetype 原生库、全覆盖 OFL 中文字体与 88 仓署名。
 
 ## 2. 逐文件授权复检
 
