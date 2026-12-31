@@ -1,0 +1,5 @@
+**/build
+**/.gradle
+game/assets
+game/src
+tools/src

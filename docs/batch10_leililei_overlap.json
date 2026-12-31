@@ -1,0 +1,27 @@
+{
+  "repo": "leililei/sanguosha-asset",
+  "zip_bytes": 2648186494,
+  "blobs": 24344,
+  "bytes": 3222056556,
+  "sha_in_authorized_pool": 617,
+  "sha_covered_bytes": 17318435,
+  "sha_covered_pct": 2.53,
+  "skel_total": 700,
+  "skel_sha_match": 2,
+  "skel_filename_match": 3,
+  "skel_filename_pct": 0.43,
+  "skel_examples": [
+    [
+      "zhicaocao01_bianshen.skel",
+      "DuYu1305/noname-YiJiangChengMing"
+    ],
+    [
+      "zhicaocao02_bianshen.skel",
+      "DuYu1305/noname-YiJiangChengMing"
+    ],
+    [
+      "shunshouqianyang.skel",
+      "i-m-ytmz/noname_Galextension"
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-30",
+  "spec_rows": 183,
+  "added_rows": 0,
+  "added_main_lobby": 0,
+  "added_secondary_bigmenu": 0,
+  "official_79_seeds": 79,
+  "official_scene_resource_map_rows": 2823,
+  "default_res_scene_groups": 920,
+  "seed_name_overlap": [],
+  "scene_map_name_overlap_count": 0,
+  "default_res_group_targets": [
+    "hall",
+    "NSHallScene",
+    "newStyleSelectGeneral",
+    "NSGeneralSkinWindow"
+  ],
+  "scene_group_alignment": {
+    "hall(shousha)": [
+      "Scene/hall",
+      "hall",
+      "YJModeScene"
+    ],
+    "hall_secondary(shousha)": [
+      "Scene/NSHallScene",
+      "NSHallScene",
+      "roomListWindow"
+    ],
+    "choose(shousha)": [
+      "Scene/newStyleSelectGeneral",
+      "newStyleSelectGeneral",
+      "nsSelectGeneral"
+    ],
+    "gallery(shousha)": [
+      "Scene/NSGeneralSkinWindow",
+      "NSGeneralSkinWindow",
+      "generalSkinBag"
+    ],
+    "mvp(shousha)": [
+      "Scene/newStyleRankWinBg",
+      "newStyleCreatRoom",
+      "结算/战绩"
+    ]
+  },
+  "geometry_crosscheck": {
+    "shousha_stage": "1103x514 (2.146:1, 21:9 移动端横屏基准)",
+    "official_651_stage": "1600x900 (1.778:1, 16:9 PC 基准; 79 种子/261 URL 全集)",
+    "mapping_to_1600x900": "uniform scale=min(1600/1103,900/514)=1.4506 -> 1600x746, 上下各留白 77px; 21:9(1920x900=2.133) 近似原生贴合"
+  },
+  "frame_naming_note": "开源手杀精灵名(如 left1/mode1/modettb)与官网 6.5.1 LayaAir 图集帧命名体系不同，故帧名直等为 0；按场景组/功能域与 stage 几何对齐，官方 79 种子与 261 URL 仍作自用线逐控件基准。",
+  "reference": [
+    "official_ui_assets_realtime_652_list.txt(79)",
+    "docs/realtime_6_5_1 + docs/m11v5_official_ui_full_report.md(261 URL 全集)",
+    "docs/official_scene_resource_map.tsv(2824)",
+    "work/m0/default.res.json"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "round": 2,
+  "status": "条件性推荐，暂不定名（待人工中国商标网第9/41/42类近似复核）",
+  "cnipa_manual_check": "未执行（官方门户 sbj.cnipa.gov.cn HTTP 200 可访问；其「进入查询」跳转的商标网上检索系统 wcjs.sbj.cnipa.gov.cn 在沙箱侧被 CDN 反爬拦截：HTTP 403 / x-ws-action: bot、406 风控 JS；须用户在手机/电脑端完成第9/41/42类近似检索，不填近似号）",
+  "priority_order": "商标近似风险 < 在先企业字号/产品冲突 < 描述性/显著性 < 玩法语义适配 < 域名与包名可用性",
+  "recommended_conditional": "岚旌局",
+  "slug": "lanjingju",
+  "package": "com.lanjingju.game",
+  "domains_rdap": "lanjingju.com/.org/.net/.dev/.cn 全部 HTTP 404 可注册",
+  "eliminated": {
+    "霁霄局": "词根「霁霄」在先企业字号与产品占用最密（聊城霁霄网络科技、河南霁霄航空、原神7.1暄霁霄练、晋江小说角色），按在先企业/产品冲突排末位",
+    "岚旌曜": "显著性强但「岚曜」有广州岚曜网络科技（动漫游戏开发）及「岚图曜9」第9/42类已注册商标，近似风险高于岚旌局"
+  },
+  "new_findings": [
+    "岚图曜9 第09类 86043505 / 第42类 86041168（已注册）",
+    "河南霁霄航空科技有限公司",
+    "岚旌株式会社（日本）",
+    "晋江小说角色 霁霄"
+  ],
+  "actions_not_taken": [
+    "未定稿正式名称",
+    "未建立 docs/public_name_mapping.tsv",
+    "未改名重写任何代码/文案",
+    "未建公开仓库",
+    "未上线官网"
+  ],
+  "cnipa_portal_note": "用户手机截图证实 sbj.cnipa.gov.cn 为官方门户；门户 /trademark-query 页 goQuery() 目标 targetUrl=https://wcjs.sbj.cnipa.gov.cn/",
+  "manual_query_checklist": {
+    "classes": [
+      "第09类（可下载游戏软件）",
+      "第41类（在线游戏服务）",
+      "第42类（软件开发）"
+    ],
+    "terms": [
+      "岚旌局",
+      "岚旌曜",
+      "霁霄局",
+      "岚旌",
+      "岚曜",
+      "霁霄"
+    ],
+    "record_fields": [
+      "近似商标号",
+      "国际分类",
+      "状态",
+      "申请人",
+      "判定（构成/不构成近似风险）"
+    ]
+  }
+}

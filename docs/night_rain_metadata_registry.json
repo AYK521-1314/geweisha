@@ -1,0 +1,56 @@
+{
+  "link": "https://pan.quark.cn/s/d5970ba2e515",
+  "link_status": "用户侧 2026-12-31 09:31 实测 HTTP 200 有效、无需提取码、分享者「夜雨*花开」；本沙箱未登录态 token 接口仍返回 41006（接口权限限制，不改变链接有效实测结论）",
+  "authorization": "全树无 LICENSE/开源授权/再分发许可，含禁止盗用/倒卖、侵权即删、激活码声明 → 排除分发，不下载/不转存/不解包/不入池/不进官网署名",
+  "metadata_only": true,
+  "branches": {
+    "无名杀": 18,
+    "游戏分享": 3,
+    "三国杀公测版": 1,
+    "GTA5游戏合集": 13,
+    "三国射": 3,
+    "新月杀（可联机）": 1
+  },
+  "sgs_related_summary": {
+    "directory_items": 180,
+    "files": 97,
+    "bytes_gib": 107.16,
+    "zip": 69,
+    "apk": 14,
+    "mp4": 4,
+    "txt": 2,
+    "rar": 2,
+    "js": 2,
+    "pdf": 1,
+    "exe": 1
+  },
+  "big_three_gib": {
+    "夜雨PC手杀懒人包.zip": 27.23,
+    "30G手杀懒人包（带皮肤语音）.zip": 27.09,
+    "夜雨皮肤包.zip": 23.83,
+    "total": 77.15
+  },
+  "daily_dynamic": {
+    "zip_count": 44,
+    "gib": 1.23,
+    "unique_hero_names_reported": 98,
+    "empty_date_dirs": 55
+  },
+  "scattered_dynamic": {
+    "archives": 20,
+    "gib": 0.27
+  },
+  "text_files_without_license": [
+    "无名杀 - 数据 - by夜雨触花开（768KB）",
+    "看我.txt（98B）",
+    "(必看)无名杀大佬的自我修养 V3.0 (1).pdf（1.49MB）",
+    "手杀UI美化css说明.js",
+    "护甲修改教程.js"
+  ],
+  "crosscheck_sample_rows": 17,
+  "crosscheck_hit_official_tableB": 6,
+  "crosscheck_hit_authorized_skeleton": 7,
+  "table_B_community_rows": 295,
+  "table_B_official_rows": 154,
+  "catalog_status": "147 行 = 88 纳入 / 59 排除（夜雨维持排除分发）"
+}

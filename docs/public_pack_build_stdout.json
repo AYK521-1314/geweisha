@@ -1,0 +1,141 @@
+hash 1429825668/qianhuan
+hash Antarctics/GirlsBand-Noname-Expansion
+hash Ethereal1679/DIY-NoName-Genuine
+hash Helasisy1984/Noname-Liuli-Modified
+hash Mushi1212/ShuiPoNiangShan
+hash PZ157/noname_daluandou
+hash RIsiSky/noname-yys
+hash RancherJie/noname_xingbei_extension
+hash Tipx-L/decade-ui
+hash TypeThe0ry/NoName-Plus
+hash Viridian8520/decadeUI--mx
+hash WuXiaTux/noname-for-dummies
+hash YiZiyang321/noname-guozhan
+hash Ykinya/noname
+hash Ysky114/yzs_Extension
+hash ZhuYing-official/diy_noname
+hash a11034/genshinEnhanced
+hash ankhspirit/10thjl
+hash buwansgs/noname-extension
+hash dark789g-ux/noname_agent
+hash feisuzhu/thbattle
+hash fossifer/noname-sgs
+hash juanowen/cc3-spine-clothes
+hash karimvern/YongYe-kar
+hash libnoname/noname
+hash lieren2023/noname-for-dummies
+hash lwtmusou/touhoukill
+hash noname-jilue/jilue
+hash nonameMaodie/PS-character
+hash pryusnut/jiangling
+hash shibaiderman096/noname-extension-hufenghuanyu
+hash steveeyre/SGSOffline
+hash tangyeyu/shousha-ui-wumingsha
+hash wumouren114/reconstruct-sgs-noname
+hash xincheng213618/sanguosha-dotnet
+hash yaozongchao/colin-sanguosha
+hash yusanshi/noname
+hash yx-lingmeng/Dream-of-Stars
+hash zhuhongd/sanguosha
+hash zziyoo/decadeUI
+write packs
+{
+  "schema": "M15-public-download-manifest",
+  "date": "2026-12-31",
+  "policy": "按 M14-1 导入后跨库 blob SHA256 去重实测回填；随授权源并入按实测回填，不写死 20G、不隐藏差额",
+  "sourceCatalog": "docs/authorized_pack_catalog.tsv (40 纳入仓 / 28 排除仓)",
+  "reconciliation": {
+    "note": "40 纳入仓 zip 离线库 20,869,236,053 B；跨库 blob SHA256 去重 84061 blob / 8,662,606,411 B；五批补采后按「仅当全部来源仓都在排除名单才排除」重建"
+  },
+  "excludedAllSources": {
+    "blobs": 8691,
+    "bytes": 1518393023,
+    "basis": "仅当全部来源仓/来源条目都在排除名单才排除（Ykinya README L99、dotnet README L88 第三方媒体）"
+  },
+  "sharedAuthorizedKept": {
+    "blobs": 55852,
+    "bytes": 6984733888
+  },
+  "stats": {
+    "ext_files": 33415,
+    "ext_bytes": 3151186026,
+    "renamed": 188,
+    "body_files": 22439,
+    "body_bytes": 3862055926,
+    "excluded_all_sources": 8691,
+    "excluded_unmappable_path": 18675,
+    "excluded_text_residue": 843,
+    "program_jar_bytes": 28508064
+  },
+  "packs": {
+    "body": {
+      "file": "/workspace/public_packs/dist/body_pack.zip",
+      "zip_bytes": 3865927574,
+      "sha256": "527b4995cea2cc3389e53318f7b2f3ee0f138f6651eb2fedf44781866e7c00ca",
+      "entries": 22439,
+      "content_bytes": 3862055926,
+      "by_category": {
+        "静态图": {
+          "files": 22126,
+          "bytes": 3617499893
+        },
+        "字体": {
+          "files": 40,
+          "bytes": 194908628
+        },
+        "音频": {
+          "files": 261,
+          "bytes": 20949046
+        },
+        "程序JAR": {
+          "files": 2,
+          "bytes": 28508064
+        },
+        "代码/规格/其他": {
+          "files": 10,
+          "bytes": 190295
+        }
+      }
+    },
+    "ext": {
+      "file": "/workspace/public_packs/dist/full_extension_pack.zip",
+      "zip_bytes": 2780427867,
+      "sha256": "ff5d0795abb241d0a44da263745e1a87a47b298c7274ec8e21aa45d4a05ae452",
+      "entries": 33415,
+      "content_bytes": 3151186026,
+      "by_category": {
+        "代码/规格/其他": {
+          "files": 12406,
+          "bytes": 918468820
+        },
+        "骨骼": {
+          "files": 523,
+          "bytes": 39586828
+        },
+        "音频": {
+          "files": 17491,
+          "bytes": 1738352719
+        },
+        "静态图": {
+          "files": 2982,
+          "bytes": 407480120
+        },
+        "程序JAR": {
+          "files": 2,
+          "bytes": 46327
+        },
+        "字体": {
+          "files": 11,
+          "bytes": 47251212
+        }
+      }
+    }
+  },
+  "totalZipBytes": 6646355441,
+  "system": {
+    "coreJars": 2,
+    "java": "Java + libGDX 1.14.2 (Apache-2.0)",
+    "mobile": "Android/iOS 横屏 16:9~21:9, 120Hz",
+    "defaultUiStyle": "palm_hall/经典主题"
+  }
+}

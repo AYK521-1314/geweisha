@@ -1,0 +1,2348 @@
+[
+  {
+    "servant": "神吕蒙",
+    "skin": "兼资文武",
+    "quality": "传说",
+    "static_acquire": "累计开启兼资文武宝箱*200",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230406_3175_0516"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%85%BC%E8%B5%84%E6%96%87%E6%AD%A6%2A%E7%A5%9E%E5%90%95%E8%92%99"
+  },
+  {
+    "servant": "神吕蒙",
+    "skin": "白衣渡江",
+    "quality": "传说",
+    "static_acquire": "消耗800朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%99%BD%E8%A1%A3%E6%B8%A1%E6%B1%9F%2A%E7%A5%9E%E5%90%95%E8%92%99"
+  },
+  {
+    "servant": "神吕蒙",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E7%A5%9E%E5%90%95%E8%92%99"
+  },
+  {
+    "servant": "神吕蒙",
+    "skin": "风神超迈",
+    "quality": "史诗",
+    "static_acquire": "消耗400朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%A3%8E%E7%A5%9E%E8%B6%85%E8%BF%88%2A%E7%A5%9E%E5%90%95%E8%92%99"
+  },
+  {
+    "servant": "赵襄",
+    "skin": "月痕芳影",
+    "quality": "限定",
+    "static_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "dynamic_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20231215_3585_1312"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%9C%88%E7%97%95%E8%8A%B3%E5%BD%B1%2A%E8%B5%B5%E8%A5%84"
+  },
+  {
+    "servant": "赵襄",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E8%B5%B5%E8%A5%84"
+  },
+  {
+    "servant": "赵襄",
+    "skin": "芳芷飒敌",
+    "quality": "传说",
+    "static_acquire": "消耗80祈福道具兑换",
+    "dynamic_acquire": "消耗80祈福道具兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190130_4559_3120"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B3%E8%8A%B7%E9%A3%92%E6%95%8C%2A%E8%B5%B5%E8%A5%84"
+  },
+  {
+    "servant": "神陆逊",
+    "skin": "绽火烽威",
+    "quality": "传说",
+    "static_acquire": "累计开启绽火烽威宝箱*120",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230713_4335_3115"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%BD%E7%81%AB%E7%83%BD%E5%A8%81%2A%E7%A5%9E%E9%99%86%E9%80%8A"
+  },
+  {
+    "servant": "神陆逊",
+    "skin": "连天烽火",
+    "quality": "传说",
+    "static_acquire": "累计参与转盘60次(消耗夺宝券*300)",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210224_6234_3720"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%BF%9E%E5%A4%A9%E7%83%BD%E7%81%AB%2A%E7%A5%9E%E9%99%86%E9%80%8A"
+  },
+  {
+    "servant": "周夷",
+    "skin": "剑舞浏漓",
+    "quality": "传说",
+    "static_acquire": "累计参与周年夺宝160次（消耗周年夺宝券*800）",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://sanguosha.com/Home/newsInfo/a_id/20211215_5915_4513"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%89%91%E8%88%9E%E6%B5%8F%E6%BC%93%2A%E5%91%A8%E5%A4%B7"
+  },
+  {
+    "servant": "周夷",
+    "skin": "岚羽蝶翼",
+    "quality": "传说",
+    "static_acquire": "累计开启岚羽蝶翼宝箱*160",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20221213_8989_4015"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%B2%9A%E7%BE%BD%E8%9D%B6%E7%BF%BC%2A%E5%91%A8%E5%A4%B7"
+  },
+  {
+    "servant": "周夷",
+    "skin": "金甲破阵",
+    "quality": "限定",
+    "static_acquire": "锦绣霓裳获得/消耗绸缎*192兑换",
+    "dynamic_acquire": "锦绣霓裳获得/消耗绸缎*192兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://x.sanguosha.com/news/20250709_1072_1917.html"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%87%91%E7%94%B2%E7%A0%B4%E9%98%B5%2A%E5%91%A8%E5%A4%B7"
+  },
+  {
+    "servant": "曹纯",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E6%9B%B9%E7%BA%AF"
+  },
+  {
+    "servant": "曹纯",
+    "skin": "虎啸龙渊",
+    "quality": "限定",
+    "static_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "dynamic_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230302_3037_4614"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%99%8E%E5%95%B8%E9%BE%99%E6%B8%8A%2A%E6%9B%B9%E7%BA%AF"
+  },
+  {
+    "servant": "曹纯",
+    "skin": "虎豹英骑",
+    "quality": "绝版",
+    "static_acquire": "祈福积分达到500",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20191017_9047_2320"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%99%8E%E8%B1%B9%E8%8B%B1%E9%AA%91%2A%E6%9B%B9%E7%BA%AF"
+  },
+  {
+    "servant": "曹纯",
+    "skin": "险棋激战",
+    "quality": "传说",
+    "static_acquire": "消耗150个祈福道具兑换",
+    "dynamic_acquire": "祈福积分达到120",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190718_3450_1717"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%99%A9%E6%A3%8B%E6%BF%80%E6%88%98%2A%E6%9B%B9%E7%BA%AF"
+  },
+  {
+    "servant": "张琪瑛",
+    "skin": "九州春回",
+    "quality": "限定",
+    "static_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "dynamic_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230707_9812_5709"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B9%9D%E5%B7%9E%E6%98%A5%E5%9B%9E%2A%E5%BC%A0%E7%90%AA%E7%91%9B"
+  },
+  {
+    "servant": "张琪瑛",
+    "skin": "岁稔年丰",
+    "quality": "传说",
+    "static_acquire": "祈福积分达到120",
+    "dynamic_acquire": "祈福积分达到120",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200703_2304_3111",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210413_1435_1111"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%B2%81%E7%A8%94%E5%B9%B4%E4%B8%B0%2A%E5%BC%A0%E7%90%AA%E7%91%9B"
+  },
+  {
+    "servant": "张琪瑛",
+    "skin": "潋滟晴方",
+    "quality": "传说",
+    "static_acquire": "累计参与闪闪夺宝180次（消耗闪闪夺宝券*900）",
+    "dynamic_acquire": "累计消费达到100000元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20240301_3524_0011"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%BD%8B%E6%BB%9F%E6%99%B4%E6%96%B9%2A%E5%BC%A0%E7%90%AA%E7%91%9B"
+  },
+  {
+    "servant": "张琪瑛",
+    "skin": "逐鹿天下",
+    "quality": "限定",
+    "static_acquire": "开启逐鹿天下宝箱",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190613_4539_4818",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201008_5231_0717"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%80%90%E9%B9%BF%E5%A4%A9%E4%B8%8B%2A%E5%BC%A0%E7%90%AA%E7%91%9B"
+  },
+  {
+    "servant": "张琪瑛",
+    "skin": "道法自然",
+    "quality": "稀有",
+    "static_acquire": "开启皮肤包/消耗120朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20211224_5924_5510"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%81%93%E6%B3%95%E8%87%AA%E7%84%B6%2A%E5%BC%A0%E7%90%AA%E7%91%9B"
+  },
+  {
+    "servant": "神关羽",
+    "skin": "链狱鬼神",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包/800朱砂合成",
+    "dynamic_acquire": "5个动态水晶升级/1600朱砂升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210709_9647_3420"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%93%BE%E7%8B%B1%E9%AC%BC%E7%A5%9E%2A%E7%A5%9E%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "关索",
+    "skin": "万花簇威",
+    "quality": "传说",
+    "static_acquire": "消耗50祈福道具兑换",
+    "dynamic_acquire": "消耗80祈福道具兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190429_3941_1815"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B8%87%E8%8A%B1%E7%B0%87%E5%A8%81%2A%E5%85%B3%E7%B4%A2"
+  },
+  {
+    "servant": "关索",
+    "skin": "兔娇春浓",
+    "quality": "限定",
+    "static_acquire": "百觅霓裳获得/累计消耗锦绣*240",
+    "dynamic_acquire": "百觅霓裳获得/累计消耗锦绣*240",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230209_9318_4516"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%85%94%E5%A8%87%E6%98%A5%E6%B5%93%2A%E5%85%B3%E7%B4%A2"
+  },
+  {
+    "servant": "关索",
+    "skin": "柿暖秋实",
+    "quality": "传说",
+    "static_acquire": "累计参与初夏夺宝140次（消耗初夏夺宝券*700）/累计参与初夏夺宝240次（消耗初夏夺宝券*1200）",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://x.sanguosha.com/news/20250508_1329_1014.html"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%9F%BF%E6%9A%96%E7%A7%8B%E5%AE%9E%2A%E5%85%B3%E7%B4%A2"
+  },
+  {
+    "servant": "关索",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%85%B3%E7%B4%A2"
+  },
+  {
+    "servant": "关索",
+    "skin": "骁勇小将",
+    "quality": "稀有",
+    "static_acquire": "消耗120朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%AA%81%E5%8B%87%E5%B0%8F%E5%B0%86%2A%E5%85%B3%E7%B4%A2"
+  },
+  {
+    "servant": "关索",
+    "skin": "鹊澜情夕",
+    "quality": "传说",
+    "static_acquire": "星辰许愿获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230927_5620_0617"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%B9%8A%E6%BE%9C%E6%83%85%E5%A4%95%2A%E5%85%B3%E7%B4%A2"
+  },
+  {
+    "servant": "关索",
+    "skin": "龙战玄黄",
+    "quality": "限定",
+    "static_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "dynamic_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20240929_8183_2018"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%BE%99%E6%88%98%E7%8E%84%E9%BB%84%2A%E5%85%B3%E7%B4%A2"
+  },
+  {
+    "servant": "花鬘",
+    "skin": "娇娥烂漫",
+    "quality": "史诗",
+    "static_acquire": "购买2888元宝的花鬘史诗礼包获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20240119_6882_1714"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%A8%87%E5%A8%A5%E7%83%82%E6%BC%AB%2A%E8%8A%B1%E9%AC%98"
+  },
+  {
+    "servant": "花鬘",
+    "skin": "战场荣耀",
+    "quality": "限定",
+    "static_acquire": "S41赛季购买任意战场礼包并战场等级达到50",
+    "dynamic_acquire": "S41赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230922_2028_3515"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80%2A%E8%8A%B1%E9%AC%98"
+  },
+  {
+    "servant": "花鬘",
+    "skin": "花俏蛮娇",
+    "quality": "传说",
+    "static_acquire": "累计消费达到88888元宝",
+    "dynamic_acquire": "祈福积分达到120",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201119_8859_4915"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B1%E4%BF%8F%E8%9B%AE%E5%A8%87%2A%E8%8A%B1%E9%AC%98"
+  },
+  {
+    "servant": "花鬘",
+    "skin": "虚拟天团",
+    "quality": "传说",
+    "static_acquire": "累计参与新雨夺宝160次（消耗新雨夺宝券*800）/累计充值达到122800元宝",
+    "dynamic_acquire": "个人热力值达到800",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230221_4359_0716"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%99%9A%E6%8B%9F%E5%A4%A9%E5%9B%A2%2A%E8%8A%B1%E9%AC%98"
+  },
+  {
+    "servant": "花鬘",
+    "skin": "蛮帼英飒",
+    "quality": "传说",
+    "static_acquire": "累计参与小暑夺宝160次（消耗小暑夺宝券*800）",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230628_9751_0818"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%9B%AE%E5%B8%BC%E8%8B%B1%E9%A3%92%2A%E8%8A%B1%E9%AC%98"
+  },
+  {
+    "servant": "神曹操",
+    "skin": "一统江山",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包/800朱砂合成",
+    "dynamic_acquire": "5个动态水晶/1600朱砂升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210720_8038_4509"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B8%80%E7%BB%9F%E6%B1%9F%E5%B1%B1%2A%E7%A5%9E%E6%9B%B9%E6%93%8D"
+  },
+  {
+    "servant": "曹婴",
+    "skin": "巾帼花武",
+    "quality": "限定",
+    "static_acquire": "累计参与巾帼夺宝160次（消耗巾帼夺宝券*800）",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20211224_5924_5510"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%B7%BE%E5%B8%BC%E8%8A%B1%E6%AD%A6%2A%E6%9B%B9%E5%A9%B4"
+  },
+  {
+    "servant": "曹婴",
+    "skin": "执锐率军",
+    "quality": "史诗",
+    "static_acquire": "消耗80樱花兑换/消耗3春燕兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220309_5597_5511"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%89%A7%E9%94%90%E7%8E%87%E5%86%9B%2A%E6%9B%B9%E5%A9%B4"
+  },
+  {
+    "servant": "曹婴",
+    "skin": "长夜临曦",
+    "quality": "限定",
+    "static_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "dynamic_acquire": "百觅霓裳获得/消耗绸缎*360兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20240301_3524_0011"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%95%BF%E5%A4%9C%E4%B8%B4%E6%9B%A6%2A%E6%9B%B9%E5%A9%B4"
+  },
+  {
+    "servant": "诸葛果",
+    "skin": "丹莲青羽",
+    "quality": "传说",
+    "static_acquire": "累计参与青羽夺宝100次（消耗青羽夺宝券*500）/累计充值达到122800元宝",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220729_1433_2010"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B8%B9%E8%8E%B2%E9%9D%92%E7%BE%BD%2A%E8%AF%B8%E8%91%9B%E6%9E%9C"
+  },
+  {
+    "servant": "诸葛果",
+    "skin": "兰荷艾莲",
+    "quality": "限定",
+    "static_acquire": "500粽叶兑换",
+    "dynamic_acquire": "专属动态水晶升级获得",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190605_9062_3614"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%85%B0%E8%8D%B7%E8%89%BE%E8%8E%B2%2A%E8%AF%B8%E8%91%9B%E6%9E%9C"
+  },
+  {
+    "servant": "诸葛果",
+    "skin": "英装素果",
+    "quality": "限定",
+    "static_acquire": "累计开启冰雪果果宝箱*160",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201126_6250_3715"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8B%B1%E8%A3%85%E7%B4%A0%E6%9E%9C%2A%E8%AF%B8%E8%91%9B%E6%9E%9C"
+  },
+  {
+    "servant": "诸葛果",
+    "skin": "踏云羽升",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包/800朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://sanguosha.com/Home/newsInfo/a_id/20211215_5915_4513"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%B8%8F%E4%BA%91%E7%BE%BD%E5%8D%87%2A%E8%AF%B8%E8%91%9B%E6%9E%9C"
+  },
+  {
+    "servant": "神赵云",
+    "skin": "孤胆救主",
+    "quality": "史诗",
+    "static_acquire": "个人热力值达到100",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20211224_5924_5510"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%AD%A4%E8%83%86%E6%95%91%E4%B8%BB%2A%E7%A5%9E%E8%B5%B5%E4%BA%91"
+  },
+  {
+    "servant": "神赵云",
+    "skin": "御龙在天",
+    "quality": "传说",
+    "static_acquire": "累计开启御龙在天宝箱*120",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230518_8041_4714"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%BE%A1%E9%BE%99%E5%9C%A8%E5%A4%A9%2A%E7%A5%9E%E8%B5%B5%E4%BA%91"
+  },
+  {
+    "servant": "神赵云",
+    "skin": "百战金甲",
+    "quality": "限定",
+    "static_acquire": "锦绣霓裳获得/消耗绸缎*120兑换",
+    "dynamic_acquire": "锦绣霓裳获得/消耗绸缎*120兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "http://x.sanguosha.com/news/20260429_1123_0517.html"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%99%BE%E6%88%98%E9%87%91%E7%94%B2%2A%E7%A5%9E%E8%B5%B5%E4%BA%91"
+  },
+  {
+    "servant": "神赵云",
+    "skin": "神龙佑主",
+    "quality": "传说",
+    "static_acquire": "消耗800朱砂合成",
+    "dynamic_acquire": "消耗1600朱砂升级/消耗5个动态水晶升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20200617_1810_4519"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%A5%9E%E9%BE%99%E4%BD%91%E4%B8%BB%2A%E7%A5%9E%E8%B5%B5%E4%BA%91"
+  },
+  {
+    "servant": "神赵云",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E7%A5%9E%E8%B5%B5%E4%BA%91"
+  },
+  {
+    "servant": "神赵云",
+    "skin": "龙腾虎跃",
+    "quality": "限定",
+    "static_acquire": "百觅霓裳获得/消耗绸缎*192兑换",
+    "dynamic_acquire": "百觅霓裳获得/消耗绸缎*192兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20240208_7986_2611"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%BE%99%E8%85%BE%E8%99%8E%E8%B7%83%2A%E7%A5%9E%E8%B5%B5%E4%BA%91"
+  },
+  {
+    "servant": "灵雎",
+    "skin": "巾帼花武",
+    "quality": "限定",
+    "static_acquire": "累计参与中秋夺宝160次（消耗中秋夺宝券*800）",
+    "dynamic_acquire": "百觅霓裳获得",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20210914_2486_4415",
+      "https://www.sanguosha.com/news/20230330_6401_5611"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%B7%BE%E5%B8%BC%E8%8A%B1%E6%AD%A6%2A%E7%81%B5%E9%9B%8E"
+  },
+  {
+    "servant": "灵雎",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E7%81%B5%E9%9B%8E"
+  },
+  {
+    "servant": "灵雎",
+    "skin": "绚舞剑鸿",
+    "quality": "传说",
+    "static_acquire": "星辰许愿获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20231222_5521_1916"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%9A%E8%88%9E%E5%89%91%E9%B8%BF%2A%E7%81%B5%E9%9B%8E"
+  },
+  {
+    "servant": "灵雎",
+    "skin": "舞魅蛊心",
+    "quality": "传说",
+    "static_acquire": "累计翻牌150次",
+    "dynamic_acquire": "累计翻牌200次",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20200903_1431_2416"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%88%9E%E9%AD%85%E8%9B%8A%E5%BF%83%2A%E7%81%B5%E9%9B%8E"
+  },
+  {
+    "servant": "灵雎",
+    "skin": "花舞血带",
+    "quality": "史诗",
+    "static_acquire": "消耗400朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20181206_1700_1715"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B1%E8%88%9E%E8%A1%80%E5%B8%A6%2A%E7%81%B5%E9%9B%8E"
+  },
+  {
+    "servant": "灵雎",
+    "skin": "花落神伤",
+    "quality": "普通",
+    "static_acquire": "连连看概率获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20191211_9476_4720"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B1%E8%90%BD%E7%A5%9E%E4%BC%A4%2A%E7%81%B5%E9%9B%8E"
+  },
+  {
+    "servant": "灵雎",
+    "skin": "骐舞凤歌",
+    "quality": "传说",
+    "static_acquire": "消耗骐舞灵雎碎片*8兑换（累计登录获得）",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220413_6722_2415"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%AA%90%E8%88%9E%E5%87%A4%E6%AD%8C%2A%E7%81%B5%E9%9B%8E"
+  },
+  {
+    "servant": "神周瑜",
+    "skin": "合纵破曹",
+    "quality": "传说",
+    "static_acquire": "累计开启合纵破曹宝箱*120",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230608_8016_5914"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%90%88%E7%BA%B5%E7%A0%B4%E6%9B%B9%2A%E7%A5%9E%E5%91%A8%E7%91%9C"
+  },
+  {
+    "servant": "神周瑜",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E7%A5%9E%E5%91%A8%E7%91%9C"
+  },
+  {
+    "servant": "张飞",
+    "skin": "勇力绝伦",
+    "quality": "稀有",
+    "static_acquire": "消耗120朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%8B%87%E5%8A%9B%E7%BB%9D%E4%BC%A6%2A%E5%BC%A0%E9%A3%9E"
+  },
+  {
+    "servant": "张飞",
+    "skin": "桃园结义",
+    "quality": "传说",
+    "static_acquire": "开启黄巾之乱宝箱",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20201225_7382_1512"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%A1%83%E5%9B%AD%E7%BB%93%E4%B9%89%2A%E5%BC%A0%E9%A3%9E"
+  },
+  {
+    "servant": "张飞",
+    "skin": "武动乾坤",
+    "quality": "限定",
+    "static_acquire": "开启武动乾坤宝箱",
+    "dynamic_acquire": "使用武动张飞水晶升级，首次上线活动为充值122800元宝获取。",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190822_1291_5615"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%AD%A6%E5%8A%A8%E4%B9%BE%E5%9D%A4%2A%E5%BC%A0%E9%A3%9E"
+  },
+  {
+    "servant": "张飞",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%BC%A0%E9%A3%9E"
+  },
+  {
+    "servant": "张飞",
+    "skin": "酒壮豪胆",
+    "quality": "传说",
+    "static_acquire": "通过武将列传「徐州风云」张飞篇所有关卡",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20210412_5205_3310"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%85%92%E5%A3%AE%E8%B1%AA%E8%83%86%2A%E5%BC%A0%E9%A3%9E"
+  },
+  {
+    "servant": "张飞",
+    "skin": "险棋激战",
+    "quality": "传说",
+    "static_acquire": "1000皮肤积分合成/100二周年钜惠卡兑换",
+    "dynamic_acquire": "累计翻牌120次",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201205_4385_2018"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%99%A9%E6%A3%8B%E6%BF%80%E6%88%98%2A%E5%BC%A0%E9%A3%9E"
+  },
+  {
+    "servant": "孙策",
+    "skin": "弄潮惊鸿",
+    "quality": "传说",
+    "static_acquire": "通关武将列传「虓虎悲歌」孙策篇全部关卡",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220421_3386_5118"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%BC%84%E6%BD%AE%E6%83%8A%E9%B8%BF%2A%E5%AD%99%E7%AD%96"
+  },
+  {
+    "servant": "孙策",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%AD%99%E7%AD%96"
+  },
+  {
+    "servant": "孙尚香",
+    "skin": "巾帼花武",
+    "quality": "限定",
+    "static_acquire": "累计参与夏日夺宝120次（消耗夏日夺宝券*600）",
+    "dynamic_acquire": "百觅霓裳获得",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20210716_1867_3719"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%B7%BE%E5%B8%BC%E8%8A%B1%E6%AD%A6%2A%E5%AD%99%E5%B0%9A%E9%A6%99"
+  },
+  {
+    "servant": "孙尚香",
+    "skin": "弄簇巾帼",
+    "quality": "传说",
+    "static_acquire": "消耗200皮肤积分合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230424_1456_1815"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%BC%84%E7%B0%87%E5%B7%BE%E5%B8%BC%2A%E5%AD%99%E5%B0%9A%E9%A6%99"
+  },
+  {
+    "servant": "孙尚香",
+    "skin": "折桂问鼎",
+    "quality": "传说",
+    "static_acquire": "消耗100中秋金币兑换",
+    "dynamic_acquire": "累计消费达到100000元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220907_5343_4817"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%8A%98%E6%A1%82%E9%97%AE%E9%BC%8E%2A%E5%AD%99%E5%B0%9A%E9%A6%99"
+  },
+  {
+    "servant": "孙尚香",
+    "skin": "枭姬德爱",
+    "quality": "稀有",
+    "static_acquire": "消耗300积分合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190725_2383_4218"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%9E%AD%E5%A7%AC%E5%BE%B7%E7%88%B1%2A%E5%AD%99%E5%B0%9A%E9%A6%99"
+  },
+  {
+    "servant": "孙尚香",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%AD%99%E5%B0%9A%E9%A6%99"
+  },
+  {
+    "servant": "孙尚香",
+    "skin": "箭扫荆棘",
+    "quality": "传说",
+    "static_acquire": "累计参与转盘60次(消耗夺宝券*300)",
+    "dynamic_acquire": "累计消费达到64800元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210115_3064_1816",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210518_1350_0514"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%AE%AD%E6%89%AB%E8%8D%86%E6%A3%98%2A%E5%AD%99%E5%B0%9A%E9%A6%99"
+  },
+  {
+    "servant": "孙尚香",
+    "skin": "虚拟天团",
+    "quality": "传说",
+    "static_acquire": "累计消费达到50000元宝",
+    "dynamic_acquire": "热力充值328元",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://sanguosha.com/Home/newsInfo/a_id/20211020_5203_2515"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%99%9A%E6%8B%9F%E5%A4%A9%E5%9B%A2%2A%E5%AD%99%E5%B0%9A%E9%A6%99"
+  },
+  {
+    "servant": "吕布",
+    "skin": "国战形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%9B%BD%E6%88%98%E5%BD%A2%E8%B1%A1%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "吕布",
+    "skin": "文和乱武",
+    "quality": "限定",
+    "static_acquire": "开启文和乱武宝箱/开启皮肤包",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210419_5129_3318"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%96%87%E5%92%8C%E4%B9%B1%E6%AD%A6%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "吕布",
+    "skin": "曜武宣威",
+    "quality": "史诗",
+    "static_acquire": "激活端午福利宝箱（累计消耗鲜花*188激活）后累计登录7天/消耗60端午金币兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230616_6956_5710"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%9B%9C%E6%AD%A6%E5%AE%A3%E5%A8%81%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "吕布",
+    "skin": "武动乾坤",
+    "quality": "限定",
+    "static_acquire": "消耗6000乱武碎片兑换",
+    "dynamic_acquire": "使用武动吕布水晶升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190730_3981_5010"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%AD%A6%E5%8A%A8%E4%B9%BE%E5%9D%A4%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "吕布",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "吕布",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "吕布",
+    "skin": "辕门解斗",
+    "quality": "传说",
+    "static_acquire": "通关武将列传「虓虎悲歌」吕布篇全部关卡",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220421_3386_5118"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%BE%95%E9%97%A8%E8%A7%A3%E6%96%97%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "吕布",
+    "skin": "阵斩奸宦",
+    "quality": "史诗",
+    "static_acquire": "2020年戚宦之争800碎片兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201029_6980_1917"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%98%B5%E6%96%A9%E5%A5%B8%E5%AE%A6%2A%E5%90%95%E5%B8%83"
+  },
+  {
+    "servant": "周妃",
+    "skin": "战场绝版",
+    "quality": "绝版",
+    "static_acquire": "S20赛季购买任意战场礼包并战场等级达到100",
+    "dynamic_acquire": "S20赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210910_7572_2815"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E5%91%A8%E5%A6%83"
+  },
+  {
+    "servant": "周妃",
+    "skin": "晴空暖鸢",
+    "quality": "限定",
+    "static_acquire": "累计参与清雨夺宝120次（消耗清雨夺宝券*600）",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210401_4757_3814"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%99%B4%E7%A9%BA%E6%9A%96%E9%B8%A2%2A%E5%91%A8%E5%A6%83"
+  },
+  {
+    "servant": "周妃",
+    "skin": "箜篌箜声",
+    "quality": "传说",
+    "static_acquire": "累计开启150百宝锦匣",
+    "dynamic_acquire": "累计开启150新年礼盒/累计开启300新年礼盒",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20191024_1475_4618"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%AE%9C%E7%AF%8C%E7%AE%9C%E5%A3%B0%2A%E5%91%A8%E5%A6%83"
+  },
+  {
+    "servant": "周妃",
+    "skin": "院阁音律",
+    "quality": "史诗",
+    "static_acquire": "2020年龙舟争渡活动500粽子兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200622_3741_2510"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%99%A2%E9%98%81%E9%9F%B3%E5%BE%8B%2A%E5%91%A8%E5%A6%83"
+  },
+  {
+    "servant": "周妃",
+    "skin": "鹊星夕情",
+    "quality": "限定",
+    "static_acquire": "活动期间累计打开百宝锦匣*200/1600皮肤积分兑换/开启景明岁节宝箱",
+    "dynamic_acquire": "累计消费88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190801_2873_1414",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200806_2542_0818"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%B9%8A%E6%98%9F%E5%A4%95%E6%83%85%2A%E5%91%A8%E5%A6%83"
+  },
+  {
+    "servant": "小乔",
+    "skin": "战场绝版",
+    "quality": "绝版",
+    "static_acquire": "S25赛季购买任一战场礼包并战场等级达到100",
+    "dynamic_acquire": "S25赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220524_3146_3910"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "小乔",
+    "skin": "梦蝶飞花",
+    "quality": "史诗",
+    "static_acquire": "参与小杀酒社拼图活动领取",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://mp.weixin.qq.com/s/NXC0Ftj4mAnPSXuNUcNYSw"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%A2%A6%E8%9D%B6%E9%A3%9E%E8%8A%B1%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "小乔",
+    "skin": "比翼连枝",
+    "quality": "传说",
+    "static_acquire": "2013年1月1日～2018年8月20日期间登录过《三国杀OL》且截止到2018年8月20日24时乐游会员等级达到四级",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20180831_1935_2220"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%AF%94%E7%BF%BC%E8%BF%9E%E6%9E%9D%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "小乔",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "小乔",
+    "skin": "花好月圆",
+    "quality": "限定",
+    "static_acquire": "花好月圆宝箱/皮肤包抽取",
+    "dynamic_acquire": "5个限定水晶",
+    "has_official_dynamic": true,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B1%E5%A5%BD%E6%9C%88%E5%9C%86%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "小乔",
+    "skin": "蝶恋芳华",
+    "quality": "传说",
+    "static_acquire": "累计参与七夕夺宝120次（消耗七夕夺宝券*600）/累计充值达到122800元宝",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220802_6887_3720"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%9D%B6%E6%81%8B%E8%8A%B3%E5%8D%8E%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "小乔",
+    "skin": "软语花香",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%BD%AF%E8%AF%AD%E8%8A%B1%E9%A6%99%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "小乔",
+    "skin": "软语香花",
+    "quality": "限定",
+    "static_acquire": "开启皮肤包",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190307_2930_5711"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%BD%AF%E8%AF%AD%E9%A6%99%E8%8A%B1%2A%E5%B0%8F%E4%B9%94"
+  },
+  {
+    "servant": "戏志才",
+    "skin": "忠魏河山",
+    "quality": "传说",
+    "static_acquire": "累计开启忠魏河山宝箱*100",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20231007_8871_1915"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%BF%A0%E9%AD%8F%E6%B2%B3%E5%B1%B1%2A%E6%88%8F%E5%BF%97%E6%89%8D"
+  },
+  {
+    "servant": "戏志才",
+    "skin": "战场绝版",
+    "quality": "绝版",
+    "static_acquire": "S38赛季购买任意战场礼包并战场等级达到50",
+    "dynamic_acquire": "S38赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230628_7229_4711"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E6%88%8F%E5%BF%97%E6%89%8D"
+  },
+  {
+    "servant": "戏志才",
+    "skin": "腊雪点梅",
+    "quality": "传说",
+    "static_acquire": "消耗150皮肤积分合成/开启虓虎悲歌宝箱",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220421_3386_5118"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%85%8A%E9%9B%AA%E7%82%B9%E6%A2%85%2A%E6%88%8F%E5%BF%97%E6%89%8D"
+  },
+  {
+    "servant": "戏志才",
+    "skin": "逸志俊才",
+    "quality": "传说",
+    "static_acquire": "情人节活动概率获得/购买98r元宝的逸志俊才礼包",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20200312_9297_1617"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%80%B8%E5%BF%97%E4%BF%8A%E6%89%8D%2A%E6%88%8F%E5%BF%97%E6%89%8D"
+  },
+  {
+    "servant": "戏志才",
+    "skin": "风雅清韵",
+    "quality": "限定",
+    "static_acquire": "累计参与立夏夺宝120次（消耗立夏夺宝券*600）",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210426_3759_4717"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%A3%8E%E9%9B%85%E6%B8%85%E9%9F%B5%2A%E6%88%8F%E5%BF%97%E6%89%8D"
+  },
+  {
+    "servant": "祝融",
+    "skin": "巾帼花武",
+    "quality": "限定",
+    "static_acquire": "累计参与巾帼夺宝160次（消耗巾帼夺宝券*800）",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220209_5861_4016"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%B7%BE%E5%B8%BC%E8%8A%B1%E6%AD%A6%2A%E7%A5%9D%E8%9E%8D"
+  },
+  {
+    "servant": "祝融",
+    "skin": "飞刀烈火",
+    "quality": "传说",
+    "static_acquire": "累计参与转盘36次(消耗夺宝券*180)/每日充值达到3000元宝",
+    "dynamic_acquire": "5个动态水晶升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200806_2542_0818"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%A3%9E%E5%88%80%E7%83%88%E7%81%AB%2A%E7%A5%9D%E8%9E%8D"
+  },
+  {
+    "servant": "诸葛亮",
+    "skin": "一枕清梦",
+    "quality": "传说",
+    "static_acquire": "累计参与转盘60次(消耗夺宝券*300)",
+    "dynamic_acquire": "累计消费达到100000元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20211124_5588_5815"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B8%80%E6%9E%95%E6%B8%85%E6%A2%A6%2A%E8%AF%B8%E8%91%9B%E4%BA%AE"
+  },
+  {
+    "servant": "诸葛亮",
+    "skin": "战场荣耀",
+    "quality": "限定",
+    "static_acquire": "S42赛季购买任意战场礼包并战场等级达到25",
+    "dynamic_acquire": "S42赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20231030_6821_2320"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80%2A%E8%AF%B8%E8%91%9B%E4%BA%AE"
+  },
+  {
+    "servant": "诸葛亮",
+    "skin": "明智春馨",
+    "quality": "限定",
+    "static_acquire": "开启景明岁节宝箱/累计开启明智春馨宝箱*160/200消费道具兑换",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190129_9148_1220",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201205_4385_2018",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210914_2486_4415"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%98%8E%E6%99%BA%E6%98%A5%E9%A6%A8%2A%E8%AF%B8%E8%91%9B%E4%BA%AE"
+  },
+  {
+    "servant": "诸葛亮",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E8%AF%B8%E8%91%9B%E4%BA%AE"
+  },
+  {
+    "servant": "大乔",
+    "skin": "娇丽满园",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%A8%87%E4%B8%BD%E6%BB%A1%E5%9B%AD%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "战场绝版",
+    "quality": "绝版",
+    "static_acquire": "S8赛季购买任意战场礼包并战场等级达到100",
+    "dynamic_acquire": "S8赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20191113_2562_0919"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "新春贺岁",
+    "quality": "史诗",
+    "static_acquire": "300皮肤积分兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20200121_4971_5918"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%96%B0%E6%98%A5%E8%B4%BA%E5%B2%81%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "清萧清丽",
+    "quality": "传说",
+    "static_acquire": "参与团购（2w元宝）",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201225_7382_1512",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210326_4043_5318"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%B8%85%E8%90%A7%E6%B8%85%E4%B8%BD%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "花好月圆",
+    "quality": "限定",
+    "static_acquire": "花好月圆宝箱/皮肤包抽取",
+    "dynamic_acquire": "5个限定水晶",
+    "has_official_dynamic": true,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B1%E5%A5%BD%E6%9C%88%E5%9C%86%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "语笑嫣然",
+    "quality": "史诗",
+    "static_acquire": "S1赛季结束时段位达到领军/战令皮肤宝箱概率获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20180916_2110_0713"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%AF%AD%E7%AC%91%E5%AB%A3%E7%84%B6%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "软语花香",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%BD%AF%E8%AF%AD%E8%8A%B1%E9%A6%99%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "大乔",
+    "skin": "软语香花",
+    "quality": "限定",
+    "static_acquire": "开启皮肤包",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190307_2930_5711"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%BD%AF%E8%AF%AD%E9%A6%99%E8%8A%B1%2A%E5%A4%A7%E4%B9%94"
+  },
+  {
+    "servant": "姜维",
+    "skin": "国战形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%9B%BD%E6%88%98%E5%BD%A2%E8%B1%A1%2A%E5%A7%9C%E7%BB%B4"
+  },
+  {
+    "servant": "姜维",
+    "skin": "天覆地载",
+    "quality": "稀有",
+    "static_acquire": "开皮肤包/120朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20211007_1353_3518"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%A4%A9%E8%A6%86%E5%9C%B0%E8%BD%BD%2A%E5%A7%9C%E7%BB%B4"
+  },
+  {
+    "servant": "姜维",
+    "skin": "护国麒麟",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包随机获得或使用朱砂合成",
+    "dynamic_acquire": "使用朱砂或动态水晶升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20191024_1475_4618"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%8A%A4%E5%9B%BD%E9%BA%92%E9%BA%9F%2A%E5%A7%9C%E7%BB%B4"
+  },
+  {
+    "servant": "姜维",
+    "skin": "挥军北伐",
+    "quality": "史诗",
+    "static_acquire": "400朱砂合成/开启皮肤包",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201008_5231_0717"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%8C%A5%E5%86%9B%E5%8C%97%E4%BC%90%2A%E5%A7%9C%E7%BB%B4"
+  },
+  {
+    "servant": "姜维",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%A7%9C%E7%BB%B4"
+  },
+  {
+    "servant": "郭嘉",
+    "skin": "开泰盛世",
+    "quality": "传说",
+    "static_acquire": "参与2w元宝团购获得一张兑换券/60消费道具或秒杀5000元宝一张兑换券",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210716_1867_3719"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%BC%80%E6%B3%B0%E7%9B%9B%E4%B8%96%2A%E9%83%AD%E5%98%89"
+  },
+  {
+    "servant": "郭嘉",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E9%83%AD%E5%98%89"
+  },
+  {
+    "servant": "郭嘉",
+    "skin": "谋定天下",
+    "quality": "限定",
+    "static_acquire": "谋定天下宝箱/皮肤包抽取",
+    "dynamic_acquire": "5个限定水晶",
+    "has_official_dynamic": true,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%B0%8B%E5%AE%9A%E5%A4%A9%E4%B8%8B%2A%E9%83%AD%E5%98%89"
+  },
+  {
+    "servant": "郭嘉",
+    "skin": "钟灵四时",
+    "quality": "史诗",
+    "static_acquire": "桃枝数量累计达到150",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230428_7218_1717"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%92%9F%E7%81%B5%E5%9B%9B%E6%97%B6%2A%E9%83%AD%E5%98%89"
+  },
+  {
+    "servant": "郭嘉",
+    "skin": "风雅清韵",
+    "quality": "限定",
+    "static_acquire": "累计参与小暑夺宝120次（消耗小暑夺宝券*600）",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210702_2261_1518"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%A3%8E%E9%9B%85%E6%B8%85%E9%9F%B5%2A%E9%83%AD%E5%98%89"
+  },
+  {
+    "servant": "陆逊",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E9%99%86%E9%80%8A"
+  },
+  {
+    "servant": "陆逊",
+    "skin": "谋定天下",
+    "quality": "限定",
+    "static_acquire": "谋定天下宝箱/皮肤包抽取",
+    "dynamic_acquire": "5个限定水晶",
+    "has_official_dynamic": true,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%B0%8B%E5%AE%9A%E5%A4%A9%E4%B8%8B%2A%E9%99%86%E9%80%8A"
+  },
+  {
+    "servant": "陆逊",
+    "skin": "钟灵四时",
+    "quality": "史诗",
+    "static_acquire": "消耗78雨水兑换/消耗30郁金香兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220421_2244_0514"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%92%9F%E7%81%B5%E5%9B%9B%E6%97%B6%2A%E9%99%86%E9%80%8A"
+  },
+  {
+    "servant": "关羽",
+    "skin": "开泰盛世",
+    "quality": "传说",
+    "static_acquire": "参与2w元宝团购获得一张兑换券/60消费道具或秒杀5000元宝一张兑换券",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210716_1867_3719"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%BC%80%E6%B3%B0%E7%9B%9B%E4%B8%96%2A%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "关羽",
+    "skin": "曜武宣威",
+    "quality": "史诗",
+    "static_acquire": "会员累计登录5天",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230831_8869_5613"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%9B%9C%E6%AD%A6%E5%AE%A3%E5%A8%81%2A%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "关羽",
+    "skin": "桃园结义",
+    "quality": "传说",
+    "static_acquire": "开启黄巾之乱宝箱",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20201225_7382_1512"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%A1%83%E5%9B%AD%E7%BB%93%E4%B9%89%2A%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "关羽",
+    "skin": "正襟危坐",
+    "quality": "稀有",
+    "static_acquire": "消耗120朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%AD%A3%E8%A5%9F%E5%8D%B1%E5%9D%90%2A%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "关羽",
+    "skin": "武动乾坤",
+    "quality": "限定",
+    "static_acquire": "开启武动乾坤宝箱获得",
+    "dynamic_acquire": "使用武动乾坤关羽水晶升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190822_1291_5615"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%AD%A6%E5%8A%A8%E4%B9%BE%E5%9D%A4%2A%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "关羽",
+    "skin": "汜水扬威",
+    "quality": "传说",
+    "static_acquire": "通过武将列传「诸侯伐董」关羽篇所有章节",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20201225_7382_1512"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%B1%9C%E6%B0%B4%E6%89%AC%E5%A8%81%2A%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "关羽",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%85%B3%E7%BE%BD"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "临涧戏水",
+    "quality": "史诗",
+    "static_acquire": "累计登录7日",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220616_8285_4511"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B8%B4%E6%B6%A7%E6%88%8F%E6%B0%B4%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "国战形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%9B%BD%E6%88%98%E5%BD%A2%E8%B1%A1%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "战场绝版",
+    "quality": "绝版",
+    "static_acquire": "S22赛季购买任意战场礼包并战场等级达到100",
+    "dynamic_acquire": "S22赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://sanguosha.com/Home/newsInfo/a_id/20211227_2922_1010"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "文和乱武",
+    "quality": "限定",
+    "static_acquire": "消耗60祈福道具兑换",
+    "dynamic_acquire": "消耗240绸缎兑换",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190130_4559_3120"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%96%87%E5%92%8C%E4%B9%B1%E6%AD%A6%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "玉蝉仙子",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包/800朱砂合成",
+    "dynamic_acquire": "5个动态水晶/1600朱砂升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190411_1280_5315"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%8E%89%E8%9D%89%E4%BB%99%E5%AD%90%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "红颜绮梦",
+    "quality": "传说",
+    "static_acquire": "累计参与转盘60次(消耗夺宝券*300)",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220119_9099_0716"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BA%A2%E9%A2%9C%E7%BB%AE%E6%A2%A6%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "花好月圆",
+    "quality": "限定",
+    "static_acquire": "花好月圆宝箱/皮肤包抽取",
+    "dynamic_acquire": "5个限定水晶",
+    "has_official_dynamic": true,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B1%E5%A5%BD%E6%9C%88%E5%9C%86%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "花落凤仪",
+    "quality": "传说",
+    "static_acquire": "消耗100皮肤积分合成/开启诸侯伐董宝箱",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20201225_7382_1512"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8A%B1%E8%90%BD%E5%87%A4%E4%BB%AA%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "貂蝉",
+    "skin": "轻盈舞魅",
+    "quality": "史诗",
+    "static_acquire": "祥云数量达到160",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20221103_6493_0916"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%BD%BB%E7%9B%88%E8%88%9E%E9%AD%85%2A%E8%B2%82%E8%9D%89"
+  },
+  {
+    "servant": "荀攸",
+    "skin": "扭转乾坤",
+    "quality": "传说",
+    "static_acquire": "砸蛋活动中登陆3天",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210930_6107_3510"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%89%AD%E8%BD%AC%E4%B9%BE%E5%9D%A4%2A%E8%8D%80%E6%94%B8"
+  },
+  {
+    "servant": "荀攸",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E8%8D%80%E6%94%B8"
+  },
+  {
+    "servant": "荀攸",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E8%8D%80%E6%94%B8"
+  },
+  {
+    "servant": "关银屏",
+    "skin": "凤屏银月",
+    "quality": "传说",
+    "static_acquire": "福兔祥云数量累计达到60",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230109_1783_2116"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%87%A4%E5%B1%8F%E9%93%B6%E6%9C%88%2A%E5%85%B3%E9%93%B6%E5%B1%8F"
+  },
+  {
+    "servant": "关银屏",
+    "skin": "巾帼花武",
+    "quality": "限定",
+    "static_acquire": "参与组队活动/开启嘉年狂欢宝箱获得嘉*16、年*12、狂*8、欢*4兑换",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210716_1867_3719"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%B7%BE%E5%B8%BC%E8%8A%B1%E6%AD%A6%2A%E5%85%B3%E9%93%B6%E5%B1%8F"
+  },
+  {
+    "servant": "关银屏",
+    "skin": "烈凰起舞",
+    "quality": "稀有",
+    "static_acquire": "120朱砂合成/开启皮肤包",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200227_6601_0919"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%83%88%E5%87%B0%E8%B5%B7%E8%88%9E%2A%E5%85%B3%E9%93%B6%E5%B1%8F"
+  },
+  {
+    "servant": "关银屏",
+    "skin": "虎女兔娇",
+    "quality": "传说",
+    "static_acquire": "累计参与转盘60次(消耗夺宝券*300)",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201126_6250_3715"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%99%8E%E5%A5%B3%E5%85%94%E5%A8%87%2A%E5%85%B3%E9%93%B6%E5%B1%8F"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "情投意合",
+    "quality": "限定",
+    "static_acquire": "开启佳节献岁宝箱/1800皮肤积分合成/开启400情意相投宝箱/400消费道具兑换",
+    "dynamic_acquire": "300消费道具兑换/累计开启情意宝箱200次",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190515_8554_1822",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200521_3109_1517",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201205_4385_2018"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%83%85%E6%8A%95%E6%84%8F%E5%90%88%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "战场荣耀",
+    "quality": "限定",
+    "static_acquire": "S69赛季购买任意战场礼包并战场等级达到19",
+    "dynamic_acquire": "S69赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "http://x.sanguosha.com/news/20260121_1111_5914.html"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "新君登位",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%96%B0%E5%90%9B%E7%99%BB%E4%BD%8D%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "明鉴朝纲",
+    "quality": "传说",
+    "static_acquire": "累计参与踏青夺宝80次（消耗踏青夺宝券*400）",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220330_2669_0715"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%98%8E%E9%89%B4%E6%9C%9D%E7%BA%B2%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "月夜情满",
+    "quality": "限定",
+    "static_acquire": "活动期间累计开启100个百宝锦匣/800皮肤积分合成/开启景明岁节宝箱",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190912_3717_1612",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200910_7237_2719"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%9C%88%E5%A4%9C%E6%83%85%E6%BB%A1%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "玺握天下",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包/800朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190718_3450_1717"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%8E%BA%E6%8F%A1%E5%A4%A9%E4%B8%8B%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "曹叡",
+    "skin": "魏阙迎新",
+    "quality": "传说",
+    "static_acquire": "2022新春活动场《年兽大作战》购买60r高级禧年令",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "http://sanguosha.com/Home/newsInfo/a_id/20220117_2313_5516"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%AD%8F%E9%98%99%E8%BF%8E%E6%96%B0%2A%E6%9B%B9%E5%8F%A1"
+  },
+  {
+    "servant": "郭皇后",
+    "skin": "情意相投",
+    "quality": "限定",
+    "static_acquire": "开启佳节献岁宝箱/1800皮肤积分合成/开启400情意相投宝箱/400消费道具兑换",
+    "dynamic_acquire": "300消费道具兑换/累计开启情意宝箱200次",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190515_8554_1822",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200521_3109_1517",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20201205_4385_2018"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%83%85%E6%84%8F%E7%9B%B8%E6%8A%95%2A%E9%83%AD%E7%9A%87%E5%90%8E"
+  },
+  {
+    "servant": "郭皇后",
+    "skin": "战场绝版",
+    "quality": "绝版",
+    "static_acquire": "S24赛季购买任一战场礼包并战场等级达到100",
+    "dynamic_acquire": "S24赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20220402_4492_0716"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E7%BB%9D%E7%89%88%2A%E9%83%AD%E7%9A%87%E5%90%8E"
+  },
+  {
+    "servant": "郭皇后",
+    "skin": "狼视眈眈",
+    "quality": "传说",
+    "static_acquire": "每日充值达到9800元宝",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210825_9321_2412"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%8B%BC%E8%A7%86%E7%9C%88%E7%9C%88%2A%E9%83%AD%E7%9A%87%E5%90%8E"
+  },
+  {
+    "servant": "郭皇后",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E9%83%AD%E7%9A%87%E5%90%8E"
+  },
+  {
+    "servant": "孙登",
+    "skin": "深达治国",
+    "quality": "传说",
+    "static_acquire": "累计开启深达治国宝箱*160",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230628_9751_0818"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%B7%B1%E8%BE%BE%E6%B2%BB%E5%9B%BD%2A%E5%AD%99%E7%99%BB"
+  },
+  {
+    "servant": "孙登",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%AD%99%E7%99%BB"
+  },
+  {
+    "servant": "孙登",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%AD%99%E7%99%BB"
+  },
+  {
+    "servant": "孙登",
+    "skin": "茂美之德",
+    "quality": "稀有",
+    "static_acquire": "消耗120朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%8C%82%E7%BE%8E%E4%B9%8B%E5%BE%B7%2A%E5%AD%99%E7%99%BB"
+  },
+  {
+    "servant": "孙登",
+    "skin": "超然卓绝",
+    "quality": "史诗",
+    "static_acquire": "消耗400朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%B6%85%E7%84%B6%E5%8D%93%E7%BB%9D%2A%E5%AD%99%E7%99%BB"
+  },
+  {
+    "servant": "孙登",
+    "skin": "鹊星夕情",
+    "quality": "限定",
+    "static_acquire": "活动期间累计打开百宝锦匣*200/1600皮肤积分兑换/开启景明岁节宝箱",
+    "dynamic_acquire": "累计消费达到64800元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20190801_2873_1414",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200827_6519_4918"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%B9%8A%E6%98%9F%E5%A4%95%E6%83%85%2A%E5%AD%99%E7%99%BB"
+  },
+  {
+    "servant": "华雄",
+    "skin": "斩将攫石",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包/800朱砂合成",
+    "dynamic_acquire": "5个动态水晶升级/1600朱砂升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210804_9797_2014"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%96%A9%E5%B0%86%E6%94%AB%E7%9F%B3%2A%E5%8D%8E%E9%9B%84"
+  },
+  {
+    "servant": "华雄",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%8D%8E%E9%9B%84"
+  },
+  {
+    "servant": "袁绍",
+    "skin": "执耳关东",
+    "quality": "传说",
+    "static_acquire": "通过武将列传「诸侯伐董」袁绍篇所有关卡",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20201225_7382_1512"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%89%A7%E8%80%B3%E5%85%B3%E4%B8%9C%2A%E8%A2%81%E7%BB%8D"
+  },
+  {
+    "servant": "袁绍",
+    "skin": "率盟伐董",
+    "quality": "传说",
+    "static_acquire": "在限时秒杀活动在消耗8888元宝购买",
+    "dynamic_acquire": "累计消费达到100000元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20210314_4283_1917"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%8E%87%E7%9B%9F%E4%BC%90%E8%91%A3%2A%E8%A2%81%E7%BB%8D"
+  },
+  {
+    "servant": "袁绍",
+    "skin": "虚拟天团",
+    "quality": "传说",
+    "static_acquire": "累计参与霜降夺宝100次（消耗霜降夺宝券*500）/累计充值达到122800元宝",
+    "dynamic_acquire": "个人热力值达到358",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20221027_8001_3011"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%99%9A%E6%8B%9F%E5%A4%A9%E5%9B%A2%2A%E8%A2%81%E7%BB%8D"
+  },
+  {
+    "servant": "张嶷",
+    "skin": "烈焰燃战",
+    "quality": "传说",
+    "static_acquire": "累计拥有庆典气球*60",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20231215_3585_1312"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%83%88%E7%84%B0%E7%87%83%E6%88%98%2A%E5%BC%A0%E5%B6%B7"
+  },
+  {
+    "servant": "张嶷",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%BC%A0%E5%B6%B7"
+  },
+  {
+    "servant": "马忠",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E9%A9%AC%E5%BF%A0"
+  },
+  {
+    "servant": "马忠",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E9%A9%AC%E5%BF%A0"
+  },
+  {
+    "servant": "马忠",
+    "skin": "罡锋灼寇",
+    "quality": "传说",
+    "static_acquire": "累计拥有金秋枫叶*60",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20240929_8183_2018"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BD%A1%E9%94%8B%E7%81%BC%E5%AF%87%2A%E9%A9%AC%E5%BF%A0"
+  },
+  {
+    "servant": "郭淮",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E9%83%AD%E6%B7%AE"
+  },
+  {
+    "servant": "孙鲁班",
+    "skin": "倚虎弄权",
+    "quality": "传说",
+    "static_acquire": "开启皮肤包/800朱砂合成",
+    "dynamic_acquire": "5个动态水晶/1600朱砂升级",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200227_6601_0919"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%80%9A%E8%99%8E%E5%BC%84%E6%9D%83%2A%E5%AD%99%E9%B2%81%E7%8F%AD"
+  },
+  {
+    "servant": "孙鲁班",
+    "skin": "宵靥谜君",
+    "quality": "限定",
+    "static_acquire": "130个元宵兑换",
+    "dynamic_acquire": "累计消费达到88888元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200205_8892_5521",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210220_6672_4116"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%AE%B5%E9%9D%A5%E8%B0%9C%E5%90%9B%2A%E5%AD%99%E9%B2%81%E7%8F%AD"
+  },
+  {
+    "servant": "孙鲁班",
+    "skin": "战场荣耀",
+    "quality": "限定",
+    "static_acquire": "S40赛季购买任意战场礼包并战场等级达到50",
+    "dynamic_acquire": "S40赛季购买128r通元典藏版战场礼包",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230830_5053_0211"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%88%98%E5%9C%BA%E8%8D%A3%E8%80%80%2A%E5%AD%99%E9%B2%81%E7%8F%AD"
+  },
+  {
+    "servant": "孙鲁班",
+    "skin": "沅茝香兰",
+    "quality": "传说",
+    "static_acquire": "2020年嘉年华期间累计登录7天",
+    "dynamic_acquire": "累计消费达到64800元宝",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200714_7767_1712",
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210804_9797_2014"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E6%B2%85%E8%8C%9D%E9%A6%99%E5%85%B0%2A%E5%AD%99%E9%B2%81%E7%8F%AD"
+  },
+  {
+    "servant": "孙鲁班",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%AD%99%E9%B2%81%E7%8F%AD"
+  },
+  {
+    "servant": "徐盛",
+    "skin": "独兵斫敌",
+    "quality": "传说",
+    "static_acquire": "累计拥有徐盛皮肤碎片*5/累计参与转盘100次(消耗夺宝券*500)",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20221124_4505_3416"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%8B%AC%E5%85%B5%E6%96%AB%E6%95%8C%2A%E5%BE%90%E7%9B%9B"
+  },
+  {
+    "servant": "徐盛",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%BE%90%E7%9B%9B"
+  },
+  {
+    "servant": "徐盛",
+    "skin": "百里疑城",
+    "quality": "传说",
+    "static_acquire": "累计参与转盘60次(消耗夺宝券*300)",
+    "dynamic_acquire": "个人热力值达到328",
+    "has_official_dynamic": true,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210220_6672_4116"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%99%BE%E9%87%8C%E7%96%91%E5%9F%8E%2A%E5%BE%90%E7%9B%9B"
+  },
+  {
+    "servant": "徐盛",
+    "skin": "馈粽袍泽",
+    "quality": "传说",
+    "static_acquire": "2023年《龙舟争渡》中开通高级战令且累计积分达到2000获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230524_3584_0814"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%A6%88%E7%B2%BD%E8%A2%8D%E6%B3%BD%2A%E5%BE%90%E7%9B%9B"
+  },
+  {
+    "servant": "蹋顿",
+    "skin": "冠绝乌桓",
+    "quality": "史诗",
+    "static_acquire": "累计消费达到10000元宝/150皮肤积分兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20210407_7794_2014"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%86%A0%E7%BB%9D%E4%B9%8C%E6%A1%93%2A%E8%B9%8B%E9%A1%BF"
+  },
+  {
+    "servant": "蹋顿",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E8%B9%8B%E9%A1%BF"
+  },
+  {
+    "servant": "文聘",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E6%96%87%E8%81%98"
+  },
+  {
+    "servant": "文聘",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E6%96%87%E8%81%98"
+  },
+  {
+    "servant": "张梁",
+    "skin": "南阳征战",
+    "quality": "史诗",
+    "static_acquire": "消耗400朱砂合成",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20190523_3702_4413"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%8D%97%E9%98%B3%E5%BE%81%E6%88%98%2A%E5%BC%A0%E6%A2%81"
+  },
+  {
+    "servant": "张梁",
+    "skin": "天书出世",
+    "quality": "传说",
+    "static_acquire": "开启黄巾之乱宝箱",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20201225_7382_1512"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%A4%A9%E4%B9%A6%E5%87%BA%E4%B8%96%2A%E5%BC%A0%E6%A2%81"
+  },
+  {
+    "servant": "张梁",
+    "skin": "集军秣马",
+    "quality": "史诗",
+    "static_acquire": "参与一将成名设计投稿且作品通过审核",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://mp.weixin.qq.com/s/mJa10RVju7d4rI37iyhQEQ"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%9B%86%E5%86%9B%E7%A7%A3%E9%A9%AC%2A%E5%BC%A0%E6%A2%81"
+  },
+  {
+    "servant": "公孙瓒",
+    "skin": "与师拜别",
+    "quality": "稀有",
+    "static_acquire": "恩师商店2000恩师值兑换",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/Home/newsInfo/a_id/20200622_4740_5911"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B8%8E%E5%B8%88%E6%8B%9C%E5%88%AB%2A%E5%85%AC%E5%AD%99%E7%93%92"
+  },
+  {
+    "servant": "公孙瓒",
+    "skin": "义从金镞",
+    "quality": "传说",
+    "static_acquire": "累计参与清雨夺宝160次（消耗清雨夺宝券*800）/累计充值达到122800元宝",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230330_6401_5611"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E4%B9%89%E4%BB%8E%E9%87%91%E9%95%9E%2A%E5%85%AC%E5%AD%99%E7%93%92"
+  },
+  {
+    "servant": "公孙瓒",
+    "skin": "弯弓逐苍",
+    "quality": "传说",
+    "static_acquire": "2024年《文和乱武》中开通高级战令且累计积分达到2100获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20240221_2514_5511"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E5%BC%AF%E5%BC%93%E9%80%90%E8%8B%8D%2A%E5%85%AC%E5%AD%99%E7%93%92"
+  },
+  {
+    "servant": "公孙瓒",
+    "skin": "界限突破",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%95%8C%E9%99%90%E7%AA%81%E7%A0%B4%2A%E5%85%AC%E5%AD%99%E7%93%92"
+  },
+  {
+    "servant": "公孙瓒",
+    "skin": "经典形象",
+    "quality": "",
+    "static_acquire": "",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [],
+    "skin_page": "https://wiki.biligame.com/sgs/%E7%BB%8F%E5%85%B8%E5%BD%A2%E8%B1%A1%2A%E5%85%AC%E5%AD%99%E7%93%92"
+  },
+  {
+    "servant": "公孙瓒",
+    "skin": "踏雪飞鸿",
+    "quality": "传说",
+    "static_acquire": "通关武将列传「中原狼烟」公孙瓒篇全部关卡",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20210913_1933_3110"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E8%B8%8F%E9%9B%AA%E9%A3%9E%E9%B8%BF%2A%E5%85%AC%E5%AD%99%E7%93%92"
+  },
+  {
+    "servant": "公孙瓒",
+    "skin": "金簇雕弓",
+    "quality": "史诗",
+    "static_acquire": "购买1888元宝的公孙瓒史诗礼包获得",
+    "dynamic_acquire": "",
+    "has_official_dynamic": false,
+    "evidence_urls": [
+      "https://www.sanguosha.com/news/20230125_6746_3321"
+    ],
+    "skin_page": "https://wiki.biligame.com/sgs/%E9%87%91%E7%B0%87%E9%9B%95%E5%BC%93%2A%E5%85%AC%E5%AD%99%E7%93%92"
+  }
+]

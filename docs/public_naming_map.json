@@ -1,0 +1,158 @@
+{
+  "schema": "M14-2-public-naming-map",
+  "date": "2026-12-31",
+  "purpose": "戈帷杀公开线原创避让改名映射：项目名/slug/包名、UI 风格层显示名与配置键、规则文本替换表；仅用于展示层与三处同源署名，不改 core 规则语义。",
+  "uiStyles": [
+    {
+      "oldId": "shousha",
+      "publicId": "palm_hall",
+      "oldLabel": "手杀原版UI",
+      "publicLabel": "掌中群英大厅（默认）",
+      "sourceStyleInternal": "手杀原版四主题大厅"
+    },
+    {
+      "oldId": "classic",
+      "publicId": "classic_table",
+      "oldLabel": "三国杀经典",
+      "publicLabel": "经典牌局风格",
+      "sourceStyleInternal": "经典风格大厅"
+    },
+    {
+      "oldId": "yjcm",
+      "publicId": "hero_codex",
+      "oldLabel": "一将成名",
+      "publicLabel": "名将谱风格",
+      "sourceStyleInternal": "一将成名风格"
+    },
+    {
+      "oldId": "ol",
+      "publicId": "online_table",
+      "oldLabel": "三国杀OL",
+      "publicLabel": "线上对战风格",
+      "sourceStyleInternal": "Online 风格"
+    },
+    {
+      "oldId": "decade",
+      "publicId": "tenyear_hall",
+      "oldLabel": "十周年UI",
+      "publicLabel": "十载庆典风格",
+      "sourceStyleInternal": "十周年 UI"
+    },
+    {
+      "oldId": "decade_mx",
+      "publicId": "multi_hall",
+      "oldLabel": "六风格扩展合集",
+      "publicLabel": "多元风格合集",
+      "sourceStyleInternal": "六风格合集"
+    },
+    {
+      "oldId": "spirit",
+      "publicId": "spirit_hall",
+      "oldLabel": "将灵主题",
+      "publicLabel": "灵契养成风格",
+      "sourceStyleInternal": "将灵主题"
+    }
+  ],
+  "subThemes": {
+    "经典主题": "经典主题",
+    "至臻黑金": "至臻黑金",
+    "龙腾万里": "龙腾万里",
+    "花朝月夕": "花朝月夕",
+    "一将成名": "名将谱",
+    "OL经典版": "线上经典版",
+    "OL重制版": "线上重制版",
+    "十周年": "十载庆典",
+    "移动版": "移动端",
+    "Online": "线上版",
+    "欢乐三国杀": "欢乐对弈",
+    "名将杀": "群英争锋",
+    "将灵重置版": "灵契重置版"
+  },
+  "ruleTextReplacements": [
+    [
+      "游卡桌游旗下产品《三国杀》",
+      "公开桌游企划《戈帷杀》"
+    ],
+    [
+      "游卡桌游《三国杀》",
+      "公开桌游企划《戈帷杀》"
+    ],
+    [
+      "游卡桌游官方的三国时期",
+      "公开企划原设中的三国时期"
+    ],
+    [
+      "游卡桌游官方",
+      "公开企划原设"
+    ],
+    [
+      "游卡桌游",
+      "原企划方"
+    ],
+    [
+      "三国杀集换式卡牌游戏《阵面对决》",
+      "戈帷杀集换卡牌企划《对弈篇》"
+    ],
+    [
+      "《三国杀·阵面对决》",
+      "《戈帷杀·对弈篇》"
+    ],
+    [
+      "三国杀·阵面对决",
+      "戈帷杀·对弈篇"
+    ],
+    [
+      "三国杀阵面对决",
+      "戈帷杀对弈篇"
+    ],
+    [
+      "三国杀·动画",
+      "戈帷杀·影像企划"
+    ],
+    [
+      "三国杀·十二生肖",
+      "戈帷杀·十二生肖"
+    ],
+    [
+      "三国杀·",
+      "戈帷杀·"
+    ],
+    [
+      "三国杀",
+      "戈帷杀"
+    ],
+    [
+      "一将成名",
+      "名将谱"
+    ],
+    [
+      "阵面对决",
+      "对弈篇"
+    ]
+  ],
+  "attributionIntegrity": {
+    "skeletonCoSource": {
+      "repo": "zziyoo/decadeUI",
+      "author": "子右",
+      "note": "94 .skel + 95 .atlas 经 blob SHA 去重与手杀/六风格合集完全重复，净增 0 不重复导入；来源列与官网致谢页保留 zziyoo（子右）署名"
+    },
+    "threeSameSourceNotices": [
+      "docs/site/credits.html（官网致谢页）",
+      "m1_hall/config/credits.txt（游戏内关于与致谢）",
+      "public_packs/imported/NOTICE_ATTRIBUTION.md（包内 NOTICE）"
+    ],
+    "canonicalSource": "docs/authorized_pack_catalog.tsv"
+  },
+  "projectIdentity": {
+    "name": "戈帷杀",
+    "slug": "geweisha",
+    "package": "com.geweisha.game",
+    "subtitle": "兵戈帷幄 · 开源同人卡牌",
+    "domain_candidates": [
+      "geweisha.org",
+      "geweisha.com"
+    ],
+    "naming_basis": "公开近似查重定稿（精确短语/二字词根/谐音近形字/企业字号/游戏平台/GitHub/RDAP 均 0 同赛道命中）；官方商标近似库未核验，风险留档，不作确权声明。",
+    "character_mapping": "docs/public_name_mapping.tsv"
+  }
+}

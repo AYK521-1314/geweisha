@@ -1,0 +1,36 @@
+工作区: /workspace
+设计分辨率 1600x900，控件节点 26
+  [OK] timeBg             SgsTexture       ( 275,   0) 353x31  首皮肤=fqyzHallTimeBg
+  [OK] timeTxt            SgsText          ( 296,   7)  82x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] generalBtn         SgsFlatButton    (1109,  64) 101x44  首皮肤=fqyzHallGeneralBtnNormal
+  [OK] cardBtn            SgsFlatButton    (1265,  64) 144x44  首皮肤=fqyzHallCardBtnNormal
+  [OK] wukuBtn            SgsFlatButton    (1462,  64) 101x44  首皮肤=fqyzHallWukuBtnNormal
+  [OK] startBtn           FQYZHallStartBtn (1294, 629) 227x234 child_class_size_or_bg_frame
+  [OK] enemyPropView      FQYZEnemyPropView ( 323, 733) 928x103 child_class_size_or_bg_frame
+  [OK] bg                 SgsTexture       ( 323, 733) 928x103 首皮肤=fqyzBasePropBg1
+  [OK] SgsTexture_2       SgsTexture       ( 468, 725) 120x90  首皮肤=fqyzBaseDifficultBg
+  [OK] difficultyTex      SgsTexture       ( 490, 757)   0x0   zero_or_unset
+  [OK] switchBtn          SgsFlatButton    ( 505, 789)  45x45  首皮肤=fqyzHallSwitchBtn
+  [OK] optImg             SgsTexture       ( 505, 789)  45x45  factory_explicit
+  [OK] SgsText_6          SgsText          ( 626, 741)  44x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] cardCntDesc        SgsText          ( 626, 774) 127x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] shaCntDesc         SgsText          ( 770, 774) 116x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] recoverHpDesc      SgsText          ( 928, 774) 150x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] hpDesc             SgsText          ( 625, 805)  71x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] initCardCntDesc    SgsText          ( 766, 805) 172x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] hurtDesc           SgsText          ( 928, 805)  94x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] cardCntTxt         SgsText          ( 696, 774) 116x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] shaCntTxt          SgsText          ( 857, 774) 105x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] recoverHpTxt       SgsText          (1078, 774) 138x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] hpTxt              SgsText          ( 677, 807)  60x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] initCardCntTxt     SgsText          ( 858, 807) 161x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] hurtTxt            SgsText          (1019, 807)  82x26  text_estimated(x,y精确,w,h按字号估算)
+  [OK] jumpBtn            SgsFlatButton    (  57,  41) 110x297 首皮肤=fqyzHallJumpBtnNormal
+节点成功: 26 / 26
+所需本地文件 5 个:
+  assets/web/gdx/fqyzHall.atlas                                  2119 B  crc32=2dc4fbe9 无 version.json 记录(转换产物)
+  assets/web/modeGame/fuqinyizhou/fqyzHall.png                 280948 B  crc32=8a15aac9 CRC32 与 version.json 一致
+  assets/web/gdx/fqyzBase.atlas                                  4446 B  crc32=dd311c9c 无 version.json 记录(转换产物)
+  assets/web/modeGame/fuqinyizhou/fqyzBase.png                 214366 B  crc32=85738b86 CRC32 与 version.json 一致
+  assets/web/modeGame/fuqinyizhou/fuqinyizhouHallBg.png       2243836 B  crc32=793ecd53 CRC32 与 version.json 一致
+资源预检: 齐全

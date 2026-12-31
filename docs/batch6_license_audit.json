@@ -1,0 +1,477 @@
+[
+  {
+    "repo": "i-m-ytmz/noname_Galextension",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 1096
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 41
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/i-m-ytmz/noname_Galextension/blob/main/LICENSE\"",
+      "href=\"/i-m-ytmz/noname_Galextension/blob/main/LICENSES.chromium.html\""
+    ],
+    "htmlSpdx": [
+      "MIT",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# noname_Galextension | 无名杀的gal扩展，基于子琪版本开发"
+  },
+  {
+    "repo": "1TheLeaderOne/WhichWay",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 426
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/1TheLeaderOne/WhichWay/blob/output/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "仅供 **学习",
+      "版权归 **鹰角网络（Hypergryph）** 所有"
+    ],
+    "readmeHead": "本扩展为 **[无名杀（noname）](https://github.com/libnoname/noname)** 添加了大量 **《明日方舟》** 的干员 | ## 使用方法 | 1.下载output分支,直接导入无名杀(推荐) | 2.下载dev分支,手动打包 | ## 许可证"
+  },
+  {
+    "repo": "Tipx-L/decade-ui",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35149
+      }
+    },
+    "docFiles": {},
+    "htmlLicenseLinks": [
+      "href=\"/Tipx-L/decade-ui/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "ZhuYing-official/diy_noname",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3408
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/ZhuYing-official/diy_noname/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "<h1 align=\"center\">无名杀</h1> | <p align=\"center\"> | <a href=\"https://github.com/libnoname/noname/actions/workflows/build.yml\"><img alt=\"构建状态\" src=\"https://img.shields.io/github/actions/workflow/status/libnoname/noname/build.yml?branch=main&style=flat-square\"></a> | <a href=\"https://github.com/libnoname/noname/releases/latest\"><img alt=\"最新版本\" src=\"https://img.shields.io/github/v/release/libnoname/no"
+  },
+  {
+    "repo": "NihilismOracle/noname-Nihilism-Oracle",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 5853
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/NihilismOracle/noname-Nihilism-Oracle/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 诸神寰宇 · noname-Nihilism-Oracle | 《诸神寰宇》是无名杀（noname）的个人免费扩展，包含原创与改编武将、技能、卡牌，以及配套立绘、语音、皮肤和界面设置。本仓库保存扩展源码与资源，供安装、维护和问题追踪使用。 | | 项目 | 当前信息 | | | --- | --- | | | 扩展版本 | 1.1.6 | | | 更新日期 | 2026-12-13 |"
+  },
+  {
+    "repo": "CircleCly/STS2-SanguoshaCardVoices",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 12278
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/CircleCly/STS2-SanguoshaCardVoices/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀卡牌语音（SanguoshaCardVoices） | 项目仓库：https://github.com/CircleCly/STS2-SanguoshaCardVoices | 从 WotkEffects v0.7.0 拆出的独立《杀戮尖塔 2》Godot/.NET 模组，保留卡牌语音播放系统： | - 按出牌效果匹配三国杀武将技能语音。 | - 在出牌动画位置显示立绘与技能名牌；原生角色的基础【杀】/【闪】特例只播放语音。"
+  },
+  {
+    "repo": "iceburgy/noname-tractor",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 32
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/iceburgy/noname-tractor/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# noname-tractor | noname-tractor"
+  },
+  {
+    "repo": "Loihan/noname-damengqianqiu",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 5828
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Loihan/noname-damengqianqiu/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 大梦千秋扩展包 | **大梦千秋** 是一个为 **无名杀** 制作的武将扩展包，收录 **26 名武将**，分包为 **三国志、山海经、魔法时代、万古仙道** 四个系列。每名武将都带有独立技能机制、专属台词与技能配音，其中相当一部分还配有自绘主题选择框、武将牌能量条、卡牌与技能骨骼特效。 | 本包同时维护一套自有的**概念体系**（蓄力技、战场技、昂扬技、变阶技、择令技等），游戏内「扩展 → 大梦千秋 → 📖 新概念与特点」可查看完整定义与标准写法。 | - **作者**：Loihan | - **版本**：7.5"
+  },
+  {
+    "repo": "maoLz/noname-extensions",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "readme.md": {
+        "branch": "master",
+        "len": 130
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "下了个开源版: | 针对自己口味，加了些魔改: | 2023-08-05: | 1.放开所有武将 | 2.削弱诸葛连弩 出杀次数+1 | 3.随机技能 改成 三选一 | 4.战斗中退出不再清空存档"
+  },
+  {
+    "repo": "Newaser/newaser-general-pack",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35149
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1890
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Newaser/newaser-general-pack/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 将册｜三国杀武将扩展包 Wiki | 「将册」是个人三国杀武将扩展包 Wiki 网站，用于浏览扩展包与子包、搜索武将，并查阅武将属性、技能、关联规则和图片资料。网站以仓库中的 JSON 文件作为内容数据。 | ## 当前内容与功能 | 目前收录「☆SPR」与「再谋篇」两个扩展包，共 8 个子包、32 名武将。网站提供："
+  },
+  {
+    "repo": "yinyanfr/xxtp",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 8613
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/yinyanfr/xxtp/blob/main/LICENSE\"",
+      "href=\"/yinyanfr/xxtp/blob/main/assets/%E6%96%B0%E7%89%88%E9%85%8D%E9%9F%B3/LICENSE-NOTICE.md\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 下限突破 | ![下限突破封面：重整旗鼓，各展其长](assets/下限突破-发布图片-v1/cover/cover.webp) | **提升角色的能力和可玩性下限。** | 《下限突破》是一款面向经典时代八人身份局的原创武将重制扩展。它并不追求人人强势，而是通过明确定位、丰富决策和保留角色特色，让每名武将都有值得选择的理由。"
+  },
+  {
+    "repo": "johnsemail88888-droid/sanguosha-english-atlas",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE.md": {
+        "branch": "master",
+        "len": 854
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1174
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/johnsemail88888-droid/sanguosha-english-atlas/blob/main/LICENSE.md\"",
+      "href=\"/johnsemail88888-droid/sanguosha-english-atlas/blob/main/licenses\""
+    ],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "仅供个人学习",
+      "版权归其权利人所有",
+      "非商业使用，不隶属于游卡桌游。英文说明为依据公开中文规则制作的辅助翻译；遇到赛事裁定时，以当前官方规则为准。项目自身代码的使用"
+    ],
+    "readmeHead": "> **🎮 新项目：[`warlords/`](warlords/) —《三国杀·枪火乱世》** 三国杀身份局 × 第三人称枪战 × 带兵的动作游戏（浏览器即玩、可联机）。 | > 下方「三国杀英文图鉴」是本仓库的**旧项目（legacy）**，文件保持原样、新游戏不使用也不修改它们。 | # 三国杀英文图鉴 | 给持有中文实体牌的英语玩家使用：按中文牌图找到牌，再阅读完整英文效果、大白话打法、使用时机、实战例子与常见误区。 | ## 直接使用"
+  },
+  {
+    "repo": "Sekiro-x/sanguosha",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3219
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Sekiro-x/sanguosha/blob/main/licenses/portraits.md\""
+    ],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "版权归原权利人所有"
+    ],
+    "readmeHead": "# 三国杀局域网版 | ## 做主机并创建房间 | 1. 在主机电脑上安装 Node.js 20 或更高版本。首次获取游戏时，在终端运行 `git clone https://github.com/Sekiro-x/sanguosha.git`。 | 2. 在游戏目录（包含 `server.mjs` 的 `sanguosha` 文件夹）打开终端，运行 `node server.mjs`。游玩期间保持终端开启。如果 Windows 弹出防火墙提示，允许 Node.js 访问当前的专用网络。 | 3. 在主机浏览器打开 `http://localhost:3000`，选择 **身份场 → 创建房间**，填写昵称并选择武将包。房间最多容纳 8 人，不需要预选人数。 | 4. 在等待页面点击 **复制邀请链接**，把链接发给朋友。也可以把终端显示的**局域网地址**和页面上的**六位房间号**一起"
+  },
+  {
+    "repo": "aoplccsn/sanguosha",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1926
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 五人三国杀身份局（T6 baseline） | 当前 T6 已通过正式验收。Windows GUI 默认使用经典军争 160 张实体牌、43 种卡牌定义；基础牌、普通锦囊、延时锦囊及装备规则已接入。真人为主公，与四名 AI 进行五人身份局。武将仍为无技能占位模型。 | ## 安装与启动 | 需要 Python 3.12 或更新版本。在项目目录运行："
+  },
+  {
+    "repo": "NoName-IA/NoNameStudio",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 2494
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 29426
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/NoName-IA/NoNameStudio/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "<p align=\"center\"> | <img src=\"docs/logo.png\" width=\"110\" alt=\"Logo de NoName Studio\"> | </p> | <h1 align=\"center\">NoName Studio</h1> | <p align=\"center\"> | Estudio de producción musical nativo para <b>Windows</b> y <b>Android</b>.<br>"
+  },
+  {
+    "repo": "sanguosha-666/my-sanguosha",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1309
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 网页版联机三国杀 | 一个给朋友局使用的网页版三国杀。项目采用原生 HTML、CSS 和 JavaScript，通过 Firebase Realtime Database 同步房间状态，无打包或编译流程。 | 在线版本：[https://sanguosha-666.github.io/my-sanguosha/](https://sanguosha-666.github.io/my-sanguosha/) | ## 本地运行"
+  }
+]

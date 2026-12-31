@@ -1,0 +1,452 @@
+[
+  {
+    "repo": "libccy/noname-extension",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "nonameShijian/noname-android-extension",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 146
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# pull | git pull --recurse-submodules | git submodule update --init --recursive | # 生成update.js | node gainFileList.js"
+  },
+  {
+    "repo": "Xixingsiuuz/noname-genshin",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 726
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 无名杀·原神扩展 | 基于无名杀 v1.11.6 的原神同人武将扩展，包含原创技能、配套立绘、中文语音与游戏 AI 策略，持续维护更新。目前收录了从原神开服至月至八版本大部分五星和四星角色。未收录角色：洛恩，须弥版本的四星角色。 | ## 实体卡牌 | [查看角色卡图](https://github.com/Xixingsiuuz/noname-genshin-pyhsicalCards)"
+  },
+  {
+    "repo": "roxysunrise/noname-mushoku",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "lolisix/Sanguoshatuchuang",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3174
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀图床 | # 2025年8月15日 | 补充 | >图国篇的6个彩蛋武将. | # 2025年6月19日 | 加入"
+  },
+  {
+    "repo": "Alisa3028/sanguosha-heroes",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1292
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "版权归原游戏及原作者所有"
+    ],
+    "readmeHead": "# 三国杀武将图鉴 · 无名杀 | ### ▶ 在线打开：<https://alisa3028.github.io/sanguosha-heroes/> | [**点这里直接进入 →**](https://alisa3028.github.io/sanguosha-heroes/) | 无名杀（三国杀自制版）武将数据查询站：**1692 名武将 / 225 个武将包 / 3367 条技能**， | 含立绘、阵亡与技能语音、技能词条、包索引、抽将模拟。"
+  },
+  {
+    "repo": "elobrate/SanguoshaSkin",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 161
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 目录 | ## 已经是**两年前**的东西了，都不是很高清 | ## 1V1专属 | * [韩遂](./1v1专属/韩遂) | * [何进](./1v1专属/何进)"
+  },
+  {
+    "repo": "holynova/sanguosha_hero_images",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 59914
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀武将图片 (Sanguosha Hero Images) | 本项目包含三国杀武将的相关数据和图片资源。项目主要由两部分组成： | 1. **JSON 文件** (`sanguosha_heroes.json`): 包含武将的相关数据信息。 | 2. **图片集** (`images/`): 包含所有武将的图片资源。 | ## 武将图片一览"
+  },
+  {
+    "repo": "Mogara/QSanguosha",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 12523
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Mogara/QSanguosha/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "mcfr": false,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "Open Source Sanguosha | ========== | | Homepage:      | http://qsanguosha.org                        | | |----------------|-----------------------------------------------| | | API reference: | http://gaodayihao.github.com/QSanguosha/api   | | | Documentation: | https://github.com/gaodayihao/QSanguosha/wiki (Chinese) |"
+  },
+  {
+    "repo": "lucky-lele/sgshow",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 205
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# sgshow (三国锦绣线上版) | Avatar Show preview system for SanGuoSha Online | Please consult [【三国锦绣2.0】三国秀搭配工具线上线下同步发布](http://club.sanguosha.com/thread-389751-1-1.html) for feedbacks and the full offline version."
+  },
+  {
+    "repo": "02berry/sanguosha-assistant-legacy",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 1064
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1465
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/02berry/sanguosha-assistant-legacy/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "MIT",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "mcfr": false,
+    "spdx": [
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀助手 | Windows 桌面助手，提供日常、钓鱼、七步杀和屯田四个玩法页签。四个页签共用模拟器和客户端选择，支持雷电、MuMu，以及三国杀移动版的官方、OPPO 和九游渠道。 | ## 使用 | 从 [GitHub Releases](https://github.com/02berry/sanguosha-assistant/releases) 下载 `SanguoshaAssistant.exe` 后双击。首次打开会自动准备运行文件，随后进入助手。雷电和 MuMu 同时运行时，在助手顶部手动选择本次要用的模拟器和客户端。"
+  },
+  {
+    "repo": "kaminari-zero/noname-ts",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 133
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "MiT",
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "mcfr": false,
+    "spdx": [
+      "MiT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# noname-ts | 原项目链接：https://github.com/libccy/noname/，该项目的目的是为了解决代码提示问题，希望可以使用ts进行无名杀的扩展开发，虽然不能将游戏的逻辑代码都ts化，但尽量解决提示问题，顺便分析项目架构，标记中文注释"
+  },
+  {
+    "repo": "feisuzhu/thbattle",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 32473
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 37858
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/feisuzhu/thbattle/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "mcfr": false,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "东方符斗祭 | ========== | 简介 | ---------- | 东方符斗祭是一个以东方Project为背景类“三国杀”卡牌游戏。 | 原版（纯 Python 版）已不再维护，可以在 [legacy 分支](https://github.com/feisuzhu/thbattle/tree/legacy) 找到。"
+  },
+  {
+    "repo": "Antarctics/GirlsBand-Noname-Expansion",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35821
+      }
+    },
+    "docFiles": {},
+    "htmlLicenseLinks": [
+      "href=\"/Antarctics/GirlsBand-Noname-Expansion/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "mcfr": false,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "a11034/genshinEnhanced",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 35
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/a11034/genshinEnhanced/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "mcfr": false,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# genshinEnhanced | 无名杀—原梗Enhanced扩展"
+  },
+  {
+    "repo": "Mushi1212/ShuiPoNiangShan",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 23
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Mushi1212/ShuiPoNiangShan/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "mcfr": false,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 水泊娘山 | 无名杀娘化水浒传人物的武将扩展"
+  },
+  {
+    "repo": "RIsiSky/noname-yys",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 369
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/RIsiSky/noname-yys/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "mcfr": false,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "### noname/无名杀—阴阳师扩展 | - 以无名杀为基础，依据网易阴阳师手游进行编写的武将扩展。 | - 作为阴阳师的牢玩家，在网易反复的背刺玩家、伤害玩家的操作下，在削减奖励、不降肝度的情况下，本人毅然决定退游，但是仍然舍不得痒痒鼠的崽崽们。 | - 考虑到本人有一定编程基础且为三国杀资深面杀玩家，决定为痒痒鼠的式神编写无名杀的扩展，同时也感谢无名杀这个开源的平台。 | - 扩展包含了三十多位阴势力武将，另外还有几位依据王者和三体编写的武将，由于起初是自用娱乐，因此存在一些作者的私货。 | - 欢迎同时喜爱着阴阳师和无名杀的伙伴们一起交流 | - [无名杀官方仓库](https://github.com/libnoname/noname) | - [无名杀代码教程手册](https://github.com/Antarctics/noname)"
+  }
+]

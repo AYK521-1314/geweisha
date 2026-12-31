@@ -1,0 +1,27 @@
+// core：纯 Java 模型层，禁止依赖 libGDX（由 scripts/check_core_pure.sh 守护）。
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // main 源码集无依赖：仅 JDK 标准库。
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    // C4：集成测默认执行（相对工程目录解析，无硬编码绝对路径），保留显式 skip 开关供特殊环境使用。
+    // 显式跳过：./gradlew test -Psgs.skipDatapackTest=true（或 -Dsgs.skipDatapackTest=true）。
+    def explicitSkip = project.findProperty('sgs.skipDatapackTest') ?: System.getProperty('sgs.skipDatapackTest')
+    if (explicitSkip != null && explicitSkip.toString().toBoolean()) {
+        systemProperty 'sgs.datapack.dir', ''
+    } else {
+        def injectedDir = project.findProperty('sgs.datapack.dir') ?: System.getProperty('sgs.datapack.dir')
+        def datapackDir = injectedDir != null ? injectedDir.toString()
+                : project.file('../../data/datapack/config').canonicalPath
+        systemProperty 'sgs.datapack.dir', datapackDir
+    }
+}

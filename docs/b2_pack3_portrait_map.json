@@ -1,0 +1,1255 @@
+{
+  "milestone": "B2 Pack 3 (40 heroes) portrait mapping, P0 A3 on-demand assets and M6 four-layer ledger fields",
+  "poolSize182": 182,
+  "alreadyLocal": 142,
+  "pulledThisBatch": 40,
+  "errors": [],
+  "p03StillMissing": [],
+  "publicLinePolicy": "公开线 0 官方素材，仅登记路径/来源/作者/许可证/SHA256 元数据；assets_m2 不整体入 zip",
+  "m6LedgerFields": [
+    "path",
+    "source",
+    "author",
+    "license",
+    "sha256"
+  ],
+  "heroes": [
+    {
+      "cid": 915,
+      "resourceDefault": "131601",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/131601.png"
+      ],
+      "spellIds": [
+        1419,
+        1420
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "05f3f46dd174a3ed9ece36a3201db7559ee5e732519209debd8b03b34c8699f0"
+      }
+    },
+    {
+      "cid": 916,
+      "resourceDefault": "132201",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/132201.png"
+      ],
+      "spellIds": [
+        1421,
+        1422
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "a4fac1e4dc65166720989c605127642b7c79841782166646963b92ef42475e8c"
+      }
+    },
+    {
+      "cid": 917,
+      "resourceDefault": "133301",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/133301.png"
+      ],
+      "spellIds": [
+        760,
+        1423
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "55076eb57e617a15dab000f39394ec8b157b7f5b7b760e5f9dea0b112e3715c9"
+      }
+    },
+    {
+      "cid": 918,
+      "resourceDefault": "133801",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/133801.png"
+      ],
+      "spellIds": [
+        1424,
+        1425,
+        744
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "c9c67b99ffec704c47a2bb83d86e7fd66d732f9ab078ba120c284256bcfc7ee2"
+      }
+    },
+    {
+      "cid": 919,
+      "resourceDefault": "130901",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/130901.png"
+      ],
+      "spellIds": [
+        1426,
+        1427
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "62a1eacb69a43ecc87c221ec010f7a1b57808b2c90dd28fef0180529cce3740a"
+      }
+    },
+    {
+      "cid": 920,
+      "resourceDefault": "129201",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/129201.png"
+      ],
+      "spellIds": [
+        1428,
+        2154
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "ec9a58a1be25dd3b75c234e34213039002b97d9588cfb558118d609b5ae03a3c"
+      }
+    },
+    {
+      "cid": 921,
+      "resourceDefault": "131901",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/131901.png"
+      ],
+      "spellIds": [
+        1429,
+        1430
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "e5927cc33b3960d497332c5dfed021446f4b9e7eb69dc3f15426ff9b5fd2cb66"
+      }
+    },
+    {
+      "cid": 922,
+      "resourceDefault": "128801",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/128801.png"
+      ],
+      "spellIds": [
+        1431,
+        1432
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "ae3407b6fd6b113b09d2e39036eaaf89f88a3f1d104654f9911e6c8eed0beafc"
+      }
+    },
+    {
+      "cid": 923,
+      "resourceDefault": "132101",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/132101.png"
+      ],
+      "spellIds": [
+        1433
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "9840af515f99e9ce2ac2978a01577944c68710b075c3eebf6f272cad005689b5"
+      }
+    },
+    {
+      "cid": 924,
+      "resourceDefault": "134101",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/134101.png"
+      ],
+      "spellIds": [
+        1434
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "9e91e305bcb88a9b81c561f42ae5de02b6f7b9cd0134e83d3bb91c1a1dc84279"
+      }
+    },
+    {
+      "cid": 925,
+      "resourceDefault": "129501",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/129501.png"
+      ],
+      "spellIds": [
+        1435,
+        419
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "3f71f8fcc8eb68b9e2594ff12ab80883f427acd478ef6a65f72e2a45f1ac0e2c"
+      }
+    },
+    {
+      "cid": 926,
+      "resourceDefault": "130401",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/130401.png"
+      ],
+      "spellIds": [
+        1436,
+        1437
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "f9d01ab010694c9f590fd6319f50f9057a75c5fdb5f88e98674b98174f82a1ab"
+      }
+    },
+    {
+      "cid": 927,
+      "resourceDefault": "132501",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/132501.png"
+      ],
+      "spellIds": [
+        1438
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "4225a1a5fc733fb613b70ddf25ea1ef761c15db51d6e414efae260cc072a9496"
+      }
+    },
+    {
+      "cid": 928,
+      "resourceDefault": "134201",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/134201.png"
+      ],
+      "spellIds": [
+        1440,
+        749
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "a07028dc643086ffb24cd7399b64a53ee85ecdb9f754f1a5dc3cc14ca443f7a3"
+      }
+    },
+    {
+      "cid": 929,
+      "resourceDefault": "131301",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/131301.png"
+      ],
+      "spellIds": [
+        1441,
+        1442
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "635efc236b8c3f23429a15eeec5567e7b79158592684c27e705dd5cb548baa28"
+      }
+    },
+    {
+      "cid": 930,
+      "resourceDefault": "133101",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/133101.png"
+      ],
+      "spellIds": [
+        1443,
+        1444
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "c48e8205837af20b45af7a4e7ba90e2a32ca1d83495c7473d17414be1381f34e"
+      }
+    },
+    {
+      "cid": 931,
+      "resourceDefault": "132901",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/132901.png"
+      ],
+      "spellIds": [
+        1445,
+        1446
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "6f8d5ad7f5ba0f4d6c3ae95f8c907d7bb8a5f20a1aaef125b9dc5f98f96a3246"
+      }
+    },
+    {
+      "cid": 932,
+      "resourceDefault": "130801",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/130801.png"
+      ],
+      "spellIds": [
+        1447,
+        1448
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "8da7b130c3bb86bfb381061a204d8266d1f9869b23c361939be4695193f8db37"
+      }
+    },
+    {
+      "cid": 933,
+      "resourceDefault": "130601",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/130601.png"
+      ],
+      "spellIds": [
+        471,
+        472
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "9b5176e3ebaa507268ae9a49da0b0c5edb267c8b2ae98c189070a1779bfe6095"
+      }
+    },
+    {
+      "cid": 934,
+      "resourceDefault": "131701",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/131701.png"
+      ],
+      "spellIds": [
+        1450,
+        1451
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "cebbade120285df7b22d651e764d9f325b4076f90ac68abb97a6a1e59bd791c9"
+      }
+    },
+    {
+      "cid": 935,
+      "resourceDefault": "133601",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/133601.png"
+      ],
+      "spellIds": [
+        1452,
+        1453
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "5b22caae3967a958253e72c4b7a073cd745b0562a8d8d57bab83d8ec2ff5a1fd"
+      }
+    },
+    {
+      "cid": 936,
+      "resourceDefault": "142101",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/142101.png"
+      ],
+      "spellIds": [
+        1455,
+        1454
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "a877ed2cdb5eb35ff9156589c21a48a9eb61e6a0243413745b2267742de3546a"
+      }
+    },
+    {
+      "cid": 937,
+      "resourceDefault": "130101",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/130101.png"
+      ],
+      "spellIds": [
+        70,
+        1456
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "b13551c23a92874b4ee5dcd4d9f01949fc7441e88ef37a9e83bbb5848f57eb40"
+      }
+    },
+    {
+      "cid": 938,
+      "resourceDefault": "129101",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/129101.png"
+      ],
+      "spellIds": [
+        1457,
+        1458
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "98f8f580831a3bf90d61d870f209c03095fda67ba94bedf46b7a99d567d86463"
+      }
+    },
+    {
+      "cid": 939,
+      "resourceDefault": "144701",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/144701.png"
+      ],
+      "spellIds": [
+        1459,
+        1460
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "09724d16979a6c8ddb7eed25cb2b058335c051f61d5c0bcae64fdf9941543ebf"
+      }
+    },
+    {
+      "cid": 940,
+      "resourceDefault": "129001",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/129001.png"
+      ],
+      "spellIds": [
+        1462,
+        1463
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "d589f0224a6c0dd28814886d76073112a29c1b40b3cd45f7be5938afa48679f9"
+      }
+    },
+    {
+      "cid": 941,
+      "resourceDefault": "130201",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/130201.png"
+      ],
+      "spellIds": [
+        1465,
+        1466
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "dc88ced1c445cefed1e4018d49f205d2dd340f48ab5378fa6b91847a1e0ff2cf"
+      }
+    },
+    {
+      "cid": 942,
+      "resourceDefault": "133001",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/133001.png"
+      ],
+      "spellIds": [
+        1467,
+        1468
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "6e566be22be4f9900fda97a3af9b0b6d8941d9de308b2bc61d4addd8a03652fc"
+      }
+    },
+    {
+      "cid": 943,
+      "resourceDefault": "141301",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/141301.png"
+      ],
+      "spellIds": [
+        1469,
+        1470
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "eb94ce8e05cd639a4137140f15b269cf75bb0089404a8a269ccdd4dde8fc7d89"
+      }
+    },
+    {
+      "cid": 944,
+      "resourceDefault": "133501",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/133501.png"
+      ],
+      "spellIds": [
+        1472,
+        1473
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "932bc7e01a36e20618c99110e1b25ed6ec6252d582f1dd56dee62478bc4e415b"
+      }
+    },
+    {
+      "cid": 945,
+      "resourceDefault": "143401",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/143401.png"
+      ],
+      "spellIds": [
+        1471
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "198200a0e519392a7976447645605e4eafb1bdbcbe86982c1d8f661eab89c4fb"
+      }
+    },
+    {
+      "cid": 946,
+      "resourceDefault": "131501",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/131501.png"
+      ],
+      "spellIds": [
+        1474
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "76b0861807ee04759349cd093ea4776716dc8b34d877e80b5d5511da4d3c3947"
+      }
+    },
+    {
+      "cid": 947,
+      "resourceDefault": "143101",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/143101.png"
+      ],
+      "spellIds": [
+        1475
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "c8750edce8380d5d000660652e1e8c5aead918ea08cb06049b203555e0b0d723"
+      }
+    },
+    {
+      "cid": 948,
+      "resourceDefault": "132801",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/132801.png"
+      ],
+      "spellIds": [
+        1476,
+        1477
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "9d05c9d8819aa75cba729b4d5c844b5ff3b45fd07305660fbd38e43d1112d323"
+      }
+    },
+    {
+      "cid": 949,
+      "resourceDefault": "140201",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/140201.png"
+      ],
+      "spellIds": [
+        1478
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "7fade53d2f79ba8a4e2afbb4dad83ef2bb4235397e16d48261983e10242a4b85"
+      }
+    },
+    {
+      "cid": 1400,
+      "resourceDefault": "132001",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/132001.png"
+      ],
+      "spellIds": [
+        1479,
+        1480,
+        751
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "053141d8544c7f95a9654ab90f95e4e2b6d763ee2450b1b043b96bf743e9487d"
+      }
+    },
+    {
+      "cid": 1401,
+      "resourceDefault": "141201",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/141201.png"
+      ],
+      "spellIds": [
+        1481,
+        1482
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "ce5c37940f0ddf25957f6483c1f9fee72f2767b0c99a3407b89d39ca11e3e43c"
+      }
+    },
+    {
+      "cid": 1402,
+      "resourceDefault": "129701",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/129701.png"
+      ],
+      "spellIds": [
+        1483,
+        406
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "760bbeec70d4874a687d6ea6d46676affd817383e3632beaf9072993c688bd04"
+      }
+    },
+    {
+      "cid": 1403,
+      "resourceDefault": "142301",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/seat/static/142301.png"
+      ],
+      "spellIds": [
+        795,
+        1484
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "a91eeab689a370d357a2154a203f759d9dcfd28321e84b343c18a94d1cfe337b"
+      }
+    },
+    {
+      "cid": 1404,
+      "resourceDefault": "130501",
+      "resolvedHeadOrFallbackKeys": [
+        "res/assets/runtime/general/head/130501.png"
+      ],
+      "spellIds": [
+        423,
+        1485
+      ],
+      "ledger": {
+        "source": "官方客户端 CDN（仅自用按需缓存）",
+        "author": "游卡",
+        "license": "官方版权所有，公开线零素材仅登记元数据",
+        "sha256": "fce9449b1fe739f05328f8594fe9282756924631261e775f5dff6310f527b481"
+      }
+    }
+  ],
+  "pulledFiles": [
+    {
+      "cid": 915,
+      "resourceId": "131601",
+      "versionKey": "res/assets/runtime/general/seat/static/131601.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/131601.png",
+      "sizeBytes": 136456,
+      "crc32": "d37e0b2c",
+      "versionCrcRaw": "d37e0b2c",
+      "sha256": "05f3f46dd174a3ed9ece36a3201db7559ee5e732519209debd8b03b34c8699f0",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/131601.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 916,
+      "resourceId": "132201",
+      "versionKey": "res/assets/runtime/general/seat/static/132201.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/132201.png",
+      "sizeBytes": 133972,
+      "crc32": "cb4f905a",
+      "versionCrcRaw": "cb4f905a",
+      "sha256": "a4fac1e4dc65166720989c605127642b7c79841782166646963b92ef42475e8c",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/132201.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 917,
+      "resourceId": "133301",
+      "versionKey": "res/assets/runtime/general/seat/static/133301.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/133301.png",
+      "sizeBytes": 104851,
+      "crc32": "7e8c5e1a",
+      "versionCrcRaw": "7e8c5e1a",
+      "sha256": "55076eb57e617a15dab000f39394ec8b157b7f5b7b760e5f9dea0b112e3715c9",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/133301.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 918,
+      "resourceId": "133801",
+      "versionKey": "res/assets/runtime/general/seat/static/133801.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/133801.png",
+      "sizeBytes": 117036,
+      "crc32": "0117ab09",
+      "versionCrcRaw": "117ab09",
+      "sha256": "c9c67b99ffec704c47a2bb83d86e7fd66d732f9ab078ba120c284256bcfc7ee2",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/133801.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 919,
+      "resourceId": "130901",
+      "versionKey": "res/assets/runtime/general/head/130901.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/130901.png",
+      "sizeBytes": 26218,
+      "crc32": "b0bc82b2",
+      "versionCrcRaw": "b0bc82b2",
+      "sha256": "62a1eacb69a43ecc87c221ec010f7a1b57808b2c90dd28fef0180529cce3740a",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/130901.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 920,
+      "resourceId": "129201",
+      "versionKey": "res/assets/runtime/general/head/129201.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/129201.png",
+      "sizeBytes": 26106,
+      "crc32": "fd137621",
+      "versionCrcRaw": "fd137621",
+      "sha256": "ec9a58a1be25dd3b75c234e34213039002b97d9588cfb558118d609b5ae03a3c",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/129201.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 921,
+      "resourceId": "131901",
+      "versionKey": "res/assets/runtime/general/head/131901.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/131901.png",
+      "sizeBytes": 25703,
+      "crc32": "1f7eb8f2",
+      "versionCrcRaw": "1f7eb8f2",
+      "sha256": "e5927cc33b3960d497332c5dfed021446f4b9e7eb69dc3f15426ff9b5fd2cb66",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/131901.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 922,
+      "resourceId": "128801",
+      "versionKey": "res/assets/runtime/general/head/128801.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/128801.png",
+      "sizeBytes": 23329,
+      "crc32": "9cdc7817",
+      "versionCrcRaw": "9cdc7817",
+      "sha256": "ae3407b6fd6b113b09d2e39036eaaf89f88a3f1d104654f9911e6c8eed0beafc",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/128801.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 923,
+      "resourceId": "132101",
+      "versionKey": "res/assets/runtime/general/head/132101.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/132101.png",
+      "sizeBytes": 26546,
+      "crc32": "d8feb0a0",
+      "versionCrcRaw": "d8feb0a0",
+      "sha256": "9840af515f99e9ce2ac2978a01577944c68710b075c3eebf6f272cad005689b5",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/132101.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 924,
+      "resourceId": "134101",
+      "versionKey": "res/assets/runtime/general/seat/static/134101.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/134101.png",
+      "sizeBytes": 124559,
+      "crc32": "86bc0361",
+      "versionCrcRaw": "86bc0361",
+      "sha256": "9e91e305bcb88a9b81c561f42ae5de02b6f7b9cd0134e83d3bb91c1a1dc84279",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/134101.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 925,
+      "resourceId": "129501",
+      "versionKey": "res/assets/runtime/general/seat/static/129501.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/129501.png",
+      "sizeBytes": 113573,
+      "crc32": "e54ae1da",
+      "versionCrcRaw": "e54ae1da",
+      "sha256": "3f71f8fcc8eb68b9e2594ff12ab80883f427acd478ef6a65f72e2a45f1ac0e2c",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/129501.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 926,
+      "resourceId": "130401",
+      "versionKey": "res/assets/runtime/general/seat/static/130401.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/130401.png",
+      "sizeBytes": 130251,
+      "crc32": "f93000dc",
+      "versionCrcRaw": "f93000dc",
+      "sha256": "f9d01ab010694c9f590fd6319f50f9057a75c5fdb5f88e98674b98174f82a1ab",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/130401.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 927,
+      "resourceId": "132501",
+      "versionKey": "res/assets/runtime/general/head/132501.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/132501.png",
+      "sizeBytes": 25584,
+      "crc32": "bc894c81",
+      "versionCrcRaw": "bc894c81",
+      "sha256": "4225a1a5fc733fb613b70ddf25ea1ef761c15db51d6e414efae260cc072a9496",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/132501.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 928,
+      "resourceId": "134201",
+      "versionKey": "res/assets/runtime/general/seat/static/134201.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/134201.png",
+      "sizeBytes": 127026,
+      "crc32": "1bf11afe",
+      "versionCrcRaw": "1bf11afe",
+      "sha256": "a07028dc643086ffb24cd7399b64a53ee85ecdb9f754f1a5dc3cc14ca443f7a3",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/134201.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 929,
+      "resourceId": "131301",
+      "versionKey": "res/assets/runtime/general/head/131301.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/131301.png",
+      "sizeBytes": 26870,
+      "crc32": "f9dee862",
+      "versionCrcRaw": "f9dee862",
+      "sha256": "635efc236b8c3f23429a15eeec5567e7b79158592684c27e705dd5cb548baa28",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/131301.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 930,
+      "resourceId": "133101",
+      "versionKey": "res/assets/runtime/general/head/133101.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/133101.png",
+      "sizeBytes": 24091,
+      "crc32": "043cfd01",
+      "versionCrcRaw": "43cfd01",
+      "sha256": "c48e8205837af20b45af7a4e7ba90e2a32ca1d83495c7473d17414be1381f34e",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/133101.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 931,
+      "resourceId": "132901",
+      "versionKey": "res/assets/runtime/general/seat/static/132901.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/132901.png",
+      "sizeBytes": 124721,
+      "crc32": "c7597b19",
+      "versionCrcRaw": "c7597b19",
+      "sha256": "6f8d5ad7f5ba0f4d6c3ae95f8c907d7bb8a5f20a1aaef125b9dc5f98f96a3246",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/132901.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 932,
+      "resourceId": "130801",
+      "versionKey": "res/assets/runtime/general/head/130801.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/130801.png",
+      "sizeBytes": 24802,
+      "crc32": "38c63404",
+      "versionCrcRaw": "38c63404",
+      "sha256": "8da7b130c3bb86bfb381061a204d8266d1f9869b23c361939be4695193f8db37",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/130801.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 933,
+      "resourceId": "130601",
+      "versionKey": "res/assets/runtime/general/head/130601.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/130601.png",
+      "sizeBytes": 23873,
+      "crc32": "81b3ff13",
+      "versionCrcRaw": "81b3ff13",
+      "sha256": "9b5176e3ebaa507268ae9a49da0b0c5edb267c8b2ae98c189070a1779bfe6095",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/130601.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 934,
+      "resourceId": "131701",
+      "versionKey": "res/assets/runtime/general/seat/static/131701.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/131701.png",
+      "sizeBytes": 126199,
+      "crc32": "bcdfbbc2",
+      "versionCrcRaw": "bcdfbbc2",
+      "sha256": "cebbade120285df7b22d651e764d9f325b4076f90ac68abb97a6a1e59bd791c9",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/131701.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 935,
+      "resourceId": "133601",
+      "versionKey": "res/assets/runtime/general/head/133601.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/133601.png",
+      "sizeBytes": 25560,
+      "crc32": "ab6505d6",
+      "versionCrcRaw": "ab6505d6",
+      "sha256": "5b22caae3967a958253e72c4b7a073cd745b0562a8d8d57bab83d8ec2ff5a1fd",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/133601.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 936,
+      "resourceId": "142101",
+      "versionKey": "res/assets/runtime/general/seat/static/142101.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/142101.png",
+      "sizeBytes": 114968,
+      "crc32": "c7589466",
+      "versionCrcRaw": "c7589466",
+      "sha256": "a877ed2cdb5eb35ff9156589c21a48a9eb61e6a0243413745b2267742de3546a",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/142101.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 937,
+      "resourceId": "130101",
+      "versionKey": "res/assets/runtime/general/seat/static/130101.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/130101.png",
+      "sizeBytes": 128555,
+      "crc32": "c7caaf46",
+      "versionCrcRaw": "c7caaf46",
+      "sha256": "b13551c23a92874b4ee5dcd4d9f01949fc7441e88ef37a9e83bbb5848f57eb40",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/130101.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 938,
+      "resourceId": "129101",
+      "versionKey": "res/assets/runtime/general/seat/static/129101.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/129101.png",
+      "sizeBytes": 127093,
+      "crc32": "4c83ce9b",
+      "versionCrcRaw": "4c83ce9b",
+      "sha256": "98f8f580831a3bf90d61d870f209c03095fda67ba94bedf46b7a99d567d86463",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/129101.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 939,
+      "resourceId": "144701",
+      "versionKey": "res/assets/runtime/general/head/144701.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/144701.png",
+      "sizeBytes": 24423,
+      "crc32": "3e35c30a",
+      "versionCrcRaw": "3e35c30a",
+      "sha256": "09724d16979a6c8ddb7eed25cb2b058335c051f61d5c0bcae64fdf9941543ebf",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/144701.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 940,
+      "resourceId": "129001",
+      "versionKey": "res/assets/runtime/general/seat/static/129001.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/129001.png",
+      "sizeBytes": 139808,
+      "crc32": "136d22c0",
+      "versionCrcRaw": "136d22c0",
+      "sha256": "d589f0224a6c0dd28814886d76073112a29c1b40b3cd45f7be5938afa48679f9",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/129001.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 941,
+      "resourceId": "130201",
+      "versionKey": "res/assets/runtime/general/head/130201.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/130201.png",
+      "sizeBytes": 27137,
+      "crc32": "b7e2931a",
+      "versionCrcRaw": "b7e2931a",
+      "sha256": "dc88ced1c445cefed1e4018d49f205d2dd340f48ab5378fa6b91847a1e0ff2cf",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/130201.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 942,
+      "resourceId": "133001",
+      "versionKey": "res/assets/runtime/general/head/133001.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/133001.png",
+      "sizeBytes": 23309,
+      "crc32": "86c45b1f",
+      "versionCrcRaw": "86c45b1f",
+      "sha256": "6e566be22be4f9900fda97a3af9b0b6d8941d9de308b2bc61d4addd8a03652fc",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/133001.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 943,
+      "resourceId": "141301",
+      "versionKey": "res/assets/runtime/general/head/141301.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/141301.png",
+      "sizeBytes": 21655,
+      "crc32": "cb0f8c1a",
+      "versionCrcRaw": "cb0f8c1a",
+      "sha256": "eb94ce8e05cd639a4137140f15b269cf75bb0089404a8a269ccdd4dde8fc7d89",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/141301.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 944,
+      "resourceId": "133501",
+      "versionKey": "res/assets/runtime/general/seat/static/133501.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/133501.png",
+      "sizeBytes": 115471,
+      "crc32": "a5e20a12",
+      "versionCrcRaw": "a5e20a12",
+      "sha256": "932bc7e01a36e20618c99110e1b25ed6ec6252d582f1dd56dee62478bc4e415b",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/133501.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 945,
+      "resourceId": "143401",
+      "versionKey": "res/assets/runtime/general/seat/static/143401.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/143401.png",
+      "sizeBytes": 124431,
+      "crc32": "22a0f8cd",
+      "versionCrcRaw": "22a0f8cd",
+      "sha256": "198200a0e519392a7976447645605e4eafb1bdbcbe86982c1d8f661eab89c4fb",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/143401.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 946,
+      "resourceId": "131501",
+      "versionKey": "res/assets/runtime/general/head/131501.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/131501.png",
+      "sizeBytes": 21953,
+      "crc32": "ff6cc04e",
+      "versionCrcRaw": "ff6cc04e",
+      "sha256": "76b0861807ee04759349cd093ea4776716dc8b34d877e80b5d5511da4d3c3947",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/131501.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 947,
+      "resourceId": "143101",
+      "versionKey": "res/assets/runtime/general/head/143101.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/143101.png",
+      "sizeBytes": 25482,
+      "crc32": "808e0846",
+      "versionCrcRaw": "808e0846",
+      "sha256": "c8750edce8380d5d000660652e1e8c5aead918ea08cb06049b203555e0b0d723",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/143101.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 948,
+      "resourceId": "132801",
+      "versionKey": "res/assets/runtime/general/seat/static/132801.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/132801.png",
+      "sizeBytes": 115202,
+      "crc32": "31b1b7f0",
+      "versionCrcRaw": "31b1b7f0",
+      "sha256": "9d05c9d8819aa75cba729b4d5c844b5ff3b45fd07305660fbd38e43d1112d323",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/132801.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 949,
+      "resourceId": "140201",
+      "versionKey": "res/assets/runtime/general/head/140201.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/140201.png",
+      "sizeBytes": 22881,
+      "crc32": "dfadadc3",
+      "versionCrcRaw": "dfadadc3",
+      "sha256": "7fade53d2f79ba8a4e2afbb4dad83ef2bb4235397e16d48261983e10242a4b85",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/140201.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 1400,
+      "resourceId": "132001",
+      "versionKey": "res/assets/runtime/general/head/132001.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/132001.png",
+      "sizeBytes": 23362,
+      "crc32": "5fdae2bc",
+      "versionCrcRaw": "5fdae2bc",
+      "sha256": "053141d8544c7f95a9654ab90f95e4e2b6d763ee2450b1b043b96bf743e9487d",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/132001.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 1401,
+      "resourceId": "141201",
+      "versionKey": "res/assets/runtime/general/head/141201.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/141201.png",
+      "sizeBytes": 24454,
+      "crc32": "55e3a5e1",
+      "versionCrcRaw": "55e3a5e1",
+      "sha256": "ce5c37940f0ddf25957f6483c1f9fee72f2767b0c99a3407b89d39ca11e3e43c",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/141201.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 1402,
+      "resourceId": "129701",
+      "versionKey": "res/assets/runtime/general/head/129701.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/129701.png",
+      "sizeBytes": 24612,
+      "crc32": "d446ff7b",
+      "versionCrcRaw": "d446ff7b",
+      "sha256": "760bbeec70d4874a687d6ea6d46676affd817383e3632beaf9072993c688bd04",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/129701.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 1403,
+      "resourceId": "142301",
+      "versionKey": "res/assets/runtime/general/seat/static/142301.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/142301.png",
+      "sizeBytes": 123612,
+      "crc32": "b59c26c6",
+      "versionCrcRaw": "b59c26c6",
+      "sha256": "a91eeab689a370d357a2154a203f759d9dcfd28321e84b343c18a94d1cfe337b",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/142301.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    },
+    {
+      "cid": 1404,
+      "resourceId": "130501",
+      "versionKey": "res/assets/runtime/general/head/130501.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/130501.png",
+      "sizeBytes": 23397,
+      "crc32": "ce8456fb",
+      "versionCrcRaw": "ce8456fb",
+      "sha256": "fce9449b1fe739f05328f8594fe9282756924631261e775f5dff6310f527b481",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/130501.png",
+      "source": "官方客户端 CDN",
+      "author": "游卡（官方客户端素材）",
+      "license": "官方版权所有（自用线按需缓存；公开线仅登记元数据不引入素材文件）"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "first_frame_ms": 592,
+  "load_ms": 369,
+  "fps_cap": 60,
+  "batched": {"frames": 601, "elapsed_s": 10.02, "avg_fps": 60.0, "avg_frame_ms": 16.67, "p50_ms": 16.67, "p95_ms": 16.69, "p99_ms": 16.73, "max_ms": 16.74, "frames_slower_than_60fps": 0, "frames_slower_than_30fps": 0, "pct_frames_at_60fps": 100.0},
+  "unbatched": {"frames": 181, "elapsed_s": 3.02, "avg_fps": 60.0, "avg_frame_ms": 16.67, "p50_ms": 16.67, "p95_ms": 16.72, "p99_ms": 16.73, "max_ms": 16.79, "frames_slower_than_60fps": 0, "frames_slower_than_30fps": 0, "pct_frames_at_60fps": 100.0},
+  "sprites_per_frame": 373,
+  "textures": [{"size": "790x798"}, {"size": "1024x637"}, {"size": "1600x900"}, {"size": "1x1"}, {"size": "1024x1024"}, {"size": "1024x1024"}, {"size": "1024x1024"}, {"size": "1024x1024"}, {"size": "512x512"}]
+}

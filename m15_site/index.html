@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戈帷杀 · 下载区（geweisha）</title>
+<style>
+body{font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;max-width:1000px;margin:32px auto;padding:0 20px;line-height:1.7}
+.card{border:1px solid #d5c9a8;border-radius:10px;padding:16px 20px;margin:16px 0}
+code{word-break:break-all}.muted{color:#555;font-size:.92em}nav a{margin-right:16px}
+ul{margin:8px 0 8px 22px;padding:0}li{margin:3px 0}
+</style>
+<nav><a href="index.html">下载区</a><a href="#assets">动皮与分层实数</a><a href="credits.html">素材来源、许可证与致谢</a><a href="manifest.json">实测清单</a></nav>
+<h1>戈帷杀 · 官网下载区（两次到位）</h1>
+<div class="card">
+<h2>原生客户端形态</h2>
+<p>公开线与自用线统一锁定 <b>Java + libGDX 1.14.2 横屏原生</b>（Android APK ＋ iOS IPA）；不走 WebView 套壳、不用 LayaNative、不做竖屏。网页端仅作次要试玩入口，<b>不承诺 120Hz 原生帧率</b>。原生端采用「原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）」，以真机 GPU 实际绘制帧率为准，详见 <code>../docs/m17_native_install_spec.md</code>。</p>
+</div>
+<p class="muted">正式名称 <b>戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」；公开近似查重定稿（官方商标近似库未核验、风险留档），不以本页作商标确权声明。公开仓 <code>AYKS21-1314/geweisha</code> 已建立，静态目录随 <code>main</code> 推送后由 Pages 工作流发布。本体包与完整扩展包均按当前实测回填，<b>当前实测值，随授权源并入按实测回填</b>，不写死体积、不隐藏差额。</p>
+
+<div class="card">
+<h2>大厅视觉：名将谱风格（HeroCodexEdition）优先</h2>
+<p>官网与大堂视觉优先展示<b>名将谱风格（HeroCodexEdition）</b>（运行态显示名按公开命名映射做原创避让改名，作者与仓库署名不改名）；本体默认含掌中群英大厅，其余 UI 风格在设置内切换：</p>
+<ul><li><code>palm_hall</code> — 掌中群英大厅（默认）</li><li><code>classic_table</code> — 经典牌局风格</li><li><code>hero_codex</code> — 名将谱风格</li><li><code>online_table</code> — 线上对战风格</li><li><code>tenyear_hall</code> — 十载庆典风格</li><li><code>multi_hall</code> — 多元风格合集</li><li><code>spirit_hall</code> — 灵契养成风格</li></ul>
+</div>
+
+<div class="card" id="assets">
+<h2>动皮 / 将灵与全维度分层实数（未收齐，分母 unresolved）</h2>
+<ul>
+<li><b>授权池实有 295 套骨骼动皮</b>：重分类后 <b>276 武将 + 19 将灵</b>（精确命中 <b>15 名将灵 / 19 套</b>），对应三国 <b>180 名角色</b>有骨骼；原 25 套 <code>image/servant</code> 专用目录 Q 版骨骼与 57 官方将灵 0 命中，不混算。</li>
+<li><b>官方动皮已核验下界 154 套</b>（11 篇官方公告纯文本，官方动皮整体分母 <b>unresolved</b>）；其中官方动皮真缺口含将灵 <b>20 人 / 38 套</b>（57 将灵全量核对，另 22 人无动皮文本证据或跨 IP 联动，不摊派缺口）。</li>
+<li><b>骨骼动效不全处统一标注「自研等效表现覆盖」</b>，不冒充官方动皮；全维度<b>尚未收齐、分母 unresolved</b>，不作全量结论。</li>
+<li>分层实数：角色/规则层 <b>3,371</b>；官方并集 <b>2,207 条 / 1,515 历史人物</b>；立绘 <b>14,631 件 / 2,601 角色</b>；静态皮肤 <b>8,789 件 / 1,015 角色</b>；语音 <b>28,117 条 / 1,746 角色</b>。</li>
+</ul>
+<p class="muted">逐将六维缺项见 <code>../docs/public_character_gap.tsv</code>，分层总账见 <code>../docs/gap_ledger.tsv</code>，动皮存在性索引见 <code>../docs/dynamic_skin_existence_index.tsv</code>。</p>
+</div>
+
+<div class="card">
+<h2>① 本体包</h2>
+<p>体积：<b>9,445,494,357（8.797 GiB）</b>；条目 48,546 个（内容字节 9,435,460,569 B）。</p>
+<p>SHA256：<code>d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a</code></p>
+<p>下载入口：<a href="https://github.com/AYKS21-1314/geweisha/releases">GitHub Releases</a>（包未挂 Releases 前不放直链；上述体积与 SHA256 为本地实测基线）。</p>
+<p class="muted">核心程序 JAR ＋ 默认掌中群英大厅（首推名将谱风格视觉）＋ 静态立绘/字体/基础音效 ＋ 大厅/PVE/活动/代金券/将灵/官阶/会员闭环 ＋ 免费联机与时间基准。</p>
+</div>
+<div class="card">
+<h2>② 完整扩展包（本体以外全部资源，一次性打包）</h2>
+<p>体积：<b>7,668,814,455（7.142 GiB）</b>；条目 95,548 个（内容字节 9,010,737,104 B）。</p>
+<p>SHA256：<code>c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82</code></p>
+<p>下载入口：<a href="https://github.com/AYKS21-1314/geweisha/releases">GitHub Releases</a>（包未挂 Releases 前不放直链；上述体积与 SHA256 为本地实测基线）。</p>
+<p class="muted">骨骼 3,107 件、音频 25,676 条、静态图 2,556 件、代码/规格 64,198 件；其余全部大厅/UI 风格扩展包可在设置内切换；静态皮肤归本包。</p>
+</div>
+<p>两包合计 zip <b>17,114,308,812（15.939 GiB）</b>；不含夜雨/倘若等无授权整合包素材、不合成 30+ GB 单包。</p>
+<div class="card">
+<h2>署名与开源许可证义务</h2>
+<p><b>88 个纳入仓</b>三处同源署名（<a href="credits.html">官网致谢页</a> ⇄ <code>m1_hall/config/credits.txt</code> ⇄ <code>docs/LEGAL_NOTICE.md</code>）逐仓保留作者、仓库、许可证与原始链接；逐仓许可证全文见 <code>../licenses/</code> 与 <code>../licenses/INDEX.tsv</code>。按各包 GPL/LGPL/AGPL/MIT/CC 等许可证履行保留版权声明、同许可证分发与开放完整对应源码义务（含 AGPL-3.0 网络条款）；<b>59 个排除分发仓不列致谢</b>、不进公开包。</p>
+</div>
+</html>

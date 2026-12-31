@@ -1,0 +1,52 @@
+src/game/src/main/java/com/sgsreplica/game/HallScene.java:71:                            System.getProperty("sk.json", "/workspace/sk_b1.json"),
+src/game/src/main/java/com/sgsreplica/game/HallScene.java:72:                            System.getProperty("sk.png", "/workspace/assets/web/animate/fuqinyizhou/SF_fuqin_kaishi.png"),
+src/game/src/main/java/com/sgsreplica/game/SkAnimScreen.java:109:        return System.getProperty("sk.json", "/workspace/sk_b1.json");
+src/game/src/main/java/com/sgsreplica/game/SkAnimScreen.java:114:                "/workspace/assets/web/animate/fuqinyizhou/SF_fuqin_kaishi.png");
+tools/build_datapack.py:13:ROOT = "/workspace"
+tools/build_rule_spec.py:6:ROOT = "/workspace"
+tools/fetch_hall_assets.py:11:ROOT = "/workspace"
+tools/hall_layout.py:15:ROOT = "/workspace"
+tools/js_index.py:13:M0_DIR = "/workspace/work/m0"
+tools/js_index.py:16:OUT_INDEX = "/workspace/data/web_js_index.tsv"
+tools/js_index.py:17:OUT_SCENES = "/workspace/data/web_scenes.tsv"
+tools/make_handover.py:6:    python3 /workspace/tools/make_handover.py
+tools/make_handover.py:7:    python3 /workspace/tools/make_handover.py --dist-dir /workspace/handover_dist
+tools/make_handover.py:24:ROOT = Path("/workspace")
+tools/make_handover.py:54:## 新账号 5 步恢复（铺到 /workspace，与旧沙盒同构，别用 /workspace/project）
+tools/make_handover.py:55:> 前提：在**干净的新沙盒**操作（`/workspace` 当前不存在或为空；若非空请自行备份，切勿覆盖已有工程）。以下命令假定分卷已下载到 `/tmp/dl`。本包唯一交接说明就是本文件（已核实根目录 11 章一份，`docs/` 下无第二份 7 章 HANDOVER）。
+tools/make_handover.py:56:1. **解压铺平到 `/workspace`**：`mkdir -p /tmp/dl /workspace && cat /tmp/dl/handover.zip.001 /tmp/dl/handover.zip.002 > /tmp/dl/handover.zip && (cd /tmp/dl && sha256sum -c handover.zip.sha256) && unzip /tmp/dl/handover.zip -d /workspace`。检查 `/workspace/HANDOVER.md` 与 `/workspace/data/hall_layout.json` 直接存在（**不要**变成 `/workspace/project/HANDOVER.md`）。随后建运行兼容软链使默认路径原样命中：`ln -sfn /workspace/src /workspace/m1_hall && ln -sfn /workspace/assets/assets_sk /workspace/assets_sk && ln -sfn /workspace/data/sk_b1.json /workspace/sk_b1.json && mkdir -p /workspace/work/m0 && ln -sfn /workspace/data/version.json /workspace/work/m0/version.json && ln -sfn /workspace/data/web_js/main.pretty.js /workspace/work/m0/main.pretty.js`。
+tools/make_handover.py:59:4. **构建**：`cd /workspace/src && GRADLE_USER_HOME=/root/.gradle-m1 ./gradlew build`（`src/` 即原 `m1_hall/` 工程根；产出 fat jar `/workspace/src/game/build/libs/game-0.1.0.jar`；随后 `bash /workspace/src/scripts/check_core_pure.sh` 应 PASS）。
+tools/make_handover.py:60:5. **跑大厅与 `--screen sk`（写全参数）**：无头环境在 `/workspace` 执行——大厅完整命令：`cd /workspace && xvfb-run -a -s "-screen 0 1600x900x24" env LIBGL_ALWAYS_SOFTWARE=1 java -Dsgs.workspace=/workspace -Dsk.json=/workspace/data/sk_b1.json -Dsk.png=/workspace/assets/web/animate/fuqinyizhou/SF_fuqin_kaishi.png -jar /workspace/src/game/build/libs/game-0.1.0.jar --screen hall`；`.sk` 屏完整命令：`cd /workspace && xvfb-run -a -s "-screen 0 1600x900x24" env LIBGL_ALWAYS_SOFTWARE=1 java -Dsgs.workspace=/workspace -Dsk.json=/workspace/data/sk_b1.json -Dsk.png=/workspace/assets/web/animate/fuqinyizhou/SF_fuqin_kaishi.png -jar /workspace/src/game/build/libs/game-0.1.0.jar --screen sk --sk-step 0 --auto /tmp/sk_accept`（B3 锁相截图基线复现用大厅命令末尾改 `--screen hall --hall-b3 --auto /tmp/b3_accept`）。
+tools/make_handover.py:62:## 路径约定（铺平 /workspace 原样跑 vs 换目录）
+tools/make_handover.py:63:- **铺平到 `/workspace` + 上面第 1 步软链**：Java 与 Python 工具里的默认绝对路径全部原样命中，不改任何代码即可跑。软链补齐了三处包内归并镜像与旧默认路径的差异：Java 工程在 `src/`（默认找 `m1_hall/config`）、`.sk` 库在 `assets/assets_sk`（原顶层 `assets_sk`）、`sk_b1.json` 在 `data/sk_b1.json`（原根目录）、`version.json` 与 `main.pretty.js` 在 `data/` 下（原 `work/m0/`）。另外 `sk_head_scan.py:26` 的默认输出路径是 `/workspace/sk_heads.tsv`（输出文件非读取路径，重跑扫描想覆盖请谨慎，建议先备份或显式 `-o`）。
+tools/make_handover.py:64:- **换到非 `/workspace` 目录 `<R>` 时需改哪些**（源码默认绝对路径共 4 处 Java + Python 常量）：
+tools/make_handover.py:65:  - Java 4 处（只传 `-D` 即可不改源码）：`src/game/src/main/java/com/sgsreplica/game/HallScene.java:71`（`sk.json` 默认 `/workspace/sk_b1.json`）、`:72`（`sk.png` 默认 `/workspace/assets/web/animate/fuqinyizhou/SF_fuqin_kaishi.png`）；`src/game/src/main/java/com/sgsreplica/game/SkAnimScreen.java:109`（同 `sk.json`）、`:114`（同 `sk.png`）。换目录时把第 5 步命令中 `-Dsgs.workspace=/workspace`、`-Dsk.json=...`、`-Dsk.png=...` 换成 `<R>/...`，并去掉或重建第 1 步软链。`Workspace.detect` 还支持环境变量 `SGS_WORKSPACE`。
+tools/make_handover.py:66:  - Python 脚本 `/workspace` 常量清单：`tools/build_rule_spec.py:6`、`fetch_hall_assets.py:11`、`hall_layout.py:15`、`build_datapack.py:13`（`ROOT="/workspace"`）；`tools/js_index.py:13,16,17`（`/workspace/work/m0`、`/workspace/data/web_js_index.tsv`、`/workspace/data/web_scenes.tsv`）；`tools/sk_head_scan.py:24–27`（`/workspace/assets_sk`、`/workspace/work/m0/version.json`、`/workspace/sk_heads.tsv`、`/workspace/docs/sk_head_scan_report.md`）；`tools/sk_parse.py:31–34,713`（`/workspace/sk_b1.json`、`/workspace/data/web_assets.tsv`、`/workspace/data/entries.tsv`、`/workspace/work/m0/version.json`）；`tools/sk_probe.py:20–21,480–481,490,493`（`/workspace/assets/web/...`、`/workspace/docs/sk_probe_trace.tsv`、`/workspace/data/entries.tsv`、`/workspace/data/web_assets.tsv`、`/workspace/work/m0/version.json`）。换目录需改这些脚本常量或用各脚本 CLI 参数覆盖。
+tools/make_handover.py:67:  - `tools/make_handover.py` 顶部 `ROOT = Path("/workspace")`：它是面向原始工作区（存在 `m1_hall/`）重打包用的脚本，普通恢复运行**不需要执行它**；若在恢复后的新目录重打包需先调 `ROOT` 与路径映射。
+tools/make_handover.py:68:  - **完整 grep 原始输出**：按 `grep -rn "/workspace" src/ tools/` 对包内归档最终字节逐行生成的完整清单（含 `make_handover.py` 模板自引用行）已附在包内 **`docs/workspace_paths_grep.txt`**（另可在解包根直接重跑该 grep 复核）。
+tools/make_handover.py:79:- **编译通过**：`cd /workspace/src && GRADLE_USER_HOME=/root/.gradle-m1 ./gradlew build` 退出码 **0**，生成 `game/build/libs/game-0.1.0.jar`，且 `bash scripts/check_core_pure.sh` PASS。
+tools/make_handover.py:111:- **启动命令（从 `<解包根>` 执行，显式传 `-D` 覆盖源码默认绝对路径 `/workspace/...`）**：无头沙盒前置 `xvfb-run -a -s "-screen 0 1600x900x24" env LIBGL_ALWAYS_SOFTWARE=1`。
+tools/make_handover.py:165:- **Gradle 离线坑**：新沙盒排除 Gradle 缓存后 `--offline` 首次必失败，先联网构建一次填充 `GRADLE_USER_HOME`；若 `JAVA_TOOL_OPTIONS` 或 `-Dsk.json` 没传，代码默认找 `/workspace/sk_b1.json`（见第 3 节命令已显式传参规避）。
+tools/make_handover.py:219:公共 JVM 参数（源码默认写死了 `/workspace/...`，这里显式用 `-D` 指到解包根，不改代码）：
+tools/make_handover.py:235:3. 资源拉取按 `docs/m2_data_needs.md`（无体积上限、全量 CRC、四项汇报指标）。脚本里默认绝对路径 `/workspace/...` 若解包在别处，用环境变量覆盖或改脚本常量路径（不改工程 Java 代码逻辑）。
+tools/make_handover.py:457:    # data/ <- /workspace/data whole + required root/m0/rule_spec mirrors
+tools/make_handover.py:503:        "   默认生成到工作区 assets_m2/（若脚本 DEST_ROOT 未改则为 /workspace/assets_m2）。\n"
+tools/make_handover.py:544:    # Generate exact `grep -rn "/workspace" src/ tools/` output from final in-archive bytes
+tools/make_handover.py:554:            if "/workspace" in line:
+tools/make_handover.py:556:    items["docs/workspace_paths_grep.txt"] = {
+tools/make_handover.py:557:        "arc": "docs/workspace_paths_grep.txt",
+tools/sk_head_scan.py:24:DEFAULT_ROOT = Path("/workspace/assets_sk")
+tools/sk_head_scan.py:25:DEFAULT_VERSION = Path("/workspace/work/m0/version.json")
+tools/sk_head_scan.py:26:DEFAULT_OUT = Path("/workspace/sk_heads.tsv")
+tools/sk_head_scan.py:27:DEFAULT_REPORT = Path("/workspace/docs/sk_head_scan_report.md")
+tools/sk_parse.py:31:DEFAULT_JSON = Path("/workspace/sk_b1.json")
+tools/sk_parse.py:32:WEB_ASSETS_TSV = Path("/workspace/data/web_assets.tsv")
+tools/sk_parse.py:33:ENTRIES_TSV = Path("/workspace/data/entries.tsv")
+tools/sk_parse.py:34:VERSION_JSON = Path("/workspace/work/m0/version.json")
+tools/sk_parse.py:713:    ap.add_argument("--output", "-o", type=Path, default=DEFAULT_JSON, help="输出 JSON 路径（默认 /workspace/sk_b1.json）")
+tools/sk_probe.py:20:DEFAULT_SK = Path("/workspace/assets/web/animate/fuqinyizhou/SF_fuqin_kaishi.sk")
+tools/sk_probe.py:21:DEFAULT_TRACE = Path("/workspace/docs/sk_probe_trace.tsv")
+tools/sk_probe.py:480:        entries_file = Path("/workspace/data/entries.tsv")
+tools/sk_probe.py:481:        web_file = Path("/workspace/data/web_assets.tsv")
+tools/sk_probe.py:490:        local_png = Path("/workspace/assets/web/animate/fuqinyizhou/SF_fuqin_kaishi.png")
+tools/sk_probe.py:493:        vj = Path("/workspace/work/m0/version.json")

@@ -1,0 +1,40 @@
+# M10 免费兜底与防暂停心跳（主调度为 Supabase Cron + Edge Function）
+# 用户拍板约束：
+# 1) 公共仓库 60 天无仓库活动 GitHub 会自动停用 schedule -> 保留日常 push 或手动 workflow_dispatch 兜底；
+# 2) GitHub schedule 按 UTC 调度且高峰会延迟/丢弃 -> 只作兜底同步与真实 API 心跳，绝不用于精确奖励判定。
+#    精确活动窗开关、赛季结算与发奖由 Render /api/time 校准后的权威单调时钟比较窗口决定（幂等防重）。
+name: m10-calendar-sync-heartbeat
+
+on:
+  schedule:
+    # UTC 每日 01:23 / 07:23 / 13:23 / 19:23（错开整点高峰；仅兜底与心跳，允许延迟或偶发丢弃）
+    - cron: '23 1,7,13,19 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m10-calendar-sync-heartbeat
+  cancel-in-progress: false
+
+jobs:
+  trigger-supabase-edge-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping Supabase Edge Function calendar sync (no secret echo)
+        env:
+          M10_SYNC_URL: ${{ secrets.M10_SYNC_URL }}
+          M10_SYNC_TOKEN: ${{ secrets.M10_SYNC_TOKEN }}
+        run: |
+          if [ -z "$M10_SYNC_URL" ] || [ -z "$M10_SYNC_TOKEN" ]; then
+            echo "Missing GitHub Secrets M10_SYNC_URL or M10_SYNC_TOKEN" >&2
+            exit 2
+          fi
+          # 关闭 -x 跟踪，绝不打印 Authorization；真实请求到达 Supabase API 计作项目活跃（防 7 天低活动暂停）
+          code=$(curl -sS -o /tmp/m10_sync_resp.json -w '%{http_code}' --max-time 60 \
+            -X POST -H "Authorization: Bearer ${M10_SYNC_TOKEN}" \
+            -H 'Content-Type: application/json' -d '{"trigger":"github_actions_heartbeat"}' "$M10_SYNC_URL")
+          echo "Edge sync HTTP status: ${code}"
+          test "$code" = "200"

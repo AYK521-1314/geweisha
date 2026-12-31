@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公开线下载区</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 20px;line-height:1.7}
+.card{border:1px solid #d5c9a8;border-radius:10px;padding:16px 20px;margin:16px 0;background:#fffdf7}
+code{word-break:break-all} .muted{color:#666;font-size:.9em}
+</style>
+<h1>公开线下载区（两次到位）</h1>
+<p class="muted">M15 启动前实测回填：按 M14-1 导入后跨库 blob SHA256 去重实测回填；随授权源并入按实测回填，不写死 20G、不隐藏差额；数据来源 docs/authorized_pack_catalog.tsv (77 纳入仓 / 46 排除仓)。</p>
+<p class="muted"><b>当前实测值，随授权源并入按实测回填</b>；按 2,661 角色分母尚未达到「全角色＋全配音＋全动皮」收齐口径，逐将缺项见 <code>docs/public_character_gap.tsv</code>，不得视为收齐。</p>
+<div class="card">
+<h2>① 本体包</h2>
+<p>体积：<b>8.797 GiB（9,445,494,357 B）</b>；条目 48546 个（内容字节 9,435,460,569 B）。</p>
+<p>包含核心程序（Java core 379 池）＋ libGDX 1.14.2 原生表现层（Android/iOS 横屏 16:9~21:9、120Hz）＋ 默认掌中群英大厅四主题 UI ＋ 全武将静态立绘与皮肤 ＋ 基础音效 ＋ 大厅/PVE/活动/代金券/将灵/官阶/会员闭环 ＋ M10 免费联机与时间基准。</p>
+<p>SHA256：<code>d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a</code></p>
+<p>文件：<code>/workspace/public_packs/dist/body_pack.zip</code></p>
+</div>
+<div class="card">
+<h2>② 完整扩展包（本体以外全部资源，一次性打包）</h2>
+<p>体积：<b>7.142 GiB（7,668,814,455 B）</b>；条目 95548 个（内容字节 9,010,737,104 B）。</p>
+<p>包含骨骼动画、动态皮肤、技能特效、语音包与其余全部大厅/UI 风格扩展包（含三国规则层与跨 IP 扩展角色，可在游戏设置内切换）；附总体积与 SHA256，经 M6 manifest 与 <code>tools/public_pack_import.py</code> 一键导入，支持开关/排序/热重启/回退。</p>
+<p>SHA256：<code>c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82</code></p>
+<p>文件：<code>/workspace/public_packs/dist/full_extension_pack.zip</code></p>
+</div>
+<div class="card">
+<h2>实测口径与差额公示</h2>
+<ul>
+<li>77 纳入仓 zip 离线库 43,772,688,930 B；跨库 blob SHA256 去重 179161 blob / 20,614,055,113 B；五批补采后按「仅当全部来源仓都在排除名单才排除」重建</li>
+<li>仅当全部来源仓/来源条目都在排除名单才排除：34974 blob / 2,174,526,153 B（仅当全部来源仓/来源条目都在排除名单才排除（Ykinya README L99、dotnet README L88 第三方媒体））；跨仓共享的同 SHA 授权素材 144092 blob / 18,417,689,609 B 已保留。</li>
+<li>两包合计 zip 17,114,308,812 B（15.939 GiB（17,114,308,812 B）），不含 30+ GB 单包；按角色/按包细粒度仅作可选通道。</li>
+</ul>
+<p>致谢与许可证公示见 <a href="credits.html">credits.html</a>（官网致谢页、游戏内致谢、包内 NOTICE 三处同源署名）。</p>
+</div>
+</html>

@@ -1,0 +1,34 @@
+// M17 iOS 模块：按平台分版本，仅 iOS 后端两项锁 timestamped 1.14.3-20261229.212302-47（含 PR #7823 / issue #7884 修复）。
+// core / game / 桌面端继续保持 libGDX 1.14.2，避免 LWJGL 3.4.3 桌面兼容与 gdx64.dll SmartScreen 误报。
+apply plugin: 'java'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://central.sonatype.com/repository/maven-snapshots/' }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation project(':game')
+    implementation 'com.badlogicgames.gdx:gdx-backend-robovm:1.14.3-20261229.212302-47'
+    implementation 'com.badlogicgames.gdx:gdx-backend-robovm-metalangle:1.14.3-20261229.212302-47'
+}
+
+ext {
+    gdxIosSnapshot = '1.14.3-20261229.212302-47'
+    gdxIosTimestamp = '20261229.212302-47'
+    // 固化 SHA256，防止上游快照漂移；CI 首跑须校验实际下载 JAR。
+    gdxIosRobovmSha256 = '62da54d39487f414be312140697415d881d486ea554b088179954a93249b43ac'
+    gdxIosMetalangleSha256 = '16e7baf2ed662e002b2dd252a01d3dabd1e2653c3d1963295fff644c5660189c'
+    iosSkipSigning = (project.findProperty('iosSkipSigning') ?: System.getenv('IOS_SKIP_SIGNING') ?: 'true').toString().toBoolean()
+}
+
+// RoboVM createIPA 参数由 CI 注入；未签名 IPA 用于 AltStore / Sideloadly 自签安装。
+tasks.register('printIosSnapshotBaseline') {
+    doLast {
+        println "[M17-iOS] gdxIosSnapshot=${gdxIosSnapshot} timestamp=${gdxIosTimestamp}"
+        println "[M17-iOS] robovm_SHA256=${gdxIosRobovmSha256}"
+        println "[M17-iOS] metalangle_SHA256=${gdxIosMetalangleSha256}"
+        println "[M17-iOS] iosSkipSigning=${iosSkipSigning}"
+    }
+}

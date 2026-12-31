@@ -1,0 +1,32 @@
+{
+  "pool_skel": 1462,
+  "pool_atlas": 1681,
+  "unmapped_before": 716,
+  "unmapped_breakdown": {
+    "animation_effects": 474,
+    "other": 240,
+    "dynamic_background": 2,
+    "pinyin_flat_skincn": 2
+  },
+  "recovered_by_naming_normalization": {
+    "skel": 2,
+    "skin_sets": 1,
+    "set_key": "diaochan/yjnm",
+    "sanguosha_chars_with_skeleton_before": 177,
+    "after": 158,
+    "full6_before": 144
+  },
+  "prefix_alias_candidates_pending_confirmation": 83,
+  "real_unauthorized_bone_roles": 3191,
+  "real_unauthorized_bone_roles_by_category": {
+    "sanguosha": 2102,
+    "crossover": 1089
+  },
+  "authorized_skin_sets_now": 296,
+  "decadeui_forks_conclusion": "22 forks tree-only 验真，assets/dynamic 角色骨骼高度同源（76 个反复出现），最大净增量约 80 个特效 .skel，无法补齐 3,191 角色缺口",
+  "excluded_tools": [
+    "Ysclmml/sgsSkelExtract",
+    "caohanwu/sgsautoocr",
+    "Ysclmml/skinSwitch(无 LICENSE)"
+  ]
+}

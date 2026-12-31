@@ -1,0 +1,184 @@
+{
+  "zip_bytes": 6025059170,
+  "raw_files": 80975,
+  "raw_bytes": 6555658233,
+  "all_unique_blobs": 39494,
+  "all_unique_bytes": 3576999775,
+  "ykinya_excluded_all_sha": 13322,
+  "ykinya_excluded_all_bytes": 619061855,
+  "ykinya_shared_with_authorized": 7281,
+  "ykinya_shared_bytes": 468234849,
+  "ykinya_only_excluded": 6041,
+  "ykinya_only_bytes": 150827006,
+  "bad_path_excluded": 195,
+  "bad_path_bytes": 28606399,
+  "bad_text_rewritable": 112,
+  "kept_blobs": 33270,
+  "kept_bytes": 3398390543,
+  "program_jar_bytes": 28508064,
+  "body_pack_bytes": 2294830024,
+  "full_extension_bytes": 1103560519,
+  "by_category": {
+    "其他": {
+      "files": 216,
+      "bytes": 58516688,
+      "repos": {
+        "libnoname/noname": 60,
+        "Ykinya/noname": 46,
+        "Helasisy1984/Noname-Liuli-Modified": 43,
+        "juanowen/cc3-spine-clothes": 25,
+        "1429825668/qianhuan": 12,
+        "lieren2023/noname-for-dummies": 7,
+        "ankhspirit/10thjl": 5,
+        "noname-jilue/jilue": 3,
+        "zziyoo/decadeUI": 3,
+        "PZ157/noname_daluandou": 2,
+        "pryusnut/jiangling": 2,
+        "shibaiderman096/noname-extension-hufenghuanyu": 2,
+        "tangyeyu/shousha-ui-wumingsha": 2,
+        "Viridian8520/decadeUI--mx": 1,
+        "buwansgs/noname-extension": 1,
+        "nonameMaodie/PS-character": 1,
+        "wumouren114/reconstruct-sgs-noname": 1
+      }
+    },
+    "骨骼": {
+      "files": 499,
+      "bytes": 39416505,
+      "repos": {
+        "Tipx-L/decade-ui": 255,
+        "tangyeyu/shousha-ui-wumingsha": 122,
+        "Viridian8520/decadeUI--mx": 67,
+        "lieren2023/noname-for-dummies": 48,
+        "1429825668/qianhuan": 6,
+        "juanowen/cc3-spine-clothes": 1
+      }
+    },
+    "静态图": {
+      "files": 15547,
+      "bytes": 2087116244,
+      "repos": {
+        "libnoname/noname": 4890,
+        "lieren2023/noname-for-dummies": 3201,
+        "tangyeyu/shousha-ui-wumingsha": 2548,
+        "Viridian8520/decadeUI--mx": 2151,
+        "1429825668/qianhuan": 964,
+        "Tipx-L/decade-ui": 594,
+        "zziyoo/decadeUI": 281,
+        "ankhspirit/10thjl": 263,
+        "noname-jilue/jilue": 237,
+        "nonameMaodie/PS-character": 170,
+        "yx-lingmeng/Dream-of-Stars": 89,
+        "wumouren114/reconstruct-sgs-noname": 71,
+        "Ykinya/noname": 41,
+        "shibaiderman096/noname-extension-hufenghuanyu": 32,
+        "juanowen/cc3-spine-clothes": 7,
+        "buwansgs/noname-extension": 6,
+        "PZ157/noname_daluandou": 2
+      }
+    },
+    "音频": {
+      "files": 11708,
+      "bytes": 866660628,
+      "repos": {
+        "Ykinya/noname": 7170,
+        "libnoname/noname": 2661,
+        "noname-jilue/jilue": 1007,
+        "lieren2023/noname-for-dummies": 274,
+        "Viridian8520/decadeUI--mx": 207,
+        "nonameMaodie/PS-character": 135,
+        "tangyeyu/shousha-ui-wumingsha": 101,
+        "ankhspirit/10thjl": 87,
+        "yx-lingmeng/Dream-of-Stars": 30,
+        "buwansgs/noname-extension": 17,
+        "1429825668/qianhuan": 12,
+        "shibaiderman096/noname-extension-hufenghuanyu": 3,
+        "Tipx-L/decade-ui": 2,
+        "wumouren114/reconstruct-sgs-noname": 1,
+        "zziyoo/decadeUI": 1
+      }
+    },
+    "代码/规格": {
+      "files": 5264,
+      "bytes": 167474762,
+      "repos": {
+        "Ykinya/noname": 2431,
+        "libnoname/noname": 831,
+        "lieren2023/noname-for-dummies": 491,
+        "Helasisy1984/Noname-Liuli-Modified": 458,
+        "tangyeyu/shousha-ui-wumingsha": 278,
+        "zziyoo/decadeUI": 252,
+        "Viridian8520/decadeUI--mx": 197,
+        "wumouren114/reconstruct-sgs-noname": 142,
+        "nonameMaodie/PS-character": 31,
+        "yx-lingmeng/Dream-of-Stars": 30,
+        "1429825668/qianhuan": 28,
+        "Tipx-L/decade-ui": 25,
+        "buwansgs/noname-extension": 20,
+        "shibaiderman096/noname-extension-hufenghuanyu": 18,
+        "ankhspirit/10thjl": 9,
+        "PZ157/noname_daluandou": 8,
+        "juanowen/cc3-spine-clothes": 6,
+        "noname-jilue/jilue": 5,
+        "pryusnut/jiangling": 4
+      }
+    },
+    "字体": {
+      "files": 36,
+      "bytes": 179205716,
+      "repos": {
+        "lieren2023/noname-for-dummies": 9,
+        "libnoname/noname": 8,
+        "1429825668/qianhuan": 7,
+        "Viridian8520/decadeUI--mx": 6,
+        "tangyeyu/shousha-ui-wumingsha": 3,
+        "zziyoo/decadeUI": 2,
+        "Helasisy1984/Noname-Liuli-Modified": 1
+      }
+    }
+  },
+  "tag_dynamic_skin": {
+    "files": 1298,
+    "bytes": 389120737
+  },
+  "tag_ui_style_pack": {
+    "files": 4218,
+    "bytes": 332770806
+  },
+  "tag_shousha_728_skins": {
+    "files": 675,
+    "bytes": 14790938
+  },
+  "raw_audio": {
+    "files": 38282,
+    "bytes": 2574375529,
+    "by_ext": {
+      ".wav": [
+        20,
+        2956726
+      ],
+      ".ogg": [
+        49,
+        2431582
+      ],
+      ".m4a": [
+        1,
+        3758008
+      ],
+      ".mp3": [
+        38212,
+        2565229213
+      ]
+    }
+  },
+  "raw_skeleton": {
+    "skel": 641,
+    "atlas": 649,
+    "sk": 0
+  },
+  "kept_skeleton": {
+    "skel": 208,
+    "atlas": 291,
+    "sk": 0
+  }
+}

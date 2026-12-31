@@ -1,0 +1,42 @@
+plugins {
+    id 'java-library'
+    id 'application'
+}
+
+dependencies {
+    // M10-3：core 纯 Java 内核以 jar 形式被 Render 服务端打包部署；core 源码零改动。
+    implementation project(':core')
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = 'com.sgsreplica.m10.server.RenderServerMain'
+}
+
+tasks.register('fatJar', Jar) {
+    dependsOn project(':core').tasks.named('jar')
+    archiveBaseName = 'm10-server'
+    archiveVersion = '1.0.0'
+    archiveClassifier = 'all'
+    manifest { attributes 'Main-Class': 'com.sgsreplica.m10.server.RenderServerMain' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class'
+}
+
+tasks.register('cronRun', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.sgsreplica.m10.server.CalendarCronMain'
+}
+
+tasks.named('assemble') { dependsOn tasks.named('fatJar') }

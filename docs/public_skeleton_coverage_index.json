@@ -1,0 +1,1277 @@
+{
+  "caoying": {
+    "dynamic": [
+      "caoying/JinGuoHuaWu"
+    ],
+    "servant": []
+  },
+  "wuxian": {
+    "dynamic": [
+      "wuxian/JinYuManTang",
+      "wuxian/JinYunFuMian",
+      "wuxian/金玉满堂"
+    ],
+    "servant": []
+  },
+  "zhouyi": {
+    "dynamic": [
+      "zhouyi/JianWuLiuLi",
+      "zhouyi/剑舞浏漓"
+    ],
+    "servant": []
+  },
+  "ahao": {
+    "dynamic": [
+      "ahao/default"
+    ],
+    "servant": []
+  },
+  "ale": {
+    "dynamic": [
+      "ale/default"
+    ],
+    "servant": []
+  },
+  "ameng": {
+    "dynamic": [],
+    "servant": [
+      "ameng/default"
+    ]
+  },
+  "datong": {
+    "dynamic": [
+      "datong/default"
+    ],
+    "servant": []
+  },
+  "kunpeng": {
+    "dynamic": [],
+    "servant": [
+      "kunpeng/default"
+    ]
+  },
+  "liuli": {
+    "dynamic": [
+      "liuli/default"
+    ],
+    "servant": []
+  },
+  "lulu": {
+    "dynamic": [
+      "lulu/default"
+    ],
+    "servant": []
+  },
+  "manman": {
+    "dynamic": [
+      "manman/default"
+    ],
+    "servant": []
+  },
+  "pipi": {
+    "dynamic": [],
+    "servant": [
+      "pipi/default"
+    ]
+  },
+  "rui": {
+    "dynamic": [
+      "rui/default"
+    ],
+    "servant": []
+  },
+  "xiaoxiao": {
+    "dynamic": [
+      "xiaoxiao/default"
+    ],
+    "servant": []
+  },
+  "xuanwu": {
+    "dynamic": [
+      "xuanwu/default"
+    ],
+    "servant": []
+  },
+  "xueren": {
+    "dynamic": [
+      "xueren/default"
+    ],
+    "servant": []
+  },
+  "yan": {
+    "dynamic": [
+      "yan/default"
+    ],
+    "servant": []
+  },
+  "yueer": {
+    "dynamic": [
+      "yueer/default"
+    ],
+    "servant": []
+  },
+  "baosanniang": {
+    "dynamic": [
+      "baosanniang/ManHuaJianQiao",
+      "baosanniang/YanRanYiXiao"
+    ],
+    "servant": []
+  },
+  "caiwenji": {
+    "dynamic": [
+      "caiwenji/CaiYanShuangJue"
+    ],
+    "servant": []
+  },
+  "caojie": {
+    "dynamic": [
+      "caojie/FengLiYingChun",
+      "caojie/ZhanChang"
+    ],
+    "servant": []
+  },
+  "daqiao": {
+    "dynamic": [
+      "daqiao/QingXiaoQingLi",
+      "daqiao/YiChuiLvChuan",
+      "daqiao/ZhanChang"
+    ],
+    "servant": []
+  },
+  "daqiaoxiaoqiao": {
+    "dynamic": [
+      "daqiaoxiaoqiao/ZhanChang",
+      "daqiaoxiaoqiao/娇卧佳黛"
+    ],
+    "servant": []
+  },
+  "diaochan": {
+    "dynamic": [
+      "diaochan/YuChanXianZi",
+      "diaochan/ZhanChang"
+    ],
+    "servant": []
+  },
+  "dongbai": {
+    "dynamic": [
+      "dongbai/JiaoQiaoLingLi",
+      "dongbai/娇巧伶俐",
+      "dongbai/猪年春节",
+      "dongbai/长乐未央"
+    ],
+    "servant": []
+  },
+  "fanyufeng": {
+    "dynamic": [
+      "fanyufeng/ZhenJiuRuQing",
+      "fanyufeng/斟酒入情"
+    ],
+    "servant": []
+  },
+  "fuhuanghou": {
+    "dynamic": [
+      "fuhuanghou/WanFuQianDeng"
+    ],
+    "servant": []
+  },
+  "guozhao": {
+    "dynamic": [
+      "guozhao/YongRongZunYa",
+      "guozhao/瓷语青花"
+    ],
+    "servant": []
+  },
+  "hetaihou": {
+    "dynamic": [
+      "hetaihou/SheXieWeiXin",
+      "hetaihou/YaoZiMiHuan",
+      "hetaihou/ZhenDuChuHuan"
+    ],
+    "servant": []
+  },
+  "huaman": {
+    "dynamic": [
+      "huaman/HuaQiaoManJiao",
+      "huaman/default",
+      "huaman/依心缱绻",
+      "huaman/花俏蛮娇"
+    ],
+    "servant": []
+  },
+  "huangyueying": {
+    "dynamic": [
+      "huangyueying/ChiZhiSiYao",
+      "huangyueying/HuaHaoYueYuan",
+      "huangyueying/MuNiuLiuMa"
+    ],
+    "servant": []
+  },
+  "lukang": {
+    "dynamic": [
+      "lukang/HuiYanPoJin"
+    ],
+    "servant": []
+  },
+  "luxun": {
+    "dynamic": [
+      "luxun/MouDingTianXia"
+    ],
+    "servant": []
+  },
+  "luxunlvmeng": {
+    "dynamic": [
+      "luxunlvmeng/QingYuTaChun"
+    ],
+    "servant": []
+  },
+  "luyusheng": {
+    "dynamic": [
+      "luyusheng/YuGuiYueMan"
+    ],
+    "servant": []
+  },
+  "machao": {
+    "dynamic": [
+      "machao/XiLiangXiongShi"
+    ],
+    "servant": []
+  },
+  "mayunlu": {
+    "dynamic": [
+      "mayunlu/YanXuanFanXing",
+      "mayunlu/ZhanChang"
+    ],
+    "servant": []
+  },
+  "panshu": {
+    "dynamic": [
+      "panshu/FanYouYinFang"
+    ],
+    "servant": []
+  },
+  "shuxiangxiang": {
+    "dynamic": [
+      "shuxiangxiang/HuaHaoYueYuan",
+      "shuxiangxiang/HuaYeXinQian"
+    ],
+    "servant": []
+  },
+  "sundengzhoufei": {
+    "dynamic": [
+      "sundengzhoufei/QueXingXiQing"
+    ],
+    "servant": []
+  },
+  "sunluban": {
+    "dynamic": [
+      "sunluban/XiaoYeMiJun",
+      "sunluban/YuanChaiXiangLan"
+    ],
+    "servant": []
+  },
+  "sunluyu": {
+    "dynamic": [
+      "sunluyu/JiaoQiaoLingLi"
+    ],
+    "servant": []
+  },
+  "sunshangxiang": {
+    "dynamic": [
+      "sunshangxiang/MeiYingJianWu"
+    ],
+    "servant": []
+  },
+  "wangrong": {
+    "dynamic": [
+      "wangrong/YunShangHuaRong"
+    ],
+    "servant": []
+  },
+  "wangyi": {
+    "dynamic": [
+      "wangyi/JueSeYiCai",
+      "wangyi/ZhanChang"
+    ],
+    "servant": []
+  },
+  "wangyuanji": {
+    "dynamic": [
+      "wangyuanji/ShuNianDongZhi",
+      "wangyuanji/鼠年冬至"
+    ],
+    "servant": []
+  },
+  "wolongzhuge": {
+    "dynamic": [
+      "wolongzhuge/LongZhongLongMu"
+    ],
+    "servant": []
+  },
+  "xiahoushi": {
+    "dynamic": [
+      "xiahoushi/DuanHuaXiaLian",
+      "xiahoushi/ZhanChang"
+    ],
+    "servant": []
+  },
+  "xiaoqiao": {
+    "dynamic": [
+      "xiaoqiao/CaiLianJiangNan",
+      "xiaoqiao/HuaHaoYueYuan",
+      "xiaoqiao/ZhuNianDaXue"
+    ],
+    "servant": []
+  },
+  "xiaosha": {
+    "dynamic": [
+      "xiaosha/default"
+    ],
+    "servant": []
+  },
+  "xinxianying": {
+    "dynamic": [
+      "xinxianying/YingZhuangSuGuo"
+    ],
+    "servant": []
+  },
+  "xushi": {
+    "dynamic": [
+      "xushi/NianHuaSiJun",
+      "xushi/WeiFuShiDi",
+      "xushi/为夫弑敌",
+      "xushi/巾帼花武",
+      "xushi/拈花思君",
+      "xushi/琪花瑶草"
+    ],
+    "servant": []
+  },
+  "yangwan": {
+    "dynamic": [
+      "yangwan/XingGuangShuWan"
+    ],
+    "servant": []
+  },
+  "zhangchangpu": {
+    "dynamic": [
+      "zhangchangpu/ZhongGuiXiangPu"
+    ],
+    "servant": []
+  },
+  "zhangchunhua": {
+    "dynamic": [
+      "zhangchunhua/ChuoYueDuoZi",
+      "zhangchunhua/ZhanChang"
+    ],
+    "servant": []
+  },
+  "zhangqiying": {
+    "dynamic": [
+      "zhangqiying/SuiRenNianFeng",
+      "zhangqiying/ZhuLuTianXia",
+      "zhangqiying/岁稔年丰",
+      "zhangqiying/逐鹿天下"
+    ],
+    "servant": []
+  },
+  "zhangxingcai": {
+    "dynamic": [
+      "zhangxingcai/KaiXuanXingHua",
+      "zhangxingcai/临军对阵",
+      "zhangxingcai/星春侯福",
+      "zhangxingcai/父志耀星",
+      "zhangxingcai/猪年中秋"
+    ],
+    "servant": []
+  },
+  "zhaoxiang": {
+    "dynamic": [
+      "zhaoxiang/FangZhiSaDi"
+    ],
+    "servant": []
+  },
+  "zhenji": {
+    "dynamic": [
+      "zhenji/CaiYanShuangJue",
+      "zhenji/LuoShenYuShui"
+    ],
+    "servant": []
+  },
+  "zhoufei": {
+    "dynamic": [
+      "zhoufei/QingKongNuanYuan"
+    ],
+    "servant": []
+  },
+  "zhugeguo": {
+    "dynamic": [
+      "zhugeguo/LanHeAiLian",
+      "zhugeguo/XianChiQiWu",
+      "zhugeguo/YingZhuangSuGuo"
+    ],
+    "servant": []
+  },
+  "zhugeliang": {
+    "dynamic": [
+      "zhugeliang/KongChengTuiDi"
+    ],
+    "servant": []
+  },
+  "sunhanhua": {
+    "dynamic": [
+      "sunhanhua/威灵尽显",
+      "sunhanhua/莲华熠熠"
+    ],
+    "servant": []
+  },
+  "caomao": {
+    "dynamic": [
+      "caomao/经典形象2"
+    ],
+    "servant": []
+  },
+  "simashi": {
+    "dynamic": [
+      "simashi/JieAoPiNi",
+      "simashi/目痛欲狂"
+    ],
+    "servant": []
+  },
+  "太上老君": {
+    "dynamic": [
+      "太上老君/蛇年春节"
+    ],
+    "servant": []
+  },
+  "女娲": {
+    "dynamic": [
+      "女娲/别鹤孤鸾"
+    ],
+    "servant": []
+  },
+  "神徐盛": {
+    "dynamic": [
+      "神徐盛/破军杀将"
+    ],
+    "servant": []
+  },
+  "神诸葛果": {
+    "dynamic": [
+      "神诸葛果/仙池起舞"
+    ],
+    "servant": []
+  },
+  "财神": {
+    "dynamic": [
+      "财神/招财进宝"
+    ],
+    "servant": []
+  },
+  "gongsunyuan": {
+    "dynamic": [
+      "gongsunyuan/逐鹿天下"
+    ],
+    "servant": []
+  },
+  "re_zhangfei": {
+    "dynamic": [
+      "re_zhangfei/明良千古"
+    ],
+    "servant": []
+  },
+  "ol_zhurong": {
+    "dynamic": [
+      "ol_zhurong/飞刀烈火"
+    ],
+    "servant": []
+  },
+  "majun": {
+    "dynamic": [
+      "majun/能工巧匠"
+    ],
+    "servant": []
+  },
+  "daiji": {
+    "dynamic": [],
+    "servant": [
+      "daiji/default"
+    ]
+  },
+  "qiaoqiao": {
+    "dynamic": [],
+    "servant": [
+      "qiaoqiao/乔乔"
+    ]
+  },
+  "jiuwei": {
+    "dynamic": [],
+    "servant": [
+      "jiuwei/九尾"
+    ]
+  },
+  "youyou": {
+    "dynamic": [],
+    "servant": [
+      "youyou/佑佑"
+    ]
+  },
+  "yuanyuan": {
+    "dynamic": [],
+    "servant": [
+      "yuanyuan/元元"
+    ]
+  },
+  "kuiniu": {
+    "dynamic": [],
+    "servant": [
+      "kuiniu/夔牛"
+    ]
+  },
+  "qiqi": {
+    "dynamic": [],
+    "servant": [
+      "qiqi/奇奇"
+    ]
+  },
+  "minmin": {
+    "dynamic": [],
+    "servant": [
+      "minmin/敏敏"
+    ]
+  },
+  "chunzhihua": {
+    "dynamic": [],
+    "servant": [
+      "chunzhihua/春之花"
+    ]
+  },
+  "servant_0": {
+    "dynamic": [],
+    "servant": [
+      "servant_0/月灵"
+    ]
+  },
+  "servant_1": {
+    "dynamic": [],
+    "servant": [
+      "servant_1/月灵"
+    ]
+  },
+  "niuniu": {
+    "dynamic": [],
+    "servant": [
+      "niuniu/牛牛"
+    ]
+  },
+  "baize": {
+    "dynamic": [],
+    "servant": [
+      "baize/白泽"
+    ]
+  },
+  "tengshe": {
+    "dynamic": [],
+    "servant": [
+      "tengshe/腾蛇"
+    ]
+  },
+  "canglong": {
+    "dynamic": [],
+    "servant": [
+      "canglong/苍龙"
+    ]
+  },
+  "diting": {
+    "dynamic": [],
+    "servant": [
+      "diting/谛听"
+    ]
+  },
+  "jinwu": {
+    "dynamic": [],
+    "servant": [
+      "jinwu/金乌"
+    ]
+  },
+  "axian": {
+    "dynamic": [],
+    "servant": [
+      "axian/阿先"
+    ]
+  },
+  "ahe": {
+    "dynamic": [],
+    "servant": [
+      "ahe/阿贺"
+    ]
+  },
+  "xiongshi": {
+    "dynamic": [],
+    "servant": [
+      "xiongshi/雄狮"
+    ]
+  },
+  "yaya": {
+    "dynamic": [],
+    "servant": [
+      "yaya/鸭鸭"
+    ]
+  },
+  "qilin": {
+    "dynamic": [],
+    "servant": [
+      "qilin/麒麟"
+    ]
+  },
+  "re_panshu": {
+    "dynamic": [
+      "re_panshu/江东锦绣"
+    ],
+    "servant": []
+  },
+  "chengzhu": {
+    "dynamic": [
+      "chengzhu/ChengZhuBianKuang"
+    ],
+    "servant": []
+  },
+  "dingshangwan": {
+    "dynamic": [
+      "dingshangwan/夜阑扰梦"
+    ],
+    "servant": []
+  },
+  "xin_yuji": {
+    "dynamic": [
+      "xin_yuji/虚拟天团"
+    ],
+    "servant": []
+  },
+  "dc_guansuo": {
+    "dynamic": [
+      "dc_guansuo/依心缱绻",
+      "dc_guansuo/兔娇春浓",
+      "dc_guansuo/虎年七夕"
+    ],
+    "servant": []
+  },
+  "re_guanyu": {
+    "dynamic": [
+      "re_guanyu/以身证道"
+    ],
+    "servant": []
+  },
+  "re_fengfangnv": {
+    "dynamic": [
+      "re_fengfangnv/韶颜雅容"
+    ],
+    "servant": []
+  },
+  "xin_lingtong": {
+    "dynamic": [
+      "xin_lingtong/战场荣耀"
+    ],
+    "servant": []
+  },
+  "re_liubei": {
+    "dynamic": [
+      "re_liubei/明良千古",
+      "re_liubei/逐鹿天下"
+    ],
+    "servant": []
+  },
+  "liuyong": {
+    "dynamic": [
+      "liuyong/仗剑诛邪"
+    ],
+    "servant": []
+  },
+  "liuyan": {
+    "dynamic": [
+      "liuyan/秋霜金枫",
+      "liuyan/雄踞益州"
+    ],
+    "servant": []
+  },
+  "nanhualaoxian": {
+    "dynamic": [
+      "nanhualaoxian/丰年映雪",
+      "nanhualaoxian/冠绝天下",
+      "nanhualaoxian/野鹤闲云"
+    ],
+    "servant": []
+  },
+  "bianxi": {
+    "dynamic": [
+      "bianxi/夺关袭寨"
+    ],
+    "servant": []
+  },
+  "luyi": {
+    "dynamic": [
+      "luyi/姝丽风华"
+    ],
+    "servant": []
+  },
+  "wolongfengchu": {
+    "dynamic": [
+      "wolongfengchu/赤壁链火"
+    ],
+    "servant": []
+  },
+  "simahui": {
+    "dynamic": [
+      "simahui/教诲不倦"
+    ],
+    "servant": []
+  },
+  "lvlingqi": {
+    "dynamic": [
+      "lvlingqi/冰魄映雪",
+      "lvlingqi/炽焱流金"
+    ],
+    "servant": []
+  },
+  "re_wuyi": {
+    "dynamic": [
+      "re_wuyi/骁勇金衔"
+    ],
+    "servant": []
+  },
+  "zhoushan": {
+    "dynamic": [
+      "zhoushan/骁勇金衔"
+    ],
+    "servant": []
+  },
+  "jin_zhouchu": {
+    "dynamic": [
+      "jin_zhouchu/义除三害"
+    ],
+    "servant": []
+  },
+  "re_xiahoushi": {
+    "dynamic": [
+      "re_xiahoushi/明良千古"
+    ],
+    "servant": []
+  },
+  "re_daqiao": {
+    "dynamic": [
+      "re_daqiao/绝世之姿",
+      "re_daqiao/花好月圆"
+    ],
+    "servant": []
+  },
+  "ol_sunjian": {
+    "dynamic": [
+      "ol_sunjian/傲视江东"
+    ],
+    "servant": []
+  },
+  "re_sunquan": {
+    "dynamic": [
+      "re_sunquan/永开吴祚"
+    ],
+    "servant": []
+  },
+  "re_sunce": {
+    "dynamic": [
+      "re_sunce/虎踞江东"
+    ],
+    "servant": []
+  },
+  "re_sunyi": {
+    "dynamic": [
+      "re_sunyi/腾龙翻江"
+    ],
+    "servant": []
+  },
+  "sunlingluan": {
+    "dynamic": [
+      "sunlingluan/鸾心初动"
+    ],
+    "servant": []
+  },
+  "sunru": {
+    "dynamic": [
+      "sunru/月兔琼香",
+      "sunru/烟水悠悠",
+      "sunru/花容月貌",
+      "sunru/鱼游濠水"
+    ],
+    "servant": []
+  },
+  "mb_sunluyu": {
+    "dynamic": [
+      "mb_sunluyu/娇巧伶俐",
+      "mb_sunluyu/沅茝香兰",
+      "mb_sunluyu/牛年端午",
+      "mb_sunluyu/猪年春节"
+    ],
+    "servant": []
+  },
+  "小鸟游星野": {
+    "dynamic": [
+      "小鸟游星野/动态临战",
+      "小鸟游星野/动态泳装",
+      "小鸟游星野/动态经典",
+      "小鸟游星野/静态临战",
+      "小鸟游星野/静态泳装",
+      "小鸟游星野/静态经典"
+    ],
+    "servant": []
+  },
+  "re_zuoci": {
+    "dynamic": [
+      "re_zuoci/役使鬼神"
+    ],
+    "servant": []
+  },
+  "huan_zhugeliang": {
+    "dynamic": [
+      "huan_zhugeliang/经典形象",
+      "huan_zhugeliang/经典形象2"
+    ],
+    "servant": []
+  },
+  "zhangxuan": {
+    "dynamic": [
+      "zhangxuan/涟漪夏梦"
+    ],
+    "servant": []
+  },
+  "re_zhangchunhua": {
+    "dynamic": [
+      "re_zhangchunhua/宣穆夜袭",
+      "re_zhangchunhua/绰约多姿"
+    ],
+    "servant": []
+  },
+  "scs_zhangrang": {
+    "dynamic": [
+      "scs_zhangrang/窃政聚敛"
+    ],
+    "servant": []
+  },
+  "xizhicai": {
+    "dynamic": [
+      "xizhicai/举棋若定"
+    ],
+    "servant": []
+  },
+  "wenyang": {
+    "dynamic": [
+      "wenyang/势若万钧",
+      "wenyang/破云翔宇吴",
+      "wenyang/破云翔宇魏"
+    ],
+    "servant": []
+  },
+  "明星日鞠": {
+    "dynamic": [
+      "明星日鞠/动态经典",
+      "明星日鞠/静态经典"
+    ],
+    "servant": []
+  },
+  "re_caopi": {
+    "dynamic": [
+      "re_caopi/气荡山河"
+    ],
+    "servant": []
+  },
+  "caoren": {
+    "dynamic": [
+      "caoren/国之柱石"
+    ],
+    "servant": []
+  },
+  "caohua": {
+    "dynamic": [
+      "caohua/彩蝶恋花"
+    ],
+    "servant": []
+  },
+  "caoxian": {
+    "dynamic": [
+      "caoxian/元春呈祥"
+    ],
+    "servant": []
+  },
+  "caoxiancaohua": {
+    "dynamic": [
+      "caoxiancaohua/娇媚芙蓉"
+    ],
+    "servant": []
+  },
+  "re_caocao": {
+    "dynamic": [
+      "re_caocao/逐鹿天下",
+      "re_caocao/雄吞天下"
+    ],
+    "servant": []
+  },
+  "caochun": {
+    "dynamic": [
+      "caochun/虎啸龙渊",
+      "caochun/虎啸龙渊2",
+      "caochun/长坂败备"
+    ],
+    "servant": []
+  },
+  "caojinyu": {
+    "dynamic": [
+      "caojinyu/瑞雪纷华",
+      "caojinyu/瓷语青花"
+    ],
+    "servant": []
+  },
+  "zhupeilan": {
+    "dynamic": [
+      "zhupeilan/轻罗夏暑"
+    ],
+    "servant": []
+  },
+  "zhujianping": {
+    "dynamic": [
+      "zhujianping/命镜幻生"
+    ],
+    "servant": []
+  },
+  "dc_liru": {
+    "dynamic": [
+      "dc_liru/烈火焚城",
+      "dc_liru/鸩杀少帝"
+    ],
+    "servant": []
+  },
+  "dc_duyu": {
+    "dynamic": [
+      "dc_duyu/弼朝博虬",
+      "dc_duyu/弼朝博虬2"
+    ],
+    "servant": []
+  },
+  "dc_yangbiao": {
+    "dynamic": [
+      "dc_yangbiao/国之柱石"
+    ],
+    "servant": []
+  },
+  "wu_guanyu": {
+    "dynamic": [
+      "wu_guanyu/经典形象"
+    ],
+    "servant": []
+  },
+  "wu_zhugeliang": {
+    "dynamic": [
+      "wu_zhugeliang/经典形象"
+    ],
+    "servant": []
+  },
+  "wu_luxun": {
+    "dynamic": [
+      "wu_luxun/经典形象"
+    ],
+    "servant": []
+  },
+  "tenggongzhu": {
+    "dynamic": [
+      "tenggongzhu/菡萏慕卿"
+    ],
+    "servant": []
+  },
+  "dc_tengfanglan": {
+    "dynamic": [
+      "dc_tengfanglan/皓露沁兰"
+    ],
+    "servant": []
+  },
+  "wanglang": {
+    "dynamic": [
+      "wanglang/骧龙御宇"
+    ],
+    "servant": []
+  },
+  "re_liuzan": {
+    "dynamic": [
+      "re_liuzan/灵魂歌王"
+    ],
+    "servant": []
+  },
+  "shen_guanyu": {
+    "dynamic": [
+      "shen_guanyu/链狱鬼神"
+    ],
+    "servant": []
+  },
+  "shen_simayi": {
+    "dynamic": [
+      "shen_simayi/鉴往知来"
+    ],
+    "servant": []
+  },
+  "shen_lvmeng": {
+    "dynamic": [
+      "shen_lvmeng/兼资文武"
+    ],
+    "servant": []
+  },
+  "shen_zhouyu": {
+    "dynamic": [
+      "shen_zhouyu/焰腾麒麟",
+      "shen_zhouyu/红莲业火",
+      "shen_zhouyu/陵光引灵"
+    ],
+    "servant": []
+  },
+  "shen_jiangwei": {
+    "dynamic": [
+      "shen_jiangwei/炽剑补天"
+    ],
+    "servant": []
+  },
+  "shen_sunce": {
+    "dynamic": [
+      "shen_sunce/霸王再世"
+    ],
+    "servant": []
+  },
+  "junk_zhangjiao": {
+    "dynamic": [
+      "junk_zhangjiao/驭道震泽"
+    ],
+    "servant": []
+  },
+  "shen_zhangfei": {
+    "dynamic": [
+      "shen_zhangfei/傲睨山河"
+    ],
+    "servant": []
+  },
+  "shen_ganning": {
+    "dynamic": [
+      "shen_ganning/万人辟易"
+    ],
+    "servant": []
+  },
+  "shen_xunyu": {
+    "dynamic": [
+      "shen_xunyu/匡汉延祚"
+    ],
+    "servant": []
+  },
+  "shen_xuzhu": {
+    "dynamic": [
+      "shen_xuzhu/龙腾虎跃"
+    ],
+    "servant": []
+  },
+  "shen_zhaoyun": {
+    "dynamic": [
+      "shen_zhaoyun/战龙在野",
+      "shen_zhaoyun/神龙佑主",
+      "shen_zhaoyun/龙腾虎跃"
+    ],
+    "servant": []
+  },
+  "shen_dengai": {
+    "dynamic": [
+      "shen_dengai/巨灵撼宇"
+    ],
+    "servant": []
+  },
+  "shen_guojia": {
+    "dynamic": [
+      "shen_guojia/倚星折月",
+      "shen_guojia/倚星折月2"
+    ],
+    "servant": []
+  },
+  "shen_machao": {
+    "dynamic": [
+      "shen_machao/迅骛惊雷"
+    ],
+    "servant": []
+  },
+  "miheng": {
+    "dynamic": [
+      "miheng/击鼓骂曹"
+    ],
+    "servant": []
+  },
+  "guanning": {
+    "dynamic": [
+      "guanning/墨韵荷香"
+    ],
+    "servant": []
+  },
+  "hujinding": {
+    "dynamic": [
+      "hujinding/金粉福颜"
+    ],
+    "servant": []
+  },
+  "ol_dongzhuo": {
+    "dynamic": [
+      "ol_dongzhuo/文和乱武"
+    ],
+    "servant": []
+  },
+  "puyuan": {
+    "dynamic": [
+      "puyuan/战场绝版"
+    ],
+    "servant": []
+  },
+  "xuelingyun": {
+    "dynamic": [
+      "xuelingyun/金蛟巧刻"
+    ],
+    "servant": []
+  },
+  "xushao": {
+    "dynamic": [
+      "xushao/声名鹊起",
+      "xushao/战场荣耀",
+      "xushao/评世雕龙"
+    ],
+    "servant": []
+  },
+  "dc_xujing": {
+    "dynamic": [
+      "dc_xujing/丹枫盈瞳"
+    ],
+    "servant": []
+  },
+  "re_zhugeliang": {
+    "dynamic": [
+      "re_zhugeliang/国之柱石",
+      "re_zhugeliang/龙跃凤鸣"
+    ],
+    "servant": []
+  },
+  "re_diaochan": {
+    "dynamic": [
+      "re_diaochan/文和乱武",
+      "re_diaochan/绝世倾城",
+      "re_diaochan/舞惑群心",
+      "re_diaochan/花好月圆",
+      "re_diaochan/驭魂千机"
+    ],
+    "servant": []
+  },
+  "ol_feiyi": {
+    "dynamic": [
+      "ol_feiyi/安民护祚"
+    ],
+    "servant": []
+  },
+  "mb_jiachong": {
+    "dynamic": [
+      "mb_jiachong/妄锋斩龙"
+    ],
+    "servant": []
+  },
+  "re_zhaoyun": {
+    "dynamic": [
+      "re_zhaoyun/金甲破阵"
+    ],
+    "servant": []
+  },
+  "zhaozhi": {
+    "dynamic": [
+      "zhaozhi/仙踪晓梦"
+    ],
+    "servant": []
+  },
+  "dc_zhaoxiang": {
+    "dynamic": [
+      "dc_zhaoxiang/月痕芳影",
+      "dc_zhaoxiang/月痕芳影2",
+      "dc_zhaoxiang/芳芷飒敌"
+    ],
+    "servant": []
+  },
+  "re_guojia": {
+    "dynamic": [
+      "re_guojia/以身证道"
+    ],
+    "servant": []
+  },
+  "xin_zhonghui": {
+    "dynamic": [
+      "xin_zhonghui/潜蛟觊天",
+      "xin_zhonghui/潜蛟觊天2",
+      "xin_zhonghui/钟桂香蒲"
+    ],
+    "servant": []
+  },
+  "zhongyan": {
+    "dynamic": [
+      "zhongyan/雪荣钟情"
+    ],
+    "servant": []
+  },
+  "ruanyu": {
+    "dynamic": [
+      "ruanyu/墨卷浩瀚"
+    ],
+    "servant": []
+  },
+  "re_luxun": {
+    "dynamic": [
+      "re_luxun/烈火烛天"
+    ],
+    "servant": []
+  },
+  "ol_luyusheng": {
+    "dynamic": [
+      "ol_luyusheng/战场绝版"
+    ],
+    "servant": []
+  },
+  "mb_chengui": {
+    "dynamic": [
+      "mb_chengui/战场荣耀"
+    ],
+    "servant": []
+  },
+  "dc_luotong": {
+    "dynamic": [
+      "dc_luotong/沐粽端阳"
+    ],
+    "servant": []
+  },
+  "re_baosanniang": {
+    "dynamic": [
+      "re_baosanniang/兔娇春浓",
+      "re_baosanniang/凤舞龙翔",
+      "re_baosanniang/凤舞龙翔2",
+      "re_baosanniang/嫣然一笑",
+      "re_baosanniang/漫花剑俏",
+      "re_baosanniang/虎年七夕"
+    ],
+    "servant": []
+  },
+  "ol_huangzhong": {
+    "dynamic": [
+      "ol_huangzhong/烈箭贯云"
+    ],
+    "servant": []
+  },
+  "re_huanggai": {
+    "dynamic": [
+      "re_huanggai/以身证道"
+    ],
+    "servant": []
+  },
+  "skin": {
+    "dynamic": [
+      "skin/diaochan_yjnm",
+      "skin/diaochan_yjnm_bg"
+    ],
+    "servant": []
+  }
+}

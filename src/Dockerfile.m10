@@ -1,0 +1,20 @@
+# M10 Render Web Service 多阶段构建（构建上下文为 src/ 目录）
+# fatJar 内包含独立 m10 服务端类与 core 纯 Java 确定性内核 jar，不含 game/libGDX 模块。
+FROM eclipse-temurin:21-jdk-jammy AS build
+WORKDIR /build
+COPY settings.gradle build.gradle gradlew ./
+COPY gradle ./gradle
+COPY core/build.gradle ./core/build.gradle
+COPY m10/build.gradle ./m10/build.gradle
+COPY game/build.gradle ./game/build.gradle
+COPY tools/build.gradle ./tools/build.gradle
+COPY core/src ./core/src
+COPY m10/src ./m10/src
+RUN chmod +x gradlew && GRADLE_USER_HOME=/tmp/gradle-home ./gradlew :m10:fatJar --no-daemon
+
+FROM eclipse-temurin:21-jre-jammy
+WORKDIR /app
+COPY --from=build /build/m10/build/libs/m10-server-1.0.0-all.jar /app/m10-server.jar
+ENV PORT=8080
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/m10-server.jar"]

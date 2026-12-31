@@ -1,0 +1,3660 @@
+{
+  "mode": "full",
+  "files": 1092,
+  "atlases": 521,
+  "total_frames": 17799,
+  "atlases_with_paired_png": 500,
+  "ok": 1044,
+  "drift": 34,
+  "missing": 14,
+  "bytes": 295310487,
+  "atlas_info": {
+    "res/assets/animate/mode/dating_zhenbao2.atlas": {
+      "frames": 74,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/mode/dating_zhenbao2.png"
+      ]
+    },
+    "res/assets/animate/mode/sgs_dating_huodonganniu.atlas": {
+      "frames": 51,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/mode/sgs_dating_huodonganniu.png"
+      ]
+    },
+    "res/assets/animate/newAthletics/bazhu_wangzhe.atlas": {
+      "frames": 45,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/newAthletics/bazhu_wangzhe.png"
+      ]
+    },
+    "res/assets/animate/newAthletics/dajiang_xiaoxiong.atlas": {
+      "frames": 56,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/newAthletics/dajiang_xiaoxiong.png"
+      ]
+    },
+    "res/assets/animate/newAthletics/guozhantianti.atlas": {
+      "frames": 14,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/newAthletics/guozhantianti.png"
+      ]
+    },
+    "res/assets/animate/newAthletics/jingji_huanle.atlas": {
+      "frames": 10,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/newAthletics/jingji_huanle.png"
+      ]
+    },
+    "res/assets/animate/newAthletics/shenfenpipei.atlas": {
+      "frames": 13,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/newAthletics/shenfenpipei.png"
+      ]
+    },
+    "res/assets/animate/newAthletics/shenfentianti.atlas": {
+      "frames": 21,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/newAthletics/shenfentianti.png"
+      ]
+    },
+    "res/assets/animate/teamMatch/FX_huangdourukou.atlas": {
+      "frames": 90,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/animate/teamMatch/FX_huangdourukou.png"
+      ]
+    },
+    "res/assets/baseUI/baseComp.atlas": {
+      "frames": 74,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/baseComp.png"
+      ]
+    },
+    "res/assets/baseUI/baseUI.atlas": {
+      "frames": 579,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/baseUI.png"
+      ]
+    },
+    "res/assets/baseUI/functionBtn.atlas": {
+      "frames": 66,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/functionBtn.png"
+      ]
+    },
+    "res/assets/baseUI/generalElfEquipToolTip.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/generalElfEquipToolTip.png"
+      ]
+    },
+    "res/assets/baseUI/generalExt.atlas": {
+      "frames": 276,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/generalExt.png"
+      ]
+    },
+    "res/assets/baseUI/generalToolTip.atlas": {
+      "frames": 48,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/generalToolTip.png"
+      ]
+    },
+    "res/assets/baseUI/rank.atlas": {
+      "frames": 38,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/rank.png"
+      ]
+    },
+    "res/assets/baseUI/vipFlag.atlas": {
+      "frames": 129,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/baseUI/vipFlag.png"
+      ]
+    },
+    "res/assets/cards/normal/card.atlas": {
+      "frames": 264,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/cards/normal/card.png"
+      ]
+    },
+    "res/assets/cards/normal/cardBack.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/cards/normal/cardBack.png"
+      ]
+    },
+    "res/assets/cards/normal/cardMiaoMiaoBei.atlas": {
+      "frames": 264,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/cards/normal/cardMiaoMiaoBei.png"
+      ]
+    },
+    "res/assets/cards/normal/cardMiaoMiaoSha.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/cards/normal/cardMiaoMiaoSha.png"
+      ]
+    },
+    "res/assets/cards/normal/cardZhuZhuXia.atlas": {
+      "frames": 270,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/cards/normal/cardZhuZhuXia.png,cardZhuZhuXia1.png"
+      ]
+    },
+    "res/assets/chat/chat.atlas": {
+      "frames": 173,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/chat/chat.png"
+      ]
+    },
+    "res/assets/chat/newChat.atlas": {
+      "frames": 61,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/chat/newChat.png"
+      ]
+    },
+    "res/assets/competeWorld/competeWorld.atlas": {
+      "frames": 56,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/competeWorld/competeWorld.png"
+      ]
+    },
+    "res/assets/createRole/createRole.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/createRole/createRole.png"
+      ]
+    },
+    "res/assets/dbg/dbgHall.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/dbg/dbgHall.png"
+      ]
+    },
+    "res/assets/dbg/dbgMap.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/dbg/dbgMap.png"
+      ]
+    },
+    "res/assets/game/TigerCardScore.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/TigerCardScore.png"
+      ]
+    },
+    "res/assets/game/dragonBoat.atlas": {
+      "frames": 29,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/dragonBoat.png"
+      ]
+    },
+    "res/assets/game/environment/aoZhan.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/environment/aoZhan.png"
+      ]
+    },
+    "res/assets/game/environment/guildWars.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/environment/guildWars.png"
+      ]
+    },
+    "res/assets/game/environment/wenheluanwu.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/environment/wenheluanwu.png"
+      ]
+    },
+    "res/assets/game/figure/figure.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/figure/figure.png"
+      ]
+    },
+    "res/assets/game/gameAloneRide/aloneRideElfChoose.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameAloneRide/aloneRideElfChoose.png"
+      ]
+    },
+    "res/assets/game/gameAloneRide/aloneRideMarchingManual.atlas": {
+      "frames": 25,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameAloneRide/aloneRideMarchingManual.png"
+      ]
+    },
+    "res/assets/game/gameAloneRide/aloneRideScene.atlas": {
+      "frames": 28,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameAloneRide/aloneRideScene.png"
+      ]
+    },
+    "res/assets/game/gameAloneRide/gameAloneRide.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameAloneRide/gameAloneRide.png"
+      ]
+    },
+    "res/assets/game/gameBaiZhanTianShu.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameBaiZhanTianShu.png"
+      ]
+    },
+    "res/assets/game/gameBase.atlas": {
+      "frames": 105,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameBase.png"
+      ]
+    },
+    "res/assets/game/gameBattleOfLeagueAndLvBu/gameBattleOfLeagueAndLvBu.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameBattleOfLeagueAndLvBu/gameBattleOfLeagueAndLvBu.png"
+      ]
+    },
+    "res/assets/game/gameBet.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameBet.png"
+      ]
+    },
+    "res/assets/game/gameDbg/gameDbg.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameDbg/gameDbg.png"
+      ]
+    },
+    "res/assets/game/gameGift/gameGift.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameGift/gameGift.png"
+      ]
+    },
+    "res/assets/game/gameGuanXing.atlas": {
+      "frames": 25,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameGuanXing.png"
+      ]
+    },
+    "res/assets/game/gameNewStory.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameNewStory.png"
+      ]
+    },
+    "res/assets/game/gameOB/gameOB.atlas": {
+      "frames": 26,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameOB/gameOB.png"
+      ]
+    },
+    "res/assets/game/gameOB/gameOBTeamFightLord.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameOB/gameOBTeamFightLord.png"
+      ]
+    },
+    "res/assets/game/gameOneHitWin/gameOneHitWin.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameOneHitWin/gameOneHitWin.png"
+      ]
+    },
+    "res/assets/game/gameQiHuan.atlas": {
+      "frames": 55,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameQiHuan.png"
+      ]
+    },
+    "res/assets/game/gameTianShu/gameTianShu.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/gameTianShu/gameTianShu.png"
+      ]
+    },
+    "res/assets/game/ghostChase.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/ghostChase.png"
+      ]
+    },
+    "res/assets/game/majiang/majiang_result/majiang_result_inventory.atlas": {
+      "frames": 31,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/majiang/majiang_result/majiang_result_inventory.png"
+      ]
+    },
+    "res/assets/game/matchReplayBar/matchReplayBar.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/matchReplayBar/matchReplayBar.png"
+      ]
+    },
+    "res/assets/game/nianMonster.atlas": {
+      "frames": 32,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/nianMonster.png"
+      ]
+    },
+    "res/assets/game/seat.atlas": {
+      "frames": 386,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/seat.png"
+      ]
+    },
+    "res/assets/game/seat_bottom.atlas": {
+      "frames": 28,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/seat_bottom.png"
+      ]
+    },
+    "res/assets/game/selfseat.atlas": {
+      "frames": 135,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/selfseat.png"
+      ]
+    },
+    "res/assets/game/shiTang/shiTang.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/shiTang/shiTang.png"
+      ]
+    },
+    "res/assets/game/skill_window.atlas": {
+      "frames": 123,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/skill_window.png"
+      ]
+    },
+    "res/assets/game/skyBookSkill.atlas": {
+      "frames": 32,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/skyBookSkill.png"
+      ]
+    },
+    "res/assets/game/tableMember.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/tableMember.png"
+      ]
+    },
+    "res/assets/game/tongQueDuoPao/tongQueDuoPao.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/tongQueDuoPao/tongQueDuoPao.png"
+      ]
+    },
+    "res/assets/game/trace/trace.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/trace/trace.png"
+      ]
+    },
+    "res/assets/game/yjcmSeat.atlas": {
+      "frames": 430,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/game/yjcmSeat.png"
+      ]
+    },
+    "res/assets/generalChroniclesStory/generalChroniclesStory.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/generalChroniclesStory/generalChroniclesStory.png"
+      ]
+    },
+    "res/assets/generalChroniclesStory/generalChroniclesStoryBingFa.atlas": {
+      "frames": 31,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/generalChroniclesStory/generalChroniclesStoryBingFa.png"
+      ]
+    },
+    "res/assets/glaivesMap/glaivesMap.atlas": {
+      "frames": 66,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/glaivesMap/glaivesMap.png"
+      ]
+    },
+    "res/assets/glaivesMap/glaivesSmallMap.atlas": {
+      "frames": 36,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/glaivesMap/glaivesSmallMap.png"
+      ]
+    },
+    "res/assets/glaviesHall/glaviesHall.atlas": {
+      "frames": 58,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/glaviesHall/glaviesHall.png"
+      ]
+    },
+    "res/assets/guide/guide.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/guide/guide.png,guide1.png"
+      ]
+    },
+    "res/assets/guide/guideProcess.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/guide/guideProcess.png"
+      ]
+    },
+    "res/assets/hall/battleOfRelatives.atlas": {
+      "frames": 36,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/hall/battleOfRelatives.png"
+      ]
+    },
+    "res/assets/hall/hall.atlas": {
+      "frames": 99,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/hall/hall.png"
+      ]
+    },
+    "res/assets/hall/sheZhanQunRu.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/hall/sheZhanQunRu.png"
+      ]
+    },
+    "res/assets/hyBroadcast/hyBroadcast.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/hyBroadcast/hyBroadcast.png"
+      ]
+    },
+    "res/assets/liveActivity/liveActivity.atlas": {
+      "frames": 45,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/liveActivity/liveActivity.png"
+      ]
+    },
+    "res/assets/liveActivity/liveActivityTip.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/liveActivity/liveActivityTip.png"
+      ]
+    },
+    "res/assets/lyactivity/lysuperVIP.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/lyactivity/lysuperVIP.png"
+      ]
+    },
+    "res/assets/mainLoading/mainLoading.atlas": {
+      "frames": 40,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/mainLoading/mainLoading.png"
+      ]
+    },
+    "res/assets/matchBroadcas/matchAdvert.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/matchBroadcas/matchAdvert.png"
+      ]
+    },
+    "res/assets/matchBroadcas/matchBroadcas.atlas": {
+      "frames": 34,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/matchBroadcas/matchBroadcas.png"
+      ]
+    },
+    "res/assets/matchBroadcas/matchSchedule.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/matchBroadcas/matchSchedule.png"
+      ]
+    },
+    "res/assets/mode/modeActivityBtn.atlas": {
+      "frames": 109,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/mode/modeActivityBtn.png"
+      ]
+    },
+    "res/assets/mode/newMode.atlas": {
+      "frames": 41,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/mode/newMode.png"
+      ]
+    },
+    "res/assets/mode/yjMode.atlas": {
+      "frames": 47,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/mode/yjMode.png"
+      ]
+    },
+    "res/assets/mode/yjModeActivityBtn.atlas": {
+      "frames": 104,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/mode/yjModeActivityBtn.png"
+      ]
+    },
+    "res/assets/modeGame/activityHall/activityHall.atlas": {
+      "frames": 45,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/activityHall/activityHall.png"
+      ]
+    },
+    "res/assets/modeGame/activityHall/ggBondHall.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/activityHall/ggBondHall.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzArsenal.atlas": {
+      "frames": 37,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzArsenal.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzBase.atlas": {
+      "frames": 48,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzBase.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzDifferentSelect.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzDifferentSelect.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzEventSelect.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzEventSelect.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzHall.atlas": {
+      "frames": 22,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzHall.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzMap.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzMap.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzMapIcon1.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzMapIcon1.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzMapIcon2.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzMapIcon2.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzMapIcon3.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzMapIcon3.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzMapIcon4.atlas": {
+      "frames": 16,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzMapIcon4.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzMarket.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzMarket.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzResult.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzResult.png"
+      ]
+    },
+    "res/assets/modeGame/fuqinyizhou/fqyzSelectGeneral.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/fuqinyizhou/fqyzSelectGeneral.png"
+      ]
+    },
+    "res/assets/modeGame/majiang/hall.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/majiang/hall.png"
+      ]
+    },
+    "res/assets/modeGame/miaoMiaoBei/hall.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/miaoMiaoBei/hall.png"
+      ]
+    },
+    "res/assets/modeGame/qishan/qishan.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/qishan/qishan.png"
+      ]
+    },
+    "res/assets/modeGame/qishan/qishanCard.atlas": {
+      "frames": 49,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/qishan/qishanCard.png"
+      ]
+    },
+    "res/assets/modeGame/qishan/qishanSkill.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/qishan/qishanSkill.png"
+      ]
+    },
+    "res/assets/modeGame/rataplanBoat/RPBoatGame.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/rataplanBoat/RPBoatGame.png"
+      ]
+    },
+    "res/assets/modeGame/rataplanBoat/RPBoatHall.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/rataplanBoat/RPBoatHall.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/SSCCeremony.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/SSCCeremony.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/SSCCommon.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/SSCCommon.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/SSCDaliySchedule.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/SSCDaliySchedule.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/SSCFootball.atlas": {
+      "frames": 20,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/SSCFootball.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/SSCHall.atlas": {
+      "frames": 60,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/SSCHall.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/SSCHallImage.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/SSCHallImage.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/SSCPitchPot.atlas": {
+      "frames": 34,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/SSCPitchPot.png"
+      ]
+    },
+    "res/assets/modeGame/spriteSports/trackAndField.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/modeGame/spriteSports/trackAndField.png"
+      ]
+    },
+    "res/assets/newCompeteWorld/newCompeteWorld.atlas": {
+      "frames": 72,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newCompeteWorld/newCompeteWorld.png"
+      ]
+    },
+    "res/assets/newStory/newStory.atlas": {
+      "frames": 43,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStory/newStory.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/generalBaseUI.atlas": {
+      "frames": 115,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/generalBaseUI.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/generalBigBaseUI.atlas": {
+      "frames": 76,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/generalBigBaseUI.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/generalYJCMBaseUI.atlas": {
+      "frames": 162,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/generalYJCMBaseUI.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/generalYJCMBigBaseUI.atlas": {
+      "frames": 98,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/generalYJCMBigBaseUI.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/newFunctionBtn.atlas": {
+      "frames": 63,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/newFunctionBtn.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/newStyleBaseUI.atlas": {
+      "frames": 443,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/newStyleBaseUI.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/newStyleGameOver.atlas": {
+      "frames": 48,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/newStyleGameOver.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/newStyleRank.atlas": {
+      "frames": 81,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/newStyleRank.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/newStyleSeat.atlas": {
+      "frames": 80,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/newStyleSeat.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/newStyleWindowCommon.atlas": {
+      "frames": 25,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/newStyleWindowCommon.png"
+      ]
+    },
+    "res/assets/newStyleBaseUI/yjFunctionBtn.atlas": {
+      "frames": 74,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleBaseUI/yjFunctionBtn.png"
+      ]
+    },
+    "res/assets/newStyleTableScene/newStyleTableScene.atlas": {
+      "frames": 42,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleTableScene/newStyleTableScene.png"
+      ]
+    },
+    "res/assets/newStyleWindow/ZhouNianQing/ZhouNianQing.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/ZhouNianQing/ZhouNianQing.png"
+      ]
+    },
+    "res/assets/newStyleWindow/activity/exchangeWin.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/activity/exchangeWin.png"
+      ]
+    },
+    "res/assets/newStyleWindow/adventure/adventureWindow.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/adventure/adventureWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/athletics/history.atlas": {
+      "frames": 70,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/athletics/history.png"
+      ]
+    },
+    "res/assets/newStyleWindow/athletics/newStyleAthleticsCardBook.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/athletics/newStyleAthleticsCardBook.png"
+      ]
+    },
+    "res/assets/newStyleWindow/athletics/newStyleAthleticsSelectGeneral.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/athletics/newStyleAthleticsSelectGeneral.png"
+      ]
+    },
+    "res/assets/newStyleWindow/athletics/peakProgressWindow.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/athletics/peakProgressWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/athletics/peakRank.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/athletics/peakRank.png"
+      ]
+    },
+    "res/assets/newStyleWindow/athletics/rankRule.atlas": {
+      "frames": 20,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/athletics/rankRule.png"
+      ]
+    },
+    "res/assets/newStyleWindow/baoYuShop/baoYuShop.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/baoYuShop/baoYuShop.png"
+      ]
+    },
+    "res/assets/newStyleWindow/baoYuShop/preEnjoyBuy.atlas": {
+      "frames": 31,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/baoYuShop/preEnjoyBuy.png"
+      ]
+    },
+    "res/assets/newStyleWindow/battleWarTask/battleWarActive.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/battleWarTask/battleWarActive.png"
+      ]
+    },
+    "res/assets/newStyleWindow/battleWarTask/battleWarBuy.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/battleWarTask/battleWarBuy.png"
+      ]
+    },
+    "res/assets/newStyleWindow/battleWarTask/battleWarTask.atlas": {
+      "frames": 56,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/battleWarTask/battleWarTask.png"
+      ]
+    },
+    "res/assets/newStyleWindow/battleWarTask/nsBattleWarReward.atlas": {
+      "frames": 32,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/battleWarTask/nsBattleWarReward.png"
+      ]
+    },
+    "res/assets/newStyleWindow/battleWarTask/nsBattleWarTask.atlas": {
+      "frames": 58,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/battleWarTask/nsBattleWarTask.png"
+      ]
+    },
+    "res/assets/newStyleWindow/beiDouBoxWindow/beiDouBoxWindow.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/beiDouBoxWindow/beiDouBoxWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/bingeSaturdayActivity/bingeSaturdayActivity.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/bingeSaturdayActivity/bingeSaturdayActivity.png"
+      ]
+    },
+    "res/assets/newStyleWindow/bingeSaturdayActivity/sceneUI.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/bingeSaturdayActivity/sceneUI.png"
+      ]
+    },
+    "res/assets/newStyleWindow/chouQian/chouQian.atlas": {
+      "frames": 32,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/chouQian/chouQian.png"
+      ]
+    },
+    "res/assets/newStyleWindow/collectTaskWindow/collectTaskWindow.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/collectTaskWindow/collectTaskWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/friendOptMenu/friendOptMenu.atlas": {
+      "frames": 59,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/friendOptMenu/friendOptMenu.png"
+      ]
+    },
+    "res/assets/newStyleWindow/fuMaoNaCai/fuMaoNaCai.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/fuMaoNaCai/fuMaoNaCai.png"
+      ]
+    },
+    "res/assets/newStyleWindow/gameOver/fightLordResult.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/gameOver/fightLordResult.png"
+      ]
+    },
+    "res/assets/newStyleWindow/gameOver/gameOverDetail.atlas": {
+      "frames": 89,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/gameOver/gameOverDetail.png"
+      ]
+    },
+    "res/assets/newStyleWindow/gameRecruit/RecruitMysteryShop.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/gameRecruit/RecruitMysteryShop.png"
+      ]
+    },
+    "res/assets/newStyleWindow/gameRecruit/StarRecruit.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/gameRecruit/StarRecruit.png"
+      ]
+    },
+    "res/assets/newStyleWindow/gameRecruit/StarShop.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/gameRecruit/StarShop.png"
+      ]
+    },
+    "res/assets/newStyleWindow/gameRecruit/gameRecruit.atlas": {
+      "frames": 40,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/gameRecruit/gameRecruit.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalSkin/generalSkinBag.atlas": {
+      "frames": 49,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalSkin/generalSkinBag.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalSkin/generalSkinCollect.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalSkin/generalSkinCollect.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalSkin/generalSkinImage.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalSkin/generalSkinImage.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalSkin/generalSkinInfo.atlas": {
+      "frames": 50,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalSkin/generalSkinInfo.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalSkin/generalSkinWindow.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalSkin/generalSkinWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalCollection.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalCollection.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalGongLue.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalGongLue.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalInfo.atlas": {
+      "frames": 69,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalInfo.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalOperate.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalOperate.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalTuPo.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalTuPo.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalUpGrade.atlas": {
+      "frames": 38,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalUpGrade.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalUpGradeComplete.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalUpGradeComplete.png"
+      ]
+    },
+    "res/assets/newStyleWindow/generalWindow/generalWindow.atlas": {
+      "frames": 47,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/generalWindow/generalWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/ggBondShop/ggBondShop.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/ggBondShop/ggBondShop.png"
+      ]
+    },
+    "res/assets/newStyleWindow/globalNewPlayerRecharge/globalNewPlayerRecharge.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/globalNewPlayerRecharge/globalNewPlayerRecharge.png"
+      ]
+    },
+    "res/assets/newStyleWindow/hdBattlePass/hdBattlePassReward.atlas": {
+      "frames": 29,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/hdBattlePass/hdBattlePassReward.png"
+      ]
+    },
+    "res/assets/newStyleWindow/inviteApply/inviteApply.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/inviteApply/inviteApply.png"
+      ]
+    },
+    "res/assets/newStyleWindow/inviteWindow/inviteWindow.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/inviteWindow/inviteWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/mail/mail.atlas": {
+      "frames": 31,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/mail/mail.png"
+      ]
+    },
+    "res/assets/newStyleWindow/match2V2BP/match2V2BP.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/match2V2BP/match2V2BP.png"
+      ]
+    },
+    "res/assets/newStyleWindow/modeWindow/gameDifficulty.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/modeWindow/gameDifficulty.png"
+      ]
+    },
+    "res/assets/newStyleWindow/naHsien/naHsien.atlas": {
+      "frames": 41,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/naHsien/naHsien.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newPlayerWelfare/noobBattlePass.atlas": {
+      "frames": 29,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newPlayerWelfare/noobBattlePass.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newPlayerWelfare.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newPlayerWelfare.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenCollectRecommend.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenCollectRecommend.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenGeneral.atlas": {
+      "frames": 34,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenGeneral.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenGift.atlas": {
+      "frames": 47,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenGift.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenGiftGold.atlas": {
+      "frames": 22,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenGiftGold.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenGiftGold2.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenGiftGold2.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenGiftRecharge.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenGiftRecharge.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenGiftSkin.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenGiftSkin.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newSevenGift/newSevenGivenGift.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newSevenGift/newSevenGivenGift.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/NSDailySign.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/NSDailySign.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/moneyTree.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/moneyTree.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newNSRecharge.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newNSRecharge.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleActivityCom.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleActivityCom.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleActivityNotice.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleActivityNotice.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleBaoYu.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleBaoYu.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleBindGift.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleBindGift.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleDigMine.atlas": {
+      "frames": 31,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleDigMine.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleNewLantern.atlas": {
+      "frames": 44,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleNewLantern.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleSevenTask.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleSevenTask.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleSilkRoad.atlas": {
+      "frames": 47,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleSilkRoad.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleSkinBuy.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleSkinBuy.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleSpecialLogin.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleSpecialLogin.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/newStyleSpecialShopLimit.atlas": {
+      "frames": 34,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/newStyleSpecialShopLimit.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsActivityWeekCard.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsActivityWeekCard.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsLinkup.atlas": {
+      "frames": 32,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsLinkup.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegress2025.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegress2025.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressBattlePass.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressBattlePass.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressDailyLogin.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressDailyLogin.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressPopup.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressPopup.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressRank.atlas": {
+      "frames": 20,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/nsRegressRank.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/regressBind.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2025/regressBind.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegress2026FirstLoginWin.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegress2026FirstLoginWin.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressBattlePass2026.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressBattlePass2026.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressPlayerChooseWin.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressPlayerChooseWin.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressPrivilege2026.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressPrivilege2026.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressReward2026.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressReward2026.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressTask2026.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/nsRegress2026/nsRegressTask2026.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserGiftC.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserGiftC.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserLoginA.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserLoginA.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserLoginB.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserLoginB.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserLoginC.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/preChurnUser/preChurnUserLoginC.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleActivity/qunYingHuiJuan.atlas": {
+      "frames": 39,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleActivity/qunYingHuiJuan.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleDianJiang/newStyleDianJiang.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleDianJiang/newStyleDianJiang.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleSelectBattleBg/newStyleSelectBattleBg.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleSelectBattleBg/newStyleSelectBattleBg.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleSelectGeneral/newStyleBanGeneral.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleSelectGeneral/newStyleBanGeneral.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleSelectGeneral/newStyleSelectGeneral.atlas": {
+      "frames": 111,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleSelectGeneral/newStyleSelectGeneral.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleThemeActivity/douYouJingXi.atlas": {
+      "frames": 44,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleThemeActivity/douYouJingXi.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleThemeActivity/fuCode/main.atlas": {
+      "frames": 53,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleThemeActivity/fuCode/main.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleThemeActivity/jigsawActivity.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleThemeActivity/jigsawActivity.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleThemeActivity/kaiHeiActivity.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleThemeActivity/kaiHeiActivity.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleThemeActivity/newStyleThemeActivity.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleThemeActivity/newStyleThemeActivity.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleThemeActivity/recall.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleThemeActivity/recall.png"
+      ]
+    },
+    "res/assets/newStyleWindow/newStyleUserSetting/newStyleUserSetting.atlas": {
+      "frames": 45,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/newStyleUserSetting/newStyleUserSetting.png"
+      ]
+    },
+    "res/assets/newStyleWindow/normalLamp/normalLampGather.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/normalLamp/normalLampGather.png"
+      ]
+    },
+    "res/assets/newStyleWindow/normalLamp/normalLampItem.atlas": {
+      "frames": 28,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/normalLamp/normalLampItem.png"
+      ]
+    },
+    "res/assets/newStyleWindow/normalLamp/normalLampTip.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/normalLamp/normalLampTip.png"
+      ]
+    },
+    "res/assets/newStyleWindow/official/officialRankDetails.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/official/officialRankDetails.png"
+      ]
+    },
+    "res/assets/newStyleWindow/optionalChest/optionalChest.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/optionalChest/optionalChest.png"
+      ]
+    },
+    "res/assets/newStyleWindow/pray/pray.atlas": {
+      "frames": 66,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/pray/pray.png"
+      ]
+    },
+    "res/assets/newStyleWindow/rank/rankWindow.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/rank/rankWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/roomListWindow/newStyleRecord.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/roomListWindow/newStyleRecord.png"
+      ]
+    },
+    "res/assets/newStyleWindow/roomListWindow/roomListWindow.atlas": {
+      "frames": 16,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/roomListWindow/roomListWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/seatDetailWindow.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/seatDetailWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/soybeanMagicDraw/SoybeanMagicDrawWindow.atlas": {
+      "frames": 74,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/soybeanMagicDraw/SoybeanMagicDrawWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/springRedPacket/springRedPacket.atlas": {
+      "frames": 57,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/springRedPacket/springRedPacket.png"
+      ]
+    },
+    "res/assets/newStyleWindow/task/divineGeneralsExchange.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/task/divineGeneralsExchange.png"
+      ]
+    },
+    "res/assets/newStyleWindow/task/growupLevel.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/task/growupLevel.png"
+      ]
+    },
+    "res/assets/newStyleWindow/teammateActivity/teammateInvite.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/teammateActivity/teammateInvite.png"
+      ]
+    },
+    "res/assets/newStyleWindow/teammateRecruit/teammateRecruit.atlas": {
+      "frames": 28,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/teammateRecruit/teammateRecruit.png"
+      ]
+    },
+    "res/assets/newStyleWindow/updateGiftWindow/updateGiftWindow.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/updateGiftWindow/updateGiftWindow.png"
+      ]
+    },
+    "res/assets/newStyleWindow/userInfo/userInfoGuard.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/userInfo/userInfoGuard.png"
+      ]
+    },
+    "res/assets/newStyleWindow/userInfo/userInfoLamp.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/userInfo/userInfoLamp.png"
+      ]
+    },
+    "res/assets/newStyleWindow/userInfo/userInfoMain.atlas": {
+      "frames": 87,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/userInfo/userInfoMain.png"
+      ]
+    },
+    "res/assets/newStyleWindow/userInfo/userInfoReputationScore.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/userInfo/userInfoReputationScore.png"
+      ]
+    },
+    "res/assets/newStyleWindow/userInfo/userInfoSettingSkin.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/userInfo/userInfoSettingSkin.png"
+      ]
+    },
+    "res/assets/newStyleWindow/userInfo/userInfoTitle.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/userInfo/userInfoTitle.png"
+      ]
+    },
+    "res/assets/newStyleWindow/wuZhongShengYou/wuZhongShengYou.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/wuZhongShengYou/wuZhongShengYou.png"
+      ]
+    },
+    "res/assets/newStyleWindow/yjActivity/GGBondTheme.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/yjActivity/GGBondTheme.png"
+      ]
+    },
+    "res/assets/newStyleWindow/yjActivity/generalReset.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/yjActivity/generalReset.png"
+      ]
+    },
+    "res/assets/newStyleWindow/yjActivity/yijiang.atlas": {
+      "frames": 139,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/yjActivity/yijiang.png"
+      ]
+    },
+    "res/assets/newStyleWindow/yjActivity/yijiangCard.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/yjActivity/yijiangCard.png"
+      ]
+    },
+    "res/assets/newStyleWindow/yjActivity/yijiangShare.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/yjActivity/yijiangShare.png"
+      ]
+    },
+    "res/assets/newStyleWindow/zhanJi/zhanJi.atlas": {
+      "frames": 50,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/newStyleWindow/zhanJi/zhanJi.png"
+      ]
+    },
+    "res/assets/nsAnnSign/nsAnnSign.atlas": {
+      "frames": 26,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/nsAnnSign/nsAnnSign.png"
+      ]
+    },
+    "res/assets/peakGame/newPeakGame.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/peakGame/newPeakGame.png"
+      ]
+    },
+    "res/assets/peakGame/peakGame.atlas": {
+      "frames": 38,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/peakGame/peakGame.png"
+      ]
+    },
+    "res/assets/runtime/homebg/pc/zhujiemian_mingzhaoyun1.atlas": {
+      "frames": 263,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/runtime/homebg/pc/zhujiemian_mingzhaoyun1.png"
+      ]
+    },
+    "res/assets/runtime/homebg/pc/zhujiemian_mingzhaoyun2.atlas": {
+      "frames": 148,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/runtime/homebg/pc/zhujiemian_mingzhaoyun2.png"
+      ]
+    },
+    "res/assets/runtime/window/activity/newStyleThemeActivity/enter/yjcm_effect/fx_HGYL.atlas": {
+      "frames": 60,
+      "fmt": "Spine-text",
+      "companions": [
+        "res/assets/runtime/window/activity/newStyleThemeActivity/enter/yjcm_effect/fx_HGYL.png"
+      ]
+    },
+    "res/assets/spriteLoopCircle/gameUI.atlas": {
+      "frames": 54,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/spriteLoopCircle/gameUI.png"
+      ]
+    },
+    "res/assets/spriteShan/map.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/spriteShan/map.png"
+      ]
+    },
+    "res/assets/storyPlot/storyPlot.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/storyPlot/storyPlot.png"
+      ]
+    },
+    "res/assets/table/ghost.atlas": {
+      "frames": 36,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/table/ghost.png"
+      ]
+    },
+    "res/assets/table/table.atlas": {
+      "frames": 59,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/table/table.png"
+      ]
+    },
+    "res/assets/table/tableGeneralElf.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/table/tableGeneralElf.png"
+      ]
+    },
+    "res/assets/table/yearMonster.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/table/yearMonster.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessCangPin.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessCangPin.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessCard.atlas": {
+      "frames": 99,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessCard.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessEmojiGift.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessEmojiGift.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessGameBase.atlas": {
+      "frames": 105,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessGameBase.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessGameOver.atlas": {
+      "frames": 40,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessGameOver.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessGeneral.atlas": {
+      "frames": 32,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessGeneral.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessHall.atlas": {
+      "frames": 69,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessHall.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessHistory.atlas": {
+      "frames": 64,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessHistory.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessMap.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessMap.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessNewJourney.atlas": {
+      "frames": 26,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessNewJourney.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessNewValuableBook.atlas": {
+      "frames": 43,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessNewValuableBook.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessRank.atlas": {
+      "frames": 50,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessRank.png,tavernChessRank1.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessRankShow.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessRankShow.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessRankWin.atlas": {
+      "frames": 26,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessRankWin.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessRankWinBase.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessRankWinBase.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessSelectCamp.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessSelectCamp.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessSelectCard.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessSelectCard.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessSelectGeneral.atlas": {
+      "frames": 26,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessSelectGeneral.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessShop.atlas": {
+      "frames": 45,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessShop.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessTable.atlas": {
+      "frames": 64,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessTable.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessTips.atlas": {
+      "frames": 37,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessTips.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernChessValuableBook.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernChessValuableBook.png"
+      ]
+    },
+    "res/assets/tavernChess/tavernchessLineup.atlas": {
+      "frames": 83,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/tavernChess/tavernchessLineup.png"
+      ]
+    },
+    "res/assets/teamMatch/generalExperience.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/generalExperience.png"
+      ]
+    },
+    "res/assets/teamMatch/huyaWars.atlas": {
+      "frames": 16,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/huyaWars.png"
+      ]
+    },
+    "res/assets/teamMatch/matchSuccess.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/matchSuccess.png"
+      ]
+    },
+    "res/assets/teamMatch/newFightLordMatch.atlas": {
+      "frames": 67,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/newFightLordMatch.png"
+      ]
+    },
+    "res/assets/teamMatch/newFightLordPool.atlas": {
+      "frames": 38,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/newFightLordPool.png"
+      ]
+    },
+    "res/assets/teamMatch/newMatch.atlas": {
+      "frames": 150,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/newMatch.png"
+      ]
+    },
+    "res/assets/teamMatch/peakGeneralPool.atlas": {
+      "frames": 34,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/peakGeneralPool.png"
+      ]
+    },
+    "res/assets/teamMatch/soybeanDropEntrance.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/soybeanDropEntrance.png"
+      ]
+    },
+    "res/assets/teamMatch/soybeanMeleeEntrance.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/soybeanMeleeEntrance.png"
+      ]
+    },
+    "res/assets/teamMatch/teamMatch.atlas": {
+      "frames": 148,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/teamMatch/teamMatch.png"
+      ]
+    },
+    "res/assets/towerDefence/towerDefenceCultivate.atlas": {
+      "frames": 58,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/towerDefence/towerDefenceCultivate.png"
+      ]
+    },
+    "res/assets/towerDefence/towerDefenceDetail.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/towerDefence/towerDefenceDetail.png"
+      ]
+    },
+    "res/assets/towerDefence/towerDefenceGame.atlas": {
+      "frames": 98,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/towerDefence/towerDefenceGame.png"
+      ]
+    },
+    "res/assets/towerDefence/towerDefenceGameMap.atlas": {
+      "frames": 47,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/towerDefence/towerDefenceGameMap.png"
+      ]
+    },
+    "res/assets/towerDefence/towerDefenceHall.atlas": {
+      "frames": 38,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/towerDefence/towerDefenceHall.png"
+      ]
+    },
+    "res/assets/varietyBroadcast/varietyBroadcast.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/varietyBroadcast/varietyBroadcast.png"
+      ]
+    },
+    "res/assets/varietyBroadcast/varietyBroadcastFollow.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/varietyBroadcast/varietyBroadcastFollow.png"
+      ]
+    },
+    "res/assets/varietyBroadcast/varietyBroadcastLookReward.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/varietyBroadcast/varietyBroadcastLookReward.png"
+      ]
+    },
+    "res/assets/varietyBroadcast/varietyBroadcastPhaseActivity.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/varietyBroadcast/varietyBroadcastPhaseActivity.png"
+      ]
+    },
+    "res/assets/varietyBroadcast/varietyBroadcastPhaseQuiz.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/varietyBroadcast/varietyBroadcastPhaseQuiz.png,varietyBroadcastPhaseQuiz1.png"
+      ]
+    },
+    "res/assets/varietyBroadcast/varietyBroadcastShop.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/varietyBroadcast/varietyBroadcastShop.png"
+      ]
+    },
+    "res/assets/varietyBroadcast/varietyBroadcastTip.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/varietyBroadcast/varietyBroadcastTip.png"
+      ]
+    },
+    "res/assets/window/SkyBookSkillBattleDetail.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/SkyBookSkillBattleDetail.png"
+      ]
+    },
+    "res/assets/window/activityAd.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/activityAd.png"
+      ]
+    },
+    "res/assets/window/activityBaseUI.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/activityBaseUI.png"
+      ]
+    },
+    "res/assets/window/agateTreasureBasin.atlas": {
+      "frames": 40,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/agateTreasureBasin.png"
+      ]
+    },
+    "res/assets/window/athleticsBook.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/athleticsBook.png"
+      ]
+    },
+    "res/assets/window/auctionWindow.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/auctionWindow.png"
+      ]
+    },
+    "res/assets/window/autochessBookWindow.atlas": {
+      "frames": 31,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/autochessBookWindow.png"
+      ]
+    },
+    "res/assets/window/avatarShow.atlas": {
+      "frames": 72,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/avatarShow.png"
+      ]
+    },
+    "res/assets/window/battleBuy.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/battleBuy.png"
+      ]
+    },
+    "res/assets/window/battleOfRelativesTruce.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/battleOfRelativesTruce.png"
+      ]
+    },
+    "res/assets/window/battleOfRelativesWarAward.atlas": {
+      "frames": 37,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/battleOfRelativesWarAward.png"
+      ]
+    },
+    "res/assets/window/battleRightsDesc.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/battleRightsDesc.png"
+      ]
+    },
+    "res/assets/window/battlepass.atlas": {
+      "frames": 42,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/battlepass.png"
+      ]
+    },
+    "res/assets/window/bountyRaceResult.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/bountyRaceResult.png"
+      ]
+    },
+    "res/assets/window/channelFristPay.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/channelFristPay.png"
+      ]
+    },
+    "res/assets/window/charmRankWindow.atlas": {
+      "frames": 20,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/charmRankWindow.png"
+      ]
+    },
+    "res/assets/window/cityUnderSiegeGameOver.atlas": {
+      "frames": 25,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/cityUnderSiegeGameOver.png"
+      ]
+    },
+    "res/assets/window/codeCollect.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/codeCollect.png"
+      ]
+    },
+    "res/assets/window/competeWorldChallenge.atlas": {
+      "frames": 31,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/competeWorldChallenge.png"
+      ]
+    },
+    "res/assets/window/competeWorldExchange.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/competeWorldExchange.png"
+      ]
+    },
+    "res/assets/window/coupon.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/coupon.png"
+      ]
+    },
+    "res/assets/window/dbgAchievementWindow.atlas": {
+      "frames": 29,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgAchievementWindow.png"
+      ]
+    },
+    "res/assets/window/dbgBag.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgBag.png"
+      ]
+    },
+    "res/assets/window/dbgBookWindow.atlas": {
+      "frames": 54,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgBookWindow.png"
+      ]
+    },
+    "res/assets/window/dbgCard.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgCard.png"
+      ]
+    },
+    "res/assets/window/dbgCheckInitCards.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgCheckInitCards.png"
+      ]
+    },
+    "res/assets/window/dbgElfSelectWindow.atlas": {
+      "frames": 34,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgElfSelectWindow.png"
+      ]
+    },
+    "res/assets/window/dbgEnemyDetailWindow.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgEnemyDetailWindow.png"
+      ]
+    },
+    "res/assets/window/dbgEventOptWindow.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgEventOptWindow.png"
+      ]
+    },
+    "res/assets/window/dbgGameResultWindow.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgGameResultWindow.png"
+      ]
+    },
+    "res/assets/window/dbgInitCards.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgInitCards.png"
+      ]
+    },
+    "res/assets/window/dbgPerpareFight.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgPerpareFight.png"
+      ]
+    },
+    "res/assets/window/dbgRewardSelectWindow.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgRewardSelectWindow.png"
+      ]
+    },
+    "res/assets/window/dbgSmithyWindow.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgSmithyWindow.png"
+      ]
+    },
+    "res/assets/window/dbgTraderWindow.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgTraderWindow.png"
+      ]
+    },
+    "res/assets/window/dbgTreasureTable.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgTreasureTable.png"
+      ]
+    },
+    "res/assets/window/dbgWindow.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dbgWindow.png"
+      ]
+    },
+    "res/assets/window/dianfengForbid.atlas": {
+      "frames": 37,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dianfengForbid.png"
+      ]
+    },
+    "res/assets/window/dianfengforbidshow.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/dianfengforbidshow.png"
+      ]
+    },
+    "res/assets/window/drawActivity.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/drawActivity.png"
+      ]
+    },
+    "res/assets/window/eastWindSecond.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/eastWindSecond.png"
+      ]
+    },
+    "res/assets/window/feedBack.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/feedBack.png"
+      ]
+    },
+    "res/assets/window/fightLandlord.atlas": {
+      "frames": 32,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/fightLandlord.png"
+      ]
+    },
+    "res/assets/window/fightLandlordGold.atlas": {
+      "frames": 29,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/fightLandlordGold.png"
+      ]
+    },
+    "res/assets/window/fightLandlordGoldPreview.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/fightLandlordGoldPreview.png"
+      ]
+    },
+    "res/assets/window/fightLordCallSelect.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/fightLordCallSelect.png"
+      ]
+    },
+    "res/assets/window/fightLordHistory.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/fightLordHistory.png"
+      ]
+    },
+    "res/assets/window/firstPay.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/firstPay.png"
+      ]
+    },
+    "res/assets/window/firstPay1.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/firstPay1.png"
+      ]
+    },
+    "res/assets/window/firstPayNextDay1.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/firstPayNextDay1.png"
+      ]
+    },
+    "res/assets/window/firstPayNextDay2.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/firstPayNextDay2.png"
+      ]
+    },
+    "res/assets/window/firstPayV626.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/firstPayV626.png"
+      ]
+    },
+    "res/assets/window/firstPayWeekCard.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/firstPayWeekCard.png"
+      ]
+    },
+    "res/assets/window/firstPayZhaoMu.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/firstPayZhaoMu.png"
+      ]
+    },
+    "res/assets/window/friend.atlas": {
+      "frames": 47,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/friend.png"
+      ]
+    },
+    "res/assets/window/gameActivity.atlas": {
+      "frames": 80,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameActivity.png"
+      ]
+    },
+    "res/assets/window/gameActivityBgImg.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameActivityBgImg.png"
+      ]
+    },
+    "res/assets/window/gameActivityConsume.atlas": {
+      "frames": 17,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameActivityConsume.png"
+      ]
+    },
+    "res/assets/window/gameActivityConsumeRecharge.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameActivityConsumeRecharge.png"
+      ]
+    },
+    "res/assets/window/gameActivityEveryDay.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameActivityEveryDay.png"
+      ]
+    },
+    "res/assets/window/gameActivityOpenBox.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameActivityOpenBox.png"
+      ]
+    },
+    "res/assets/window/gameBag.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameBag.png"
+      ]
+    },
+    "res/assets/window/gameDifficulty.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameDifficulty.png"
+      ]
+    },
+    "res/assets/window/gameDifficultyMode142.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameDifficultyMode142.png"
+      ]
+    },
+    "res/assets/window/gameDifficultyMode71.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameDifficultyMode71.png"
+      ]
+    },
+    "res/assets/window/gameDifficultyMode80.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameDifficultyMode80.png"
+      ]
+    },
+    "res/assets/window/gameDifficultyMode81.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameDifficultyMode81.png"
+      ]
+    },
+    "res/assets/window/gameDifficultyMode84.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameDifficultyMode84.png"
+      ]
+    },
+    "res/assets/window/gameGeneralFirstPage.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGeneralFirstPage.png"
+      ]
+    },
+    "res/assets/window/gameGeneralInfo.atlas": {
+      "frames": 52,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGeneralInfo.png"
+      ]
+    },
+    "res/assets/window/gameGeneralOpen.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGeneralOpen.png"
+      ]
+    },
+    "res/assets/window/gameGeneralTupo.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGeneralTupo.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesBase.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesBase.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesChampion.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesChampion.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesCityInfo.atlas": {
+      "frames": 43,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesCityInfo.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesEdit.atlas": {
+      "frames": 33,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesEdit.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesEnrollSuccess.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesEnrollSuccess.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesGeneralElf.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesGeneralElf.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesReward.atlas": {
+      "frames": 44,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesReward.png"
+      ]
+    },
+    "res/assets/window/gameGlaivesTeamEdit.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameGlaivesTeamEdit.png"
+      ]
+    },
+    "res/assets/window/gameMooncakes.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameMooncakes.png"
+      ]
+    },
+    "res/assets/window/gamePray.atlas": {
+      "frames": 26,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gamePray.png"
+      ]
+    },
+    "res/assets/window/gameShopHot.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameShopHot.png"
+      ]
+    },
+    "res/assets/window/gameSkinActivity.atlas": {
+      "frames": 1,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameSkinActivity.png"
+      ]
+    },
+    "res/assets/window/gameover.atlas": {
+      "frames": 26,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/gameover.png"
+      ]
+    },
+    "res/assets/window/generalElf.atlas": {
+      "frames": 48,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElf.png"
+      ]
+    },
+    "res/assets/window/generalElfCollect.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfCollect.png"
+      ]
+    },
+    "res/assets/window/generalElfDetails.atlas": {
+      "frames": 88,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfDetails.png"
+      ]
+    },
+    "res/assets/window/generalElfEffect.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfEffect.png"
+      ]
+    },
+    "res/assets/window/generalElfHome.atlas": {
+      "frames": 80,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfHome.png"
+      ]
+    },
+    "res/assets/window/generalElfHomeCollect.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfHomeCollect.png"
+      ]
+    },
+    "res/assets/window/generalElfProduce.atlas": {
+      "frames": 21,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfProduce.png"
+      ]
+    },
+    "res/assets/window/generalElfShop.atlas": {
+      "frames": 16,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfShop.png"
+      ]
+    },
+    "res/assets/window/generalElfTask.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalElfTask.png"
+      ]
+    },
+    "res/assets/window/generalFamousVote.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalFamousVote.png"
+      ]
+    },
+    "res/assets/window/generalLamp.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalLamp.png"
+      ]
+    },
+    "res/assets/window/generalSkinBag.atlas": {
+      "frames": 37,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalSkinBag.png"
+      ]
+    },
+    "res/assets/window/generalWar.atlas": {
+      "frames": 34,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalWar.png"
+      ]
+    },
+    "res/assets/window/generalWarInfo.atlas": {
+      "frames": 16,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/generalWarInfo.png"
+      ]
+    },
+    "res/assets/window/getGeneral.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/getGeneral.png"
+      ]
+    },
+    "res/assets/window/giveFlower.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/giveFlower.png"
+      ]
+    },
+    "res/assets/window/guideFluxSgin.atlas": {
+      "frames": 18,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/guideFluxSgin.png"
+      ]
+    },
+    "res/assets/window/guildGetGeneral.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/guildGetGeneral.png"
+      ]
+    },
+    "res/assets/window/guildRecal.atlas": {
+      "frames": 22,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/guildRecal.png"
+      ]
+    },
+    "res/assets/window/guildShop.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/guildShop.png"
+      ]
+    },
+    "res/assets/window/guildWars.atlas": {
+      "frames": 49,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/guildWars.png"
+      ]
+    },
+    "res/assets/window/happyTreasureNew.atlas": {
+      "frames": 33,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/happyTreasureNew.png"
+      ]
+    },
+    "res/assets/window/highSchool.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/highSchool.png"
+      ]
+    },
+    "res/assets/window/holidayActivity.atlas": {
+      "frames": 58,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/holidayActivity.png"
+      ]
+    },
+    "res/assets/window/holidaySmashEggPlay.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/holidaySmashEggPlay.png"
+      ]
+    },
+    "res/assets/window/holidaySmashEggs.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/holidaySmashEggs.png"
+      ]
+    },
+    "res/assets/window/holidaySpecialOpenChestB.atlas": {
+      "frames": 16,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/holidaySpecialOpenChestB.png"
+      ]
+    },
+    "res/assets/window/holidaySpecialOpenChestBBuy.atlas": {
+      "frames": 7,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/holidaySpecialOpenChestBBuy.png"
+      ]
+    },
+    "res/assets/window/hotScore.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/hotScore.png"
+      ]
+    },
+    "res/assets/window/huiliuRegress.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/huiliuRegress.png"
+      ]
+    },
+    "res/assets/window/huiliuRegressBingdGift.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/huiliuRegressBingdGift.png"
+      ]
+    },
+    "res/assets/window/hyBroadcastLookRewardWindow.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/hyBroadcastLookRewardWindow.png"
+      ]
+    },
+    "res/assets/window/inviteWindow.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/inviteWindow.png"
+      ]
+    },
+    "res/assets/window/kiteFly.atlas": {
+      "frames": 51,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/kiteFly.png"
+      ]
+    },
+    "res/assets/window/levelUp.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/levelUp.png"
+      ]
+    },
+    "res/assets/window/loginprize.atlas": {
+      "frames": 1,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/loginprize.png"
+      ]
+    },
+    "res/assets/window/mailWindow.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/mailWindow.png"
+      ]
+    },
+    "res/assets/window/matchBroadcasRoom.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/matchBroadcasRoom.png"
+      ]
+    },
+    "res/assets/window/matchBroadcasWin.atlas": {
+      "frames": 64,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/matchBroadcasWin.png"
+      ]
+    },
+    "res/assets/window/meleeRankWindow.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/meleeRankWindow.png"
+      ]
+    },
+    "res/assets/window/mentorAnswer.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/mentorAnswer.png"
+      ]
+    },
+    "res/assets/window/modeRankSucceed.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/modeRankSucceed.png"
+      ]
+    },
+    "res/assets/window/monopoly.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/monopoly.png"
+      ]
+    },
+    "res/assets/window/monthActivity.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/monthActivity.png"
+      ]
+    },
+    "res/assets/window/mysteryShop.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/mysteryShop.png"
+      ]
+    },
+    "res/assets/window/newBattlePass.atlas": {
+      "frames": 42,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newBattlePass.png"
+      ]
+    },
+    "res/assets/window/newCompeteWorldChallenge.atlas": {
+      "frames": 63,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newCompeteWorldChallenge.png"
+      ]
+    },
+    "res/assets/window/newCompeteWorldSweep.atlas": {
+      "frames": 28,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newCompeteWorldSweep.png"
+      ]
+    },
+    "res/assets/window/newFightLord.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newFightLord.png"
+      ]
+    },
+    "res/assets/window/newGameOverTitle.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newGameOverTitle.png"
+      ]
+    },
+    "res/assets/window/newGameover.atlas": {
+      "frames": 98,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newGameover.png"
+      ]
+    },
+    "res/assets/window/newGreatDeals.atlas": {
+      "frames": 19,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newGreatDeals.png"
+      ]
+    },
+    "res/assets/window/newGuild.atlas": {
+      "frames": 69,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newGuild.png"
+      ]
+    },
+    "res/assets/window/newPayWay.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newPayWay.png"
+      ]
+    },
+    "res/assets/window/newPayWindow.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newPayWindow.png"
+      ]
+    },
+    "res/assets/window/newPlayer.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newPlayer.png"
+      ]
+    },
+    "res/assets/window/newPlayerRechargeAct.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newPlayerRechargeAct.png"
+      ]
+    },
+    "res/assets/window/newRegress.atlas": {
+      "frames": 43,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newRegress.png"
+      ]
+    },
+    "res/assets/window/newSelectGeneral.atlas": {
+      "frames": 47,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newSelectGeneral.png"
+      ]
+    },
+    "res/assets/window/newSkinWishList.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newSkinWishList.png"
+      ]
+    },
+    "res/assets/window/newStoryChallengeWindow.atlas": {
+      "frames": 56,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newStoryChallengeWindow.png"
+      ]
+    },
+    "res/assets/window/newestask.atlas": {
+      "frames": 38,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/newestask.png"
+      ]
+    },
+    "res/assets/window/notice.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/notice.png"
+      ]
+    },
+    "res/assets/window/obtainProp.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/obtainProp.png"
+      ]
+    },
+    "res/assets/window/officialDaSiMa.atlas": {
+      "frames": 49,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/officialDaSiMa.png"
+      ]
+    },
+    "res/assets/window/officialRankLevelup.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/officialRankLevelup.png"
+      ]
+    },
+    "res/assets/window/officialRankNewCollect.atlas": {
+      "frames": 29,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/officialRankNewCollect.png"
+      ]
+    },
+    "res/assets/window/officialRankProgress.atlas": {
+      "frames": 64,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/officialRankProgress.png"
+      ]
+    },
+    "res/assets/window/oldprize.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/oldprize.png"
+      ]
+    },
+    "res/assets/window/oneHitWinDetail.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/oneHitWinDetail.png"
+      ]
+    },
+    "res/assets/window/openLamp.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/openLamp.png"
+      ]
+    },
+    "res/assets/window/peakGameHistory.atlas": {
+      "frames": 22,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/peakGameHistory.png"
+      ]
+    },
+    "res/assets/window/peakGameReward.atlas": {
+      "frames": 25,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/peakGameReward.png"
+      ]
+    },
+    "res/assets/window/peakRank.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/peakRank.png"
+      ]
+    },
+    "res/assets/window/pitchPot.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/pitchPot.png"
+      ]
+    },
+    "res/assets/window/pitchPotResult.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/pitchPotResult.png"
+      ]
+    },
+    "res/assets/window/pitchPotView.atlas": {
+      "frames": 48,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/pitchPotView.png"
+      ]
+    },
+    "res/assets/window/qqBrowserHint.atlas": {
+      "frames": 1,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/qqBrowserHint.png"
+      ]
+    },
+    "res/assets/window/rankSelectWindow.atlas": {
+      "frames": 3,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/rankSelectWindow.png"
+      ]
+    },
+    "res/assets/window/rankWindow.atlas": {
+      "frames": 30,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/rankWindow.png"
+      ]
+    },
+    "res/assets/window/recharge.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/recharge.png"
+      ]
+    },
+    "res/assets/window/relationShopItem.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/relationShopItem.png"
+      ]
+    },
+    "res/assets/window/replayWindow.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/replayWindow.png"
+      ]
+    },
+    "res/assets/window/reputationScore.atlas": {
+      "frames": 13,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/reputationScore.png"
+      ]
+    },
+    "res/assets/window/sclOBFightLandlordGameOver.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/sclOBFightLandlordGameOver.png"
+      ]
+    },
+    "res/assets/window/scoreShop.atlas": {
+      "frames": 4,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/scoreShop.png"
+      ]
+    },
+    "res/assets/window/seasonReward.atlas": {
+      "frames": 48,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/seasonReward.png"
+      ]
+    },
+    "res/assets/window/secondDayReward.atlas": {
+      "frames": 5,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/secondDayReward.png"
+      ]
+    },
+    "res/assets/window/secondMode.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/secondMode.png"
+      ]
+    },
+    "res/assets/window/selectGeneral.atlas": {
+      "frames": 103,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/selectGeneral.png"
+      ]
+    },
+    "res/assets/window/sendMailWindow.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/sendMailWindow.png"
+      ]
+    },
+    "res/assets/window/shop.atlas": {
+      "frames": 65,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/shop.png"
+      ]
+    },
+    "res/assets/window/shopBuy.atlas": {
+      "frames": 27,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/shopBuy.png"
+      ]
+    },
+    "res/assets/window/shopMonth.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/shopMonth.png"
+      ]
+    },
+    "res/assets/window/shopNewPlayer.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/shopNewPlayer.png"
+      ]
+    },
+    "res/assets/window/shopborder.atlas": {
+      "frames": 2,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/shopborder.png"
+      ]
+    },
+    "res/assets/window/skinBuy.atlas": {
+      "frames": 24,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/skinBuy.png"
+      ]
+    },
+    "res/assets/window/skinPray.atlas": {
+      "frames": 46,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/skinPray.png"
+      ]
+    },
+    "res/assets/window/triggerFunctionGift.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/triggerFunctionGift.png"
+      ]
+    },
+    "res/assets/window/triggerGeneral.atlas": {
+      "frames": 11,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/triggerGeneral.png"
+      ]
+    },
+    "res/assets/window/triggerNewPlayer.atlas": {
+      "frames": 12,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/triggerNewPlayer.png"
+      ]
+    },
+    "res/assets/window/triggerUniversalGift.atlas": {
+      "frames": 15,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/triggerUniversalGift.png"
+      ]
+    },
+    "res/assets/window/userInfoSkinSetting.atlas": {
+      "frames": 16,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/userInfoSkinSetting.png"
+      ]
+    },
+    "res/assets/window/userinfo.atlas": {
+      "frames": 107,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/userinfo.png"
+      ]
+    },
+    "res/assets/window/vip.atlas": {
+      "frames": 14,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/vip.png"
+      ]
+    },
+    "res/assets/window/weekmonth.atlas": {
+      "frames": 8,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/weekmonth.png"
+      ]
+    },
+    "res/assets/window/welfare.atlas": {
+      "frames": 10,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/welfare.png"
+      ]
+    },
+    "res/assets/window/welfareLevel.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/welfareLevel.png"
+      ]
+    },
+    "res/assets/window/wmTask.atlas": {
+      "frames": 6,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/wmTask.png"
+      ]
+    },
+    "res/assets/window/wuMiaoLevel.atlas": {
+      "frames": 9,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/wuMiaoLevel.png"
+      ]
+    },
+    "res/assets/window/wuMiaoMain.atlas": {
+      "frames": 23,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/wuMiaoMain.png"
+      ]
+    },
+    "res/assets/window/wumiaoOpenB.atlas": {
+      "frames": 50,
+      "fmt": "LayaAir-JSON",
+      "companions": [
+        "res/assets/window/wumiaoOpenB.png"
+      ]
+    }
+  }
+}

@@ -1,0 +1,552 @@
+[
+  {
+    "repo": "DuYu1305/noname-YiJiangChengMing",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 387
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/DuYu1305/noname-YiJiangChengMing/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 效果图 | ![游戏截图1](.//theme/3.jpg) | ![游戏截图2](.//theme/1.jpg) | ![游戏截图3](.//theme/2.jpg) | # 关于无名杀 | 无名杀是一款基于GPLv3协议，使用HTML+JS+CSS制作的一款开源卡牌游戏"
+  },
+  {
+    "repo": "c12c24/w-w-w",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35129
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3957
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/c12c24/w-w-w/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "仅供网友学习"
+    ],
+    "readmeHead": "## 效果图 | <div align=\"center\"> | <img src=\"./DEMO-mobile.jpg\" width=\"700\" > | 手机端：效果图（界面缩放比例为100%） | </div> | <div align=\"center\">"
+  },
+  {
+    "repo": "jinyan438/HHyouhua",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35821
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 9183
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/jinyan438/HHyouhua/blob/codex/hh-updater/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# HH优化 | 2.0.40 阵亡时播放客户端原版灰烬消逝及求桃抓痕消散，保留原始骨骼、混合方式和时序，替换旧阵亡特效；最后一名角色的消逝完成后再显示胜负画面。详见 [阵亡消逝说明](docs/source-death-effects.md)。 | 2.0.39 为濒死求桃的“救我”标记补上客户端原版抓痕撕裂底层，按原版位置和比例适配武将牌，随整轮求桃显示及清理。 | 2.0.38 修复武将发动技能时水墨动画和技能名被铁索链条遮挡的问题；技能提示统一显示在链条上方，并随武将牌移动、尺寸和界面缩放保持对齐。"
+  },
+  {
+    "repo": "Buzzshock/dceadeUIX",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {},
+    "htmlLicenseLinks": [
+      "href=\"/Buzzshock/dceadeUIX/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "zziyoo/decadeUi-Stars",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 652
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/zziyoo/decadeUi-Stars/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "## 扩展介绍 | 无名杀游戏的界面美化扩展 | ## 使用帮助 | 详细的配置说明请参考 `docs/` 目录："
+  },
+  {
+    "repo": "leililei/sanguosha-asset",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mIT",
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "Nineeeeeee/noname-custom-builds",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3408
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Nineeeeeee/noname-custom-builds/blob/my-features/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "<h1 align=\"center\">无名杀</h1> | <p align=\"center\"> | <a href=\"https://github.com/libnoname/noname/actions/workflows/build.yml\"><img alt=\"构建状态\" src=\"https://img.shields.io/github/actions/workflow/status/libnoname/noname/build.yml?branch=main&style=flat-square\"></a> | <a href=\"https://github.com/libnoname/noname/releases/latest\"><img alt=\"最新版本\" src=\"https://img.shields.io/github/v/release/libnoname/no"
+  },
+  {
+    "repo": "mingge123-s/noname",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1935
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/mingge123-s/noname/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "noname-server.exe 的源码见以下仓库： | https://github.com/nonameShijian/noname-server | --- | 贡献代码可阅读相关文档："
+  },
+  {
+    "repo": "rickybuilds/nonamepickup-web",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "xiaochunjie3212/noname-shuangjiang",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3613
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/xiaochunjie3212/noname-shuangjiang/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "<h1 align=\"center\">无名杀</h1> | <p align=\"center\"> | <a href=\"https://github.com/libnoname/noname/actions/workflows/build.yml\"><img alt=\"构建状态\" src=\"https://img.shields.io/github/actions/workflow/status/libnoname/noname/build.yml?branch=main&style=flat-square\"></a> | <a href=\"https://github.com/libnoname/noname/releases/latest\"><img alt=\"最新版本\" src=\"https://img.shields.io/github/v/release/libnoname/no"
+  },
+  {
+    "repo": "magisk317/noname-pwa",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1974
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/magisk317/noname-pwa/blob/pwa_v2/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "noname-server.exe的源码见以下仓库： | https://github.com/nonameShijian/noname-server | --- | 贡献代码可阅读相关文档："
+  },
+  {
+    "repo": "MoozLee/noname-ios",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3566
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "仅供学习"
+    ],
+    "readmeHead": "# 无名杀 iOS 版 | 这是「无名杀」三国杀游戏的 iOS 移动端应用，基于 Apache Cordova 框架开发。 | ## 项目简介 | 无名杀是一款开源的三国杀卡牌游戏，本项目为其 iOS 移动端实现版本。通过 Cordova 技术将 Web 应用打包为原生 iOS 应用，保持了游戏的完整功能和体验。"
+  },
+  {
+    "repo": "wumouren114/reconstruct-sgs-noname",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3408
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/wumouren114/reconstruct-sgs-noname/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "<h1 align=\"center\">无名杀</h1> | <p align=\"center\"> | <a href=\"https://github.com/libnoname/noname/actions/workflows/build.yml\"><img alt=\"构建状态\" src=\"https://img.shields.io/github/actions/workflow/status/libnoname/noname/build.yml?branch=main&style=flat-square\"></a> | <a href=\"https://github.com/libnoname/noname/releases/latest\"><img alt=\"最新版本\" src=\"https://img.shields.io/github/v/release/libnoname/no"
+  },
+  {
+    "repo": "YiZiyang321/noname-guozhan",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1113
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/YiZiyang321/noname-guozhan/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "非商业使用"
+    ],
+    "readmeHead": "# 八人双将国战 | [**下载 Windows x64 免安装版**](https://github.com/YiZiyang321/noname-guozhan/releases/download/guozhan-d77056c/Guozhan-win32-x64.zip) · [版本说明和校验文件](https://github.com/YiZiyang321/noname-guozhan/releases/tag/guozhan-d77056c) · [技能一览](资料/国战技能正文.md) | 提供势备、怀旧、应变三套规则。当前测试版为 `d77056c`，收录 142 位武将、267 项直属技能。 | ## 开始单机游戏"
+  },
+  {
+    "repo": "muxinyu1/noname-webfix",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 2001
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/muxinyu1/noname-webfix/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "noname-server.exe 的源码见以下仓库： | https://github.com/nonameShijian/noname-server | --- | 贡献代码可阅读相关文档："
+  },
+  {
+    "repo": "zqy351/sgs",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "aaxzzxa/noname-extensionWarehouse",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 461
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# noname-server | > 无名杀扩展网站 | ## Build Setup | ``` bash | # install dependencies"
+  },
+  {
+    "repo": "liu2547259736/sgs-data",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3796
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# sgs-data — 三国杀图鉴数据仓库 | Flutter 化改造的 P0 产物。这是**独立 Git 仓库**，只放数据，不放 App 代码， | 通过 jsDelivr tag 给 App 和网页版做增量更新。改一条武将技能文案不需要重新打包 App。 | 基准来源：`H:/AI/sgs-heroes/sgs-heroes-app/`（原主程序，只读，未做任何修改）。 | ## 目录结构"
+  },
+  {
+    "repo": "Alisa3028/sanguosha-heroes",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1292
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "版权归原游戏及原作者所有"
+    ],
+    "readmeHead": "# 三国杀武将图鉴 · 无名杀 | ### ▶ 在线打开：<https://alisa3028.github.io/sanguosha-heroes/> | [**点这里直接进入 →**](https://alisa3028.github.io/sanguosha-heroes/) | 无名杀（三国杀自制版）武将数据查询站：**1692 名武将 / 225 个武将包 / 3367 条技能**， | 含立绘、阵亡与技能语音、技能词条、包索引、抽将模拟。"
+  },
+  {
+    "repo": "wanghaozz7/noname",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 7008
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 无名杀（noname）敏捷开发工作区 | > **最后更新**：2026-11-13（docs 重锚定轮：docs/ 全部 7 篇行号基准 61f3855/cde220e → 68003d4（game.js 55684→55695 行），3099 处锚点整体位移 + 12 锚点实况对质，见修改记录 §7.37。当日引擎修复：`76ce28b` skillState `playerOL` 笔误（cases/18）、`22c699b` 选将网格三层修复 + game.js 类型守卫（cases/19-25）、`68003d4` 回归批 cardSavable/setIdentity 即修（cases/26/27）） | > **工作区定位**：**开发模块**——`src/` 权威源（git 管理）+ `docs/` 机制分析 + `debug/harness/` 测试资产 + `nona"
+  }
+]

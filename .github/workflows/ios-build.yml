@@ -1,0 +1,86 @@
+name: M17 iOS IPA Build (1.14.3-SNAPSHOT)
+
+# 前置条件：所在仓库须为公开仓库（macos-14 公开仓库免费），下方 permissions 含 contents: write，
+# 触发含 workflow_dispatch；未建公开仓库/未首跑前，Xcode 版本与 IPA 体积/SHA256 均为「尚未产生」。
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag（留空则仅上传 Actions artifact）'
+        required: false
+        default: ''
+      ad_hoc_sign:
+        description: '遇 code object is not signed at all 时启用 ad-hoc 签名（免付费开发者账号）'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Record Xcode version
+        id: xcode
+        run: |
+          XCODE_VER="$(xcodebuild -version | tr '\n' ' ')"
+          echo "xcode=$XCODE_VER" >> "$GITHUB_OUTPUT"
+          echo "### M17 iOS 构建环境" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Xcode: $XCODE_VER" >> "$GITHUB_STEP_SUMMARY"
+          echo "- runner: macos-14（公开仓库免费）" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify pinned 1.14.3-SNAPSHOT JARs
+        working-directory: src
+        run: |
+          BASE="https://central.sonatype.com/repository/maven-snapshots/com/badlogicgames/gdx"
+          curl -fsSL -o /tmp/robovm.jar "$BASE/gdx-backend-robovm/1.14.3-SNAPSHOT/gdx-backend-robovm-1.14.3-20261229.212302-47.jar"
+          curl -fsSL -o /tmp/metalangle.jar "$BASE/gdx-backend-robovm-metalangle/1.14.3-SNAPSHOT/gdx-backend-robovm-metalangle-1.14.3-20261229.212302-47.jar"
+          echo "62da54d39487f414be312140697415d881d486ea554b088179954a93249b43ac  /tmp/robovm.jar" | sha256sum -c -
+          echo "16e7baf2ed662e002b2dd252a01d3dabd1e2653c3d1963295fff644c5660189c  /tmp/metalangle.jar" | sha256sum -c -
+          ./gradlew -c settings.ios.gradle :ios:printIosSnapshotBaseline
+      - name: Build unsigned IPA (or ad-hoc fallback)
+        working-directory: src
+        env:
+          CODE_SIGNING_ALLOWED: 'NO'
+          IOS_SKIP_SIGNING: 'true'
+          AD_HOC_SIGN: ${{ inputs.ad_hoc_sign }}
+        run: |
+          if [ "$AD_HOC_SIGN" = "true" ]; then
+            # AltStore/Sideloadly 若报 "code object is not signed at all"，改用 ad-hoc 签名，仍不使用付费开发者账号。
+            export CODE_SIGN_IDENTITY="-"
+            export CODE_SIGNING_REQUIRED="NO"
+            echo "### ad-hoc 签名回退（CODE_SIGN_IDENTITY=-, CODE_SIGNING_REQUIRED=NO）" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          ./gradlew -c settings.ios.gradle ios:createIPA -PiosSkipSigning=true --no-daemon
+      - name: Record IPA size and SHA256
+        id: ipa
+        run: |
+          IPA="$(find src/ios -type f -name '*.ipa' -print -quit)"
+          if [ -z "$IPA" ]; then echo "::error::IPA not produced"; exit 1; fi
+          SZ="$(stat -c%s "$IPA" 2>/dev/null || stat -f%z "$IPA")"
+          SHA="$(shasum -a 256 "$IPA" | awk '{print $1}')"
+          echo "path=$IPA" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
+          echo "- IPA: \`$IPA\` / $SZ B / SHA256 \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 签名：未签名（CODE_SIGNING_ALLOWED=NO, iosSkipSigning=true）；自签安装说明见下" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 自签：AltStore 或 Sideloadly 导入该 IPA，用个人 Apple ID 签名后安装（需信任开发者证书）；若报 \`code object is not signed at all\`，用 ad-hoc 签名重跑（CODE_SIGN_IDENTITY=\"-\"、CODE_SIGNING_REQUIRED=NO），仍不使用付费开发者账号" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 启动验证：Xcode 版本见上；#7884（Xcode 27 + iOS 27 启动崩溃）需在有对应 OS 的真机/模拟器首跑确认，CI 结果不作启动通过结论" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m17-ios-unsigned-ipa
+          path: ${{ steps.ipa.outputs.path }}
+      - name: Attach to GitHub Release
+        if: github.event.inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "M17 原生安装包（未签名 IPA 需用 AltStore / Sideloadly 自签）"
+          gh release upload "$TAG" "${{ steps.ipa.outputs.path }}" --clobber

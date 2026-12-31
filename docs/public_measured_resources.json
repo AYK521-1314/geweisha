@@ -1,0 +1,222 @@
+{
+  "unique_blobs": 39494,
+  "unique_bytes": 3576999775,
+  "by_ext": {
+    "(none)": 273127,
+    ".atlas": 2587402,
+    ".png": 542384589,
+    ".skel": 37144217,
+    ".mp3": 869215190,
+    ".js": 136284898,
+    ".txt": 15087,
+    ".css": 5316506,
+    ".woff2": 88580964,
+    ".webp": 283978823,
+    ".zip": 50700225,
+    ".jpg": 1037480671,
+    ".md": 881349,
+    ".csb": 48728,
+    ".html": 97217,
+    ".ts": 16896259,
+    ".ini": 610,
+    ".json": 8872022,
+    ".fujiang": 37577,
+    ".lnk": 698,
+    ".bak": 442411,
+    ".underline": 3905,
+    ".mp2": 40095,
+    ".arena": 43075,
+    ".otf": 17982376,
+    ".cmd": 318,
+    ".ps1": 4572,
+    ".wasm": 1766542,
+    ".sh": 10863,
+    ".psd": 369573,
+    ".old": 13913,
+    ".yml": 24149,
+    ".ttf": 77505588,
+    ".jpeg": 63085,
+    ".example": 272,
+    ".service": 863,
+    ".mjs": 261967,
+    ".tsx": 348021,
+    ".bat": 3266,
+    ".gif": 384791586,
+    ".yaml": 787892,
+    ".meta": 23155,
+    ".effect": 6419,
+    ".scene": 35796,
+    ".toml": 663,
+    ".webm": 4275481,
+    ".wav": 1055606,
+    ".vue": 10513,
+    ".ico": 20910,
+    ".kts": 5377,
+    ".gradle": 1881,
+    ".pro": 751,
+    ".java": 1176,
+    ".xml": 10652,
+    ".kt": 18435,
+    ".properties": 1240,
+    ".jar": 43583,
+    ".pbxproj": 15967,
+    ".plist": 2457,
+    ".swift": 9484,
+    ".storyboard": 3010,
+    ".xcconfig": 23,
+    ".crt": 1460,
+    ".key": 1704,
+    ".ogg": 2431582,
+    ".py": 1322,
+    ".m4a": 3758008,
+    ".cjs": 2629
+  },
+  "by_ext_count": {
+    "(none)": 56,
+    ".atlas": 363,
+    ".png": 5051,
+    ".skel": 217,
+    ".mp3": 11681,
+    ".js": 1761,
+    ".txt": 12,
+    ".css": 409,
+    ".woff2": 29,
+    ".webp": 9014,
+    ".zip": 16,
+    ".jpg": 6935,
+    ".md": 113,
+    ".csb": 7,
+    ".html": 19,
+    ".ts": 2732,
+    ".ini": 4,
+    ".json": 296,
+    ".fujiang": 1,
+    ".lnk": 1,
+    ".bak": 3,
+    ".underline": 1,
+    ".mp2": 2,
+    ".arena": 1,
+    ".otf": 1,
+    ".cmd": 1,
+    ".ps1": 3,
+    ".wasm": 1,
+    ".sh": 3,
+    ".psd": 1,
+    ".old": 1,
+    ".yml": 12,
+    ".ttf": 12,
+    ".jpeg": 4,
+    ".example": 1,
+    ".service": 1,
+    ".mjs": 38,
+    ".tsx": 49,
+    ".bat": 3,
+    ".gif": 492,
+    ".yaml": 19,
+    ".meta": 22,
+    ".effect": 1,
+    ".scene": 1,
+    ".toml": 1,
+    ".webm": 1,
+    ".wav": 7,
+    ".vue": 4,
+    ".ico": 1,
+    ".kts": 2,
+    ".gradle": 4,
+    ".pro": 1,
+    ".java": 2,
+    ".xml": 9,
+    ".kt": 4,
+    ".properties": 2,
+    ".jar": 1,
+    ".pbxproj": 1,
+    ".plist": 2,
+    ".swift": 5,
+    ".storyboard": 2,
+    ".xcconfig": 1,
+    ".crt": 1,
+    ".key": 1,
+    ".ogg": 49,
+    ".py": 1,
+    ".m4a": 1,
+    ".cjs": 1
+  },
+  "per_repo": {
+    "1429825668/qianhuan": [
+      1038,
+      101094046
+    ],
+    "Helasisy1984/Noname-Liuli-Modified": [
+      502,
+      128312450
+    ],
+    "PZ157/noname_daluandou": [
+      12,
+      691058
+    ],
+    "Tipx-L/decade-ui": [
+      915,
+      168063650
+    ],
+    "Viridian8520/decadeUI--mx": [
+      2673,
+      132882730
+    ],
+    "Ykinya/noname": [
+      15729,
+      631226128
+    ],
+    "ankhspirit/10thjl": [
+      364,
+      352155997
+    ],
+    "buwansgs/noname-extension": [
+      44,
+      1754049
+    ],
+    "juanowen/cc3-spine-clothes": [
+      39,
+      484673
+    ],
+    "libnoname/noname": [
+      8451,
+      867231548
+    ],
+    "lieren2023/noname-for-dummies": [
+      4030,
+      780679154
+    ],
+    "noname-jilue/jilue": [
+      1252,
+      111843834
+    ],
+    "nonameMaodie/PS-character": [
+      340,
+      90023067
+    ],
+    "pryusnut/jiangling": [
+      6,
+      245041
+    ],
+    "shibaiderman096/noname-extension-hufenghuanyu": [
+      55,
+      12414032
+    ],
+    "tangyeyu/shousha-ui-wumingsha": [
+      3141,
+      141896534
+    ],
+    "wumouren114/reconstruct-sgs-noname": [
+      215,
+      24317871
+    ],
+    "yx-lingmeng/Dream-of-Stars": [
+      149,
+      7885462
+    ],
+    "zziyoo/decadeUI": [
+      539,
+      23798451
+    ]
+  }
+}

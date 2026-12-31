@@ -1,0 +1,1450 @@
+{
+  "batch": "B2-P03",
+  "count": 40,
+  "p03In676Count": 0,
+  "heroes": [
+    {
+      "cid": 915,
+      "name": "界潘璋马忠",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/915.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1419,
+          "name": "夺刀",
+          "attribute": 40,
+          "desc": "当你成为【杀】的目标后，你可以弃置1张牌，然后获得使用者装备区里的武器牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:8962",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieDuoDao.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1420,
+          "name": "暗箭",
+          "attribute": 56,
+          "desc": "锁定技，当你使用【杀】指定目标后，若你不在其攻击范围内，则此【杀】无视该角色防具且对其伤害+1。\n若该角色因此进入濒死状态，其不能使用【桃】。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:8972",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieAnJian.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 916,
+      "name": "界韩浩史涣",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 1,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/916.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1421,
+          "name": "慎断",
+          "attribute": 40,
+          "desc": "当你的一张黑色基本牌或黑色装备牌因弃置而置入弃牌堆后，你可以将此牌当【兵粮寸断】使用（无距离限制）。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:8981",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieShenDuan.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1422,
+          "name": "勇略",
+          "attribute": 40,
+          "desc": "其他角色的判定阶段开始时，你可以弃置其判定区里的一张牌。然后若该角色在你攻击范围内，你摸一张牌。若其在你攻击范围外，视为你对其使用一张【杀】。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:8991",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieYongLue.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 917,
+      "name": "界曹休",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 1,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/917.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 760,
+          "name": "千驹",
+          "attribute": 56,
+          "desc": "锁定技，若你已受伤，当你计算与其他角色的距离时-X（X为你已损失体力值）",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:5222",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.QianJu.lua",
+          "luaCtorLine": 4
+        },
+        {
+          "spellId": 1423,
+          "name": "倾袭",
+          "attribute": 40,
+          "desc": "当你使用【杀】或【决斗】指定目标后，你可令其选择一项：1.弃置等同你攻击范围内的人数张手牌（最多为二，若你装备区有武器牌，则改为最多为四），然后弃置你的武器牌；2.令此牌对其伤害+1且进行一次判定，若结果为红色，此牌不能被该角色响应。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9000",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieQingXi.lua",
+          "luaCtorLine": 4
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 918,
+      "name": "界孙休",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/918.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1424,
+          "name": "宴诛",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以令一名其他角色选择一项：1.令你获得其装备区里的所有牌，你修改“宴诛”和“兴学”；2.弃置一张牌且下一次受到的伤害+1直到其下个回合开始。",
+          "baseDescFallback": "",
+          "descModify": "出牌阶段限一次，你可以令一名其他角色下一次受到的伤害+1直到其下个回合开始。",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9010",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieYanZhu.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1425,
+          "name": "兴学",
+          "attribute": 40,
+          "desc": "结束阶段，你可以令至多X名角色（X为你的体力值）依次摸一张牌，然后其中手牌数大于体力值的角色依次将一张牌置于牌堆顶。",
+          "baseDescFallback": "",
+          "descModify": "结束阶段，你可以令至多X名角色（X为你的体力上限）依次摸一张牌，然后其中手牌数大于体力值的角色依次将一张牌置于牌堆顶。",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9021",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieXingXue.lua",
+          "luaCtorLine": 5
+        },
+        {
+          "spellId": 744,
+          "name": "诏缚",
+          "attribute": 184,
+          "desc": "主公技，锁定技，你距离为1的角色视为在其他吴势力角色的攻击范围内。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:5116",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ZhaoFu.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 919,
+      "name": "界刘表",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/919.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1426,
+          "name": "自守",
+          "attribute": 40,
+          "desc": "摸牌阶段，你可以多摸X张牌，然后本回合你对其他角色造成伤害时，防止此伤害。结束阶段，若你本回合没有使用牌指定其他角色为目标，你可以弃置任意张花色不同的手牌，然后摸等量的牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9032",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZiShou.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1427,
+          "name": "宗室",
+          "attribute": 56,
+          "desc": "锁定技，你的手牌上限+X（X为现存势力数）。你的回合外，若你的手牌数大于等于手牌上限，延时类锦囊牌或无颜色的牌对你无效。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9043",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZongShi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 920,
+      "name": "界凌统",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/920.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1428,
+          "name": "旋风",
+          "attribute": 40,
+          "desc": "当你于弃牌阶段弃置过至少两张牌，或当你失去装备区里的牌后，你可以弃置至多两名其他角色的共计两张牌。然后若此时是你的回合内，你对其中一名角色造成1点伤害。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9052",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieXuanFeng.lua",
+          "luaCtorLine": 4
+        },
+        {
+          "spellId": 2154,
+          "name": "勇进",
+          "attribute": 72,
+          "desc": "限定技，出牌阶段，你可以移动场上的至多三张装备牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:13341",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.guozhan.YongJin.lua",
+          "luaCtorLine": 4
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 921,
+      "name": "界伏皇后",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 4,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/921.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1429,
+          "name": "惴恐",
+          "attribute": 40,
+          "desc": "其他角色的准备阶段，若你已受伤，你可与其拼点：若你赢，本回合该角色只能对自己使用牌；若你没赢，你获得其拼点的牌，然后其视为对你使用一张【杀】。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9062",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZhuiKong.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1430,
+          "name": "求援",
+          "attribute": 40,
+          "desc": "当你成为【杀】的目标时，你可选择另一名其他角色。除非该角色交给你一张除【杀】以外的基本牌，否则其也成为此【杀】的目标且该角色不能响应此【杀】",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9071",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieQiuYuan.lua",
+          "luaCtorLine": 5
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 922,
+      "name": "界法正",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/922.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1431,
+          "name": "恩怨",
+          "attribute": 40,
+          "desc": "当你获得一名其他角色至少两张牌后，你可以令其摸一张牌；当你受到1点伤害后，除非伤害来源交给你一张手牌，否则其失去1点体力。若其交给你的牌不是红桃，你摸一张牌",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9082",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieEnYuan.lua",
+          "luaCtorLine": 4
+        },
+        {
+          "spellId": 1432,
+          "name": "眩惑",
+          "attribute": 40,
+          "desc": "摸牌阶段结束时，你可以交给一名其他角色两张手牌，然后该角色选择一项：1.视为对你选择的另一名其他角色使用任意一种【杀】或【决斗】；2.交给你所有手牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9092",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieXuanHuo.lua",
+          "luaCtorLine": 6
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 923,
+      "name": "界曹真",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 1,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/923.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1433,
+          "name": "司敌",
+          "attribute": 40,
+          "desc": "结束阶段，你可以一张非基本牌置于武将牌上，称为“司”。\n其他角色的出牌阶段开始时，你可以移去一张“司”，然后该角色于此阶段内不能使用或打出与此“司”颜色相同的牌。此阶段结束时，若其没有使用【杀】，视为对其使用一张【杀】；若其没有使用锦囊牌，你摸两张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9103",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieSiDi.lua",
+          "luaCtorLine": 4
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 924,
+      "name": "界公孙渊",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/924.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1434,
+          "name": "怀异",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以展示所有手牌。若只有一种颜色，你摸一张牌，然后此技能本阶段改为“出牌阶段限两次”；若有两种颜色，你弃置其中一种颜色的牌，然后获得至多X名角色的各一张牌（X为弃置的手牌数）。若你获得的牌大于一张，则你失去1点体力。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9114",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieHuaiYi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 925,
+      "name": "界张春华",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 1,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/925.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1435,
+          "name": "绝情",
+          "attribute": 56,
+          "desc": "当你对目标造成伤害时，你可以失去等量的体力。若如此做，此伤害值翻倍。伤害结算完毕后，“绝情”改为：“锁定技，你对目标造成的伤害视为失去体力。”",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9124",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieJueQing.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 419,
+          "name": "伤逝",
+          "attribute": 40,
+          "desc": "每当你的手牌数小于你已损失的体力值时，你可以将手牌数补至等同于你已损失的体力值",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:3698",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ShangShi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 926,
+      "name": "界韩当",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/926.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1436,
+          "name": "弓骑",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以弃置一张牌使你本回合的攻击范围无限，且与弃置的牌花色相同的【杀】无次数限制。若弃置的为装备牌，你可以弃置一名其他角色的一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9134",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieGongQi.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1437,
+          "name": "解烦",
+          "attribute": 72,
+          "desc": "限定技，出牌阶段，你可以选择一名角色，令能攻击到该角色的所有角色选择一项：1.弃置一张武器牌；2.令该角色摸一张牌。若此时是第一轮游戏，则回合结束时此限定技视为未发动过。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9144",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieJieFan.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 927,
+      "name": "界周仓",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/927.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1438,
+          "name": "忠勇",
+          "attribute": 40,
+          "desc": "当你使用【杀】后，你可以将此【杀】以及目标角色使用的【闪】交给一名其他角色，若其获得的牌中有红色，则其可以对你攻击范围内的角色使用一张【杀】。若其获得的牌中有黑色，其摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9155",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZhongYong.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 928,
+      "name": "界郭图逢纪",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/928.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1440,
+          "name": "急攻",
+          "attribute": 40,
+          "desc": "出牌阶段开始时，你可以摸至多三张牌，然后你本回合的手牌上限等于你此阶段造成的伤害值，若此伤害值大于等于你摸的牌数，你回复1点体力。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9175",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieJiGong.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 749,
+          "name": "饰非",
+          "attribute": 8,
+          "desc": "当你需要使用或打出【闪】时，你可以令当前回合角色摸一张牌，然后若其手牌数不为全场最多，则你弃置全场手牌数最多（或之一）角色的一张牌，视为你使用或打出了一张【闪】。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:5153",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ShiFei.lua",
+          "luaCtorLine": 5
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 929,
+      "name": "界关平",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/929.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1441,
+          "name": "竭忠",
+          "attribute": 72,
+          "desc": "限定技，出牌阶段开始时，你可以将手牌摸至体力上限。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9184",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieChengWu.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1442,
+          "name": "龙吟",
+          "attribute": 40,
+          "desc": "当一名角色于其出牌阶段内使用【杀】时，你可以弃置一张牌，令此【杀】不计入出牌阶段的使用次数，然后若此【杀】为红色，你摸一张牌。若你弃置的牌与【杀】点数相同，“竭忠”视为未发动过。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9193",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieLongYin.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 930,
+      "name": "界蔡夫人",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 4,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/930.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1443,
+          "name": "窃听",
+          "attribute": 40,
+          "desc": "其他角色的回合结束时，若其本回合没有造成过伤害，则你可以将其装备区里的一张牌置入你的装备区；若其没有对其他角色使用过牌，你摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9203",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieQieTing.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1444,
+          "name": "献州",
+          "attribute": 72,
+          "desc": "限定技，出牌阶段，你可以将装备区里的所有牌交给一名其他角色，然后你回复X点体力，且对其攻击范围内的至多X名角色各造成1点伤害(X为你交给该角色牌的数量)。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9213",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieXianZhou.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 931,
+      "name": "界顾雍",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/931.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1445,
+          "name": "慎行",
+          "attribute": 8,
+          "desc": "出牌阶段，你可以弃置X张牌，然后摸一张牌（X为此前你本阶段发动技能的次数且最多为2）。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9224",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieShenXing.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1446,
+          "name": "秉壹",
+          "attribute": 40,
+          "desc": "结束阶段，你可以展示所有手牌，若颜色均相同，你令任意名角色各摸一张牌（选择的角色数不能超过你展示的手牌数）。若点数也相同，则你摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9234",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieBingYi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 932,
+      "name": "界钟会",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 1,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/932.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1447,
+          "name": "权计",
+          "attribute": 40,
+          "desc": "当你的牌被其他角色获得或你受到1点伤害后，你可以摸一张牌，然后你将一张手牌置于武将牌上，称为\"权\"；你的手牌上限+X（X为\"权\"的数量）",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9244",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieQuanJi.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1448,
+          "name": "自立",
+          "attribute": 120,
+          "desc": "觉醒技，准备阶段，若\"权\"的数量大于等于3，你回复1点体力并摸两张牌，然后减1点体力上限，获得\"排异\"",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9254",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZiLi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": [
+        {
+          "spellId": 1449,
+          "name": "排异",
+          "desc": "出牌阶段，你可以移去一张“权”， 然后选择一项（每项每个出牌阶段限选1次）：1.令一名角色摸X张牌；2.对至多X名角色各造成1点伤害。（X为\"权\"的数量且至少为1）",
+          "derivedFrom": 1448,
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9263",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JiePaiYi.lua"
+        }
+      ]
+    },
+    {
+      "cid": 933,
+      "name": "界王异",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 1,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/933.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 471,
+          "name": "贞烈",
+          "attribute": 40,
+          "desc": "每当你成为其他角色使用【杀】或普通锦囊牌的目标后，你可以失去1点体力，令此牌对你无效，然后你弃置其一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:4102",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.erjiang.ZhenLie.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 472,
+          "name": "秘计",
+          "attribute": 40,
+          "desc": "结束阶段，若你已受伤，你可以摸X张牌（X为你已损失的体力值）。若如此做，你可以将等量的手牌交给其他角色。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:4111",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.erjiang.MiJi.lua",
+          "luaCtorLine": 6
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 934,
+      "name": "界虞翻",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/934.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1450,
+          "name": "纵玄",
+          "attribute": 40,
+          "desc": "当你的牌因弃置而置入弃牌堆后，若其中有锦囊牌，你可令一名其他角色获得其中一张，然后你可以将其余的牌中任意张置于牌堆顶。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9274",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZongXuan.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1451,
+          "name": "直言",
+          "attribute": 40,
+          "desc": "结束阶段，你可以令一名角色摸一张牌并展示之，若此牌为基本牌，你摸一张牌。若此牌为装备牌，其使用之并回复1点体力。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9286",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.ZhiYan.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 935,
+      "name": "界夏侯氏",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 2,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/935.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1452,
+          "name": "樵拾",
+          "attribute": 8,
+          "desc": "其他角色的结束阶段，若其手牌数等于你，你可以与其各摸一张牌，若这两张牌花色相同，你可以重复此流程。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9297",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.QiaoShi.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1453,
+          "name": "燕语",
+          "attribute": 16,
+          "desc": "出牌阶段，你可以重铸【杀】；出牌阶段结束时，你可令一名男性角色摸x牌（x为你于此阶段重铸杀的数量且至多为3）。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9308",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.YanYu.lua",
+          "luaCtorLine": 5
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 936,
+      "name": "界郭皇后",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 1,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/936.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1455,
+          "name": "殚心",
+          "attribute": 40,
+          "desc": "当你受到伤害后，你可以摸一张牌，然后修改\"矫诏\"。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9330",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieDanXin.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1454,
+          "name": "矫诏",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以展示一张手牌，然后令你距离最近的角色声明一种基本牌或普通锦囊牌，本回合你可将此牌当声明的牌使用（不能对自己使用）。",
+          "baseDescFallback": "",
+          "descModify": "出牌阶段限一次，你可以展示一张手牌并声明一种基本牌或普通锦囊牌，本回合你可将此牌当声明的牌使用（不能对自己使用）。|出牌阶段，你可以展示一张手牌并声明一种基本牌或普通锦囊牌，本回合你可将此牌当声明的牌使用（每个类型的牌限一次）。",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9319",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieJiaoZhao.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 937,
+      "name": "界马岱",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/937.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 70,
+          "name": "马术",
+          "attribute": 56,
+          "desc": "锁定技，你与其他角色的距离-1",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:689",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.normal.MaShu.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1456,
+          "name": "潜袭",
+          "attribute": 40,
+          "desc": "准备阶段，你可以摸一张牌，并弃置一张牌，然后令距离为1的一名角色本回合不能使用或打出与你弃置牌颜色相同的手牌且你无视其装备区里同颜色的防具。该角色本回合回复体力时，你摸两张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9340",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.erjiang.QianXi.lua",
+          "luaCtorLine": 5
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 938,
+      "name": "界吴国太",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 3,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/938.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1457,
+          "name": "甘露",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以选择两名角色，交换他们装备区里的牌。如果他们装备区里的牌数之差大于你已损失体力值，你弃置两张手牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9351",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieGanLu.lua",
+          "luaCtorLine": 5
+        },
+        {
+          "spellId": 1458,
+          "name": "补益",
+          "attribute": 40,
+          "desc": "当一名角色进入濒死状态时，你可以展示其一张手牌，若此牌不是基本牌，则其弃置此牌，然后回复1点体力。若其因此弃置了最后一张手牌，则摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9363",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.BuYi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 939,
+      "name": "界公孙瓒",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/939.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1459,
+          "name": "义从",
+          "attribute": 56,
+          "desc": "锁定技，你计算与其他角色的距离-1；若你损失的体力值大于等于2，其他角色计算与你的距离+1。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9373",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieYiCong.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1460,
+          "name": "趫猛",
+          "attribute": 40,
+          "desc": "当你使用黑色牌指定其他角色为目标后，你可以弃置其中一个目标一张牌。若为装备牌，改为你获得之。若为锦囊牌，此牌不能被响应。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9383",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieQiaoMeng.lua",
+          "luaCtorLine": 4
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 940,
+      "name": "界徐庶",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/940.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1462,
+          "name": "诛害",
+          "attribute": 40,
+          "desc": "其他角色的结束阶段，若该角色本回合造成过伤害，则你可以将一张手牌当【杀】或【过河拆桥】对其使用。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9404",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZhuHai.lua",
+          "luaCtorLine": 4
+        },
+        {
+          "spellId": 1463,
+          "name": "潜心",
+          "attribute": 120,
+          "desc": "觉醒技，当你造成伤害后，若你已受伤，你减1点体力上限，并获得“荐言”。\"",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9416",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.QianXin.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": [
+        {
+          "spellId": 1464,
+          "name": "荐言",
+          "desc": "出牌阶段每项限一次，你可以声明：一种牌的类别或或一种牌的颜色，然后将牌库中第一张符合你声明的牌交给一名男性角色。",
+          "derivedFrom": 1463,
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9426",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieJianYan.lua"
+        }
+      ]
+    },
+    {
+      "cid": 941,
+      "name": "界步练师",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 3,
+      "gender": 2,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/941.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1465,
+          "name": "安恤",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以选择两名手牌数不同的其他角色，令其中手牌少的角色获得手牌多的角色一张手牌并展示之：若此牌不为黑桃，你摸一张牌；若他们的手牌数因此相同，则你回复1点体力。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9438",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.erjiang.AnXu.lua",
+          "luaCtorLine": 4
+        },
+        {
+          "spellId": 1466,
+          "name": "追忆",
+          "attribute": 40,
+          "desc": "当你死亡时，你可以令一名其他角色（不能是杀死你的角色）摸X张牌（X为存活角色数），并回复1点体力。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9449",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.erjiang.ZhuiYi.lua",
+          "luaCtorLine": 4
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 942,
+      "name": "界沮授",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/942.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1467,
+          "name": "渐营",
+          "attribute": 40,
+          "desc": "当你使用牌时，若此牌与你使用的上一张牌点数或花色相同，则你可以摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9460",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.JianYing.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1468,
+          "name": "矢北",
+          "attribute": 56,
+          "desc": "锁定技，你每回合第一次受到伤害后，回复1点体力。你每回合第二次受到伤害后，失去1点体力。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9469",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieShiBei.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 943,
+      "name": "界杜畿",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 1,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/943.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1469,
+          "name": "安东",
+          "attribute": 40,
+          "desc": "当你受到其他角色造成的伤害时，你可令伤害来源选择一项：1.防止此伤害，本回合弃牌阶段红桃牌不计入手牌上限；2.观看其手牌，若其中有红桃牌则你获得这些红桃牌。若其选择2且没有手牌，则“安东”下一次发动改为由你选择。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9478",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieAnDong.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1470,
+          "name": "应势",
+          "attribute": 40,
+          "desc": "出牌阶段开始时，你可以展示一张手牌并选择一名其他角色，然后令另一名角色对其使用一张【杀】（不计距离和次数）。若其使用了【杀】则获得你展示的牌；若此【杀】造成了伤害，则再获得牌堆中与展示牌花色点数相同的牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9487",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieYingShi.lua",
+          "luaCtorLine": 4
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 944,
+      "name": "界刘谌",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/944.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1472,
+          "name": "战绝",
+          "attribute": 8,
+          "desc": "出牌阶段，你可以将所有手牌当【决斗】使用，然后你和受伤的角色各摸一张牌。若你因此摸过三张或更多的牌，则本回合“战绝”失效。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9509",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ZhanJue.lua",
+          "luaCtorLine": 5
+        },
+        {
+          "spellId": 1473,
+          "name": "勤王",
+          "attribute": 136,
+          "desc": "主公技，出牌阶段限一次，你可令所有其他蜀国角色依次选择是否交给你一张【杀】，然后你可令选择是的角色摸一张牌。以此法获得的【杀】本回合不计算在“战绝”使用的牌中。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9519",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieQinWang.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 945,
+      "name": "界马忠",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/945.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1471,
+          "name": "抚蛮",
+          "attribute": 8,
+          "desc": "出牌阶段每名角色限一次，你可以弃置一张牌，然后令一名角色随机获得弃牌堆一张【杀】，然后直到其下回合结束，其失去\"抚蛮\"牌时，摸一张牌。若是因使用或打出失去的，则你也摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9499",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieFuMan.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 946,
+      "name": "界刘封",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 2,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/946.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1474,
+          "name": "陷嗣",
+          "attribute": 8,
+          "desc": "准备阶段，你可以将至多两名角色的各一张牌置于武将牌上，称为”逆”；其他角色可以移去两张”逆”，视为对你使用【杀】。若“逆”数超过你的体力值，你可以移去一张“逆”视为使用一张【杀】。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9530",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.JieXianSi.lua",
+          "luaCtorLine": 7
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 947,
+      "name": "界SP太史慈",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/947.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1475,
+          "name": "击虚",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你选择至多与你体力值相等数量的其他角色各猜测你的手牌区里是否有【杀】。系统公布这些角色各自的选择和猜测结果。若你的手牌区里：有【杀】，你此阶段使用【杀】次数+X且你可令所有猜错的角色也成为你使用【杀】的目标；没有【杀】，你弃置所有猜错的角色一张牌。结算完成后，你摸X张牌（X为猜错的角色数）。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9541",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.tiantong.JieJiXu.lua",
+          "luaCtorLine": 5
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 948,
+      "name": "界朱桓",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/948.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1476,
+          "name": "奋励",
+          "attribute": 40,
+          "desc": "若你的手牌数为全场最多，你可以跳过判定和摸牌阶段；若你的体力值为全场最多，你可以跳过出牌阶段；若你的装备区里有牌且数量为全场最多，你可以跳过弃牌阶段。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9553",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieFenLi.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1477,
+          "name": "平寇",
+          "attribute": 40,
+          "desc": "回合结束时，你可以对至多X名其他角色各造成1点伤害（X为你本回合跳过的阶段数）。若你跳过的阶段数大于你选择的角色数，则其中一名角色随机弃置装备区里的一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9564",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JiePingKou.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 949,
+      "name": "界孙登",
+      "nameSource": "character.Name",
+      "hp": 4,
+      "country": 3,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/949.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1478,
+          "name": "匡弼",
+          "attribute": 40,
+          "desc": "出牌阶段开始时，你可以令一名其他角色将至多三张牌置于你的武将牌上直到回合结束。若如此做，你此阶段使用一张牌时，若你有匡弼牌：此牌与“匡弼”牌花色相同，移去一张同花色的“匡弼”牌，然后你与该角色各摸一张牌；若花色不同，则随机移除一张“匡弼牌”且你摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9575",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieKuangBi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 1400,
+      "name": "界李儒",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/1400.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1479,
+          "name": "焚城",
+          "attribute": 72,
+          "desc": "限定技，出牌阶段，你可以选择一名角色，从该角色起，所有其他角色依次选择一项：1.弃置任意张牌（须比上一名弃置的牌多）；2.受到你造成的2点火焰伤害。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9585",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieFenCheng.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1480,
+          "name": "灭计",
+          "attribute": 40,
+          "desc": "出牌阶段限一次，你可以将一张武器牌或黑色锦囊牌置于牌堆顶并选择一名有手牌的其他角色，然后令该角色选择一项：弃置一张锦囊牌；或依次弃置两张非锦囊牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9596",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieMieJi.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 751,
+          "name": "绝策",
+          "attribute": 40,
+          "desc": "结束阶段，你可以对没有手牌的一名其他角色造成1点伤害",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:5173",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.JueCe.lua",
+          "luaCtorLine": 4
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 1401,
+      "name": "界司马朗",
+      "nameSource": "dianjiang.BaseGeneralID=412(司马朗)+界",
+      "hp": 3,
+      "country": 1,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/1401.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1481,
+          "name": "郡兵",
+          "attribute": 40,
+          "desc": "一名角色的结束阶段，若其手牌数小于体力值，其可以摸一张牌并将所有手牌交给你，然后你可以将等量的牌交给该角色。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9607",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieJunBing.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1482,
+          "name": "去疾",
+          "attribute": 8,
+          "desc": "",
+          "baseDescFallback": "出牌阶段限一次，若你已受伤，你可以弃置X张牌并选择至多X名已受伤的角色（X为你已损失的体力值），这些角色各回复1点体力，然后若你以此法弃置过黑色牌，你失去1点体力。",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9617",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieQuJi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 1402,
+      "name": "界陈宫",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/1402.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 1483,
+          "name": "明策",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以将一张装备牌或【杀】交给一名其他角色，然后其选择一项：1.视为对你选择的另一名角色使用一张【杀】，若此杀造成伤害，执行选项2；2.你与其各摸一张牌。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9626",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieMingCe.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 406,
+          "name": "智迟",
+          "attribute": 56,
+          "desc": "锁定技，每当你于回合外受到伤害后，【杀】或非延时类锦囊牌于当前回合内对你无效",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:3642",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ZhiChi.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 1403,
+      "name": "界蔡邕",
+      "nameSource": "dianjiang.BaseGeneralID=423(蔡邕)+界",
+      "hp": 3,
+      "country": 4,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/1403.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 795,
+          "name": "辟撰",
+          "attribute": 40,
+          "desc": "当你使用黑桃牌后，或你成为其他角色使用黑桃牌的目标后，你可以将牌堆顶的一张牌置于武将牌上，称为“书”；你至多拥有四张“书”，你的手牌上限+X（X为“书”的数量）。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:5431",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.tianji.PiZhuan.lua",
+          "luaCtorLine": 3
+        },
+        {
+          "spellId": 1484,
+          "name": "通博",
+          "attribute": 40,
+          "desc": "",
+          "baseDescFallback": "摸牌阶段结束后，你可以用任意张牌替换等量的“书”，然后若你的“书”包含四种花色，你将所有“书”交给任意名其他角色。",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9636",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieTongBo.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    },
+    {
+      "cid": 1404,
+      "name": "界荀攸",
+      "nameSource": "character.Name",
+      "hp": 3,
+      "country": 1,
+      "gender": 1,
+      "exType": "GCETJieXian",
+      "djExType": "GCETJieXian",
+      "in676": false,
+      "heroPageStatus": "https://x.sanguosha.com/hero/1404.html -> HTTP 302 Location: /404（未采用 OL 异源补数）",
+      "skills": [
+        {
+          "spellId": 423,
+          "name": "奇策",
+          "attribute": 8,
+          "desc": "出牌阶段限一次，你可以将所有的手牌（至少一张）当做任意一张普通锦囊牌使用。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:3717",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.erjiang.QiCe.lua",
+          "luaCtorLine": 4
+        },
+        {
+          "spellId": 1485,
+          "name": "智愚",
+          "attribute": 40,
+          "desc": "当你受到伤害后，你可以摸一张牌，然后展示所有手牌且伤害来源弃置一张手牌。若所有手牌颜色均相同，你获得弃置的牌且下回合奇策发动次数+1。",
+          "baseDescFallback": "",
+          "descModify": "",
+          "luaSpellLine": "data/lua_src/lua/app.skill.spell.lua:9648",
+          "luaClassFile": "data/lua_src/lua/app.skill.general.jiexian.JieZhiYu.lua",
+          "luaCtorLine": 3
+        }
+      ],
+      "derivedSkills": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "total": 17,
+  "official_tableB_hits": 6,
+  "authorized_skeleton_hits": 7,
+  "overlap_both": 1,
+  "union_hits": 12,
+  "by_class": {
+    "仅命中表B_official轨": 5,
+    "未命中/待核": 5,
+    "仅授权池有同角色骨骼": 6,
+    "双命中(official轨+授权池骨骼)": 1
+  },
+  "unmatched_pending": 5,
+  "note": "6 条命中表 B official 轨与 7 条授权池有同角色骨骼重叠 1 条（杨婉），并集 12 条，余下 5 条未命中/待核；若按 17-6-7=4 会重复扣 1 条，故如实记 5 条，合计 1+5+6+5=17 闭合。",
+  "boundary": "全部仅作 official 轨分母与上游 GPL/MIT 仓反查线索；不下载、不入池、不计官方真缺口。"
+}

@@ -1,0 +1,14 @@
+// tools：无窗口的命令行校验工具（纯 Java，仅依赖 core）。
+plugins {
+    id 'java'
+    id 'application'
+    id 'java-library'
+}
+
+dependencies {
+    api project(':core')
+}
+
+application {
+    mainClass = 'com.sgsreplica.tools.AssetCheckerMain'
+}

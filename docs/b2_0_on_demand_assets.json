@@ -1,0 +1,68 @@
+{
+  "milestone": "B2-0 free SSS dual generals (mouhuanggai 1682 + shendianwei 218 unlock entry)",
+  "pullPolicy": "P0 A3 按需仅拉子集 + 冻结 data/version.json CRC32 校验；不解 PK/.pb/game.zip，不拉全量",
+  "newAssetsPulled": [
+    {
+      "versionKey": "res/assets/runtime/general/big/static/1168201.png",
+      "dest": "assets_m2/res/assets/runtime/general/big/static/1168201.png",
+      "sizeBytes": 815544,
+      "crc32ExpectedAndActual": "4245cc6b",
+      "sha256": "faf1bd64e79fc13554d8ba21c83418928674c8f6185a59eec661049fab8a002a",
+      "purpose": "100 选将网格与匹配立绘精确命中谋黄盖",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/1168201.png"
+    }
+  ],
+  "resourceThreeWayFrozenVersionJson": {
+    "versionJsonTotal": 47512,
+    "deliveredByCrcIncludingAssetsM2": 1777,
+    "deliveredByCrcAssetsOnly": 1776,
+    "referencedNotLanded": 45735,
+    "androidFrozenBaseline": 14522,
+    "androidEntriesCurrentLines": 15694,
+    "containersUnopened": [
+      "PK",
+      ".pb",
+      "game.zip"
+    ]
+  },
+  "liveClientVersionJsonObserved": {
+    "versionTime": "2026-12-28 15:55:55.124",
+    "liveTotal": 47515,
+    "localFrozenTotal": 47512,
+    "addedOnly": [
+      "res/assets/runtime/general/big/dynamic/6256103/jineng.atlas",
+      "res/assets/runtime/general/big/dynamic/6256103/jineng.png",
+      "res/assets/runtime/general/big/dynamic/6256103/jineng.skel"
+    ],
+    "changed": 0,
+    "removed": 0,
+    "note": "线上 6256103 动态骨骼非 B2-0 必需项未拉取，本地 data/version.json 锚点零改动"
+  },
+  "cidPortraitSpellGap": {
+    "mouHuangGai1682": {
+      "portraitKey": "res/assets/runtime/general/big/static/1168201.png",
+      "landedNow": true,
+      "spellIds": [
+        2758,
+        2759
+      ],
+      "spellImplemented": true
+    },
+    "shenDianWei218": {
+      "alreadyInPool99": true,
+      "spellIds": [
+        337,
+        338,
+        339
+      ],
+      "skillCodeChanged": false
+    },
+    "p0FullTableBaseline": {
+      "noPortraitPathCid": 1012,
+      "portraitPathNotLandedCid": 1748,
+      "landedButSpellUnimplementedCid": 0
+    }
+  },
+  "anchorsUnchanged": true,
+  "packagingNote": "assets_m2 目录按 repack.sh 既定约定不入交接包；docs/ 与代码全量入包，目标机若已有 assets_m2 直接命中，否则按 cdnUrl 单文件下载并校验 crc32=4245cc6b 即可"
+}

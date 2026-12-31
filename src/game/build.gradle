@@ -1,0 +1,49 @@
+plugins {
+    id 'java-library'
+    id 'application'
+}
+
+dependencies {
+    api project(':core')
+    implementation project(':m10')
+    implementation("com.esotericsoftware.spine:spine-libgdx:4.0.18.1") {
+        exclude group: 'com.badlogicgames.gdx'
+    }
+    sourceSets.main.resources.srcDir "$projectDir/assets"
+    api "com.badlogicgames.gdx:gdx:$gdxVersion"
+    api "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+    api "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
+    // LWJGL 组件的 linux 原生库（X11/GLFW/OpenGL）。
+    ["lwjgl-opengl", "lwjgl-glfw"].each { n ->
+        implementation "org.lwjgl:$n:$lwjglVersion"
+        implementation "org.lwjgl:$n:$lwjglVersion:natives-linux"
+    }
+}
+
+application {
+    mainClass = 'com.sgsreplica.game.DesktopLauncher'
+    applicationDefaultJvmArgs = ['-Xmx1024m']
+}
+
+tasks.named('run') {
+    workingDir = rootProject.projectDir
+    // 沙盒无显示/声卡：允许通过环境变量注入。
+    doFirst {
+        if (System.getenv('LIBGL_ALWAYS_SOFTWARE') != null) {
+            environment 'LIBGL_ALWAYS_SOFTWARE', System.getenv('LIBGL_ALWAYS_SOFTWARE')
+        }
+    }
+}
+
+tasks.named('jar') {
+    dependsOn project(':core').tasks.named('jar')
+    dependsOn project(':m10').tasks.named('jar')
+    manifest { attributes 'Main-Class': 'com.sgsreplica.game.DesktopLauncher' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/versions/9/module-info.class', 'module-info.class'
+}

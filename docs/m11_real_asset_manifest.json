@@ -1,0 +1,775 @@
+{
+ "schema": "m11-v1-real-asset-manifest",
+ "date": "2026-12-30",
+ "line": "self-use-only",
+ "source": "游卡官方客户端 CDN（https://web.sanguosha.com/10/pc/res/）",
+ "license": "官方版权所有；仅自用线按需缓存并 CRC32 校验，不外传、不进公开构建",
+ "publicLine": {
+  "officialAssets": false,
+  "thirdPartyAssets": false
+ },
+ "crcCheck": "76/76",
+ "records": [
+  {
+   "rel": "res/assets/runtime/general/big/static/101301.png",
+   "status": "OK",
+   "size": 698622,
+   "crc32": "8cb252be",
+   "versionCrc": "8cb252be",
+   "sha256": "b930ae93df7693b5eb85fdb1270a36e9e39c39f98d1d6af65c714e0171ac0995",
+   "localPath": "assets_m2/res/assets/runtime/general/big/static/101301.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/101301.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/101301.png",
+   "status": "OK",
+   "size": 118508,
+   "crc32": "aa20bedd",
+   "versionCrc": "aa20bedd",
+   "sha256": "44f278c629b17445f70fa5078d60870286eb882eafbb0cdc6e86e0889037ea63",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/101301.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/101301.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/static/200102.png",
+   "status": "OK",
+   "size": 193493,
+   "crc32": "5b98e844",
+   "versionCrc": "5b98e844",
+   "sha256": "419980337dc151da1b27ad8baf86094d7380c8fa4bf46af60287eabed0b814f4",
+   "localPath": "assets_m2/res/assets/runtime/general/big/static/200102.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/200102.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/200102.png",
+   "status": "OK",
+   "size": 127359,
+   "crc32": "b276081c",
+   "versionCrc": "b276081c",
+   "sha256": "1201418b3b12685fcf394958a14dc565b3035361fb66b140b0d3a5a7b9bd3e97",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/200102.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/200102.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/static/400101.png",
+   "status": "OK",
+   "size": 759491,
+   "crc32": "1d8e543c",
+   "versionCrc": "1d8e543c",
+   "sha256": "000e687f693c0ee501fb88cd472b1ff4464da197bc3c168ccbe49b397104e40d",
+   "localPath": "assets_m2/res/assets/runtime/general/big/static/400101.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/400101.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/400101.png",
+   "status": "OK",
+   "size": 122641,
+   "crc32": "d9db8f55",
+   "versionCrc": "d9db8f55",
+   "sha256": "b839534a080427c10b0b121aef5b1cbf9a4146a5b9d936250fcfd282ae262f50",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/400101.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/400101.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/static/501202.png",
+   "status": "OK",
+   "size": 245607,
+   "crc32": "f3bfce95",
+   "versionCrc": "f3bfce95",
+   "sha256": "3ace4ce00a9a58b55928b53ec968d8d72f40d1bb480445e0edfcc72ef6ff946a",
+   "localPath": "assets_m2/res/assets/runtime/general/big/static/501202.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/501202.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/501202.png",
+   "status": "OK",
+   "size": 127547,
+   "crc32": "05480f5e",
+   "versionCrc": "5480f5e",
+   "sha256": "75fbb433c463d80b4882554f9bbc610835f377f964004199e6991f6f3d5da487",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/501202.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/501202.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/static/600701.png",
+   "status": "OK",
+   "size": 661859,
+   "crc32": "75e2ebf1",
+   "versionCrc": "75e2ebf1",
+   "sha256": "fb4ecdec4604c06cf66218867f385496604a5a07d1c8e2c6e764ccdd06a774d7",
+   "localPath": "assets_m2/res/assets/runtime/general/big/static/600701.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/600701.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/600701.png",
+   "status": "OK",
+   "size": 124135,
+   "crc32": "48df78ab",
+   "versionCrc": "48df78ab",
+   "sha256": "0731ab06a7eda96586261a687af8daf5db033585a2ee10bc4d0d39b2183d59bd",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/600701.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/600701.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/700403/daiji.skel",
+   "status": "OK",
+   "size": 273256,
+   "crc32": "00df1b31",
+   "versionCrc": "df1b31",
+   "sha256": "b254d944be6be8fdb4dba806027bf511eb21d74743ede2e8219bc24dc53af239",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/700403/daiji.skel",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/700403/daiji.skel"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/700403/daiji.atlas",
+   "status": "OK",
+   "size": 19906,
+   "crc32": "618e5de6",
+   "versionCrc": "618e5de6",
+   "sha256": "4344248bbb0dd050e10c9532f86c2d4b75baca6ad61e39bb14f573283f227d3e",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/700403/daiji.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/700403/daiji.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/700403/daiji.png",
+   "status": "OK",
+   "size": 2011452,
+   "crc32": "ce954709",
+   "versionCrc": "ce954709",
+   "sha256": "185544f24948ae38a72270a04e058d5bded8e3cd2f804d745a82b99003fe1268",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/700403/daiji.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/700403/daiji.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/700403/daiji2.sk",
+   "status": "OK",
+   "size": 13630,
+   "crc32": "b5805edf",
+   "versionCrc": "b5805edf",
+   "sha256": "a73c40d1f46c266aa2685202876802adf03965945bfed6c54528197f37a46c43",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/700403/daiji2.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/700403/daiji2.sk"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/700403/daiji2.atlas",
+   "status": "OK",
+   "size": 6738,
+   "crc32": "2619f7f2",
+   "versionCrc": "2619f7f2",
+   "sha256": "83eb10155aeb28d18eb65c3715aef61c6b24f6a5a50d3c8d4d60a015e9ab5bd1",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/700403/daiji2.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/700403/daiji2.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/700403/daiji2.png",
+   "status": "OK",
+   "size": 1627084,
+   "crc32": "136a52db",
+   "versionCrc": "136a52db",
+   "sha256": "c4f420e5f839945557958d7380466947810515aa6642254b123236d1e600ee31",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/700403/daiji2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/700403/daiji2.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/732902/daiji.skel",
+   "status": "OK",
+   "size": 404744,
+   "crc32": "30abb51e",
+   "versionCrc": "30abb51e",
+   "sha256": "13e92fdf2b1105c418d679096af589d4bb9f119eb9298fbc008cc79d1312b3d4",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/732902/daiji.skel",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/732902/daiji.skel"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/732902/daiji.atlas",
+   "status": "OK",
+   "size": 16378,
+   "crc32": "f9556922",
+   "versionCrc": "f9556922",
+   "sha256": "8456a4d050231832d0571c8e5489d63a0e4463425621aff99cc059a053e77418",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/732902/daiji.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/732902/daiji.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/732902/daiji.png",
+   "status": "OK",
+   "size": 5022654,
+   "crc32": "e0546d19",
+   "versionCrc": "e0546d19",
+   "sha256": "ab2b8935b80644b7757452c6b0eb3e91ce83cd4f43af28f662545694de7e1b90",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/732902/daiji.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/732902/daiji.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/732902/daiji2.sk",
+   "status": "OK",
+   "size": 17652,
+   "crc32": "456633a4",
+   "versionCrc": "456633a4",
+   "sha256": "e27eb191b9ffaadf0871b680b3bf1575ebe5de1d47fb30adf86da5e4f4165304",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/732902/daiji2.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/732902/daiji2.sk"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/732902/daiji2.atlas",
+   "status": "OK",
+   "size": 7784,
+   "crc32": "1f68ed85",
+   "versionCrc": "1f68ed85",
+   "sha256": "079c11ec07927747161e85e8f079d7bd6289f930fdb82e08e8d2c4fed8589453",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/732902/daiji2.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/732902/daiji2.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/732902/daiji2.png",
+   "status": "OK",
+   "size": 7641389,
+   "crc32": "b56428ea",
+   "versionCrc": "b56428ea",
+   "sha256": "1db7d0b9276fa218ba142e770bbd59387136009c5e853b08cc17cfd6ab18de76",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/732902/daiji2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/732902/daiji2.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/754902/daiji.skel",
+   "status": "OK",
+   "size": 368391,
+   "crc32": "64f3f8bd",
+   "versionCrc": "64f3f8bd",
+   "sha256": "b291482f14f63a842dcb8a9468931ae251f6a0d026ef1680765593c489f02144",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/754902/daiji.skel",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/754902/daiji.skel"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/754902/daiji.atlas",
+   "status": "OK",
+   "size": 33653,
+   "crc32": "9e6818ea",
+   "versionCrc": "9e6818ea",
+   "sha256": "920b21c6a220fd02f2410899b6fc0a150959f6f4c2a5b578c97b49fe9c4bb1eb",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/754902/daiji.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/754902/daiji.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/754902/daiji.png",
+   "status": "OK",
+   "size": 2787111,
+   "crc32": "e3698959",
+   "versionCrc": "e3698959",
+   "sha256": "6f241bf61b90fbf8fde1db0530be7fdb756cb284c63d7edd3aac3cf8195f3bab",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/754902/daiji.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/754902/daiji.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/754902/daiji2.sk",
+   "status": "OK",
+   "size": 13630,
+   "crc32": "fa6ab1fe",
+   "versionCrc": "fa6ab1fe",
+   "sha256": "949f70943a15fcc6f1412fcf2ad00c14345407cbbaec89a6bbc5934331294ba2",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/754902/daiji2.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/754902/daiji2.sk"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/754902/daiji2.atlas",
+   "status": "OK",
+   "size": 6752,
+   "crc32": "cc235131",
+   "versionCrc": "cc235131",
+   "sha256": "ff89dedc3becfcb3b1af371cf4be6109c08fc2082df8f2b6f552a411fe42ae6c",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/754902/daiji2.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/754902/daiji2.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/754902/daiji2.png",
+   "status": "OK",
+   "size": 1493159,
+   "crc32": "0f55d2c8",
+   "versionCrc": "f55d2c8",
+   "sha256": "98dc9a3793d08484407bb3b0536ebde50b80f36414a5f28787c5bf92f56990f4",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/754902/daiji2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/754902/daiji2.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/8100701/daiji.skel",
+   "status": "OK",
+   "size": 311816,
+   "crc32": "b98b7974",
+   "versionCrc": "b98b7974",
+   "sha256": "27cce2bef92daa3fb4da4c3a6576fbfe54033ed95633f6df8c8890aebd16b4a6",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/8100701/daiji.skel",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/8100701/daiji.skel"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/8100701/daiji.atlas",
+   "status": "OK",
+   "size": 12962,
+   "crc32": "0b3ef593",
+   "versionCrc": "b3ef593",
+   "sha256": "0aa8cced61981450a9f050674e87086e289145d82c3afa345302103ef9770625",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/8100701/daiji.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/8100701/daiji.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/8100701/daiji.png",
+   "status": "OK",
+   "size": 4627113,
+   "crc32": "c3fca206",
+   "versionCrc": "c3fca206",
+   "sha256": "5e2bcb8cbe8f51b96740258225df42d19cd065b2886d98ff18ab348bf80359fe",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/8100701/daiji.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/8100701/daiji.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/8100701/daiji2.sk",
+   "status": "OK",
+   "size": 20172,
+   "crc32": "aa486e6a",
+   "versionCrc": "aa486e6a",
+   "sha256": "fe14f52e2ab90b8c477ab9e97951f57ff4f345d1a75a63e77607113f1f147088",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/8100701/daiji2.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/8100701/daiji2.sk"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/8100701/daiji2.atlas",
+   "status": "OK",
+   "size": 8377,
+   "crc32": "7ca52eef",
+   "versionCrc": "7ca52eef",
+   "sha256": "2774efa9f98ad7de2e965ecb4608cc9a7d0cd7314b0b92b51d5442278d42afef",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/8100701/daiji2.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/8100701/daiji2.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/8100701/daiji2.png",
+   "status": "OK",
+   "size": 1386170,
+   "crc32": "82d3487d",
+   "versionCrc": "82d3487d",
+   "sha256": "775776bcdce8b844011ac88bcd9516735379531197fc328cd0257019b2e858f6",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/8100701/daiji2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/8100701/daiji2.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/741702/daiji.skel",
+   "status": "OK",
+   "size": 766893,
+   "crc32": "ebc91978",
+   "versionCrc": "ebc91978",
+   "sha256": "88afe1b434a761f86fb9c5455b9b5da06479c736ca02028a1c4cb5cf9b1ae705",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/741702/daiji.skel",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/741702/daiji.skel"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/741702/daiji.atlas",
+   "status": "OK",
+   "size": 21480,
+   "crc32": "c8beafad",
+   "versionCrc": "c8beafad",
+   "sha256": "f32f6b27a514d09af2ad9eaf8dd996c761b9719eb88b039b7353f480030fdee1",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/741702/daiji.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/741702/daiji.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/741702/daiji.png",
+   "status": "OK",
+   "size": 5926954,
+   "crc32": "a7747cec",
+   "versionCrc": "a7747cec",
+   "sha256": "21da0c1b3b4862f12545f8ef2f361be5d13f4fa3c2fd28d47762d1f3b4fd18f3",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/741702/daiji.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/741702/daiji.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/741702/daiji2.sk",
+   "status": "OK",
+   "size": 17187,
+   "crc32": "fc7d307f",
+   "versionCrc": "fc7d307f",
+   "sha256": "98b3047483828460e609b5a9bd3ab58074a5dac1519b747e49334d476cad7b1c",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/741702/daiji2.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/741702/daiji2.sk"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/741702/daiji2.atlas",
+   "status": "OK",
+   "size": 7655,
+   "crc32": "4e842e70",
+   "versionCrc": "4e842e70",
+   "sha256": "921568d3a39347f2c5c12a565c55cd286255dc2184ed7b7a4650427200fcad3c",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/741702/daiji2.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/741702/daiji2.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/741702/daiji2.png",
+   "status": "OK",
+   "size": 1263800,
+   "crc32": "5d91d206",
+   "versionCrc": "5d91d206",
+   "sha256": "f2b87b98f961a16ef1aefcdfeaceea1e3bb07499036158d500a2871d28e93260",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/741702/daiji2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/741702/daiji2.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/7108401/daiji.skel",
+   "status": "OK",
+   "size": 419925,
+   "crc32": "f1fd5b21",
+   "versionCrc": "f1fd5b21",
+   "sha256": "b67063e8862b8f896bdda9f4f24f9f09ef80ed13b7021357bc6fe878dc9e69cd",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/7108401/daiji.skel",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/7108401/daiji.skel"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/7108401/daiji.atlas",
+   "status": "OK",
+   "size": 20490,
+   "crc32": "57ee2c4b",
+   "versionCrc": "57ee2c4b",
+   "sha256": "db56eadcbe020bbfb9226369b6bba272f420ae94b1d8c3ccf7fcc9a58990df38",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/7108401/daiji.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/7108401/daiji.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/7108401/daiji.png",
+   "status": "OK",
+   "size": 4979562,
+   "crc32": "53e0bc59",
+   "versionCrc": "53e0bc59",
+   "sha256": "17df93572845c8620e65db93449df67fec259908410ef4d5899eec71da3eb4fa",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/7108401/daiji.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/7108401/daiji.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/7108401/daiji2.sk",
+   "status": "OK",
+   "size": 13630,
+   "crc32": "f3ac87df",
+   "versionCrc": "f3ac87df",
+   "sha256": "66e40a46db5cd9864cab237ce11a3e9a6ba16fd69517630e039ed8684bdaf3f8",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/7108401/daiji2.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/7108401/daiji2.sk"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/7108401/daiji2.atlas",
+   "status": "OK",
+   "size": 6752,
+   "crc32": "0943fbcc",
+   "versionCrc": "943fbcc",
+   "sha256": "1e372f9f33c1096ba3c8b6b565b9bb50a60f01b8ce11a9e9b2e4275a40a6a94b",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/7108401/daiji2.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/7108401/daiji2.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/7108401/daiji2.png",
+   "status": "OK",
+   "size": 1334148,
+   "crc32": "c311a251",
+   "versionCrc": "c311a251",
+   "sha256": "ffe063bd54d65933792d4e82ac9faab2f8a50e55af94b2ba16b221eba8546233",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/7108401/daiji2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/7108401/daiji2.png"
+  },
+  {
+   "rel": "res/assets/runtime/dress/dynamic/avatar/912071900.sk",
+   "status": "OK",
+   "size": 6252,
+   "crc32": "fc7fd07a",
+   "versionCrc": "fc7fd07a",
+   "sha256": "45b616739e88fa8ac5111eea701ef9eb693805a749acfc4f460262f991be579b",
+   "localPath": "assets_m2/res/assets/runtime/dress/dynamic/avatar/912071900.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/dress/dynamic/avatar/912071900.sk"
+  },
+  {
+   "rel": "res/assets/runtime/dress/dynamic/avatar/912071900.png",
+   "status": "OK",
+   "size": 197807,
+   "crc32": "87bb3a95",
+   "versionCrc": "87bb3a95",
+   "sha256": "02af718c57fff1dd60b5cef20da61203e745d556c5176a16d1009197cab6ea28",
+   "localPath": "assets_m2/res/assets/runtime/dress/dynamic/avatar/912071900.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/dress/dynamic/avatar/912071900.png"
+  },
+  {
+   "rel": "res/assets/runtime/dress/dynamic/avatar/912073800.sk",
+   "status": "OK",
+   "size": 78388,
+   "crc32": "5c10ff79",
+   "versionCrc": "5c10ff79",
+   "sha256": "401f8fc69732e3ee83b36bc17c09fd4bdf6b635e63ade68af632b387373f9fed",
+   "localPath": "assets_m2/res/assets/runtime/dress/dynamic/avatar/912073800.sk",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/dress/dynamic/avatar/912073800.sk"
+  },
+  {
+   "rel": "res/assets/runtime/dress/dynamic/avatar/912073800.png",
+   "status": "OK",
+   "size": 116861,
+   "crc32": "b6978db0",
+   "versionCrc": "b6978db0",
+   "sha256": "382558894e924c61bfee055d01f615ac2fcdf22061d37b2ab80297bfb8e3d14d",
+   "localPath": "assets_m2/res/assets/runtime/dress/dynamic/avatar/912073800.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/dress/dynamic/avatar/912073800.png"
+  },
+  {
+   "rel": "res/assets/runtime/voice/bgm/dbgHallSound.mp3",
+   "status": "OK",
+   "size": 961723,
+   "crc32": "6cc16574",
+   "versionCrc": "6cc16574",
+   "sha256": "f53cddc3d527bec353c9b94b200718c7cde303f00ca2e9bbe3df5a0b6f34eb36",
+   "localPath": "assets_m2/res/assets/runtime/voice/bgm/dbgHallSound.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/bgm/dbgHallSound.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/voice/effect/enter_hall_arena_sound.mp3",
+   "status": "OK",
+   "size": 33897,
+   "crc32": "288a723a",
+   "versionCrc": "288a723a",
+   "sha256": "8d618c8d3d62d95306463480d3262657013a699cbf72a0034b843a4a72584e24",
+   "localPath": "assets_m2/res/assets/runtime/voice/effect/enter_hall_arena_sound.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/effect/enter_hall_arena_sound.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/voice/effect/button_effect_sound.mp3",
+   "status": "OK",
+   "size": 8193,
+   "crc32": "249adccf",
+   "versionCrc": "249adccf",
+   "sha256": "47d102382bee5fd41ac38b7215ff4b451e0eedf20f989c3df47ce83f23ef5595",
+   "localPath": "assets_m2/res/assets/runtime/voice/effect/button_effect_sound.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/effect/button_effect_sound.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/voice/effect/characterCardTurnOver.mp3",
+   "status": "OK",
+   "size": 27628,
+   "crc32": "062a097e",
+   "versionCrc": "62a097e",
+   "sha256": "f12e92e9aa30e9316c48ac007232b51cb39a66a993ad592f8932cb9c31d4b243",
+   "localPath": "assets_m2/res/assets/runtime/voice/effect/characterCardTurnOver.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/effect/characterCardTurnOver.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/voice/effect/drawActivityLuck.mp3",
+   "status": "OK",
+   "size": 2924,
+   "crc32": "b3fd4dac",
+   "versionCrc": "b3fd4dac",
+   "sha256": "9fd86d3d9d2ed7d9cf83ab06bd4576470739c21f28ff654485de9e50f7c261cd",
+   "localPath": "assets_m2/res/assets/runtime/voice/effect/drawActivityLuck.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/effect/drawActivityLuck.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/voice/effect/pray_prizeDraw.mp3",
+   "status": "OK",
+   "size": 179765,
+   "crc32": "536ac944",
+   "versionCrc": "536ac944",
+   "sha256": "ecf537eeb2c96f2d586ce404b8f41e61f4d4776711ced03fb7028c649d193f7a",
+   "localPath": "assets_m2/res/assets/runtime/voice/effect/pray_prizeDraw.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/effect/pray_prizeDraw.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/voice/wenheluanwuEffect/pojun_damage.mp3",
+   "status": "OK",
+   "size": 48108,
+   "crc32": "997fbbf0",
+   "versionCrc": "997fbbf0",
+   "sha256": "3bbc3bdd88a0a83c49a424659765dbcaa200c6b0817783da3db4eeaabeacec5b",
+   "localPath": "assets_m2/res/assets/runtime/voice/wenheluanwuEffect/pojun_damage.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/wenheluanwuEffect/pojun_damage.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/voice/dbg/dbg_banbom_click.mp3",
+   "status": "OK",
+   "size": 84679,
+   "crc32": "a3827d28",
+   "versionCrc": "a3827d28",
+   "sha256": "8f8019ac73c0e72ec38b38f498c73e19ad096bfe6c439eb20ace4b8a09e8b5e5",
+   "localPath": "assets_m2/res/assets/runtime/voice/dbg/dbg_banbom_click.mp3",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/voice/dbg/dbg_banbom_click.mp3"
+  },
+  {
+   "rel": "res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.skel",
+   "status": "OK",
+   "size": 258209,
+   "crc32": "040e0538",
+   "versionCrc": "40e0538",
+   "sha256": "e641e7576eed073a74d8f39872946d7be0d4179f4104f635baf6577006577b2e",
+   "localPath": "assets_m2/res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.skel",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.skel"
+  },
+  {
+   "rel": "res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.atlas",
+   "status": "OK",
+   "size": 10965,
+   "crc32": "0ea0a672",
+   "versionCrc": "ea0a672",
+   "sha256": "906304ddd99834046a74392eee9c65a59fe2e483d037f9717bf4c39fd54882d4",
+   "localPath": "assets_m2/res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.atlas"
+  },
+  {
+   "rel": "res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.png",
+   "status": "OK",
+   "size": 2834612,
+   "crc32": "cafa8fe7",
+   "versionCrc": "cafa8fe7",
+   "sha256": "bda7cf8ae330c5ab479d440cb216eb463bd33b8008a2c90fc4e23ad16cde53dd",
+   "localPath": "assets_m2/res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/homebg/pc/SF_zhujiemian_eff_sunrulukang2.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/big/dynamic/732902/daiji_2.png",
+   "status": "OK",
+   "size": 1465827,
+   "crc32": "aa61b60f",
+   "versionCrc": "aa61b60f",
+   "sha256": "bbbf187961d39388e1b7c58c8c55b7f4c689c061da671c1a5da7a97781f3c172",
+   "localPath": "assets_m2/res/assets/runtime/general/big/dynamic/732902/daiji_2.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/dynamic/732902/daiji_2.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/100201.png",
+   "status": "OK",
+   "size": 117855,
+   "crc32": "0d65b084",
+   "versionCrc": "d65b084",
+   "sha256": "3856fe25b7e6dd237063caac69abd993ada09a1fa2c25bcf43b8d15065052c18",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/100201.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/100201.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/100301.png",
+   "status": "OK",
+   "size": 106682,
+   "crc32": "9fca6720",
+   "versionCrc": "9fca6720",
+   "sha256": "ca1dfe5ee4b56c1f7776e0836eff4be84a46296d54f3cabbdb3626f2a00bc005",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/100301.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/100301.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/100501.png",
+   "status": "OK",
+   "size": 117054,
+   "crc32": "c1db24cc",
+   "versionCrc": "c1db24cc",
+   "sha256": "3985fd24bb82c25e16f452849b03f62a05e863e6b1c733144ecacee3436ce013",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/100501.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/100501.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/100601.png",
+   "status": "OK",
+   "size": 107441,
+   "crc32": "2abf8539",
+   "versionCrc": "2abf8539",
+   "sha256": "ca1dddee34c4f6652db15d0c2bf1966ba5fd0ab74432b32865a4d9c16bcff9b9",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/100601.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/100601.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/102701.png",
+   "status": "OK",
+   "size": 133085,
+   "crc32": "2509ad22",
+   "versionCrc": "2509ad22",
+   "sha256": "79374ee4e319f18fb63b14b9a1e4db998b787c595ec067ae129e231d895735f6",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/102701.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/102701.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/121801.png",
+   "status": "OK",
+   "size": 131100,
+   "crc32": "a1799b78",
+   "versionCrc": "a1799b78",
+   "sha256": "2cf8c9694490bf8c4dcffddacf99bb1ad3cc1e4a70a4db0d0c79a860f98b35a9",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/121801.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/121801.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/170301.png",
+   "status": "OK",
+   "size": 114727,
+   "crc32": "a05bb9dd",
+   "versionCrc": "a05bb9dd",
+   "sha256": "d357cb447665d577626100dde169b46ac1534d36d0287892ce0ebc0a218c4dce",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/170301.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/170301.png"
+  },
+  {
+   "rel": "res/assets/runtime/general/seat/static/100401.png",
+   "status": "OK",
+   "size": 111610,
+   "crc32": "94a690c6",
+   "versionCrc": "94a690c6",
+   "sha256": "622e7a03d5a9fa8257ce81be766bd05ca7cedc997791b0999f3d0fac7d370b15",
+   "localPath": "assets_m2/res/assets/runtime/general/seat/static/100401.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/100401.png"
+  },
+  {
+   "rel": "res/assets/cards/normal/cardBack.png",
+   "status": "OK",
+   "size": 321020,
+   "crc32": "83179c3a",
+   "versionCrc": "83179c3a",
+   "sha256": "8d67cdf713a4e69898220b25a7821172946e2715fc60bdc68bc4a57f7a574a6f",
+   "localPath": "assets_m2/res/assets/cards/normal/cardBack.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/cards/normal/cardBack.png?v=83179c3a"
+  },
+  {
+   "rel": "res/assets/cards/normal/cardBack.atlas",
+   "status": "OK",
+   "size": 2219,
+   "crc32": "f56a8b51",
+   "versionCrc": "f56a8b51",
+   "sha256": "664446faf4ae0cb528698f24cd57c4cfb1d56cbbdbaa97207539ced7e95ca8b9",
+   "localPath": "assets_m2/res/assets/cards/normal/cardBack.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/cards/normal/cardBack.atlas?v=f56a8b51"
+  },
+  {
+   "rel": "res/assets/cards/normal/cardMiaoMiaoSha.png",
+   "status": "OK",
+   "size": 647239,
+   "crc32": "4a84c9b8",
+   "versionCrc": "4a84c9b8",
+   "sha256": "35698302535f10647fc10db6073643440aa1def85d9e991424944ee883cfd1dd",
+   "localPath": "assets_m2/res/assets/cards/normal/cardMiaoMiaoSha.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/cards/normal/cardMiaoMiaoSha.png?v=4a84c9b8"
+  },
+  {
+   "rel": "res/assets/cards/normal/cardMiaoMiaoSha.atlas",
+   "status": "OK",
+   "size": 8842,
+   "crc32": "b32ab6e0",
+   "versionCrc": "b32ab6e0",
+   "sha256": "9fa83431eb8c14d3e71a15ff35a78b3ea2386d179d4662304f71fd2b7dc9d84f",
+   "localPath": "assets_m2/res/assets/cards/normal/cardMiaoMiaoSha.atlas",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/cards/normal/cardMiaoMiaoSha.atlas?v=b32ab6e0"
+  },
+  {
+   "rel": "res/assets/cards/normal/cardMiaoMiaoBeiBig.png",
+   "status": "OK",
+   "size": 4864348,
+   "crc32": "d0b0c910",
+   "versionCrc": "d0b0c910",
+   "sha256": "f758c6d13dedf9eaeaca12a939473c352c2dcfd334159cfd1c7bc765cf55d1cc",
+   "localPath": "assets_m2/res/assets/cards/normal/cardMiaoMiaoBeiBig.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/cards/normal/cardMiaoMiaoBeiBig.png?v=d0b0c910"
+  },
+  {
+   "rel": "res/assets/cards/normal/cardMiaoMiaoBeiBig1.png",
+   "status": "OK",
+   "size": 1302478,
+   "crc32": "8782aaf7",
+   "versionCrc": "8782aaf7",
+   "sha256": "335cb31096eba89086c4bf3b71096612707fac26f8fbbf13245372d60a311339",
+   "localPath": "assets_m2/res/assets/cards/normal/cardMiaoMiaoBeiBig1.png",
+   "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/cards/normal/cardMiaoMiaoBeiBig1.png?v=8782aaf7"
+  }
+ ],
+ "cardFaceDriftNote": "res/assets/cards/normal/card.png 与 cardMiaoMiaoBei.png / cardZhuZhuXia1.png 上游 CDN CRC 与冻结 version.json 不一致，未登记为已交接；牌面质感改用 CRC32 全匹配的 cardMiaoMiaoSha.png + cardBack.png 与对应 atlas。"
+}

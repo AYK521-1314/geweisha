@@ -1,0 +1,21 @@
+// M1 大厅 Demo 根构建：统一版本与公共配置。libGDX 仅 game 模块可见；core 为纯 Java。
+ext {
+    gdxVersion = '1.14.2'
+    lwjglVersion = '3.3.3'
+}
+
+subprojects {
+    apply plugin: 'java'
+    group = 'com.sgsreplica'
+    version = '0.1.0'
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+    repositories {
+        mavenCentral()
+    }
+}

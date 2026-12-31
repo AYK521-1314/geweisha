@@ -1,0 +1,87 @@
+{
+  "milestone": "B2 Pack 1 (GaoShanYangZhi: 508 WangLang + 565 LiuHui) portrait mapping & P0 A3 on-demand subset",
+  "portraitMap": {
+    "508": {
+      "name": "王朗",
+      "country": "魏(1)",
+      "hp": 3,
+      "DefaultResource": 150801,
+      "MatchAssetsResolvedKey": "res/assets/runtime/general/seat/static/150801.png",
+      "bigPortraitKey": "res/assets/runtime/general/big/static/1150801.png",
+      "headAvatarKey": "res/assets/runtime/general/head/1150801.png",
+      "spellIds": [
+        280,
+        281
+      ]
+    },
+    "565": {
+      "name": "刘徽",
+      "country": "群(4)",
+      "hp": 4,
+      "DefaultResource": 156501,
+      "MatchAssetsResolvedKey": "res/assets/runtime/general/head/156501.png",
+      "bigPortraitKey": "res/assets/runtime/general/big/static/156501.png",
+      "headAvatarKey": "res/assets/runtime/general/head/156501.png",
+      "spellIds": [
+        1986,
+        1987,
+        1988
+      ]
+    }
+  },
+  "pulledFiles": [
+    {
+      "cid": 508,
+      "versionKey": "res/assets/runtime/general/seat/static/150801.png",
+      "localPath": "assets_m2/res/assets/runtime/general/seat/static/150801.png",
+      "sizeBytes": 114046,
+      "crc32": "d32dcbc9",
+      "sha256": "dc428899ebe3935566a41ebd448d1f446d1785eb6f1e0bb5f1055bbbe5439734",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/seat/static/150801.png"
+    },
+    {
+      "cid": 508,
+      "versionKey": "res/assets/runtime/general/big/static/1150801.png",
+      "localPath": "assets_m2/res/assets/runtime/general/big/static/1150801.png",
+      "sizeBytes": 611980,
+      "crc32": "7be5db9c",
+      "sha256": "dbfdc3b5aa099b674888385e00fe7e9829aa6f967fe202fd2b54b9f85afb5cb4",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/1150801.png"
+    },
+    {
+      "cid": 508,
+      "versionKey": "res/assets/runtime/general/head/1150801.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/1150801.png",
+      "sizeBytes": 24302,
+      "crc32": "eb3c5839",
+      "sha256": "358344e31b1343b63ed3b3d0d5eff4abb6fb82207d4f6abbe06b1a612889989f",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/1150801.png"
+    },
+    {
+      "cid": 565,
+      "versionKey": "res/assets/runtime/general/big/static/156501.png",
+      "localPath": "assets_m2/res/assets/runtime/general/big/static/156501.png",
+      "sizeBytes": 1085458,
+      "crc32": "5692d4d2",
+      "sha256": "bf4dcddb02602a6d9fd0c68b7331f095baf9f2b8ceba9778bedb748799d850c6",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/big/static/156501.png"
+    },
+    {
+      "cid": 565,
+      "versionKey": "res/assets/runtime/general/head/156501.png",
+      "localPath": "assets_m2/res/assets/runtime/general/head/156501.png",
+      "sizeBytes": 27815,
+      "crc32": "c91b9b59",
+      "sha256": "fc32f43b2243a0e9a84129d449d1f7bf1989eeeeba5c93d3936b4023f4c1e086",
+      "cdnUrl": "https://web.sanguosha.com/10/pc/res/assets/runtime/general/head/156501.png"
+    }
+  ],
+  "publicLinePolicy": "公开线只登记本映射台账字段（来源/许可证待公开线构建核定，本轮不引入、不打包任何官方素材进公开线；官方素材仅按需落自用线 assets_m2）",
+  "resourceThreeWay": {
+    "versionJsonFrozenTotal": 47512,
+    "deliveredByCrcIncludingAssetsM2": 1782,
+    "referencedNotLanded": 45730,
+    "androidFrozenBaseline": 14522,
+    "androidContainerUnopened": true
+  }
+}

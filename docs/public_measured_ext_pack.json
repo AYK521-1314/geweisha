@@ -1,0 +1,22 @@
+{
+  "ykinya_excluded_blobs": 13322,
+  "ykinya_excluded_bytes": 619061855,
+  "kept_blobs": 26172,
+  "kept_bytes": 2957937920,
+  "categories": {
+    "other": 58531775,
+    "skeleton": 39322239,
+    "static_image": 2106150672,
+    "audio": 407277155,
+    "code_or_spec": 167450363,
+    "font": 179205716
+  },
+  "category_counts": {
+    "other": 228,
+    "skeleton": 467,
+    "static_image": 15658,
+    "audio": 4532,
+    "code_or_spec": 5251,
+    "font": 36
+  }
+}

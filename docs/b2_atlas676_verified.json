@@ -1,0 +1,6822 @@
+{
+ "source": "Official live Laya H5 client runtime NSGeneralCommonView.generalList per lampOneTyp on 2026-12-29",
+ "totalAtlasGenerals": 676,
+ "categories": [
+  {
+   "lampOneTyp": 1,
+   "category": "标准包",
+   "count": 26,
+   "generals": [
+    {
+     "cid": 1,
+     "name": "刘备",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      31,
+      32
+     ]
+    },
+    {
+     "cid": 8,
+     "name": "孙权",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      53,
+      54
+     ]
+    },
+    {
+     "cid": 16,
+     "name": "曹操",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      42,
+      43
+     ]
+    },
+    {
+     "cid": 2,
+     "name": "关羽",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      33
+     ]
+    },
+    {
+     "cid": 3,
+     "name": "张飞",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      34
+     ]
+    },
+    {
+     "cid": 5,
+     "name": "赵云",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      37
+     ]
+    },
+    {
+     "cid": 6,
+     "name": "马超",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      70,
+      38
+     ]
+    },
+    {
+     "cid": 9,
+     "name": "甘宁",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      57
+     ]
+    },
+    {
+     "cid": 11,
+     "name": "黄盖",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      62
+     ]
+    },
+    {
+     "cid": 18,
+     "name": "夏侯惇",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      49
+     ]
+    },
+    {
+     "cid": 19,
+     "name": "张辽",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      44
+     ]
+    },
+    {
+     "cid": 20,
+     "name": "许褚",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      50
+     ]
+    },
+    {
+     "cid": 24,
+     "name": "吕布",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      66
+     ]
+    },
+    {
+     "cid": 26,
+     "name": "华雄",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      495
+     ]
+    },
+    {
+     "cid": 4,
+     "name": "诸葛亮",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      35,
+      36
+     ]
+    },
+    {
+     "cid": 10,
+     "name": "吕蒙",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      63
+     ]
+    },
+    {
+     "cid": 12,
+     "name": "周瑜",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      55,
+      56
+     ]
+    },
+    {
+     "cid": 14,
+     "name": "陆逊",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      58,
+      59
+     ]
+    },
+    {
+     "cid": 17,
+     "name": "司马懿",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      47,
+      48
+     ]
+    },
+    {
+     "cid": 21,
+     "name": "郭嘉",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      51,
+      52
+     ]
+    },
+    {
+     "cid": 23,
+     "name": "华佗",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      64,
+      65
+     ]
+    },
+    {
+     "cid": 7,
+     "name": "黄月英",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      39,
+      40
+     ]
+    },
+    {
+     "cid": 13,
+     "name": "大乔",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      60,
+      61
+     ]
+    },
+    {
+     "cid": 15,
+     "name": "孙尚香",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      41,
+      69
+     ]
+    },
+    {
+     "cid": 22,
+     "name": "甄姬",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      45,
+      46
+     ]
+    },
+    {
+     "cid": 25,
+     "name": "貂蝉",
+     "liveExTypeNum": 1,
+     "liveExTypeKey": "GCETNormal",
+     "skillIds": [
+      67,
+      68
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 2,
+   "category": "神话再临",
+   "count": 60,
+   "generals": [
+    {
+     "cid": 27,
+     "name": "黄忠",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      297
+     ]
+    },
+    {
+     "cid": 28,
+     "name": "魏延",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      295,
+      296
+     ]
+    },
+    {
+     "cid": 29,
+     "name": "夏侯渊",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      363
+     ]
+    },
+    {
+     "cid": 30,
+     "name": "曹仁",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      370,
+      371
+     ]
+    },
+    {
+     "cid": 31,
+     "name": "小乔",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      382,
+      76
+     ]
+    },
+    {
+     "cid": 32,
+     "name": "周泰",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      466,
+      467
+     ]
+    },
+    {
+     "cid": 33,
+     "name": "张角",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      755,
+      79,
+      80
+     ]
+    },
+    {
+     "cid": 34,
+     "name": "于吉",
+     "liveExTypeNum": 2,
+     "liveExTypeKey": "GCETFeng",
+     "skillIds": [
+      469
+     ]
+    },
+    {
+     "cid": 35,
+     "name": "典韦",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      91
+     ]
+    },
+    {
+     "cid": 36,
+     "name": "荀彧",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      92,
+      93
+     ]
+    },
+    {
+     "cid": 37,
+     "name": "庞统",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      94,
+      95
+     ]
+    },
+    {
+     "cid": 38,
+     "name": "卧龙诸葛",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      96,
+      97,
+      98
+     ]
+    },
+    {
+     "cid": 39,
+     "name": "太史慈",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      99
+     ]
+    },
+    {
+     "cid": 40,
+     "name": "庞德",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      70,
+      364
+     ]
+    },
+    {
+     "cid": 41,
+     "name": "颜良文丑",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      101
+     ]
+    },
+    {
+     "cid": 42,
+     "name": "袁绍",
+     "liveExTypeNum": 3,
+     "liveExTypeKey": "GCETHuo",
+     "skillIds": [
+      102,
+      103
+     ]
+    },
+    {
+     "cid": 43,
+     "name": "徐晃",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      380,
+      381
+     ]
+    },
+    {
+     "cid": 44,
+     "name": "曹丕",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      105,
+      106,
+      107
+     ]
+    },
+    {
+     "cid": 45,
+     "name": "孙坚",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      108
+     ]
+    },
+    {
+     "cid": 46,
+     "name": "董卓",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      109,
+      110,
+      111,
+      112
+     ]
+    },
+    {
+     "cid": 47,
+     "name": "祝融",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      113,
+      114
+     ]
+    },
+    {
+     "cid": 48,
+     "name": "孟获",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      115,
+      116
+     ]
+    },
+    {
+     "cid": 49,
+     "name": "贾诩",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      117,
+      118,
+      119
+     ]
+    },
+    {
+     "cid": 50,
+     "name": "鲁肃",
+     "liveExTypeNum": 4,
+     "liveExTypeKey": "GCETLin",
+     "skillIds": [
+      120,
+      121
+     ]
+    },
+    {
+     "cid": 51,
+     "name": "张郃",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      122
+     ]
+    },
+    {
+     "cid": 52,
+     "name": "邓艾",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      123,
+      124
+     ]
+    },
+    {
+     "cid": 53,
+     "name": "姜维",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      125,
+      126
+     ]
+    },
+    {
+     "cid": 54,
+     "name": "刘禅",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      127,
+      128,
+      129
+     ]
+    },
+    {
+     "cid": 55,
+     "name": "孙策",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      130,
+      131,
+      132
+     ]
+    },
+    {
+     "cid": 56,
+     "name": "张昭张纮",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      133,
+      134
+     ]
+    },
+    {
+     "cid": 57,
+     "name": "左慈",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      135,
+      136
+     ]
+    },
+    {
+     "cid": 58,
+     "name": "蔡文姬",
+     "liveExTypeNum": 5,
+     "liveExTypeKey": "GCETShan",
+     "skillIds": [
+      137,
+      138
+     ]
+    },
+    {
+     "cid": 90,
+     "name": "严颜",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      141
+     ]
+    },
+    {
+     "cid": 91,
+     "name": "王平",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      142,
+      143
+     ]
+    },
+    {
+     "cid": 92,
+     "name": "陆绩",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      144,
+      145,
+      146
+     ]
+    },
+    {
+     "cid": 93,
+     "name": "孙亮",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      147,
+      148,
+      149
+     ]
+    },
+    {
+     "cid": 94,
+     "name": "王基",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      273,
+      274
+     ]
+    },
+    {
+     "cid": 95,
+     "name": "蒯良蒯越",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      150,
+      151
+     ]
+    },
+    {
+     "cid": 96,
+     "name": "许攸",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      152,
+      153,
+      154
+     ]
+    },
+    {
+     "cid": 97,
+     "name": "卢植",
+     "liveExTypeNum": 6,
+     "liveExTypeKey": "GCETYin",
+     "skillIds": [
+      155,
+      156
+     ]
+    },
+    {
+     "cid": 98,
+     "name": "陈到",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      2702
+     ]
+    },
+    {
+     "cid": 99,
+     "name": "诸葛瞻",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      158,
+      159
+     ]
+    },
+    {
+     "cid": 100,
+     "name": "周妃",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      160,
+      161
+     ]
+    },
+    {
+     "cid": 101,
+     "name": "陆抗",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      162,
+      163,
+      164
+     ]
+    },
+    {
+     "cid": 102,
+     "name": "郝昭",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      166
+     ]
+    },
+    {
+     "cid": 103,
+     "name": "毌丘俭",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      167,
+      168
+     ]
+    },
+    {
+     "cid": 104,
+     "name": "袁术",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      202,
+      203
+     ]
+    },
+    {
+     "cid": 105,
+     "name": "张绣",
+     "liveExTypeNum": 7,
+     "liveExTypeKey": "GCETLei",
+     "skillIds": [
+      170,
+      171
+     ]
+    },
+    {
+     "cid": 201,
+     "name": "神关羽",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      3645,
+      3646
+     ]
+    },
+    {
+     "cid": 202,
+     "name": "神吕蒙",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      303,
+      304
+     ]
+    },
+    {
+     "cid": 203,
+     "name": "神周瑜",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      305,
+      306
+     ]
+    },
+    {
+     "cid": 204,
+     "name": "神诸葛亮",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      307,
+      308,
+      309
+     ]
+    },
+    {
+     "cid": 205,
+     "name": "神曹操",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      310,
+      311
+     ]
+    },
+    {
+     "cid": 206,
+     "name": "神吕布",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      312,
+      313,
+      314,
+      315
+     ]
+    },
+    {
+     "cid": 207,
+     "name": "神赵云",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      316,
+      317
+     ]
+    },
+    {
+     "cid": 208,
+     "name": "神司马懿",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      318,
+      319,
+      320
+     ]
+    },
+    {
+     "cid": 209,
+     "name": "神刘备",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      3647,
+      3648
+     ]
+    },
+    {
+     "cid": 210,
+     "name": "神陆逊",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      174,
+      175,
+      176
+     ]
+    },
+    {
+     "cid": 211,
+     "name": "神张辽",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      177,
+      178,
+      3932
+     ]
+    },
+    {
+     "cid": 212,
+     "name": "神甘宁",
+     "liveExTypeNum": 8,
+     "liveExTypeKey": "GCETShen",
+     "skillIds": [
+      179,
+      180
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 3,
+   "category": "一将成名",
+   "count": 78,
+   "generals": [
+    {
+     "cid": 288,
+     "name": "法正",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      460,
+      461
+     ]
+    },
+    {
+     "cid": 289,
+     "name": "马谡",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      236,
+      237
+     ]
+    },
+    {
+     "cid": 290,
+     "name": "徐庶",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      705,
+      706
+     ]
+    },
+    {
+     "cid": 291,
+     "name": "吴国太",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      412,
+      413
+     ]
+    },
+    {
+     "cid": 292,
+     "name": "凌统",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      409
+     ]
+    },
+    {
+     "cid": 293,
+     "name": "徐盛",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      414
+     ]
+    },
+    {
+     "cid": 294,
+     "name": "曹植",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      401,
+      402
+     ]
+    },
+    {
+     "cid": 295,
+     "name": "张春华",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      418,
+      419
+     ]
+    },
+    {
+     "cid": 296,
+     "name": "于禁",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      238
+     ]
+    },
+    {
+     "cid": 297,
+     "name": "陈宫",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      405,
+      406
+     ]
+    },
+    {
+     "cid": 298,
+     "name": "高顺",
+     "liveExTypeNum": 10,
+     "liveExTypeKey": "GCETYiJiang2011",
+     "skillIds": [
+      403,
+      404
+     ]
+    },
+    {
+     "cid": 299,
+     "name": "关兴张苞",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      473
+     ]
+    },
+    {
+     "cid": 300,
+     "name": "廖化",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      426,
+      427
+     ]
+    },
+    {
+     "cid": 301,
+     "name": "马岱",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      70,
+      474
+     ]
+    },
+    {
+     "cid": 302,
+     "name": "步练师",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      429,
+      430
+     ]
+    },
+    {
+     "cid": 303,
+     "name": "程普",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      431,
+      432
+     ]
+    },
+    {
+     "cid": 304,
+     "name": "韩当",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      433,
+      434
+     ]
+    },
+    {
+     "cid": 305,
+     "name": "荀攸",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      423,
+      424
+     ]
+    },
+    {
+     "cid": 306,
+     "name": "王异",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      471,
+      472
+     ]
+    },
+    {
+     "cid": 307,
+     "name": "曹彰",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      420
+     ]
+    },
+    {
+     "cid": 308,
+     "name": "钟会",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      438,
+      439
+     ]
+    },
+    {
+     "cid": 309,
+     "name": "刘表",
+     "liveExTypeNum": 11,
+     "liveExTypeKey": "GCETYiJiang2012",
+     "skillIds": [
+      436,
+      437
+     ]
+    },
+    {
+     "cid": 310,
+     "name": "曹冲",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      441,
+      442
+     ]
+    },
+    {
+     "cid": 311,
+     "name": "郭淮",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      443
+     ]
+    },
+    {
+     "cid": 312,
+     "name": "满宠",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      444,
+      445
+     ]
+    },
+    {
+     "cid": 313,
+     "name": "关平",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      446
+     ]
+    },
+    {
+     "cid": 314,
+     "name": "简雍",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      447,
+      448
+     ]
+    },
+    {
+     "cid": 315,
+     "name": "刘封",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      449
+     ]
+    },
+    {
+     "cid": 316,
+     "name": "潘璋马忠",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      450,
+      451
+     ]
+    },
+    {
+     "cid": 317,
+     "name": "虞翻",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      452,
+      453
+     ]
+    },
+    {
+     "cid": 318,
+     "name": "朱然",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      454
+     ]
+    },
+    {
+     "cid": 319,
+     "name": "伏皇后",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      455,
+      456
+     ]
+    },
+    {
+     "cid": 320,
+     "name": "李儒",
+     "liveExTypeNum": 12,
+     "liveExTypeKey": "GCETYiJiang2013",
+     "skillIds": [
+      750,
+      751,
+      752
+     ]
+    },
+    {
+     "cid": 321,
+     "name": "曹真",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      477
+     ]
+    },
+    {
+     "cid": 322,
+     "name": "韩浩史涣",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      478,
+      479
+     ]
+    },
+    {
+     "cid": 323,
+     "name": "陈群",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      480,
+      481
+     ]
+    },
+    {
+     "cid": 324,
+     "name": "吴懿",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      482
+     ]
+    },
+    {
+     "cid": 325,
+     "name": "周仓",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      483
+     ]
+    },
+    {
+     "cid": 326,
+     "name": "张松",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      484,
+      485
+     ]
+    },
+    {
+     "cid": 327,
+     "name": "孙鲁班",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      486,
+      487
+     ]
+    },
+    {
+     "cid": 328,
+     "name": "朱桓",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      396,
+      397
+     ]
+    },
+    {
+     "cid": 329,
+     "name": "顾雍",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      489,
+      490
+     ]
+    },
+    {
+     "cid": 330,
+     "name": "沮授",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      491,
+      492
+     ]
+    },
+    {
+     "cid": 331,
+     "name": "蔡夫人",
+     "liveExTypeNum": 13,
+     "liveExTypeKey": "GCETYiJiang2014",
+     "skillIds": [
+      493,
+      494
+     ]
+    },
+    {
+     "cid": 332,
+     "name": "曹叡",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      730,
+      731,
+      732
+     ]
+    },
+    {
+     "cid": 333,
+     "name": "曹休",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      760,
+      761
+     ]
+    },
+    {
+     "cid": 334,
+     "name": "钟繇",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      734,
+      735
+     ]
+    },
+    {
+     "cid": 335,
+     "name": "刘谌",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      736,
+      737
+     ]
+    },
+    {
+     "cid": 336,
+     "name": "夏侯氏",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      738,
+      739
+     ]
+    },
+    {
+     "cid": 337,
+     "name": "张嶷",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      740,
+      741
+     ]
+    },
+    {
+     "cid": 338,
+     "name": "孙休",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      742,
+      743,
+      744
+     ]
+    },
+    {
+     "cid": 339,
+     "name": "朱治",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      745
+     ]
+    },
+    {
+     "cid": 340,
+     "name": "全琮",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      759
+     ]
+    },
+    {
+     "cid": 341,
+     "name": "公孙渊",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      747
+     ]
+    },
+    {
+     "cid": 342,
+     "name": "郭图逢纪",
+     "liveExTypeNum": 14,
+     "liveExTypeKey": "GCETYiJiang2015",
+     "skillIds": [
+      748,
+      749
+     ]
+    },
+    {
+     "cid": 1150,
+     "name": "陆凯",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      1942,
+      1943
+     ]
+    },
+    {
+     "cid": 1151,
+     "name": "李婉",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      1944,
+      1945
+     ]
+    },
+    {
+     "cid": 1152,
+     "name": "轲比能",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      1961
+     ]
+    },
+    {
+     "cid": 1153,
+     "name": "诸葛尚",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      1976,
+      1977
+     ]
+    },
+    {
+     "cid": 1154,
+     "name": "武安国",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      2384,
+      2385
+     ]
+    },
+    {
+     "cid": 1155,
+     "name": "韩龙",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      2386,
+      2387
+     ]
+    },
+    {
+     "cid": 1156,
+     "name": "苏飞",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      2541
+     ]
+    },
+    {
+     "cid": 1157,
+     "name": "谯周",
+     "liveExTypeNum": 70,
+     "liveExTypeKey": "GCETYiJiang2022",
+     "skillIds": [
+      2546,
+      2547
+     ]
+    },
+    {
+     "cid": 1158,
+     "name": "孙礼",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2553
+     ]
+    },
+    {
+     "cid": 1159,
+     "name": "陈式",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2552
+     ]
+    },
+    {
+     "cid": 1171,
+     "name": "费曜",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2554
+     ]
+    },
+    {
+     "cid": 1172,
+     "name": "夏侯楙",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2550,
+      2551
+     ]
+    },
+    {
+     "cid": 1690,
+     "name": "徐琨",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2673
+     ]
+    },
+    {
+     "cid": 1691,
+     "name": "司马孚",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2681,
+      2682
+     ]
+    },
+    {
+     "cid": 1692,
+     "name": "令狐愚",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2691
+     ]
+    },
+    {
+     "cid": 1693,
+     "name": "宣公主",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2742,
+      2743
+     ]
+    },
+    {
+     "cid": 1696,
+     "name": "马钧",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2767,
+      2768
+     ]
+    },
+    {
+     "cid": 1698,
+     "name": "裴秀",
+     "liveExTypeNum": 88,
+     "liveExTypeKey": "GCETYiJiang2023",
+     "skillIds": [
+      2793,
+      2794
+     ]
+    },
+    {
+     "cid": 1722,
+     "name": "张燕",
+     "liveExTypeNum": 101,
+     "liveExTypeKey": "GCETYiJiang2025",
+     "skillIds": [
+      2871,
+      2872
+     ]
+    },
+    {
+     "cid": 1724,
+     "name": "伍孚",
+     "liveExTypeNum": 101,
+     "liveExTypeKey": "GCETYiJiang2025",
+     "skillIds": [
+      2864,
+      2865
+     ]
+    },
+    {
+     "cid": 1725,
+     "name": "张奂",
+     "liveExTypeNum": 101,
+     "liveExTypeKey": "GCETYiJiang2025",
+     "skillIds": [
+      3708,
+      3709
+     ]
+    },
+    {
+     "cid": 1729,
+     "name": "荀勖",
+     "liveExTypeNum": 101,
+     "liveExTypeKey": "GCETYiJiang2025",
+     "skillIds": [
+      3600,
+      3601
+     ]
+    },
+    {
+     "cid": 1732,
+     "name": "于毒",
+     "liveExTypeNum": 101,
+     "liveExTypeKey": "GCETYiJiang2025",
+     "skillIds": [
+      3950,
+      3951
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 4,
+   "category": "星火燎原",
+   "count": 48,
+   "generals": [
+    {
+     "cid": 400,
+     "name": "张星彩",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      226,
+      227
+     ]
+    },
+    {
+     "cid": 401,
+     "name": "吴苋",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      778,
+      779
+     ]
+    },
+    {
+     "cid": 402,
+     "name": "孙登",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      766
+     ]
+    },
+    {
+     "cid": 404,
+     "name": "曹昂",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      225
+     ]
+    },
+    {
+     "cid": 405,
+     "name": "诸葛诞",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      232,
+      233
+     ]
+    },
+    {
+     "cid": 406,
+     "name": "刘协",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      604,
+      605
+     ]
+    },
+    {
+     "cid": 407,
+     "name": "曹节",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      782,
+      783
+     ]
+    },
+    {
+     "cid": 1994,
+     "name": "步骘",
+     "liveExTypeNum": 18,
+     "liveExTypeKey": "GCETTianFu",
+     "skillIds": [
+      288,
+      2536
+     ]
+    },
+    {
+     "cid": 408,
+     "name": "董允",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      358,
+      359
+     ]
+    },
+    {
+     "cid": 409,
+     "name": "诸葛瑾",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      501,
+      502,
+      503
+     ]
+    },
+    {
+     "cid": 410,
+     "name": "严畯",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      797,
+      2706
+     ]
+    },
+    {
+     "cid": 411,
+     "name": "李典",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      725,
+      2704
+     ]
+    },
+    {
+     "cid": 412,
+     "name": "司马朗",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      269,
+      270
+     ]
+    },
+    {
+     "cid": 413,
+     "name": "杜畿",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      799,
+      800
+     ]
+    },
+    {
+     "cid": 414,
+     "name": "刘焉",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      801,
+      802
+     ]
+    },
+    {
+     "cid": 415,
+     "name": "张鲁",
+     "liveExTypeNum": 19,
+     "liveExTypeKey": "GCETTianLiang",
+     "skillIds": [
+      259,
+      260,
+      261
+     ]
+    },
+    {
+     "cid": 416,
+     "name": "孙乾",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      378,
+      379
+     ]
+    },
+    {
+     "cid": 417,
+     "name": "秦宓",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      790,
+      791,
+      792
+     ]
+    },
+    {
+     "cid": 418,
+     "name": "薛综",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      793,
+      794
+     ]
+    },
+    {
+     "cid": 419,
+     "name": "潘濬",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      803,
+      804
+     ]
+    },
+    {
+     "cid": 420,
+     "name": "戏志才",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      51,
+      376,
+      377
+     ]
+    },
+    {
+     "cid": 421,
+     "name": "郭皇后",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      763,
+      762
+     ]
+    },
+    {
+     "cid": 422,
+     "name": "王粲",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      805,
+      806,
+      807
+     ]
+    },
+    {
+     "cid": 423,
+     "name": "蔡邕",
+     "liveExTypeNum": 20,
+     "liveExTypeKey": "GCETTianJi",
+     "skillIds": [
+      795,
+      796
+     ]
+    },
+    {
+     "cid": 424,
+     "name": "孙尚香",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      250,
+      251
+     ]
+    },
+    {
+     "cid": 425,
+     "name": "徐庶",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      462,
+      463
+     ]
+    },
+    {
+     "cid": 426,
+     "name": "庞统",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      808,
+      809
+     ]
+    },
+    {
+     "cid": 427,
+     "name": "庞德",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      282,
+      70
+     ]
+    },
+    {
+     "cid": 428,
+     "name": "蔡文姬",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      264,
+      265
+     ]
+    },
+    {
+     "cid": 429,
+     "name": "姜维",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      255,
+      257
+     ]
+    },
+    {
+     "cid": 430,
+     "name": "黄月英",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      271,
+      272
+     ]
+    },
+    {
+     "cid": 431,
+     "name": "太史慈",
+     "liveExTypeNum": 21,
+     "liveExTypeKey": "GCETTianTong",
+     "skillIds": [
+      811
+     ]
+    },
+    {
+     "cid": 432,
+     "name": "李严",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      2703,
+      765
+     ]
+    },
+    {
+     "cid": 433,
+     "name": "糜竺",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      291,
+      292
+     ]
+    },
+    {
+     "cid": 434,
+     "name": "马忠",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      360
+     ]
+    },
+    {
+     "cid": 435,
+     "name": "周鲂",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      812,
+      488
+     ]
+    },
+    {
+     "cid": 436,
+     "name": "贺齐",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      356,
+      357
+     ]
+    },
+    {
+     "cid": 437,
+     "name": "文聘",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      248
+     ]
+    },
+    {
+     "cid": 438,
+     "name": "吕岱",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      813
+     ]
+    },
+    {
+     "cid": 439,
+     "name": "刘繇",
+     "liveExTypeNum": 22,
+     "liveExTypeKey": "GCETTianXiang",
+     "skillIds": [
+      814
+     ]
+    },
+    {
+     "cid": 440,
+     "name": "马云騄",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      2707,
+      70
+     ]
+    },
+    {
+     "cid": 441,
+     "name": "关银屏",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      215,
+      216,
+      217
+     ]
+    },
+    {
+     "cid": 442,
+     "name": "祖茂",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      228,
+      229
+     ]
+    },
+    {
+     "cid": 443,
+     "name": "徐氏",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      780,
+      781
+     ]
+    },
+    {
+     "cid": 444,
+     "name": "吕虔",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      815,
+      816
+     ]
+    },
+    {
+     "cid": 445,
+     "name": "张梁",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      817,
+      818
+     ]
+    },
+    {
+     "cid": 446,
+     "name": "蹋顿",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      275
+     ]
+    },
+    {
+     "cid": 447,
+     "name": "公孙瓒",
+     "liveExTypeNum": 23,
+     "liveExTypeKey": "GCETQiSha",
+     "skillIds": [
+      204,
+      729
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 11,
+   "category": "限定专属",
+   "count": 36,
+   "generals": [
+    {
+     "cid": 213,
+     "name": "神姜维",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      322,
+      323,
+      324
+     ]
+    },
+    {
+     "cid": 214,
+     "name": "神马超",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      325,
+      326
+     ]
+    },
+    {
+     "cid": 215,
+     "name": "神张飞",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      327,
+      328
+     ]
+    },
+    {
+     "cid": 216,
+     "name": "神张角",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      329,
+      330,
+      331,
+      332
+     ]
+    },
+    {
+     "cid": 217,
+     "name": "神邓艾",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      333,
+      334,
+      335
+     ]
+    },
+    {
+     "cid": 218,
+     "name": "神典韦",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      337,
+      338,
+      339
+     ]
+    },
+    {
+     "cid": 219,
+     "name": "神许褚",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      340,
+      341
+     ]
+    },
+    {
+     "cid": 220,
+     "name": "神华佗",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      342,
+      343,
+      344
+     ]
+    },
+    {
+     "cid": 221,
+     "name": "神黄忠",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      345,
+      346
+     ]
+    },
+    {
+     "cid": 222,
+     "name": "神庞统",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      347,
+      348,
+      349
+     ]
+    },
+    {
+     "cid": 223,
+     "name": "神钟会",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      508,
+      509,
+      510
+     ]
+    },
+    {
+     "cid": 224,
+     "name": "神孙权",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      3764,
+      3765,
+      3766
+     ]
+    },
+    {
+     "cid": 226,
+     "name": "神曹丕",
+     "liveExTypeNum": 55,
+     "liveExTypeKey": "GCETShenTwo",
+     "skillIds": [
+      3864,
+      3865
+     ]
+    },
+    {
+     "cid": 500,
+     "name": "关索",
+     "liveExTypeNum": 25,
+     "liveExTypeKey": "GCETOnlineQiFu",
+     "skillIds": [
+      278,
+      279
+     ]
+    },
+    {
+     "cid": 501,
+     "name": "赵襄",
+     "liveExTypeNum": 25,
+     "liveExTypeKey": "GCETOnlineQiFu",
+     "skillIds": [
+      298,
+      299
+     ]
+    },
+    {
+     "cid": 515,
+     "name": "鲍三娘",
+     "liveExTypeNum": 25,
+     "liveExTypeKey": "GCETOnlineQiFu",
+     "skillIds": [
+      383,
+      384
+     ]
+    },
+    {
+     "cid": 516,
+     "name": "徐荣",
+     "liveExTypeNum": 25,
+     "liveExTypeKey": "GCETOnlineQiFu",
+     "skillIds": [
+      826,
+      827
+     ]
+    },
+    {
+     "cid": 518,
+     "name": "曹婴",
+     "liveExTypeNum": 25,
+     "liveExTypeKey": "GCETOnlineQiFu",
+     "skillIds": [
+      392,
+      393
+     ]
+    },
+    {
+     "cid": 520,
+     "name": "曹纯",
+     "liveExTypeNum": 25,
+     "liveExTypeKey": "GCETOnlineQiFu",
+     "skillIds": [
+      394
+     ]
+    },
+    {
+     "cid": 704,
+     "name": "张琪瑛",
+     "liveExTypeNum": 25,
+     "liveExTypeKey": "GCETOnlineQiFu",
+     "skillIds": [
+      3503,
+      3504,
+      3505
+     ]
+    },
+    {
+     "cid": 550,
+     "name": "周夷",
+     "liveExTypeNum": 49,
+     "liveExTypeKey": "GCETYinShanZhiYu",
+     "skillIds": [
+      1830,
+      1831
+     ]
+    },
+    {
+     "cid": 566,
+     "name": "卢弈",
+     "liveExTypeNum": 49,
+     "liveExTypeKey": "GCETYinShanZhiYu",
+     "skillIds": [
+      2005,
+      2002
+     ]
+    },
+    {
+     "cid": 567,
+     "name": "孙翎鸾",
+     "liveExTypeNum": 49,
+     "liveExTypeKey": "GCETYinShanZhiYu",
+     "skillIds": [
+      2480,
+      2481
+     ]
+    },
+    {
+     "cid": 568,
+     "name": "曹轶",
+     "liveExTypeNum": 49,
+     "liveExTypeKey": "GCETYinShanZhiYu",
+     "skillIds": [
+      2561,
+      2562
+     ]
+    },
+    {
+     "cid": 581,
+     "name": "庞凤衣",
+     "liveExTypeNum": 49,
+     "liveExTypeKey": "GCETYinShanZhiYu",
+     "skillIds": [
+      2756,
+      2757
+     ]
+    },
+    {
+     "cid": 582,
+     "name": "郭缇萦",
+     "liveExTypeNum": 49,
+     "liveExTypeKey": "GCETYinShanZhiYu",
+     "skillIds": [
+      3740,
+      3741
+     ]
+    },
+    {
+     "cid": 583,
+     "name": "刘盼兮",
+     "liveExTypeNum": 49,
+     "liveExTypeKey": "GCETYinShanZhiYu",
+     "skillIds": [
+      3943,
+      3944
+     ]
+    },
+    {
+     "cid": 508,
+     "name": "王朗",
+     "liveExTypeNum": 71,
+     "liveExTypeKey": "GCETGaoShanYangZhi",
+     "skillIds": [
+      280,
+      281
+     ]
+    },
+    {
+     "cid": 565,
+     "name": "刘徽",
+     "liveExTypeNum": 71,
+     "liveExTypeKey": "GCETGaoShanYangZhi",
+     "skillIds": [
+      1986,
+      1987,
+      1988
+     ]
+    },
+    {
+     "cid": 230,
+     "name": "诸葛亮",
+     "liveExTypeNum": 75,
+     "liveExTypeKey": "GCETWuMiao",
+     "skillIds": [
+      520,
+      521,
+      522
+     ]
+    },
+    {
+     "cid": 231,
+     "name": "陆逊",
+     "liveExTypeNum": 75,
+     "liveExTypeKey": "GCETWuMiao",
+     "skillIds": [
+      523,
+      524,
+      525
+     ]
+    },
+    {
+     "cid": 232,
+     "name": "关羽",
+     "liveExTypeNum": 75,
+     "liveExTypeKey": "GCETWuMiao",
+     "skillIds": [
+      526,
+      527,
+      528
+     ]
+    },
+    {
+     "cid": 233,
+     "name": "皇甫嵩",
+     "liveExTypeNum": 75,
+     "liveExTypeKey": "GCETWuMiao",
+     "skillIds": [
+      529,
+      530,
+      531
+     ]
+    },
+    {
+     "cid": 234,
+     "name": "陆抗",
+     "liveExTypeNum": 75,
+     "liveExTypeKey": "GCETWuMiao",
+     "skillIds": [
+      535,
+      536,
+      537
+     ]
+    },
+    {
+     "cid": 235,
+     "name": "张飞",
+     "liveExTypeNum": 75,
+     "liveExTypeKey": "GCETWuMiao",
+     "skillIds": [
+      538,
+      539,
+      540
+     ]
+    },
+    {
+     "cid": 2561,
+     "name": "赵云",
+     "liveExTypeNum": 106,
+     "liveExTypeKey": "EXNUM_106",
+     "skillIds": [
+      2883,
+      2884,
+      2885
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 10,
+   "category": "群英荟萃",
+   "count": 345,
+   "generals": [
+    {
+     "cid": 534,
+     "name": "韩遂",
+     "liveExTypeNum": 36,
+     "liveExTypeKey": "GCETHuangJinZhiLuan",
+     "skillIds": [
+      883,
+      884
+     ]
+    },
+    {
+     "cid": 536,
+     "name": "刘宏",
+     "liveExTypeNum": 36,
+     "liveExTypeKey": "GCETHuangJinZhiLuan",
+     "skillIds": [
+      886,
+      887
+     ]
+    },
+    {
+     "cid": 537,
+     "name": "朱儁",
+     "liveExTypeNum": 36,
+     "liveExTypeKey": "GCETHuangJinZhiLuan",
+     "skillIds": [
+      888,
+      889
+     ]
+    },
+    {
+     "cid": 804,
+     "name": "许劭",
+     "liveExTypeNum": 36,
+     "liveExTypeKey": "GCETHuangJinZhiLuan",
+     "skillIds": [
+      882
+     ]
+    },
+    {
+     "cid": 1051,
+     "name": "丁原",
+     "liveExTypeNum": 38,
+     "liveExTypeKey": "GCETZhuHouFaDong",
+     "skillIds": [
+      904,
+      905
+     ]
+    },
+    {
+     "cid": 1052,
+     "name": "王荣",
+     "liveExTypeNum": 38,
+     "liveExTypeKey": "GCETZhuHouFaDong",
+     "skillIds": [
+      907,
+      908,
+      909
+     ]
+    },
+    {
+     "cid": 1053,
+     "name": "麴义",
+     "liveExTypeNum": 38,
+     "liveExTypeKey": "GCETZhuHouFaDong",
+     "skillIds": [
+      374,
+      375
+     ]
+    },
+    {
+     "cid": 1054,
+     "name": "韩馥",
+     "liveExTypeNum": 38,
+     "liveExTypeKey": "GCETZhuHouFaDong",
+     "skillIds": [
+      910,
+      911
+     ]
+    },
+    {
+     "cid": 1055,
+     "name": "陶谦",
+     "liveExTypeNum": 41,
+     "liveExTypeKey": "GCETXuZhouFengYun",
+     "skillIds": [
+      917,
+      918,
+      919
+     ]
+    },
+    {
+     "cid": 1056,
+     "name": "曹嵩",
+     "liveExTypeNum": 41,
+     "liveExTypeKey": "GCETXuZhouFengYun",
+     "skillIds": [
+      920,
+      921
+     ]
+    },
+    {
+     "cid": 1058,
+     "name": "张邈",
+     "liveExTypeNum": 41,
+     "liveExTypeKey": "GCETXuZhouFengYun",
+     "skillIds": [
+      1800,
+      1801
+     ]
+    },
+    {
+     "cid": 1065,
+     "name": "丘力居",
+     "liveExTypeNum": 41,
+     "liveExTypeKey": "GCETXuZhouFengYun",
+     "skillIds": [
+      1816,
+      1817
+     ]
+    },
+    {
+     "cid": 1066,
+     "name": "曹豹",
+     "liveExTypeNum": 41,
+     "liveExTypeKey": "GCETXuZhouFengYun",
+     "skillIds": [
+      3780,
+      3781
+     ]
+    },
+    {
+     "cid": 1060,
+     "name": "董承",
+     "liveExTypeNum": 43,
+     "liveExTypeKey": "GCETZhongYuanLangYan",
+     "skillIds": [
+      1806
+     ]
+    },
+    {
+     "cid": 1061,
+     "name": "胡车儿",
+     "liveExTypeNum": 43,
+     "liveExTypeKey": "GCETZhongYuanLangYan",
+     "skillIds": [
+      1807,
+      1808
+     ]
+    },
+    {
+     "cid": 1070,
+     "name": "邹氏",
+     "liveExTypeNum": 43,
+     "liveExTypeKey": "GCETZhongYuanLangYan",
+     "skillIds": [
+      1818,
+      1819
+     ]
+    },
+    {
+     "cid": 1071,
+     "name": "曹安民",
+     "liveExTypeNum": 43,
+     "liveExTypeKey": "GCETZhongYuanLangYan",
+     "skillIds": [
+      1820
+     ]
+    },
+    {
+     "cid": 1074,
+     "name": "郝萌",
+     "liveExTypeNum": 54,
+     "liveExTypeKey": "GCETXiaoHuBeiGe",
+     "skillIds": [
+      1885
+     ]
+    },
+    {
+     "cid": 1075,
+     "name": "严夫人",
+     "liveExTypeNum": 54,
+     "liveExTypeKey": "GCETXiaoHuBeiGe",
+     "skillIds": [
+      1886,
+      1887
+     ]
+    },
+    {
+     "cid": 1076,
+     "name": "朱灵",
+     "liveExTypeNum": 54,
+     "liveExTypeKey": "GCETXiaoHuBeiGe",
+     "skillIds": [
+      1890
+     ]
+    },
+    {
+     "cid": 1077,
+     "name": "阎柔",
+     "liveExTypeNum": 54,
+     "liveExTypeKey": "GCETXiaoHuBeiGe",
+     "skillIds": [
+      1899,
+      1900
+     ]
+    },
+    {
+     "cid": 1350,
+     "name": "严白虎",
+     "liveExTypeNum": 74,
+     "liveExTypeKey": "GCETQunXiongSiDong",
+     "skillIds": [
+      276,
+      277
+     ]
+    },
+    {
+     "cid": 1351,
+     "name": "车胄",
+     "liveExTypeNum": 74,
+     "liveExTypeKey": "GCETQunXiongSiDong",
+     "skillIds": [
+      2503,
+      2504
+     ]
+    },
+    {
+     "cid": 1352,
+     "name": "韩嵩",
+     "liveExTypeNum": 74,
+     "liveExTypeKey": "GCETQunXiongSiDong",
+     "skillIds": [
+      2505,
+      2506
+     ]
+    },
+    {
+     "cid": 1353,
+     "name": "马铁",
+     "liveExTypeNum": 74,
+     "liveExTypeKey": "GCETQunXiongSiDong",
+     "skillIds": [
+      2814,
+      2498
+     ]
+    },
+    {
+     "cid": 1354,
+     "name": "阎象",
+     "liveExTypeNum": 74,
+     "liveExTypeKey": "GCETQunXiongSiDong",
+     "skillIds": [
+      3784,
+      3785
+     ]
+    },
+    {
+     "cid": 600,
+     "name": "李傕",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      819,
+      820
+     ]
+    },
+    {
+     "cid": 601,
+     "name": "郭汜",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      821,
+      822
+     ]
+    },
+    {
+     "cid": 602,
+     "name": "樊稠",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      823
+     ]
+    },
+    {
+     "cid": 603,
+     "name": "张济",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      824,
+      825
+     ]
+    },
+    {
+     "cid": 604,
+     "name": "梁兴",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      834,
+      835
+     ]
+    },
+    {
+     "cid": 605,
+     "name": "唐姬",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      836,
+      837
+     ]
+    },
+    {
+     "cid": 607,
+     "name": "段煨",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      840
+     ]
+    },
+    {
+     "cid": 608,
+     "name": "张横",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      841,
+      842
+     ]
+    },
+    {
+     "cid": 610,
+     "name": "牛辅",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      1957,
+      1958
+     ]
+    },
+    {
+     "cid": 611,
+     "name": "董翓",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      2454,
+      2455
+     ]
+    },
+    {
+     "cid": 1986,
+     "name": "李傕郭汜",
+     "liveExTypeNum": 26,
+     "liveExTypeKey": "GCETWenHeLuanWu",
+     "skillIds": [
+      2625
+     ]
+    },
+    {
+     "cid": 700,
+     "name": "张恭",
+     "liveExTypeNum": 27,
+     "liveExTypeKey": "GCETZhuLuTianXia",
+     "skillIds": [
+      2881,
+      2882
+     ]
+    },
+    {
+     "cid": 701,
+     "name": "吕凯",
+     "liveExTypeNum": 27,
+     "liveExTypeKey": "GCETZhuLuTianXia",
+     "skillIds": [
+      1314,
+      2705
+     ]
+    },
+    {
+     "cid": 702,
+     "name": "卫温诸葛直",
+     "liveExTypeNum": 27,
+     "liveExTypeKey": "GCETZhuLuTianXia",
+     "skillIds": [
+      1316
+     ]
+    },
+    {
+     "cid": 703,
+     "name": "卑弥呼",
+     "liveExTypeNum": 27,
+     "liveExTypeKey": "GCETZhuLuTianXia",
+     "skillIds": [
+      1317,
+      1318,
+      1319
+     ]
+    },
+    {
+     "cid": 650,
+     "name": "沙摩柯",
+     "liveExTypeNum": 30,
+     "liveExTypeKey": "GCETAutoChessNormal",
+     "skillIds": [
+      828
+     ]
+    },
+    {
+     "cid": 651,
+     "name": "忙牙长",
+     "liveExTypeNum": 30,
+     "liveExTypeKey": "GCETAutoChessNormal",
+     "skillIds": [
+      829
+     ]
+    },
+    {
+     "cid": 652,
+     "name": "许贡",
+     "liveExTypeNum": 30,
+     "liveExTypeKey": "GCETAutoChessNormal",
+     "skillIds": [
+      830,
+      831
+     ]
+    },
+    {
+     "cid": 653,
+     "name": "张昌蒲",
+     "liveExTypeNum": 30,
+     "liveExTypeKey": "GCETAutoChessNormal",
+     "skillIds": [
+      832,
+      833
+     ]
+    },
+    {
+     "cid": 654,
+     "name": "崔烈",
+     "liveExTypeNum": 30,
+     "liveExTypeKey": "GCETAutoChessNormal",
+     "skillIds": [
+      3761,
+      3762
+     ]
+    },
+    {
+     "cid": 533,
+     "name": "张让",
+     "liveExTypeNum": 37,
+     "liveExTypeKey": "GCETQiHuanZhiZheng",
+     "skillIds": [
+      775
+     ]
+    },
+    {
+     "cid": 535,
+     "name": "何进",
+     "liveExTypeNum": 37,
+     "liveExTypeKey": "GCETQiHuanZhiZheng",
+     "skillIds": [
+      885,
+      899
+     ]
+    },
+    {
+     "cid": 606,
+     "name": "何太后",
+     "liveExTypeNum": 37,
+     "liveExTypeKey": "GCETQiHuanZhiZheng",
+     "skillIds": [
+      240,
+      838
+     ]
+    },
+    {
+     "cid": 609,
+     "name": "冯方",
+     "liveExTypeNum": 37,
+     "liveExTypeKey": "GCETQiHuanZhiZheng",
+     "skillIds": [
+      1940,
+      1941
+     ]
+    },
+    {
+     "cid": 1057,
+     "name": "赵忠",
+     "liveExTypeNum": 37,
+     "liveExTypeKey": "GCETQiHuanZhiZheng",
+     "skillIds": [
+      924,
+      925
+     ]
+    },
+    {
+     "cid": 1080,
+     "name": "穆顺",
+     "liveExTypeNum": 37,
+     "liveExTypeKey": "GCETQiHuanZhiZheng",
+     "skillIds": [
+      1989,
+      1990
+     ]
+    },
+    {
+     "cid": 1082,
+     "name": "伏完",
+     "liveExTypeNum": 37,
+     "liveExTypeKey": "GCETQiHuanZhiZheng",
+     "skillIds": [
+      1997
+     ]
+    },
+    {
+     "cid": 850,
+     "name": "辛毗",
+     "liveExTypeNum": 32,
+     "liveExTypeKey": "GCETGLAIVES",
+     "skillIds": [
+      1715,
+      1716
+     ]
+    },
+    {
+     "cid": 851,
+     "name": "伊籍",
+     "liveExTypeNum": 32,
+     "liveExTypeKey": "GCETGLAIVES",
+     "skillIds": [
+      1717,
+      1718
+     ]
+    },
+    {
+     "cid": 852,
+     "name": "张温",
+     "liveExTypeNum": 32,
+     "liveExTypeKey": "GCETGLAIVES",
+     "skillIds": [
+      1719,
+      1720
+     ]
+    },
+    {
+     "cid": 853,
+     "name": "李肃",
+     "liveExTypeNum": 32,
+     "liveExTypeKey": "GCETGLAIVES",
+     "skillIds": [
+      1721,
+      1722
+     ]
+    },
+    {
+     "cid": 1059,
+     "name": "牛金",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      1804,
+      1805
+     ]
+    },
+    {
+     "cid": 1062,
+     "name": "糜芳傅士仁",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      1809
+     ]
+    },
+    {
+     "cid": 1072,
+     "name": "李采薇",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      1871,
+      1872
+     ]
+    },
+    {
+     "cid": 1078,
+     "name": "赵俨",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      1983,
+      1984
+     ]
+    },
+    {
+     "cid": 1079,
+     "name": "王威",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      1978,
+      1979
+     ]
+    },
+    {
+     "cid": 1081,
+     "name": "李异谢旌",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      1994
+     ]
+    },
+    {
+     "cid": 1083,
+     "name": "孙桓",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      2012
+     ]
+    },
+    {
+     "cid": 1084,
+     "name": "孟达",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      2352,
+      2353
+     ]
+    },
+    {
+     "cid": 1085,
+     "name": "是仪",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      2360,
+      2361
+     ]
+    },
+    {
+     "cid": 1086,
+     "name": "孙狼",
+     "liveExTypeNum": 42,
+     "liveExTypeKey": "GCETBinLinChengXia",
+     "skillIds": [
+      2365,
+      2366
+     ]
+    },
+    {
+     "cid": 532,
+     "name": "关羽",
+     "liveExTypeNum": 45,
+     "liveExTypeKey": "GCETQianLiDanJi",
+     "skillIds": [
+      685,
+      207
+     ]
+    },
+    {
+     "cid": 547,
+     "name": "杜夫人",
+     "liveExTypeNum": 45,
+     "liveExTypeKey": "GCETQianLiDanJi",
+     "skillIds": [
+      1825,
+      1826
+     ]
+    },
+    {
+     "cid": 1120,
+     "name": "秦宜禄",
+     "liveExTypeNum": 45,
+     "liveExTypeKey": "GCETQianLiDanJi",
+     "skillIds": [
+      1921,
+      1922,
+      1923
+     ]
+    },
+    {
+     "cid": 1121,
+     "name": "卞喜",
+     "liveExTypeNum": 45,
+     "liveExTypeKey": "GCETQianLiDanJi",
+     "skillIds": [
+      1931
+     ]
+    },
+    {
+     "cid": 1122,
+     "name": "胡班",
+     "liveExTypeNum": 45,
+     "liveExTypeKey": "GCETQianLiDanJi",
+     "skillIds": [
+      1985
+     ]
+    },
+    {
+     "cid": 1123,
+     "name": "胡金定",
+     "liveExTypeNum": 45,
+     "liveExTypeKey": "GCETQianLiDanJi",
+     "skillIds": [
+      2354,
+      2355,
+      2356
+     ]
+    },
+    {
+     "cid": 1124,
+     "name": "关宁",
+     "liveExTypeNum": 45,
+     "liveExTypeKey": "GCETQianLiDanJi",
+     "skillIds": [
+      2380,
+      2381
+     ]
+    },
+    {
+     "cid": 551,
+     "name": "南华老仙",
+     "liveExTypeNum": 47,
+     "liveExTypeKey": "GCETFengHuoLianTian",
+     "skillIds": [
+      1833,
+      1834
+     ]
+    },
+    {
+     "cid": 552,
+     "name": "童渊",
+     "liveExTypeNum": 47,
+     "liveExTypeKey": "GCETFengHuoLianTian",
+     "skillIds": [
+      1842,
+      1843
+     ]
+    },
+    {
+     "cid": 553,
+     "name": "张宁",
+     "liveExTypeNum": 47,
+     "liveExTypeKey": "GCETFengHuoLianTian",
+     "skillIds": [
+      1845,
+      1846
+     ]
+    },
+    {
+     "cid": 556,
+     "name": "庞德公",
+     "liveExTypeNum": 47,
+     "liveExTypeKey": "GCETFengHuoLianTian",
+     "skillIds": [
+      1864,
+      1865
+     ]
+    },
+    {
+     "cid": 950,
+     "name": "潘凤",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      181
+     ]
+    },
+    {
+     "cid": 951,
+     "name": "邢道荣",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      182
+     ]
+    },
+    {
+     "cid": 952,
+     "name": "曹性",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      867,
+      868
+     ]
+    },
+    {
+     "cid": 953,
+     "name": "淳于琼",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      914,
+      915,
+      916
+     ]
+    },
+    {
+     "cid": 954,
+     "name": "夏侯杰",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      926,
+      927
+     ]
+    },
+    {
+     "cid": 955,
+     "name": "蔡阳",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      1966,
+      1967
+     ]
+    },
+    {
+     "cid": 956,
+     "name": "周善",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      2407,
+      2408
+     ]
+    },
+    {
+     "cid": 957,
+     "name": "夏侯恩",
+     "liveExTypeNum": 34,
+     "liveExTypeKey": "GCETWuShuangShangJiang",
+     "skillIds": [
+      3899,
+      3900
+     ]
+    },
+    {
+     "cid": 539,
+     "name": "董白",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      293,
+      294
+     ]
+    },
+    {
+     "cid": 544,
+     "name": "何晏",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1814,
+      1815
+     ]
+    },
+    {
+     "cid": 1000,
+     "name": "孙鲁育",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      246,
+      247
+     ]
+    },
+    {
+     "cid": 1010,
+     "name": "王桃",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1866,
+      1867
+     ]
+    },
+    {
+     "cid": 1011,
+     "name": "王悦",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1866,
+      1868
+     ]
+    },
+    {
+     "cid": 1012,
+     "name": "赵嫣",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1879,
+      1880
+     ]
+    },
+    {
+     "cid": 1016,
+     "name": "滕胤",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1904,
+      1905
+     ]
+    },
+    {
+     "cid": 1017,
+     "name": "张嫙",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1929,
+      1930
+     ]
+    },
+    {
+     "cid": 1018,
+     "name": "夏侯令女",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1917,
+      1918
+     ]
+    },
+    {
+     "cid": 1019,
+     "name": "孙茹",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1932,
+      1933
+     ]
+    },
+    {
+     "cid": 1020,
+     "name": "蒯祺",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      2537,
+      2538
+     ]
+    },
+    {
+     "cid": 1021,
+     "name": "庞山民",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      2539,
+      2540
+     ]
+    },
+    {
+     "cid": 1022,
+     "name": "夏侯玄",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      2823,
+      2824,
+      2825
+     ]
+    },
+    {
+     "cid": 1100,
+     "name": "张媱",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      1902,
+      1903
+     ]
+    },
+    {
+     "cid": 1995,
+     "name": "孔融",
+     "liveExTypeNum": 35,
+     "liveExTypeKey": "GCETLuanShiJiaRen",
+     "skillIds": [
+      2599,
+      2600
+     ]
+    },
+    {
+     "cid": 545,
+     "name": "张虎",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      1821,
+      1822
+     ]
+    },
+    {
+     "cid": 549,
+     "name": "吕玲绮",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      1827,
+      1828
+     ]
+    },
+    {
+     "cid": 554,
+     "name": "刘永",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      1847,
+      1848
+     ]
+    },
+    {
+     "cid": 999,
+     "name": "黄舞蝶",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2725,
+      2726
+     ]
+    },
+    {
+     "cid": 1004,
+     "name": "万年公主",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      1849,
+      1850
+     ]
+    },
+    {
+     "cid": 1007,
+     "name": "滕公主",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      1856,
+      1857
+     ]
+    },
+    {
+     "cid": 1221,
+     "name": "庞会",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2357,
+      2665
+     ]
+    },
+    {
+     "cid": 1222,
+     "name": "赵统赵广",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2374,
+      2388,
+      2375
+     ]
+    },
+    {
+     "cid": 1223,
+     "name": "袁谭袁尚袁熙",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2376
+     ]
+    },
+    {
+     "cid": 1224,
+     "name": "乐綝",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2431,
+      2432
+     ]
+    },
+    {
+     "cid": 1226,
+     "name": "刘理",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2597,
+      2598
+     ]
+    },
+    {
+     "cid": 1227,
+     "name": "庞宏",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2776,
+      2777
+     ]
+    },
+    {
+     "cid": 1228,
+     "name": "吉邈吉穆",
+     "liveExTypeNum": 44,
+     "liveExTypeKey": "GCETZhiLanYuShu",
+     "skillIds": [
+      2858,
+      2859
+     ]
+    },
+    {
+     "cid": 548,
+     "name": "阚泽",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      361,
+      362
+     ]
+    },
+    {
+     "cid": 557,
+     "name": "贾诩",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      283,
+      284,
+      285
+     ]
+    },
+    {
+     "cid": 1006,
+     "name": "陈登",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      1853,
+      1854,
+      1855
+     ]
+    },
+    {
+     "cid": 1009,
+     "name": "蔡瑁张允",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      1891,
+      1892
+     ]
+    },
+    {
+     "cid": 1015,
+     "name": "高览",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      1893
+     ]
+    },
+    {
+     "cid": 1031,
+     "name": "尹夫人",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      1946,
+      1947
+     ]
+    },
+    {
+     "cid": 1032,
+     "name": "吕旷吕翔",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      1953,
+      1954
+     ]
+    },
+    {
+     "cid": 1033,
+     "name": "陈珪",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      1974,
+      1975
+     ]
+    },
+    {
+     "cid": 1034,
+     "name": "陈矫",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2008,
+      2009,
+      2010
+     ]
+    },
+    {
+     "cid": 1035,
+     "name": "秦朗",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2402,
+      2403
+     ]
+    },
+    {
+     "cid": 1036,
+     "name": "董昭",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2518,
+      2519
+     ]
+    },
+    {
+     "cid": 1037,
+     "name": "马邈",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      3513,
+      3514
+     ]
+    },
+    {
+     "cid": 1209,
+     "name": "侯成",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2811
+     ]
+    },
+    {
+     "cid": 1251,
+     "name": "唐咨",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2379
+     ]
+    },
+    {
+     "cid": 1989,
+     "name": "臧霸",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2622
+     ]
+    },
+    {
+     "cid": 1996,
+     "name": "乐进",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2601
+     ]
+    },
+    {
+     "cid": 1997,
+     "name": "曹洪",
+     "liveExTypeNum": 46,
+     "liveExTypeKey": "GCETTianXiaGuiXin",
+     "skillIds": [
+      2602
+     ]
+    },
+    {
+     "cid": 1008,
+     "name": "黄皓",
+     "liveExTypeNum": 50,
+     "liveExTypeKey": "GCETYuChanZhiNing",
+     "skillIds": [
+      1858,
+      1859,
+      1860
+     ]
+    },
+    {
+     "cid": 1205,
+     "name": "孙资刘放",
+     "liveExTypeNum": 50,
+     "liveExTypeKey": "GCETYuChanZhiNing",
+     "skillIds": [
+      2350,
+      2351
+     ]
+    },
+    {
+     "cid": 1206,
+     "name": "岑昏",
+     "liveExTypeNum": 50,
+     "liveExTypeKey": "GCETYuChanZhiNing",
+     "skillIds": [
+      2014,
+      2015
+     ]
+    },
+    {
+     "cid": 1207,
+     "name": "孙綝",
+     "liveExTypeNum": 50,
+     "liveExTypeKey": "GCETYuChanZhiNing",
+     "skillIds": [
+      2427,
+      2428
+     ]
+    },
+    {
+     "cid": 1208,
+     "name": "贾充",
+     "liveExTypeNum": 50,
+     "liveExTypeKey": "GCETYuChanZhiNing",
+     "skillIds": [
+      2520,
+      2521
+     ]
+    },
+    {
+     "cid": 1210,
+     "name": "魏讽",
+     "liveExTypeNum": 50,
+     "liveExTypeKey": "GCETYuChanZhiNing",
+     "skillIds": [
+      3802,
+      3803
+     ]
+    },
+    {
+     "cid": 1211,
+     "name": "孙峻",
+     "liveExTypeNum": 50,
+     "liveExTypeKey": "GCETYuChanZhiNing",
+     "skillIds": [
+      3894
+     ]
+    },
+    {
+     "cid": 1900,
+     "name": "马日磾",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      1875,
+      1876
+     ]
+    },
+    {
+     "cid": 1901,
+     "name": "张勋",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      1901
+     ]
+    },
+    {
+     "cid": 1902,
+     "name": "纪灵",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      1914
+     ]
+    },
+    {
+     "cid": 1903,
+     "name": "雷薄",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      1991,
+      1992
+     ]
+    },
+    {
+     "cid": 1904,
+     "name": "乐就",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      1993
+     ]
+    },
+    {
+     "cid": 1905,
+     "name": "桥蕤",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      2394,
+      2395
+     ]
+    },
+    {
+     "cid": 1906,
+     "name": "董绾",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      2412,
+      2413
+     ]
+    },
+    {
+     "cid": 1907,
+     "name": "袁胤",
+     "liveExTypeNum": 51,
+     "liveExTypeKey": "GCETDaiHanTuGao",
+     "skillIds": [
+      2419,
+      2420
+     ]
+    },
+    {
+     "cid": 1950,
+     "name": "管宁",
+     "liveExTypeNum": 53,
+     "liveExTypeKey": "GCETJiangHuZhiYuan",
+     "skillIds": [
+      1906
+     ]
+    },
+    {
+     "cid": 1951,
+     "name": "黄承彦",
+     "liveExTypeNum": 53,
+     "liveExTypeKey": "GCETJiangHuZhiYuan",
+     "skillIds": [
+      1909,
+      1910,
+      1911
+     ]
+    },
+    {
+     "cid": 1952,
+     "name": "胡昭",
+     "liveExTypeNum": 53,
+     "liveExTypeKey": "GCETJiangHuZhiYuan",
+     "skillIds": [
+      1948,
+      1949
+     ]
+    },
+    {
+     "cid": 1953,
+     "name": "王烈",
+     "liveExTypeNum": 53,
+     "liveExTypeKey": "GCETJiangHuZhiYuan",
+     "skillIds": [
+      1998,
+      1999
+     ]
+    },
+    {
+     "cid": 1954,
+     "name": "孟节",
+     "liveExTypeNum": 53,
+     "liveExTypeKey": "GCETJiangHuZhiYuan",
+     "skillIds": [
+      1995,
+      1996
+     ]
+    },
+    {
+     "cid": 1955,
+     "name": "田畴",
+     "liveExTypeNum": 53,
+     "liveExTypeKey": "GCETJiangHuZhiYuan",
+     "skillIds": [
+      3763
+     ]
+    },
+    {
+     "cid": 1956,
+     "name": "张世平",
+     "liveExTypeNum": 53,
+     "liveExTypeKey": "GCETJiangHuZhiYuan",
+     "skillIds": [
+      3771,
+      3772
+     ]
+    },
+    {
+     "cid": 563,
+     "name": "吉平",
+     "liveExTypeNum": 56,
+     "liveExTypeKey": "GCETXuanHuJiShi",
+     "skillIds": [
+      847,
+      848,
+      849
+     ]
+    },
+    {
+     "cid": 1261,
+     "name": "孙寒华",
+     "liveExTypeNum": 56,
+     "liveExTypeKey": "GCETXuanHuJiShi",
+     "skillIds": [
+      2369,
+      2370
+     ]
+    },
+    {
+     "cid": 1262,
+     "name": "郑浑",
+     "liveExTypeNum": 56,
+     "liveExTypeKey": "GCETXuanHuJiShi",
+     "skillIds": [
+      2398,
+      2399
+     ]
+    },
+    {
+     "cid": 1263,
+     "name": "刘宠骆俊",
+     "liveExTypeNum": 56,
+     "liveExTypeKey": "GCETXuanHuJiShi",
+     "skillIds": [
+      2437,
+      2438
+     ]
+    },
+    {
+     "cid": 1264,
+     "name": "吴普",
+     "liveExTypeNum": 56,
+     "liveExTypeKey": "GCETXuanHuJiShi",
+     "skillIds": [
+      2648,
+      2649
+     ]
+    },
+    {
+     "cid": 542,
+     "name": "陆郁生",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      2170,
+      1803
+     ]
+    },
+    {
+     "cid": 558,
+     "name": "祢衡",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      1869,
+      1870
+     ]
+    },
+    {
+     "cid": 1003,
+     "name": "华歆",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      1810,
+      1811
+     ]
+    },
+    {
+     "cid": 1005,
+     "name": "荀谌",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      1851,
+      1852
+     ]
+    },
+    {
+     "cid": 1013,
+     "name": "冯熙",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      1881,
+      1882
+     ]
+    },
+    {
+     "cid": 1014,
+     "name": "邓芝",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      1883,
+      1884
+     ]
+    },
+    {
+     "cid": 1300,
+     "name": "宗预",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      1912,
+      1913
+     ]
+    },
+    {
+     "cid": 1301,
+     "name": "羊祜",
+     "liveExTypeNum": 57,
+     "liveExTypeKey": "GCETZongHengBaiHeTwo",
+     "skillIds": [
+      1924,
+      1925
+     ]
+    },
+    {
+     "cid": 1110,
+     "name": "刘巴",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      1907,
+      1908
+     ]
+    },
+    {
+     "cid": 1111,
+     "name": "杨仪",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      1938,
+      1939
+     ]
+    },
+    {
+     "cid": 1112,
+     "name": "黄权",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      1955,
+      1956
+     ]
+    },
+    {
+     "cid": 1113,
+     "name": "吴班",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2011
+     ]
+    },
+    {
+     "cid": 1114,
+     "name": "霍峻",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2377,
+      2378
+     ]
+    },
+    {
+     "cid": 1115,
+     "name": "傅肜傅佥",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2396,
+      2397
+     ]
+    },
+    {
+     "cid": 1116,
+     "name": "向朗",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2404,
+      2405
+     ]
+    },
+    {
+     "cid": 1117,
+     "name": "高翔",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2414
+     ]
+    },
+    {
+     "cid": 1118,
+     "name": "李丰",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2577,
+      2578
+     ]
+    },
+    {
+     "cid": 1119,
+     "name": "向宠",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2748,
+      2749
+     ]
+    },
+    {
+     "cid": 1531,
+     "name": "张翼",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2579,
+      2580
+     ]
+    },
+    {
+     "cid": 1532,
+     "name": "诸葛均",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2866,
+      2867
+     ]
+    },
+    {
+     "cid": 1533,
+     "name": "蒋琬",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      3903,
+      3904
+     ]
+    },
+    {
+     "cid": 1534,
+     "name": "费祎",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      3922,
+      3923,
+      3924
+     ]
+    },
+    {
+     "cid": 1998,
+     "name": "蒋琬费祎",
+     "liveExTypeNum": 68,
+     "liveExTypeKey": "GCETKuangDingYanHan",
+     "skillIds": [
+      2603,
+      2604
+     ]
+    },
+    {
+     "cid": 1180,
+     "name": "管亥",
+     "liveExTypeNum": 69,
+     "liveExTypeKey": "GCETTaiPing",
+     "skillIds": [
+      1970,
+      1971
+     ]
+    },
+    {
+     "cid": 1181,
+     "name": "张闿",
+     "liveExTypeNum": 69,
+     "liveExTypeKey": "GCETTaiPing",
+     "skillIds": [
+      2013
+     ]
+    },
+    {
+     "cid": 1182,
+     "name": "刘辟",
+     "liveExTypeNum": 69,
+     "liveExTypeKey": "GCETTaiPing",
+     "skillIds": [
+      2373
+     ]
+    },
+    {
+     "cid": 1183,
+     "name": "裴元绍",
+     "liveExTypeNum": 69,
+     "liveExTypeKey": "GCETTaiPing",
+     "skillIds": [
+      2406
+     ]
+    },
+    {
+     "cid": 1184,
+     "name": "张楚",
+     "liveExTypeNum": 69,
+     "liveExTypeKey": "GCETTaiPing",
+     "skillIds": [
+      2409,
+      2410,
+      2411
+     ]
+    },
+    {
+     "cid": 1185,
+     "name": "张曼成",
+     "liveExTypeNum": 69,
+     "liveExTypeKey": "GCETTaiPing",
+     "skillIds": [
+      2461,
+      2462
+     ]
+    },
+    {
+     "cid": 1190,
+     "name": "公孙度",
+     "liveExTypeNum": 72,
+     "liveExTypeKey": "GCETYiJunTuQi",
+     "skillIds": [
+      2000,
+      2001
+     ]
+    },
+    {
+     "cid": 1191,
+     "name": "孟优",
+     "liveExTypeNum": 72,
+     "liveExTypeKey": "GCETYiJunTuQi",
+     "skillIds": [
+      854,
+      2440
+     ]
+    },
+    {
+     "cid": 1192,
+     "name": "孟获",
+     "liveExTypeNum": 72,
+     "liveExTypeKey": "GCETYiJunTuQi",
+     "skillIds": [
+      2531
+     ]
+    },
+    {
+     "cid": 1193,
+     "name": "祝融",
+     "liveExTypeNum": 72,
+     "liveExTypeKey": "GCETYiJunTuQi",
+     "skillIds": [
+      2533,
+      2534
+     ]
+    },
+    {
+     "cid": 1194,
+     "name": "公孙修",
+     "liveExTypeNum": 72,
+     "liveExTypeKey": "GCETYiJunTuQi",
+     "skillIds": [
+      2609,
+      2610
+     ]
+    },
+    {
+     "cid": 1195,
+     "name": "马腾",
+     "liveExTypeNum": 72,
+     "liveExTypeKey": "GCETYiJunTuQi",
+     "skillIds": [
+      2657,
+      70
+     ]
+    },
+    {
+     "cid": 1196,
+     "name": "木鹿大王",
+     "liveExTypeNum": 72,
+     "liveExTypeKey": "GCETYiJunTuQi",
+     "skillIds": [
+      3861,
+      3862
+     ]
+    },
+    {
+     "cid": 1330,
+     "name": "蔡文姬",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2487,
+      2488
+     ]
+    },
+    {
+     "cid": 1331,
+     "name": "周妃",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2509,
+      2510
+     ]
+    },
+    {
+     "cid": 1332,
+     "name": "诸葛果",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2529,
+      2530
+     ]
+    },
+    {
+     "cid": 1333,
+     "name": "蔡邕",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2527,
+      2528
+     ]
+    },
+    {
+     "cid": 1334,
+     "name": "祢衡",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2676,
+      2677
+     ]
+    },
+    {
+     "cid": 1335,
+     "name": "大乔",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2574,
+      2575
+     ]
+    },
+    {
+     "cid": 1336,
+     "name": "小乔",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2574,
+      2576
+     ]
+    },
+    {
+     "cid": 1337,
+     "name": "邹氏",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2669,
+      2670
+     ]
+    },
+    {
+     "cid": 1338,
+     "name": "貂蝉",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2771,
+      2772
+     ]
+    },
+    {
+     "cid": 1339,
+     "name": "周瑜",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      2778,
+      2779
+     ]
+    },
+    {
+     "cid": 1341,
+     "name": "曹植",
+     "liveExTypeNum": 76,
+     "liveExTypeKey": "GCETZhengYinYaYue",
+     "skillIds": [
+      3854,
+      3855
+     ]
+    },
+    {
+     "cid": 509,
+     "name": "兀突骨",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      267,
+      268
+     ]
+    },
+    {
+     "cid": 522,
+     "name": "文鸯",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      850,
+      851
+     ]
+    },
+    {
+     "cid": 523,
+     "name": "夏侯霸",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      218
+     ]
+    },
+    {
+     "cid": 526,
+     "name": "皇甫嵩",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      684
+     ]
+    },
+    {
+     "cid": 529,
+     "name": "王双",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      861
+     ]
+    },
+    {
+     "cid": 530,
+     "name": "留赞",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      862,
+      863
+     ]
+    },
+    {
+     "cid": 980,
+     "name": "雷铜",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      891
+     ]
+    },
+    {
+     "cid": 981,
+     "name": "吴兰",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      892
+     ]
+    },
+    {
+     "cid": 1126,
+     "name": "凌烈",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      3757,
+      3758
+     ]
+    },
+    {
+     "cid": 1130,
+     "name": "黄祖",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      1919,
+      1920
+     ]
+    },
+    {
+     "cid": 1133,
+     "name": "陈泰",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2425,
+      2426
+     ]
+    },
+    {
+     "cid": 1134,
+     "name": "王濬",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2514,
+      2464
+     ]
+    },
+    {
+     "cid": 1135,
+     "name": "杜预",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2459,
+      2460
+     ]
+    },
+    {
+     "cid": 1136,
+     "name": "文钦",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2511,
+      2512
+     ]
+    },
+    {
+     "cid": 1137,
+     "name": "胡遵",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2607,
+      2608
+     ]
+    },
+    {
+     "cid": 1138,
+     "name": "蒋钦",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2658,
+      2659
+     ]
+    },
+    {
+     "cid": 1139,
+     "name": "张任",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2660,
+      2661
+     ]
+    },
+    {
+     "cid": 1225,
+     "name": "凌操",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2444
+     ]
+    },
+    {
+     "cid": 1711,
+     "name": "吕据",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2775
+     ]
+    },
+    {
+     "cid": 1712,
+     "name": "陶璜",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      3746,
+      3747
+     ]
+    },
+    {
+     "cid": 1988,
+     "name": "陈武董袭",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2132,
+      2133
+     ]
+    },
+    {
+     "cid": 1990,
+     "name": "丁奉",
+     "liveExTypeNum": 58,
+     "liveExTypeKey": "GCETBaiZhanHuBen",
+     "skillIds": [
+      2700,
+      2701
+     ]
+    },
+    {
+     "cid": 511,
+     "name": "张宝",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      223,
+      224
+     ]
+    },
+    {
+     "cid": 514,
+     "name": "司马徽",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      386,
+      387,
+      388
+     ]
+    },
+    {
+     "cid": 801,
+     "name": "蒲元",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      870,
+      871
+     ]
+    },
+    {
+     "cid": 802,
+     "name": "管辂",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      877,
+      878,
+      879
+     ]
+    },
+    {
+     "cid": 803,
+     "name": "葛玄",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      880,
+      881
+     ]
+    },
+    {
+     "cid": 805,
+     "name": "杜夔",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      1959,
+      1960
+     ]
+    },
+    {
+     "cid": 806,
+     "name": "朱建平",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      1972,
+      1973
+     ]
+    },
+    {
+     "cid": 1073,
+     "name": "吴范",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      1873,
+      1874
+     ]
+    },
+    {
+     "cid": 1087,
+     "name": "赵直",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      2363,
+      2364
+     ]
+    },
+    {
+     "cid": 1088,
+     "name": "周宣",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      2392,
+      2393
+     ]
+    },
+    {
+     "cid": 1089,
+     "name": "笮融",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      2417,
+      2418
+     ]
+    },
+    {
+     "cid": 1911,
+     "name": "苏越",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      3742,
+      3743
+     ]
+    },
+    {
+     "cid": 1912,
+     "name": "张裕",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      3800,
+      3801
+     ]
+    },
+    {
+     "cid": 1913,
+     "name": "史阿",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      3816,
+      3817,
+      3818
+     ]
+    },
+    {
+     "cid": 1914,
+     "name": "王越",
+     "liveExTypeNum": 59,
+     "liveExTypeKey": "GCETQiRenYiShi",
+     "skillIds": [
+      3821,
+      3822
+     ]
+    },
+    {
+     "cid": 505,
+     "name": "程昱",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      234,
+      235
+     ]
+    },
+    {
+     "cid": 513,
+     "name": "王允",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      365,
+      366
+     ]
+    },
+    {
+     "cid": 521,
+     "name": "蒋干",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      398,
+      399
+     ]
+    },
+    {
+     "cid": 527,
+     "name": "刘琦",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      859,
+      860
+     ]
+    },
+    {
+     "cid": 1140,
+     "name": "赵昂",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      1934,
+      1935
+     ]
+    },
+    {
+     "cid": 1141,
+     "name": "刘晔",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      1980,
+      1981
+     ]
+    },
+    {
+     "cid": 1142,
+     "name": "杨弘",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      2400,
+      2401
+     ]
+    },
+    {
+     "cid": 1143,
+     "name": "桓范",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      2433,
+      2434
+     ]
+    },
+    {
+     "cid": 1144,
+     "name": "郤正",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      2435,
+      2436
+     ]
+    },
+    {
+     "cid": 1145,
+     "name": "田丰",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      2662,
+      2109
+     ]
+    },
+    {
+     "cid": 1987,
+     "name": "吕范",
+     "liveExTypeNum": 60,
+     "liveExTypeKey": "GCETJiJiangAnChu",
+     "skillIds": [
+      2623,
+      2624
+     ]
+    },
+    {
+     "cid": 502,
+     "name": "诸葛果",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      11001,
+      11002
+     ]
+    },
+    {
+     "cid": 525,
+     "name": "花鬘",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      854,
+      855,
+      856,
+      857
+     ]
+    },
+    {
+     "cid": 528,
+     "name": "辛宪英",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      776,
+      777
+     ]
+    },
+    {
+     "cid": 1241,
+     "name": "薛灵芸",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2382,
+      2383
+     ]
+    },
+    {
+     "cid": 1242,
+     "name": "芮姬",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2423,
+      2424,
+      2439
+     ]
+    },
+    {
+     "cid": 1243,
+     "name": "段巧笑",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2450,
+      2451
+     ]
+    },
+    {
+     "cid": 1244,
+     "name": "田尚衣",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2452,
+      2453
+     ]
+    },
+    {
+     "cid": 1245,
+     "name": "柏灵筠",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2456,
+      2457,
+      2458
+     ]
+    },
+    {
+     "cid": 1246,
+     "name": "马伶俐",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2522,
+      2523,
+      2524
+     ]
+    },
+    {
+     "cid": 1247,
+     "name": "莫琼树",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2753,
+      2754
+     ]
+    },
+    {
+     "cid": 1248,
+     "name": "曹媛",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2805,
+      2806
+     ]
+    },
+    {
+     "cid": 1249,
+     "name": "崔令仪",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      2860,
+      2861
+     ]
+    },
+    {
+     "cid": 1250,
+     "name": "徐妏",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      3744,
+      3745
+     ]
+    },
+    {
+     "cid": 1993,
+     "name": "灵雎",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      606,
+      2535
+     ]
+    },
+    {
+     "cid": 2400,
+     "name": "侯昭宁",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      3769,
+      3770
+     ]
+    },
+    {
+     "cid": 2531,
+     "name": "陆文漪",
+     "liveExTypeNum": 62,
+     "liveExTypeKey": "GCETDouKouShaoTou",
+     "skillIds": [
+      3878,
+      3881
+     ]
+    },
+    {
+     "cid": 503,
+     "name": "孙皓",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      252,
+      253,
+      254
+     ]
+    },
+    {
+     "cid": 510,
+     "name": "士燮",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      262,
+      263
+     ]
+    },
+    {
+     "cid": 561,
+     "name": "曹髦",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      843,
+      844,
+      845,
+      846
+     ]
+    },
+    {
+     "cid": 1050,
+     "name": "刘辩",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      869,
+      897,
+      898
+     ]
+    },
+    {
+     "cid": 1101,
+     "name": "刘虞",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      1926,
+      1927
+     ]
+    },
+    {
+     "cid": 1102,
+     "name": "全惠解",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      1950,
+      1951,
+      1952
+     ]
+    },
+    {
+     "cid": 1103,
+     "name": "丁尚涴",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      1968,
+      1969
+     ]
+    },
+    {
+     "cid": 1104,
+     "name": "袁姬",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2358,
+      2359
+     ]
+    },
+    {
+     "cid": 1105,
+     "name": "谢灵毓",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2415,
+      2416
+     ]
+    },
+    {
+     "cid": 1106,
+     "name": "孙瑜",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2429,
+      2430
+     ]
+    },
+    {
+     "cid": 1107,
+     "name": "甘夫人糜夫人",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2478,
+      2479
+     ]
+    },
+    {
+     "cid": 1108,
+     "name": "清河公主",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2582,
+      2583
+     ]
+    },
+    {
+     "cid": 1109,
+     "name": "曹芳",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2634,
+      2635
+     ]
+    },
+    {
+     "cid": 1500,
+     "name": "朱佩兰",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2663,
+      2664
+     ]
+    },
+    {
+     "cid": 1501,
+     "name": "卞玥",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2694,
+      2695
+     ]
+    },
+    {
+     "cid": 1502,
+     "name": "徐馨",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2780,
+      2781
+     ]
+    },
+    {
+     "cid": 1503,
+     "name": "孙霸",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2784,
+      2785
+     ]
+    },
+    {
+     "cid": 1505,
+     "name": "夏侯徽",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2828,
+      2829
+     ]
+    },
+    {
+     "cid": 1506,
+     "name": "刘璿",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      3811,
+      3812,
+      3813
+     ]
+    },
+    {
+     "cid": 1507,
+     "name": "孙和",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      3869,
+      3870
+     ]
+    },
+    {
+     "cid": 1508,
+     "name": "环怀瑾",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      3884,
+      3885
+     ]
+    },
+    {
+     "cid": 1991,
+     "name": "甘夫人",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2482,
+      2483
+     ]
+    },
+    {
+     "cid": 1992,
+     "name": "糜夫人",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2484,
+      2485
+     ]
+    },
+    {
+     "cid": 1999,
+     "name": "卞夫人",
+     "liveExTypeNum": 63,
+     "liveExTypeKey": "GCETHuangJiaGuiZhou",
+     "skillIds": [
+      2158,
+      2606
+     ]
+    },
+    {
+     "cid": 517,
+     "name": "大乔小乔",
+     "liveExTypeNum": 64,
+     "liveExTypeKey": "GCETWangZheKeJian",
+     "skillIds": [
+      219,
+      220
+     ]
+    },
+    {
+     "cid": 519,
+     "name": "马超",
+     "liveExTypeNum": 64,
+     "liveExTypeKey": "GCETWangZheKeJian",
+     "skillIds": [
+      2814,
+      2815
+     ]
+    },
+    {
+     "cid": 524,
+     "name": "赵云",
+     "liveExTypeNum": 64,
+     "liveExTypeKey": "GCETWangZheKeJian",
+     "skillIds": [
+      37,
+      208
+     ]
+    },
+    {
+     "cid": 580,
+     "name": "甄姬",
+     "liveExTypeNum": 64,
+     "liveExTypeKey": "GCETWangZheKeJian",
+     "skillIds": [
+      2636,
+      2637
+     ]
+    },
+    {
+     "cid": 1620,
+     "name": "孙策",
+     "liveExTypeNum": 64,
+     "liveExTypeKey": "GCETWangZheKeJian",
+     "skillIds": [
+      2633
+     ]
+    },
+    {
+     "cid": 538,
+     "name": "郭照",
+     "liveExTypeNum": 65,
+     "liveExTypeKey": "GCETZhangTaiChuanWang",
+     "skillIds": [
+      912,
+      913
+     ]
+    },
+    {
+     "cid": 540,
+     "name": "樊玉凤",
+     "liveExTypeNum": 65,
+     "liveExTypeKey": "GCETZhangTaiChuanWang",
+     "skillIds": [
+      922,
+      923
+     ]
+    },
+    {
+     "cid": 541,
+     "name": "阮瑀",
+     "liveExTypeNum": 65,
+     "liveExTypeKey": "GCETZhangTaiChuanWang",
+     "skillIds": [
+      928,
+      929
+     ]
+    },
+    {
+     "cid": 543,
+     "name": "杨婉",
+     "liveExTypeNum": 65,
+     "liveExTypeKey": "GCETZhangTaiChuanWang",
+     "skillIds": [
+      1812,
+      1813
+     ]
+    },
+    {
+     "cid": 546,
+     "name": "潘淑",
+     "liveExTypeNum": 65,
+     "liveExTypeKey": "GCETZhangTaiChuanWang",
+     "skillIds": [
+      1823,
+      1824
+     ]
+    },
+    {
+     "cid": 2551,
+     "name": "王元姬",
+     "liveExTypeNum": 65,
+     "liveExTypeKey": "GCETZhangTaiChuanWang",
+     "skillIds": [
+      3892,
+      3893
+     ]
+    },
+    {
+     "cid": 2552,
+     "name": "羊徽瑜",
+     "liveExTypeNum": 65,
+     "liveExTypeKey": "GCETZhangTaiChuanWang",
+     "skillIds": [
+      3897,
+      3898
+     ]
+    },
+    {
+     "cid": 555,
+     "name": "曹金玉",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      1861,
+      1862,
+      1863
+     ]
+    },
+    {
+     "cid": 559,
+     "name": "孙翊",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      1877,
+      1878
+     ]
+    },
+    {
+     "cid": 560,
+     "name": "冯妤",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      1888,
+      1889
+     ]
+    },
+    {
+     "cid": 562,
+     "name": "来莺儿",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      932,
+      933
+     ]
+    },
+    {
+     "cid": 564,
+     "name": "曹华",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      1915,
+      1916
+     ]
+    },
+    {
+     "cid": 1160,
+     "name": "张奋",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      1962,
+      1963,
+      1964
+     ]
+    },
+    {
+     "cid": 1161,
+     "name": "诸葛梦雪",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      2491,
+      2492
+     ]
+    },
+    {
+     "cid": 1162,
+     "name": "诸葛若雪",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      2493,
+      2494
+     ]
+    },
+    {
+     "cid": 1163,
+     "name": "曹宪",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      2587,
+      2588
+     ]
+    },
+    {
+     "cid": 1186,
+     "name": "柳婒",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      2689,
+      2690
+     ]
+    },
+    {
+     "cid": 1187,
+     "name": "文鸳",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      2729,
+      2730,
+      2731
+     ]
+    },
+    {
+     "cid": 1188,
+     "name": "张怀",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      2769,
+      2770
+     ]
+    },
+    {
+     "cid": 1189,
+     "name": "董絮",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      3726,
+      3727
+     ]
+    },
+    {
+     "cid": 1850,
+     "name": "刘懿君",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      3767,
+      3768
+     ]
+    },
+    {
+     "cid": 1852,
+     "name": "李昭仪",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      3823,
+      3824
+     ]
+    },
+    {
+     "cid": 1853,
+     "name": "崔芷",
+     "liveExTypeNum": 66,
+     "liveExTypeKey": "GCETJinSeLiangYuan",
+     "skillIds": [
+      3836,
+      3837
+     ]
+    },
+    {
+     "cid": 504,
+     "name": "诸葛恪",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      221,
+      222
+     ]
+    },
+    {
+     "cid": 506,
+     "name": "陈琳",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      212,
+      213
+     ]
+    },
+    {
+     "cid": 507,
+     "name": "杨修",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      205,
+      206
+     ]
+    },
+    {
+     "cid": 1090,
+     "name": "骆统",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      1894,
+      1895
+     ]
+    },
+    {
+     "cid": 1091,
+     "name": "王昶",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      1936,
+      1937
+     ]
+    },
+    {
+     "cid": 1092,
+     "name": "程秉",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      2367,
+      2368
+     ]
+    },
+    {
+     "cid": 1093,
+     "name": "杨彪",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      2389,
+      2390,
+      2391
+     ]
+    },
+    {
+     "cid": 1094,
+     "name": "阮籍",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      2442,
+      2443
+     ]
+    },
+    {
+     "cid": 1095,
+     "name": "钟毓",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      2826,
+      2827
+     ]
+    },
+    {
+     "cid": 1096,
+     "name": "吴质",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      2830,
+      2831
+     ]
+    },
+    {
+     "cid": 1097,
+     "name": "朱铄",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      2832,
+      2833
+     ]
+    },
+    {
+     "cid": 1098,
+     "name": "桓阶",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      3735,
+      3736
+     ]
+    },
+    {
+     "cid": 1099,
+     "name": "陈祗",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      3804,
+      3805
+     ]
+    },
+    {
+     "cid": 1985,
+     "name": "崔琰毛玠",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      2626,
+      2627
+     ]
+    },
+    {
+     "cid": 2331,
+     "name": "傅干",
+     "liveExTypeNum": 61,
+     "liveExTypeKey": "GCETBiSheRuChuan",
+     "skillIds": [
+      3856,
+      3857
+     ]
+    },
+    {
+     "cid": 1231,
+     "name": "董贵人",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "cid": 1232,
+     "name": "滕芳兰",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2421,
+      2422
+     ]
+    },
+    {
+     "cid": 1233,
+     "name": "张瑾云",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2465,
+      2466
+     ]
+    },
+    {
+     "cid": 1234,
+     "name": "周不疑",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2495,
+      2496
+     ]
+    },
+    {
+     "cid": 1235,
+     "name": "许靖",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2544,
+      2545
+     ]
+    },
+    {
+     "cid": 1236,
+     "name": "关樾",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2650,
+      2652
+     ]
+    },
+    {
+     "cid": 1237,
+     "name": "诸葛京",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2735,
+      2736,
+      2737
+     ]
+    },
+    {
+     "cid": 1238,
+     "name": "任婉",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2873,
+      2874
+     ]
+    },
+    {
+     "cid": 1504,
+     "name": "刘衿刘佩",
+     "liveExTypeNum": 73,
+     "liveExTypeKey": "GCETZhongLingYuXiu",
+     "skillIds": [
+      2803,
+      2804
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 13,
+   "category": "星河璀璨",
+   "count": 21,
+   "generals": [
+    {
+     "cid": 1601,
+     "name": "董卓",
+     "liveExTypeNum": 81,
+     "liveExTypeKey": "GCETTianShu",
+     "skillIds": [
+      2563,
+      2564,
+      2581
+     ]
+    },
+    {
+     "cid": 1602,
+     "name": "袁术",
+     "liveExTypeNum": 81,
+     "liveExTypeKey": "GCETTianShu",
+     "skillIds": [
+      2565,
+      2566,
+      2567
+     ]
+    },
+    {
+     "cid": 1604,
+     "name": "袁绍",
+     "liveExTypeNum": 81,
+     "liveExTypeKey": "GCETTianShu",
+     "skillIds": [
+      2593,
+      2594,
+      2595,
+      2596
+     ]
+    },
+    {
+     "cid": 1608,
+     "name": "张让",
+     "liveExTypeNum": 81,
+     "liveExTypeKey": "GCETTianShu",
+     "skillIds": [
+      2798,
+      2799
+     ]
+    },
+    {
+     "cid": 1603,
+     "name": "张昭",
+     "liveExTypeNum": 82,
+     "liveExTypeKey": "GCETTianXuan",
+     "skillIds": [
+      2589,
+      2590
+     ]
+    },
+    {
+     "cid": 1606,
+     "name": "法正",
+     "liveExTypeNum": 82,
+     "liveExTypeKey": "GCETTianXuan",
+     "skillIds": [
+      2733,
+      2734
+     ]
+    },
+    {
+     "cid": 1607,
+     "name": "荀彧",
+     "liveExTypeNum": 82,
+     "liveExTypeKey": "GCETTianXuan",
+     "skillIds": [
+      2744,
+      2745
+     ]
+    },
+    {
+     "cid": 2411,
+     "name": "张松",
+     "liveExTypeNum": 82,
+     "liveExTypeKey": "GCETTianXuan",
+     "skillIds": [
+      3796,
+      3797
+     ]
+    },
+    {
+     "cid": 2412,
+     "name": "诸葛瑾",
+     "liveExTypeNum": 82,
+     "liveExTypeKey": "GCETTianXuan",
+     "skillIds": [
+      3882,
+      3883
+     ]
+    },
+    {
+     "cid": 1600,
+     "name": "曹仁",
+     "liveExTypeNum": 85,
+     "liveExTypeKey": "GCETYuHeng",
+     "skillIds": [
+      2548,
+      2549
+     ]
+    },
+    {
+     "cid": 1605,
+     "name": "张春华",
+     "liveExTypeNum": 85,
+     "liveExTypeKey": "GCETYuHeng",
+     "skillIds": [
+      2591,
+      2592
+     ]
+    },
+    {
+     "cid": 1610,
+     "name": "董允",
+     "liveExTypeNum": 85,
+     "liveExTypeKey": "GCETYuHeng",
+     "skillIds": [
+      3858,
+      3859
+     ]
+    },
+    {
+     "cid": 1791,
+     "name": "蒋琬",
+     "liveExTypeNum": 85,
+     "liveExTypeKey": "GCETYuHeng",
+     "skillIds": [
+      2568,
+      2569
+     ]
+    },
+    {
+     "cid": 1792,
+     "name": "张郃",
+     "liveExTypeNum": 85,
+     "liveExTypeKey": "GCETYuHeng",
+     "skillIds": [
+      2570,
+      2571
+     ]
+    },
+    {
+     "cid": 1670,
+     "name": "孙坚",
+     "liveExTypeNum": 86,
+     "liveExTypeKey": "GCETKaiYang",
+     "skillIds": [
+      2646,
+      2647
+     ]
+    },
+    {
+     "cid": 1673,
+     "name": "太史慈",
+     "liveExTypeNum": 86,
+     "liveExTypeKey": "GCETKaiYang",
+     "skillIds": [
+      2834,
+      2835
+     ]
+    },
+    {
+     "cid": 1675,
+     "name": "夏侯霸",
+     "liveExTypeNum": 86,
+     "liveExTypeKey": "GCETKaiYang",
+     "skillIds": [
+      3825,
+      3826
+     ]
+    },
+    {
+     "cid": 1609,
+     "name": "文丑",
+     "liveExTypeNum": 87,
+     "liveExTypeKey": "GCETYaoGuang",
+     "skillIds": [
+      2786,
+      2787
+     ]
+    },
+    {
+     "cid": 1671,
+     "name": "孙尚香",
+     "liveExTypeNum": 87,
+     "liveExTypeKey": "GCETYaoGuang",
+     "skillIds": [
+      2692,
+      2693
+     ]
+    },
+    {
+     "cid": 1672,
+     "name": "丁奉",
+     "liveExTypeNum": 87,
+     "liveExTypeKey": "GCETYaoGuang",
+     "skillIds": [
+      2760,
+      2761
+     ]
+    },
+    {
+     "cid": 1674,
+     "name": "颜良",
+     "liveExTypeNum": 87,
+     "liveExTypeKey": "GCETYaoGuang",
+     "skillIds": [
+      3759,
+      3760
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 12,
+   "category": "谋",
+   "count": 47,
+   "generals": [
+    {
+     "cid": 1630,
+     "name": "周瑜",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      3840,
+      3841
+     ]
+    },
+    {
+     "cid": 1631,
+     "name": "鲁肃",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      2559,
+      2560
+     ]
+    },
+    {
+     "cid": 1632,
+     "name": "司马懿",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      2628,
+      2629
+     ]
+    },
+    {
+     "cid": 1634,
+     "name": "贾诩",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      2654,
+      2655
+     ]
+    },
+    {
+     "cid": 1635,
+     "name": "郭嘉",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      2740,
+      2741
+     ]
+    },
+    {
+     "cid": 1636,
+     "name": "荀彧",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      2795,
+      2796
+     ]
+    },
+    {
+     "cid": 1637,
+     "name": "姜维",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      2869,
+      2870
+     ]
+    },
+    {
+     "cid": 1638,
+     "name": "陆逊",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      3714,
+      3715
+     ]
+    },
+    {
+     "cid": 1639,
+     "name": "庞统",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      3791,
+      3792
+     ]
+    },
+    {
+     "cid": 2521,
+     "name": "诸葛亮",
+     "liveExTypeNum": 77,
+     "liveExTypeKey": "GCETMouDingTianXia",
+     "skillIds": [
+      3846,
+      3848
+     ]
+    },
+    {
+     "cid": 1640,
+     "name": "蒋济",
+     "liveExTypeNum": 89,
+     "liveExTypeKey": "GCETZhongHuLangGu",
+     "skillIds": [
+      2611,
+      2612
+     ]
+    },
+    {
+     "cid": 1641,
+     "name": "王凌",
+     "liveExTypeNum": 89,
+     "liveExTypeKey": "GCETZhongHuLangGu",
+     "skillIds": [
+      2613,
+      2614
+     ]
+    },
+    {
+     "cid": 1642,
+     "name": "司马师",
+     "liveExTypeNum": 89,
+     "liveExTypeKey": "GCETZhongHuLangGu",
+     "skillIds": [
+      2616,
+      2617,
+      2618
+     ]
+    },
+    {
+     "cid": 1643,
+     "name": "曹爽",
+     "liveExTypeNum": 89,
+     "liveExTypeKey": "GCETZhongHuLangGu",
+     "skillIds": [
+      2630,
+      2631
+     ]
+    },
+    {
+     "cid": 1633,
+     "name": "诸葛瑾",
+     "liveExTypeNum": 90,
+     "liveExTypeKey": "GCETZiJingYaoDao",
+     "skillIds": [
+      2642,
+      2644
+     ]
+    },
+    {
+     "cid": 1650,
+     "name": "关平",
+     "liveExTypeNum": 90,
+     "liveExTypeKey": "GCETZiJingYaoDao",
+     "skillIds": [
+      2641
+     ]
+    },
+    {
+     "cid": 1651,
+     "name": "吕蒙",
+     "liveExTypeNum": 90,
+     "liveExTypeKey": "GCETZiJingYaoDao",
+     "skillIds": [
+      3515,
+      3516
+     ]
+    },
+    {
+     "cid": 1652,
+     "name": "关羽",
+     "liveExTypeNum": 90,
+     "liveExTypeKey": "GCETZiJingYaoDao",
+     "skillIds": [
+      3819,
+      3820,
+      3860
+     ]
+    },
+    {
+     "cid": 1660,
+     "name": "曹昂",
+     "liveExTypeNum": 91,
+     "liveExTypeKey": "GCETDuZhiJiuJi",
+     "skillIds": [
+      2667,
+      2668
+     ]
+    },
+    {
+     "cid": 1661,
+     "name": "张绣",
+     "liveExTypeNum": 91,
+     "liveExTypeKey": "GCETDuZhiJiuJi",
+     "skillIds": [
+      2671,
+      2672
+     ]
+    },
+    {
+     "cid": 1662,
+     "name": "典韦",
+     "liveExTypeNum": 91,
+     "liveExTypeKey": "GCETDuZhiJiuJi",
+     "skillIds": [
+      2683,
+      2684
+     ]
+    },
+    {
+     "cid": 1663,
+     "name": "胡车儿",
+     "liveExTypeNum": 91,
+     "liveExTypeKey": "GCETDuZhiJiuJi",
+     "skillIds": [
+      2685
+     ]
+    },
+    {
+     "cid": 1700,
+     "name": "沮授",
+     "liveExTypeNum": 92,
+     "liveExTypeKey": "GCETQiZuoLunSheng",
+     "skillIds": [
+      2721,
+      2722
+     ]
+    },
+    {
+     "cid": 1701,
+     "name": "陈琳",
+     "liveExTypeNum": 92,
+     "liveExTypeKey": "GCETQiZuoLunSheng",
+     "skillIds": [
+      2723,
+      2724
+     ]
+    },
+    {
+     "cid": 1702,
+     "name": "许攸",
+     "liveExTypeNum": 92,
+     "liveExTypeKey": "GCETQiZuoLunSheng",
+     "skillIds": [
+      3782,
+      3783
+     ]
+    },
+    {
+     "cid": 1703,
+     "name": "淳于琼",
+     "liveExTypeNum": 92,
+     "liveExTypeKey": "GCETQiZuoLunSheng",
+     "skillIds": [
+      3517,
+      3518
+     ]
+    },
+    {
+     "cid": 1704,
+     "name": "杨奉",
+     "liveExTypeNum": 93,
+     "liveExTypeKey": "GCETWangZuoChangYi",
+     "skillIds": [
+      3866,
+      3867,
+      3868
+     ]
+    },
+    {
+     "cid": 2300,
+     "name": "董承",
+     "liveExTypeNum": 93,
+     "liveExTypeKey": "GCETWangZuoChangYi",
+     "skillIds": [
+      2807,
+      2808
+     ]
+    },
+    {
+     "cid": 2301,
+     "name": "曹洪",
+     "liveExTypeNum": 93,
+     "liveExTypeKey": "GCETWangZuoChangYi",
+     "skillIds": [
+      2809,
+      2810
+     ]
+    },
+    {
+     "cid": 2302,
+     "name": "刘协",
+     "liveExTypeNum": 93,
+     "liveExTypeKey": "GCETWangZuoChangYi",
+     "skillIds": [
+      2836,
+      2837,
+      2838
+     ]
+    },
+    {
+     "cid": 2500,
+     "name": "马谡",
+     "liveExTypeNum": 94,
+     "liveExTypeKey": "GCETWuHouDingNan",
+     "skillIds": [
+      3844,
+      3845
+     ]
+    },
+    {
+     "cid": 2501,
+     "name": "王平",
+     "liveExTypeNum": 94,
+     "liveExTypeKey": "GCETWuHouDingNan",
+     "skillIds": [
+      3852,
+      3853
+     ]
+    },
+    {
+     "cid": 2316,
+     "name": "法正",
+     "liveExTypeNum": 95,
+     "liveExTypeKey": "GCETFengChuSuGong",
+     "skillIds": [
+      3773,
+      3774
+     ]
+    },
+    {
+     "cid": 2317,
+     "name": "吴懿",
+     "liveExTypeNum": 95,
+     "liveExTypeKey": "GCETFengChuSuGong",
+     "skillIds": [
+      3775,
+      3776
+     ]
+    },
+    {
+     "cid": 2318,
+     "name": "张任",
+     "liveExTypeNum": 95,
+     "liveExTypeKey": "GCETFengChuSuGong",
+     "skillIds": [
+      3777,
+      3778,
+      3779
+     ]
+    },
+    {
+     "cid": 2319,
+     "name": "刘璋",
+     "liveExTypeNum": 95,
+     "liveExTypeKey": "GCETFengChuSuGong",
+     "skillIds": [
+      3806,
+      3807,
+      3808
+     ]
+    },
+    {
+     "cid": 1740,
+     "name": "邓艾",
+     "liveExTypeNum": 96,
+     "liveExTypeKey": "GCETYouLinJueZhan",
+     "skillIds": [
+      3716,
+      3717
+     ]
+    },
+    {
+     "cid": 1741,
+     "name": "胡烈",
+     "liveExTypeNum": 96,
+     "liveExTypeKey": "GCETYouLinJueZhan",
+     "skillIds": [
+      2875,
+      2876
+     ]
+    },
+    {
+     "cid": 1743,
+     "name": "钟会",
+     "liveExTypeNum": 96,
+     "liveExTypeKey": "GCETYouLinJueZhan",
+     "skillIds": [
+      3888,
+      3889,
+      3890
+     ]
+    },
+    {
+     "cid": 1681,
+     "name": "程昱",
+     "liveExTypeNum": 97,
+     "liveExTypeKey": "GCETZhouLangJiangJi",
+     "skillIds": [
+      3842,
+      3843
+     ]
+    },
+    {
+     "cid": 1682,
+     "name": "黄盖",
+     "liveExTypeNum": 97,
+     "liveExTypeKey": "GCETZhouLangJiangJi",
+     "skillIds": [
+      2758,
+      2759
+     ]
+    },
+    {
+     "cid": 1683,
+     "name": "蒋干",
+     "liveExTypeNum": 97,
+     "liveExTypeKey": "GCETZhouLangJiangJi",
+     "skillIds": [
+      3521,
+      3522
+     ]
+    },
+    {
+     "cid": 1684,
+     "name": "程普",
+     "liveExTypeNum": 97,
+     "liveExTypeKey": "GCETZhouLangJiangJi",
+     "skillIds": [
+      3874,
+      3875
+     ]
+    },
+    {
+     "cid": 1781,
+     "name": "骆统",
+     "liveExTypeNum": 98,
+     "liveExTypeKey": "GCETBoYanZhanHuo",
+     "skillIds": [
+      3730,
+      3731
+     ]
+    },
+    {
+     "cid": 1782,
+     "name": "黄权",
+     "liveExTypeNum": 98,
+     "liveExTypeKey": "GCETBoYanZhanHuo",
+     "skillIds": [
+      3728,
+      3729
+     ]
+    },
+    {
+     "cid": 1783,
+     "name": "朱然",
+     "liveExTypeNum": 98,
+     "liveExTypeKey": "GCETBoYanZhanHuo",
+     "skillIds": [
+      3749,
+      3750
+     ]
+    },
+    {
+     "cid": 1784,
+     "name": "徐盛",
+     "liveExTypeNum": 98,
+     "liveExTypeKey": "GCETBoYanZhanHuo",
+     "skillIds": [
+      3754,
+      2877
+     ]
+    }
+   ]
+  },
+  {
+   "lampOneTyp": 14,
+   "category": "威",
+   "count": 15,
+   "generals": [
+    {
+     "cid": 2200,
+     "name": "张辽",
+     "liveExTypeNum": 99,
+     "liveExTypeKey": "GCETShu",
+     "skillIds": [
+      2773,
+      2774
+     ]
+    },
+    {
+     "cid": 2202,
+     "name": "吕布",
+     "liveExTypeNum": 99,
+     "liveExTypeKey": "GCETShu",
+     "skillIds": [
+      2789,
+      2790
+     ]
+    },
+    {
+     "cid": 2204,
+     "name": "董卓",
+     "liveExTypeNum": 99,
+     "liveExTypeKey": "GCETShu",
+     "skillIds": [
+      2817,
+      2818
+     ]
+    },
+    {
+     "cid": 2205,
+     "name": "马超",
+     "liveExTypeNum": 99,
+     "liveExTypeKey": "GCETShu",
+     "skillIds": [
+      3712,
+      3713
+     ]
+    },
+    {
+     "cid": 2206,
+     "name": "公孙瓒",
+     "liveExTypeNum": 99,
+     "liveExTypeKey": "GCETShu",
+     "skillIds": [
+      3809,
+      3810
+     ]
+    },
+    {
+     "cid": 2207,
+     "name": "马腾",
+     "liveExTypeNum": 99,
+     "liveExTypeKey": "GCETShu",
+     "skillIds": [
+      3849,
+      3850,
+      3851
+     ]
+    },
+    {
+     "cid": 2208,
+     "name": "曹彰",
+     "liveExTypeNum": 99,
+     "liveExTypeKey": "GCETShu",
+     "skillIds": [
+      3879,
+      3880
+     ]
+    },
+    {
+     "cid": 2201,
+     "name": "孙权",
+     "liveExTypeNum": 100,
+     "liveExTypeKey": "GCETJun",
+     "skillIds": [
+      2782,
+      2816
+     ]
+    },
+    {
+     "cid": 2203,
+     "name": "曹丕",
+     "liveExTypeNum": 100,
+     "liveExTypeKey": "GCETJun",
+     "skillIds": [
+      2800,
+      2801,
+      2802
+     ]
+    },
+    {
+     "cid": 2222,
+     "name": "曹操",
+     "liveExTypeNum": 100,
+     "liveExTypeKey": "GCETJun",
+     "skillIds": [
+      3737,
+      3738,
+      3739
+     ]
+    },
+    {
+     "cid": 2223,
+     "name": "孙策",
+     "liveExTypeNum": 100,
+     "liveExTypeKey": "GCETJun",
+     "skillIds": [
+      3755,
+      3756
+     ]
+    },
+    {
+     "cid": 2224,
+     "name": "刘备",
+     "liveExTypeNum": 100,
+     "liveExTypeKey": "GCETJun",
+     "skillIds": [
+      3798,
+      3799
+     ]
+    },
+    {
+     "cid": 2236,
+     "name": "孙尚香",
+     "liveExTypeNum": 103,
+     "liveExTypeKey": "GCETPianYuWeiFeng",
+     "skillIds": [
+      3752,
+      3753
+     ]
+    },
+    {
+     "cid": 2237,
+     "name": "关银屏",
+     "liveExTypeNum": 103,
+     "liveExTypeKey": "GCETPianYuWeiFeng",
+     "skillIds": [
+      3814,
+      3815
+     ]
+    },
+    {
+     "cid": 2238,
+     "name": "张星彩",
+     "liveExTypeNum": 103,
+     "liveExTypeKey": "GCETPianYuWeiFeng",
+     "skillIds": [
+      3838,
+      3839
+     ]
+    }
+   ]
+  }
+ ]
+}

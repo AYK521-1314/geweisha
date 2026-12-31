@@ -1,0 +1,2128 @@
+{
+ "batch": "B2-P05",
+ "count": 33,
+ "announcementBaseline": {
+  "count": 103,
+  "sha256": "e209d11cb2582129d5ab6d175eb2284d585e0f42078cb5851fa91ddc87030894",
+  "liveVersion": "6.5.1",
+  "upcoming": "6.5.2",
+  "url": "https://yjcmgg.sanguosha.com/api/list"
+ },
+ "threeWayCrosscheck": {
+  "sources": [
+   "datapack app.config.character.json / app.config.dianjiang.json / app.config.spell_desc.json / general_ui.tsv",
+   "client Lua app.enum.SkillId.lua / app.skill.Skills.lua / app.skill.spell.lua / app.skill.general.*.lua",
+   "2026 official announcements yjcmgg.sanguosha.com/api/list (103) + x.sanguosha.com hero page (302->404)"
+  ],
+  "implemented": 59,
+  "newFactories": 47,
+  "reusedIdenticalSpellIds": 12,
+  "readOnlyDisclosures": [
+   "6.3.7版本(2026-04-23) 界曹冲【称象】措辞调整：P05 标准曹冲 441 以 datapack Desc 原文落地，不回改 2716",
+   "6.2.2版本(2025-08-13) 修复界沮授【矢北】技能时机错误：P05 标准沮授 492 以 datapack Desc 原文落地",
+   "6.5.2版本(2026-12-29 19:15) 无 P05 武将调整；新增运营/UI 功能仅登记披露不实现",
+   "x.sanguosha.com/hero/{cid}.html 实测 302->/404，不拿 OL/百科补数"
+  ],
+  "announcementMatches": [
+   {
+    "index": 3,
+    "label": "6.5.0",
+    "time": "2026-11-26 06:12",
+    "matchedNames": [
+     "安国"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#3"
+   },
+   {
+    "index": 6,
+    "label": "6.4.5",
+    "time": "2026-10-28 17:53",
+    "matchedNames": [
+     "朱然"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#6"
+   },
+   {
+    "index": 11,
+    "label": "6.4.2",
+    "time": "2026-08-19 18:38",
+    "matchedNames": [
+     "沮授"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#11"
+   },
+   {
+    "index": 12,
+    "label": "6.4.1",
+    "time": "2026-07-29 22:10",
+    "matchedNames": [
+     "朱然"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#12"
+   },
+   {
+    "index": 16,
+    "label": "4月30日自走棋平衡性调整",
+    "time": "2026-04-29 21:58",
+    "matchedNames": [
+     "御策"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#16"
+   },
+   {
+    "index": 17,
+    "label": "6.3.7版本",
+    "time": "2026-04-23 09:37",
+    "matchedNames": [
+     "曹冲",
+     "沮授",
+     "称象"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#17"
+   },
+   {
+    "index": 22,
+    "label": "闪闪盛典",
+    "time": "2026-03-02 18:59",
+    "matchedNames": [
+     "关平",
+     "吴懿",
+     "沮授"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#22"
+   },
+   {
+    "index": 25,
+    "label": "6.3.3.1版本更新公告",
+    "time": "2026-02-11 19:05",
+    "matchedNames": [
+     "朱然"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#25"
+   },
+   {
+    "index": 27,
+    "label": "6.3.3版本公告",
+    "time": "2026-02-05 15:17",
+    "matchedNames": [
+     "朱然"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#27"
+   },
+   {
+    "index": 30,
+    "label": "腊八纳福",
+    "time": "2026-01-23 17:54",
+    "matchedNames": [
+     "朱然"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#30"
+   },
+   {
+    "index": 31,
+    "label": "大寒活动",
+    "time": "2026-01-16 17:48",
+    "matchedNames": [
+     "关平"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#31"
+   },
+   {
+    "index": 42,
+    "label": "6.2.2版本",
+    "time": "2025-08-13 17:07",
+    "matchedNames": [
+     "沮授",
+     "矢北"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#42"
+   },
+   {
+    "index": 43,
+    "label": "6.2.1版本",
+    "time": "2025-08-13 16:34",
+    "matchedNames": [
+     "沮授"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#43"
+   },
+   {
+    "index": 49,
+    "label": "机关造物",
+    "time": "2025-05-28 10:22",
+    "matchedNames": [
+     "满宠"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#49"
+   },
+   {
+    "index": 52,
+    "label": "风起云息",
+    "time": "2025-05-07 11:20",
+    "matchedNames": [
+     "关平",
+     "御策",
+     "曹休",
+     "蔡夫人"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#52"
+   },
+   {
+    "index": 54,
+    "label": "6.1.8版本",
+    "time": "2025-04-23 21:04",
+    "matchedNames": [
+     "曹叡"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#54"
+   },
+   {
+    "index": 57,
+    "label": "6.1.6版本",
+    "time": "2025-03-26 20:15",
+    "matchedNames": [
+     "孙鲁班"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#57"
+   },
+   {
+    "index": 59,
+    "label": "自走棋S3-秣马厉兵",
+    "time": "2025-02-28 19:03",
+    "matchedNames": [
+     "御策"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#59"
+   },
+   {
+    "index": 65,
+    "label": "新春年兽",
+    "time": "2025-01-20 18:09",
+    "matchedNames": [
+     "关平",
+     "沮授",
+     "满宠"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#65"
+   },
+   {
+    "index": 74,
+    "label": "武将限时体验",
+    "time": "2024-11-16 08:49",
+    "matchedNames": [
+     "沮授"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#74"
+   },
+   {
+    "index": 80,
+    "label": "文和演兵调整",
+    "time": "2024-09-30 11:12",
+    "matchedNames": [
+     "御策",
+     "曹休"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#80"
+   },
+   {
+    "index": 88,
+    "label": "创玩盛典",
+    "time": "2024-07-13 01:09",
+    "matchedNames": [
+     "满宠"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#88"
+   },
+   {
+    "index": 92,
+    "label": "粽香端午",
+    "time": "2024-06-07 17:36",
+    "matchedNames": [
+     "关平"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#92"
+   },
+   {
+    "index": 96,
+    "label": "5.6.5版本",
+    "time": "2024-04-26 09:02",
+    "matchedNames": [
+     "吴懿"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#96"
+   },
+   {
+    "index": 101,
+    "label": "火烧赤壁",
+    "time": "2023-12-26 14:36",
+    "matchedNames": [
+     "满宠"
+    ],
+    "url": "https://yjcmgg.sanguosha.com/api/list#101"
+   }
+  ]
+ },
+ "heroes": [
+  {
+   "cid": 310,
+   "name": "曹冲",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    441,
+    442
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/131001.png",
+    "res/assets/runtime/general/seat/static/131001.png"
+   ],
+   "skills": [
+    {
+     "spellId": 441,
+     "name": "称象",
+     "desc": "每当你受到伤害后，你可以亮出牌堆顶的四张牌。若如此做，你获得其中任意张点数之和小于等于13的牌，然后将其余的牌置入弃牌堆",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "CHENG_XIANG(SkillId.lua:398)",
+     "skillsLuaLine": 258,
+     "luaSpellLine": 3874,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.ChengXiang.lua",
+     "luaClassLine": 3,
+     "luaName": "称象",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 442,
+     "name": "仁心",
+     "desc": "每当体力值为1的一名其他角色受到伤害时，你可以翻面并弃置一张装备牌。若如此做，防止此伤害",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "REN_XIN(SkillId.lua:399)",
+     "skillsLuaLine": 259,
+     "luaSpellLine": 3883,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.RenXin.lua",
+     "luaClassLine": 3,
+     "luaName": "仁心",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 311,
+   "name": "郭淮",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    443
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/131101.png",
+    "res/assets/runtime/general/seat/static/131101.png",
+    "res/assets/runtime/general/window/131101.png"
+   ],
+   "skills": [
+    {
+     "spellId": 443,
+     "name": "精策",
+     "desc": "出牌阶段结束时，若你于此回合内使用过的牌的数量大于等于你当前的体力值，你可以摸两张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "JING_CE(SkillId.lua:400)",
+     "skillsLuaLine": 257,
+     "luaSpellLine": 3893,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.JingCe.lua",
+     "luaClassLine": 3,
+     "luaName": "精策",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 312,
+   "name": "满宠",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    444,
+    445
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/131201.png"
+   ],
+   "skills": [
+    {
+     "spellId": 444,
+     "name": "峻刑",
+     "desc": "出牌阶段限一次，你可以弃置至少一张手牌并选择一名其他角色，令其选择一项：1.弃置与你弃置的牌类别均不同的一张手牌；2.翻面，然后摸等量的牌",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "JUN_XING(SkillId.lua:401)",
+     "skillsLuaLine": 261,
+     "luaSpellLine": 3902,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.JunXing.lua",
+     "luaClassLine": 5,
+     "luaName": "峻刑",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 445,
+     "name": "御策",
+     "desc": "每当你受到伤害后，你可以展示一张手牌，令来源选择是否弃置与之类别不同的一张手牌，若其选择否，你回复1点体力",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "YU_CE(SkillId.lua:402)",
+     "skillsLuaLine": 262,
+     "luaSpellLine": 3913,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.YuCe.lua",
+     "luaClassLine": 5,
+     "luaName": "御策",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 313,
+   "name": "关平",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    446
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/131301.png",
+    "res/assets/runtime/general/head/131301.png",
+    "res/assets/runtime/general/seat/static/131301.png",
+    "res/assets/runtime/general/window/131301.png"
+   ],
+   "skills": [
+    {
+     "spellId": 446,
+     "name": "龙吟",
+     "desc": "每当一名角色于其出牌阶段内使用【杀】时，你可以弃置一张牌，令此【杀】不计入限制的使用次数，然后若此【杀】为红色，你摸一张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "LONG_YIN(SkillId.lua:403)",
+     "skillsLuaLine": 260,
+     "luaSpellLine": 3924,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.LongYin.lua",
+     "luaClassLine": 3,
+     "luaName": "龙吟",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 314,
+   "name": "简雍",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    447,
+    448
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/131401.png"
+   ],
+   "skills": [
+    {
+     "spellId": 447,
+     "name": "巧说",
+     "desc": "出牌阶段开始时，你可以与一名角色拼点。若你赢，你使用下一张基本牌或非延时类锦囊牌能额外（无距离限制）或少选择一个目标，直到回合结束。若你没赢，你不能使用锦囊牌，直到回合结束",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "QIAO_SHUO(SkillId.lua:404)",
+     "skillsLuaLine": 267,
+     "luaSpellLine": 3934,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.QiaoShuo.lua",
+     "luaClassLine": 5,
+     "luaName": "巧说",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 448,
+     "name": "纵适",
+     "desc": "每当你拼点赢，你可以获得两张拼点的牌中点数小的一张；每当你拼点没赢，你可以获得你拼点的牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "ZONG_SHI_2013(SkillId.lua:405)",
+     "skillsLuaLine": 264,
+     "luaSpellLine": 3944,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.ZongShiSanJiang.lua",
+     "luaClassLine": 3,
+     "luaName": "纵适",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 315,
+   "name": "刘封",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    449
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/131501.png",
+    "res/assets/runtime/general/head/131501.png",
+    "res/assets/runtime/general/seat/static/131501.png",
+    "res/assets/runtime/general/window/131501.png"
+   ],
+   "skills": [
+    {
+     "spellId": 449,
+     "name": "陷嗣",
+     "desc": "准备阶段开始时，你可以选择一至两名有牌的角色，将这些角色的各一张牌置于武将牌上，称为【逆】；每当一名角色需要对你使用【杀】时，其可以将两张【逆】置入弃牌堆，视为对你使用【杀】（有距离限制且计入出牌阶段限制的使用次数）",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "XIAN_SI(SkillId.lua:406)",
+     "skillsLuaLine": 275,
+     "luaSpellLine": 3953,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.XianSi.lua",
+     "luaClassLine": 7,
+     "luaName": "陷嗣",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 316,
+   "name": "潘璋马忠",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    450,
+    451
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/131601.png"
+   ],
+   "skills": [
+    {
+     "spellId": 450,
+     "name": "夺刀",
+     "desc": "每当你受到【杀】造成的伤害后，你可以弃置一张牌，获得来源装备区里的武器牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "DUO_DAO(SkillId.lua:407)",
+     "skillsLuaLine": 266,
+     "luaSpellLine": 3963,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.DuoDao.lua",
+     "luaClassLine": 3,
+     "luaName": "夺刀",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 451,
+     "name": "暗箭",
+     "desc": "每当你使用【杀】对目标角色造成伤害时，若你不在其攻击范围内，你令伤害值+1",
+     "descModify": "",
+     "attribute": 56,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "AN_JIAN(SkillId.lua:408)",
+     "skillsLuaLine": 265,
+     "luaSpellLine": 3973,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.AnJian.lua",
+     "luaClassLine": 3,
+     "luaName": "暗箭",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 317,
+   "name": "虞翻",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    452,
+    453
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/131701.png"
+   ],
+   "skills": [
+    {
+     "spellId": 452,
+     "name": "纵玄",
+     "desc": "每当你的牌因弃置而置入弃牌堆前，你可以将其中至少一张牌以任意顺序置于牌堆顶",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "ZONG_XUAN(SkillId.lua:409)",
+     "skillsLuaLine": 274,
+     "luaSpellLine": 3982,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.ZongXuan.lua",
+     "luaClassLine": 3,
+     "luaName": "纵玄",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 453,
+     "name": "直言",
+     "desc": "结束阶段，你可以令一名角色摸一张牌并展示之，若此牌为装备牌，则该角色使用此牌，然后其回复1点体力",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "ZHI_YAN(SkillId.lua:410)",
+     "skillsLuaLine": 273,
+     "luaSpellLine": 3991,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.ZhiYan.lua",
+     "luaClassLine": 3,
+     "luaName": "直言",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 318,
+   "name": "朱然",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    454
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/131801.png"
+   ],
+   "skills": [
+    {
+     "spellId": 454,
+     "name": "胆守",
+     "desc": "出牌阶段，你可以弃置X张牌并选择你攻击范围内的一名角色，若X：为1，你弃置其一张牌；为2，其将一张牌交给你；为3，你对其造成1点伤害；大于等于4，你与其各摸两张牌。（X为你此前于此阶段内发动过【胆守】的次数+1）",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "DAN_SHOU(SkillId.lua:411)",
+     "skillsLuaLine": 263,
+     "luaSpellLine": 4001,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.DanShou.lua",
+     "luaClassLine": 5,
+     "luaName": "胆守",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 319,
+   "name": "伏皇后",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 4,
+   "gender": 2,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    455,
+    456
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/131901.png",
+    "res/assets/runtime/general/seat/static/131901.png"
+   ],
+   "skills": [
+    {
+     "spellId": 455,
+     "name": "惴恐",
+     "desc": "其他角色的准备阶段，若你已受伤，你可以与该角色拼点。若你赢，直到回合结束，该角色使用的牌不能指定除该角色外的角色为目标；若你没赢，直到回合结束，该角色与你的距离视为1",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "ZHUI_KONG(SkillId.lua:412)",
+     "skillsLuaLine": 272,
+     "luaSpellLine": 4011,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.ZhuiKong.lua",
+     "luaClassLine": 4,
+     "luaName": "惴恐",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 456,
+     "name": "求援",
+     "desc": "当你成为【杀】的目标时，你可以令另一名其他角色(不能是此【杀】的使用者)选择一项：交给你一张【闪】；或成为此【杀】的额外目标",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "QIU_YUAN(SkillId.lua:413)",
+     "skillsLuaLine": 271,
+     "luaSpellLine": 4020,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.QiuYuan.lua",
+     "luaClassLine": 5,
+     "luaName": "求援",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 320,
+   "name": "李儒",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 4,
+   "gender": 1,
+   "exType": "GCETYiJiang2013",
+   "djExType": "GCETYiJiang2013",
+   "baseGeneralId": 0,
+   "spellIds": [
+    750,
+    751,
+    752
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/132001.png",
+    "res/assets/runtime/general/seat/static/132001.png"
+   ],
+   "skills": [
+    {
+     "spellId": 750,
+     "name": "灭计",
+     "desc": "出牌阶段限一次，你可以将一张黑色锦囊牌置于牌堆顶并选择一名有手牌的其他角色，然后令该角色选择一项：弃置一张锦囊牌；或依次弃置两张非锦囊牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "MIE_JI_NEW(SkillId.lua:576)",
+     "skillsLuaLine": 268,
+     "luaSpellLine": 5163,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.MieJi.lua",
+     "luaClassLine": 5,
+     "luaName": "灭计",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 751,
+     "name": "绝策",
+     "desc": "结束阶段，你可以对没有手牌的一名其他角色造成1点伤害",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "JUE_CE_NEW(SkillId.lua:577)",
+     "skillsLuaLine": 270,
+     "luaSpellLine": 5173,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.JueCe.lua",
+     "luaClassLine": 4,
+     "luaName": "绝策",
+     "registeredBeforeP05": true
+    },
+    {
+     "spellId": 752,
+     "name": "焚城",
+     "desc": "限定技，出牌阶段，你可以令所有其他角色依次选择一项：弃置至少X张牌（X为发动此技能时该角色的上家以此法弃置牌的数量+1）；或受到你对其造成的2点火焰伤害",
+     "descModify": "",
+     "attribute": 72,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "FEN_CHENG_NEW(SkillId.lua:578)",
+     "skillsLuaLine": 269,
+     "luaSpellLine": 5183,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sanjiang.FenCheng.lua",
+     "luaClassLine": 4,
+     "luaName": "焚城",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 321,
+   "name": "曹真",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    477
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/132101.png",
+    "res/assets/runtime/general/seat/static/132101.png"
+   ],
+   "skills": [
+    {
+     "spellId": 477,
+     "name": "司敌",
+     "desc": "其他角色出牌阶段开始时，你可以弃置一张与你装备区里的牌颜色相同的非基本牌，然后该角色于此阶段内不能使用和打出与此牌颜色相同的牌。此阶段结束时 ，若其此阶段没有使用【杀】，视为你对其使用了【杀】 。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "SI_DI(SkillId.lua:432)",
+     "skillsLuaLine": 280,
+     "luaSpellLine": 4151,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.SiDi.lua",
+     "luaClassLine": 5,
+     "luaName": "司敌",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 322,
+   "name": "韩浩史涣",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    478,
+    479
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/132201.png"
+   ],
+   "skills": [
+    {
+     "spellId": 478,
+     "name": "慎断",
+     "desc": "每当你的一张被弃置的黑色基本牌置入弃牌堆后，你可以将此牌当【兵粮寸断】使用（无距离限制）",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "SHEN_DUAN(SkillId.lua:433)",
+     "skillsLuaLine": 282,
+     "luaSpellLine": 4161,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.ShenDuan.lua",
+     "luaClassLine": 5,
+     "luaName": "慎断",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 479,
+     "name": "勇略",
+     "desc": "其他角色的判定阶段开始时，若其在你的攻击范围内，你可以弃置其判定区里的一张牌，视为对其使用【杀】，然后若此【杀】未造成过伤害，你摸一张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "YONG_LUE(SkillId.lua:434)",
+     "skillsLuaLine": 283,
+     "luaSpellLine": 4171,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.YongLue.lua",
+     "luaClassLine": 3,
+     "luaName": "勇略",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 323,
+   "name": "陈群",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    480,
+    481
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/132301.png",
+    "res/assets/runtime/general/seat/static/132301.png"
+   ],
+   "skills": [
+    {
+     "spellId": 480,
+     "name": "品第",
+     "desc": "出牌阶段，你可以弃置一张牌并选择一名其他角色（不能弃置相同类型牌且不能指定相同的角色），然后令其执行一项：摸X张牌；弃置X张牌（X为本回合此技能发动次数）。若其已受伤，你须横置自身。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "PING_DI(SkillId.lua:435)",
+     "skillsLuaLine": 287,
+     "luaSpellLine": 4180,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.PingDi.lua",
+     "luaClassLine": 6,
+     "luaName": "品第",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 481,
+     "name": "法恩",
+     "desc": "当一名角色翻至正面或横置后，你可以令其摸一张牌。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "FA_EN(SkillId.lua:436)",
+     "skillsLuaLine": 286,
+     "luaSpellLine": 4190,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.FaEn.lua",
+     "luaClassLine": 3,
+     "luaName": "法恩",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 324,
+   "name": "吴懿",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    482
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/132401.png"
+   ],
+   "skills": [
+    {
+     "spellId": 482,
+     "name": "奔袭",
+     "desc": "锁定技，每当你于回合内使用的牌结算结束后，你与其他角色的距离于此回合内-1；你的回合内，若你与所有角色的距离均为1，你无视其他角色的防具，且你使用的【杀】可额外指定一个目标",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "BEN_XI(SkillId.lua:437)",
+     "skillsLuaLine": 218,
+     "luaSpellLine": 4199,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.BenXi.lua",
+     "luaClassLine": 5,
+     "luaName": "奔袭",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 325,
+   "name": "周仓",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    483
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/132501.png",
+    "res/assets/runtime/general/seat/static/132501.png"
+   ],
+   "skills": [
+    {
+     "spellId": 483,
+     "name": "忠勇",
+     "desc": "当你使用的【杀】结算完毕后，你可以将此【杀】或目标角色使用的【闪】交给一名该角色以外的其他角色，以此法获得红色牌的角色可以对你攻击范围内的角色使用一张【杀】",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "ZHONG_YONG(SkillId.lua:438)",
+     "skillsLuaLine": 281,
+     "luaSpellLine": 4209,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.ZhongYong.lua",
+     "luaClassLine": 5,
+     "luaName": "忠勇",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 326,
+   "name": "张松",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    484,
+    485
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/132601.png"
+   ],
+   "skills": [
+    {
+     "spellId": 484,
+     "name": "强识",
+     "desc": "出牌阶段开始时，你可以展示一名其他角色的一张手牌，若如此做，每当你于此阶段内使用与之类别相同的牌时，你可以摸一张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "QIANG_ZHI(SkillId.lua:439)",
+     "skillsLuaLine": 219,
+     "luaSpellLine": 4220,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.QiangZhi.lua",
+     "luaClassLine": 4,
+     "luaName": "强识",
+     "registeredBeforeP05": true
+    },
+    {
+     "spellId": 485,
+     "name": "献图",
+     "desc": "其他角色的出牌阶段开始时，你可以摸两张牌，然后将两张牌交给该角色，若如此做，此阶段结束时，若其未于此阶段内杀死过角色，你失去1点体力",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "XIAN_TU(SkillId.lua:440)",
+     "skillsLuaLine": 220,
+     "luaSpellLine": 4230,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.XianTu.lua",
+     "luaClassLine": 4,
+     "luaName": "献图",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 327,
+   "name": "孙鲁班",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 3,
+   "gender": 2,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    486,
+    487
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/132701.png",
+    "res/assets/runtime/general/seat/static/132701.png",
+    "res/assets/runtime/general/window/132701.png"
+   ],
+   "skills": [
+    {
+     "spellId": 486,
+     "name": "谮毁",
+     "desc": "出牌阶段限一次，当你使用【杀】或黑色非延时类锦囊牌指定唯一目标时，你可令可以成为此牌目标的另一名其他角色选择一项：交给你一张牌并成为此牌的使用者；或成为此牌的额外目标",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "ZEN_HUI(SkillId.lua:441)",
+     "skillsLuaLine": 276,
+     "luaSpellLine": 4240,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.ZenHui.lua",
+     "luaClassLine": 5,
+     "luaName": "谮毁",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 487,
+     "name": "骄矜",
+     "desc": "每当你受到男性角色造成的伤害时，你可以弃置一张装备牌，令伤害值-1。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "JIAO_JIN(SkillId.lua:442)",
+     "skillsLuaLine": 277,
+     "luaSpellLine": 4251,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.JiaoJin.lua",
+     "luaClassLine": 3,
+     "luaName": "骄矜",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 328,
+   "name": "朱桓",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    396,
+    397
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/132801.png"
+   ],
+   "skills": [
+    {
+     "spellId": 396,
+     "name": "奋励",
+     "desc": "若你的手牌数为全场最多，你可以跳过摸牌阶段；若你的体力值为全场最多，你可以跳过出牌阶段；若你的装备区里有牌且数量为全场最多，你可以跳过弃牌阶段。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "FEN_LI(SkillId.lua:353)",
+     "skillsLuaLine": 285,
+     "luaSpellLine": 3555,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.FenLi.lua",
+     "luaClassLine": 3,
+     "luaName": "奋励",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 397,
+     "name": "平寇",
+     "desc": "回合结束时，你可以对至多X名其他角色各造成1点伤害（X为你本回合跳过的阶段数）。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "PING_KOU(SkillId.lua:354)",
+     "skillsLuaLine": 284,
+     "luaSpellLine": 3565,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.PingKou.lua",
+     "luaClassLine": 3,
+     "luaName": "平寇",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 329,
+   "name": "顾雍",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    489,
+    490
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/132901.png"
+   ],
+   "skills": [
+    {
+     "spellId": 489,
+     "name": "慎行",
+     "desc": "出牌阶段，你可以弃置两张牌，摸一张牌",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "SHEN_XING(SkillId.lua:444)",
+     "skillsLuaLine": 278,
+     "luaSpellLine": 4271,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.ShenXing.lua",
+     "luaClassLine": 3,
+     "luaName": "慎行",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 490,
+     "name": "秉壹",
+     "desc": "结束阶段，你可以展示所有手牌，若颜色均相同，你令一至X名角色各摸一张牌（X为你的手牌数）",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "BING_YI(SkillId.lua:445)",
+     "skillsLuaLine": 279,
+     "luaSpellLine": 4281,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.sijiang.BingYi.lua",
+     "luaClassLine": 4,
+     "luaName": "秉壹",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 330,
+   "name": "沮授",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 4,
+   "gender": 1,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    491,
+    492
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/133001.png",
+    "res/assets/runtime/general/seat/static/133001.png"
+   ],
+   "skills": [
+    {
+     "spellId": 491,
+     "name": "渐营",
+     "desc": "每当你于出牌阶段内使用与你于此阶段内使用的上一张牌点数/花色相同的牌时，你可以摸一张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "JIAN_YING(SkillId.lua:446)",
+     "skillsLuaLine": 223,
+     "luaSpellLine": 4291,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.JianYing.lua",
+     "luaClassLine": 3,
+     "luaName": "渐营",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 492,
+     "name": "矢北",
+     "desc": "锁定技，每当你于一名角色的回合内受到第一次伤害后，你回复1点体力；每当你于一名角色的回合内受到第X次伤害后（X至少为2），你失去1点体力",
+     "descModify": "",
+     "attribute": 56,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "SHI_BEI(SkillId.lua:447)",
+     "skillsLuaLine": 224,
+     "luaSpellLine": 4300,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ShiBei.lua",
+     "luaClassLine": 3,
+     "luaName": "矢北",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 331,
+   "name": "蔡夫人",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 4,
+   "gender": 2,
+   "exType": "GCETYiJiang2014",
+   "djExType": "GCETYiJiang2014",
+   "baseGeneralId": 0,
+   "spellIds": [
+    493,
+    494
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/133101.png",
+    "res/assets/runtime/general/head/133101.png",
+    "res/assets/runtime/general/seat/static/133101.png",
+    "res/assets/runtime/general/window/133101.png"
+   ],
+   "skills": [
+    {
+     "spellId": 493,
+     "name": "窃听",
+     "desc": "一名其他角色的回合结束时，若其未于此回合内使用过指定另一名角色为目标的牌，你可以选择一项：将其装备区里的一张牌移动至你装备区里的相应位置；或摸一张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "QIE_TING(SkillId.lua:448)",
+     "skillsLuaLine": 221,
+     "luaSpellLine": 4309,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.QieTing.lua",
+     "luaClassLine": 4,
+     "luaName": "窃听",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 494,
+     "name": "献州",
+     "desc": "限定技，出牌阶段，你可以将装备区里的所有牌交给一名其他角色，然后该角色选择一项：令你回复X点体力；或对其攻击范围内的X名角色各造成1点伤害(X为你以此法交给该角色的牌的数量)",
+     "descModify": "",
+     "attribute": 72,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "XIAN_ZHOU(SkillId.lua:449)",
+     "skillsLuaLine": 222,
+     "luaSpellLine": 4319,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.XianZhou.lua",
+     "luaClassLine": 6,
+     "luaName": "献州",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 332,
+   "name": "曹叡",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    730,
+    731,
+    732
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/133201.png",
+    "res/assets/runtime/general/head/133201.png",
+    "res/assets/runtime/general/seat/static/133201.png",
+    "res/assets/runtime/general/window/133201.png"
+   ],
+   "skills": [
+    {
+     "spellId": 730,
+     "name": "恢拓",
+     "desc": "每当你受到伤害后，你可以令一名角色进行一次判定，若结果为红色，该角色回复1点体力；若结果为黑色，该角色摸X张牌(X为此次伤害的伤害数).",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "HUI_TUO(SkillId.lua:470)",
+     "skillsLuaLine": 293,
+     "luaSpellLine": 4983,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.HuiTuo.lua",
+     "luaClassLine": 4,
+     "luaName": "恢拓",
+     "registeredBeforeP05": true
+    },
+    {
+     "spellId": 731,
+     "name": "明鉴",
+     "desc": "出牌阶段限一次,你可以将所有手牌交给一名其他角色.若如此做,该角色于其下回合的手牌上限+1,且出牌阶段内使用【杀】的次数上限+1。",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "MING_JIAN(SkillId.lua:471)",
+     "skillsLuaLine": 294,
+     "luaSpellLine": 4993,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.MingJian.lua",
+     "luaClassLine": 4,
+     "luaName": "明鉴",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 732,
+     "name": "兴衰",
+     "desc": "主公技，限定技，当你进入濒死状态时，其他魏势力角色可依次令你回复1点体力，然后这些角色依次受到1点伤害。",
+     "descModify": "",
+     "attribute": 232,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "XING_SHUAI(SkillId.lua:472)",
+     "skillsLuaLine": 295,
+     "luaSpellLine": 5003,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.XingShuai.lua",
+     "luaClassLine": 3,
+     "luaName": "兴衰",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 333,
+   "name": "曹休",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    760,
+    761
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/133301.png"
+   ],
+   "skills": [
+    {
+     "spellId": 760,
+     "name": "千驹",
+     "desc": "锁定技，若你已受伤，当你计算与其他角色的距离时-X（X为你已损失体力值）",
+     "descModify": "",
+     "attribute": 56,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "QIAN_JU(SkillId.lua:488)",
+     "skillsLuaLine": 291,
+     "luaSpellLine": 5222,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.QianJu.lua",
+     "luaClassLine": 4,
+     "luaName": "千驹",
+     "registeredBeforeP05": true
+    },
+    {
+     "spellId": 761,
+     "name": "倾袭",
+     "desc": "当你使用【杀】对目标造成一次伤害时，若你的装备区里有武器牌，你可以令其选择一项：1.弃置X张手牌（X为此武器牌的攻击范围），若如此做，其弃置你的此武器牌；2.令伤害值+1",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "QING_XI(SkillId.lua:489)",
+     "skillsLuaLine": 292,
+     "luaSpellLine": 5231,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.QingXi.lua",
+     "luaClassLine": 4,
+     "luaName": "倾袭",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 334,
+   "name": "钟繇",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 1,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    734,
+    735
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/133401.png",
+    "res/assets/runtime/general/seat/static/133401.png"
+   ],
+   "skills": [
+    {
+     "spellId": 734,
+     "name": "活墨",
+     "desc": "当你需要使用与你于当前回合内使用过的牌牌名不同的基本牌时，你可以将一张不为基本牌的黑色牌置于牌堆顶。若如此做，你视为使用此基本牌。",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "HUO_MO(SkillId.lua:473)",
+     "skillsLuaLine": 231,
+     "luaSpellLine": 5013,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.HuoMo.lua",
+     "luaClassLine": 5,
+     "luaName": "活墨",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 735,
+     "name": "佐定",
+     "desc": "当其他角色于其出牌阶段内使用黑桃牌指定目标后，若所有角色于此阶段内均未受到过伤害，则你可以令其中的一个目标摸一张牌。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "ZUO_DING(SkillId.lua:474)",
+     "skillsLuaLine": 232,
+     "luaSpellLine": 5023,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ZuoDing.lua",
+     "luaClassLine": 4,
+     "luaName": "佐定",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 335,
+   "name": "刘谌",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    736,
+    737
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/133501.png",
+    "res/assets/runtime/general/seat/static/133501.png",
+    "res/assets/runtime/general/window/133501.png"
+   ],
+   "skills": [
+    {
+     "spellId": 736,
+     "name": "战绝",
+     "desc": "你可以将所有手牌当【决斗】使用，然后你摸一张牌，受到过此【决斗】造成的伤害的角色各摸一张牌，若你在同一阶段内以此法摸过两张或更多的牌，则此技能失效直到回合结束。",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "ZHAN_JUE(SkillId.lua:475)",
+     "skillsLuaLine": 233,
+     "luaSpellLine": 5033,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ZhanJue.lua",
+     "luaClassLine": 5,
+     "luaName": "战绝",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 737,
+     "name": "勤王",
+     "desc": "主公技，当你需要使用或打出【杀】时，你可以弃置一张牌，然后令其他蜀势力角色选择是否打出一张【杀】（视为由你使用或打出）。若有角色响应，该角色摸一张牌",
+     "descModify": "",
+     "attribute": 136,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "QIN_WANG(SkillId.lua:476)",
+     "skillsLuaLine": 234,
+     "luaSpellLine": 5043,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.QinWang.lua",
+     "luaClassLine": 7,
+     "luaName": "勤王",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 336,
+   "name": "夏侯氏",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 2,
+   "gender": 2,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    738,
+    739
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/133601.png",
+    "res/assets/runtime/general/head/133601.png",
+    "res/assets/runtime/general/seat/static/133601.png",
+    "res/assets/runtime/general/window/133601.png"
+   ],
+   "skills": [
+    {
+     "spellId": 738,
+     "name": "樵拾",
+     "desc": "其他角色的结束阶段，若你的手牌数与其相等，则你可以与其各摸一张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "QIAO_SHI(SkillId.lua:477)",
+     "skillsLuaLine": 288,
+     "luaSpellLine": 5054,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.QiaoShi.lua",
+     "luaClassLine": 3,
+     "luaName": "樵拾",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 739,
+     "name": "燕语",
+     "desc": "出牌阶段，你可以重铸【杀】。出牌阶段结束时，若你于此阶段重铸了两张或者更多的【杀】，则你可以令一名男性角色摸两张牌",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "YAN_YU(SkillId.lua:478)",
+     "skillsLuaLine": 289,
+     "luaSpellLine": 5064,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.YanYu.lua",
+     "luaClassLine": 5,
+     "luaName": "燕语",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 337,
+   "name": "张嶷",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 2,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    740,
+    741
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/133701.png",
+    "res/assets/runtime/general/seat/static/133701.png"
+   ],
+   "skills": [
+    {
+     "spellId": 740,
+     "name": "怃戎",
+     "desc": "出牌阶段限一次，你可以令一名其他角色与你同时展示一张手牌：若你展示的是【杀】且该角色展示的不是【闪】，你弃置此【杀】并对其造成1点伤害；若你展示的不是【杀】且该角色展示的是【闪】，你弃置你展示的牌并获得其一张牌。",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "WU_RONG(SkillId.lua:479)",
+     "skillsLuaLine": 225,
+     "luaSpellLine": 5074,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.WuRong.lua",
+     "luaClassLine": 6,
+     "luaName": "怃戎",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 741,
+     "name": "矢志",
+     "desc": "锁定技，当你体力值为1时，你的【闪】视为【杀】",
+     "descModify": "",
+     "attribute": 56,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "SHI_ZHI(SkillId.lua:480)",
+     "skillsLuaLine": 226,
+     "luaSpellLine": 5085,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ShiZhi.lua",
+     "luaClassLine": 3,
+     "luaName": "矢志",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 338,
+   "name": "孙休",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    742,
+    743,
+    744
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/133801.png"
+   ],
+   "skills": [
+    {
+     "spellId": 742,
+     "name": "宴诛",
+     "desc": "出牌阶段限一次，你可以令一名其他角色选择一项：令你获得其装备区的所有牌，然后你失去技能【宴诛】，直到游戏结束；或弃置一张牌。",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "YAN_ZHU(SkillId.lua:481)",
+     "skillsLuaLine": 228,
+     "luaSpellLine": 5094,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.YanZhu.lua",
+     "luaClassLine": 5,
+     "luaName": "宴诛",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 743,
+     "name": "兴学",
+     "desc": "结束阶段，你可令至多X名角色（X为你的体力值）依次摸一张牌并将一张牌置于牌堆顶；若你已失去“宴诛”，则将X改为你的体力上限。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "XING_XUE(SkillId.lua:482)",
+     "skillsLuaLine": 229,
+     "luaSpellLine": 5105,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.XingXue.lua",
+     "luaClassLine": 4,
+     "luaName": "兴学",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 744,
+     "name": "诏缚",
+     "desc": "主公技，锁定技，你距离为1的角色视为在其他吴势力角色的攻击范围内。",
+     "descModify": "",
+     "attribute": 184,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "ZHAO_FU(SkillId.lua:483)",
+     "skillsLuaLine": 230,
+     "luaSpellLine": 5116,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ZhaoFu.lua",
+     "luaClassLine": 3,
+     "luaName": "诏缚",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 339,
+   "name": "朱治",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    745
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/133901.png"
+   ],
+   "skills": [
+    {
+     "spellId": 745,
+     "name": "安国",
+     "desc": "出牌阶段限一次，你可以选择一名其他角色，若其手牌数为全场最少，其摸一张牌；体力值为全场最低，回复1点体力；装备区内牌数为全场最少，随机使用一张装备牌。然后若该角色有未执行的分支且你满足条件，你执行之。",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "AN_GUO(SkillId.lua:484)",
+     "skillsLuaLine": 296,
+     "luaSpellLine": 5125,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.AnGuo.lua",
+     "luaClassLine": 3,
+     "luaName": "安国",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 340,
+   "name": "全琮",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 3,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    759
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/head/134001.png",
+    "res/assets/runtime/general/seat/static/134001.png"
+   ],
+   "skills": [
+    {
+     "spellId": 759,
+     "name": "邀名",
+     "desc": "每回合限一次，当你造成或受到伤害后，你可以选择一项：1.弃置手牌数大于你的一名角色的一张手牌；2.令手牌数小于你的一名角色摸一张牌",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "YAO_MING(SkillId.lua:584)",
+     "skillsLuaLine": 227,
+     "luaSpellLine": 5212,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.YaoMing.lua",
+     "luaClassLine": 4,
+     "luaName": "邀名",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 341,
+   "name": "公孙渊",
+   "nameSource": "character.Name",
+   "hp": 4,
+   "country": 4,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    747
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/big/static/134101.png",
+    "res/assets/runtime/general/seat/static/134101.png",
+    "res/assets/runtime/general/window/134101.png"
+   ],
+   "skills": [
+    {
+     "spellId": 747,
+     "name": "怀异",
+     "desc": "出牌阶段限一次，你可以展示所有手牌，若其中包含不止一种颜色，则你选择一种颜色并弃置该颜色的所有手牌，然后你可以获得至多X名其他角色的各一张牌（X为你以此法弃置的手牌数）；若你以此法获得的牌不少于两张，你失去1点体力",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "HUAI_YI(SkillId.lua:485)",
+     "skillsLuaLine": 290,
+     "luaSpellLine": 5134,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.wujiang.HuaiYi.lua",
+     "luaClassLine": 5,
+     "luaName": "怀异",
+     "registeredBeforeP05": false
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  },
+  {
+   "cid": 342,
+   "name": "郭图逄纪",
+   "nameSource": "character.Name",
+   "hp": 3,
+   "country": 4,
+   "gender": 1,
+   "exType": "GCETYiJiang2015",
+   "djExType": "GCETYiJiang2015",
+   "baseGeneralId": 0,
+   "spellIds": [
+    748,
+    749
+   ],
+   "in676": true,
+   "versionKeys": [
+    "res/assets/runtime/general/seat/static/134201.png"
+   ],
+   "skills": [
+    {
+     "spellId": 748,
+     "name": "急攻",
+     "desc": "出牌阶段开始时，你可以摸两张牌，若如此做，此回合你的手牌上限为X(X为你此阶段造成的伤害点数)。",
+     "descModify": "",
+     "attribute": 40,
+     "deriveSkill": [],
+     "rule": "自动发动",
+     "skillIdEnum": "JI_GONG(SkillId.lua:486)",
+     "skillsLuaLine": 235,
+     "luaSpellLine": 5144,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.JiGong.lua",
+     "luaClassLine": 4,
+     "luaName": "急攻",
+     "registeredBeforeP05": false
+    },
+    {
+     "spellId": 749,
+     "name": "饰非",
+     "desc": "当你需要使用或打出【闪】时，你可以令当前回合角色摸一张牌，然后若其手牌数不为全场最多，则你弃置全场手牌数最多（或之一）角色的一张牌，视为你使用或打出了一张【闪】。",
+     "descModify": "",
+     "attribute": 8,
+     "deriveSkill": [],
+     "rule": "主动发动",
+     "skillIdEnum": "SHI_FEI(SkillId.lua:487)",
+     "skillsLuaLine": 236,
+     "luaSpellLine": 5153,
+     "luaClassFile": "data/lua_src/lua/app.skill.general.yijiang.ShiFei.lua",
+     "luaClassLine": 5,
+     "luaName": "饰非",
+     "registeredBeforeP05": true
+    }
+   ],
+   "ledger": {
+    "source": "官方客户端 CDN（仅自用按需缓存）",
+    "author": "游卡",
+    "license": "官方版权所有，公开线零素材仅登记元数据",
+    "sha256": "见 assets_m2 文件实际 SHA256"
+   }
+  }
+ ]
+}

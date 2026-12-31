@@ -1,0 +1,761 @@
+{
+  "无名杀 动皮 in:name,description,readme size:>20000": [
+    {
+      "full_name": "KoWming/Noname-PSVita",
+      "size_kb": 128047,
+      "stars": 7,
+      "pushed_at": "2026-12-25T07:33:01Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀 PS Vita 移植版 (libnoname/noname v1.11.7 + pocketjs-core + QuickJS-ng, 960x544, ATTRIBUTE2=12, 全量自包含 VPK)"
+    },
+    {
+      "full_name": "tangyeyu/shousha-ui-wumingsha",
+      "size_kb": 456872,
+      "stars": 0,
+      "pushed_at": "2026-12-24T10:14:28Z",
+      "license": "GPL-3.0",
+      "desc": "零前置、零本体侵入的无名杀 1.11+ 手杀（移动版）原版 UI 整合单插件（含四主题手杀大厅、武将图鉴与内置 728 款皮肤、端游键鼠操作、2v2 排位自由选将修复）"
+    },
+    {
+      "full_name": "L-9527666/noname-shenzuoci",
+      "size_kb": 60299,
+      "stars": 0,
+      "pushed_at": "2026-12-19T13:28:43Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "polarbear037/personal-decadeUI",
+      "size_kb": 714012,
+      "stars": 0,
+      "pushed_at": "2026-12-13T11:45:30Z",
+      "license": "GPL-3.0",
+      "desc": "日报填报系统"
+    },
+    {
+      "full_name": "Loihan/noname-damengqianqiu",
+      "size_kb": 278747,
+      "stars": 3,
+      "pushed_at": "2026-10-26T04:54:42Z",
+      "license": "GPL-3.0",
+      "desc": "一个无名杀武将扩展包"
+    },
+    {
+      "full_name": "he2009/PifuQiehuan",
+      "size_kb": 349585,
+      "stars": 13,
+      "pushed_at": "2025-07-08T16:26:21Z",
+      "license": null,
+      "desc": "目前更新者为无语"
+    },
+    {
+      "full_name": "he2009/QianhuanLingyin",
+      "size_kb": 195699,
+      "stars": 3,
+      "pushed_at": "2025-06-17T15:39:26Z",
+      "license": "GPL-3.0",
+      "desc": "千幻聆音等待更新......"
+    },
+    {
+      "full_name": "Viridian8520/skin-swicth",
+      "size_kb": 91360,
+      "stars": 1,
+      "pushed_at": "2025-03-07T08:13:07Z",
+      "license": null,
+      "desc": "noname-skin-switch"
+    },
+    {
+      "full_name": "1429825668/qianhuan",
+      "size_kb": 130900,
+      "stars": 22,
+      "pushed_at": "2023-12-05T13:31:08Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀千幻聆音扩展。"
+    },
+    {
+      "full_name": "Ysclmml/skinSwitch",
+      "size_kb": 79560,
+      "stars": 13,
+      "pushed_at": "2023-06-29T17:13:50Z",
+      "license": null,
+      "desc": "无名杀皮肤切换扩展"
+    }
+  ],
+  "无名杀 皮肤 in:name,description,readme size:>50000": [
+    {
+      "full_name": "OneorTwoSmallFruits/ThunderAndFire",
+      "size_kb": 220649,
+      "stars": 3,
+      "pushed_at": "2026-12-30T11:13:10Z",
+      "license": null,
+      "desc": "无名杀 - 《银竹离火》武将扩展"
+    },
+    {
+      "full_name": "zziyoo/decadeUi-Stars",
+      "size_kb": 105895,
+      "stars": 1,
+      "pushed_at": "2026-12-30T08:51:47Z",
+      "license": "GPL-3.0",
+      "desc": "热插拔十周年UI"
+    },
+    {
+      "full_name": "zziyoo/decadeUI",
+      "size_kb": 406665,
+      "stars": 300,
+      "pushed_at": "2026-12-30T08:51:16Z",
+      "license": "GPL-3.0",
+      "desc": "原萌修十周年UI 双端适用"
+    },
+    {
+      "full_name": "AYK521-1314/xiaoyuansha-v3",
+      "size_kb": 455651,
+      "stars": 0,
+      "pushed_at": "2026-12-26T10:22:55Z",
+      "license": "GPL-3.0",
+      "desc": "《校园杀 v3.0》源码仓库（基于无名杀 Noname 开源内核二次创作，遵循 GPL-3.0 协议）"
+    },
+    {
+      "full_name": "KoWming/Noname-PSVita",
+      "size_kb": 128047,
+      "stars": 7,
+      "pushed_at": "2026-12-25T07:33:01Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀 PS Vita 移植版 (libnoname/noname v1.11.7 + pocketjs-core + QuickJS-ng, 960x544, ATTRIBUTE2=12, 全量自包含 VPK)"
+    },
+    {
+      "full_name": "tangyeyu/shousha-ui-wumingsha",
+      "size_kb": 456872,
+      "stars": 0,
+      "pushed_at": "2026-12-24T10:14:28Z",
+      "license": "GPL-3.0",
+      "desc": "零前置、零本体侵入的无名杀 1.11+ 手杀（移动版）原版 UI 整合单插件（含四主题手杀大厅、武将图鉴与内置 728 款皮肤、端游键鼠操作、2v2 排位自由选将修复）"
+    },
+    {
+      "full_name": "nigthmoon/ybsl",
+      "size_kb": 340797,
+      "stars": 2,
+      "pushed_at": "2026-12-24T08:41:34Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "L-9527666/noname-shenzuoci",
+      "size_kb": 60299,
+      "stars": 0,
+      "pushed_at": "2026-12-19T13:28:43Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "polarbear037/personal-decadeUI",
+      "size_kb": 714012,
+      "stars": 0,
+      "pushed_at": "2026-12-13T11:45:30Z",
+      "license": "GPL-3.0",
+      "desc": "日报填报系统"
+    },
+    {
+      "full_name": "NihilismOracle/noname-Nihilism-Oracle",
+      "size_kb": 396571,
+      "stars": 2,
+      "pushed_at": "2026-12-12T16:58:54Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "jinyan438/HHyouhua",
+      "size_kb": 320931,
+      "stars": 0,
+      "pushed_at": "2026-12-08T13:36:51Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "Nadoric/Sanguosha.Wpf",
+      "size_kb": 118905,
+      "stars": 0,
+      "pushed_at": "2026-12-07T03:51:22Z",
+      "license": "GPL-3.0",
+      "desc": "C# WPF 三国策略卡牌：25将，4/5/8人身份局与2V2，官方素材与武将语音。"
+    },
+    {
+      "full_name": "fendouai/awesome-deepseek-harness",
+      "size_kb": 53977,
+      "stars": 74,
+      "pushed_at": "2026-12-04T14:35:50Z",
+      "license": "MIT",
+      "desc": "Awesome DeepSeek Harness"
+    },
+    {
+      "full_name": "lieren2023/noname-for-dummies",
+      "size_kb": 1376483,
+      "stars": 819,
+      "pushed_at": "2026-11-30T14:57:53Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀懒人包（棘手怀念摧毁）"
+    },
+    {
+      "full_name": "ch1shanghan-dev/chizi-mojiang",
+      "size_kb": 256964,
+      "stars": 1,
+      "pushed_at": "2026-11-29T08:51:36Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀武将扩展"
+    },
+    {
+      "full_name": "Loihan/noname-damengqianqiu",
+      "size_kb": 278747,
+      "stars": 3,
+      "pushed_at": "2026-10-26T04:54:42Z",
+      "license": "GPL-3.0",
+      "desc": "一个无名杀武将扩展包"
+    },
+    {
+      "full_name": "connectedGraph/wuluxun-simulator",
+      "size_kb": 151816,
+      "stars": 1,
+      "pushed_at": "2026-08-30T16:29:33Z",
+      "license": "GPL-3.0",
+      "desc": "武陆逊模拟器（体验武陆逊，与兀突骨单挑，一键游玩 内置初始皮肤和神秀峥嵘皮肤 带音效素材）"
+    },
+    {
+      "full_name": "he2009/PifuQiehuan",
+      "size_kb": 349585,
+      "stars": 13,
+      "pushed_at": "2025-07-08T16:26:21Z",
+      "license": null,
+      "desc": "目前更新者为无语"
+    },
+    {
+      "full_name": "he2009/QianhuanLingyin",
+      "size_kb": 195699,
+      "stars": 3,
+      "pushed_at": "2025-06-17T15:39:26Z",
+      "license": "GPL-3.0",
+      "desc": "千幻聆音等待更新......"
+    },
+    {
+      "full_name": "WuXiaTux/noname-for-dummies",
+      "size_kb": 945117,
+      "stars": 5,
+      "pushed_at": "2025-04-19T18:28:13Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀懒人包（武侠Tux收集）"
+    }
+  ],
+  "无名杀 语音 in:name,description,readme size:>50000": [
+    {
+      "full_name": "Ykinya/noname",
+      "size_kb": 573503,
+      "stars": 0,
+      "pushed_at": "2026-12-30T18:46:41Z",
+      "license": "GPL-3.0",
+      "desc": "网页版三国杀，TypeScript 重写：近 1800 名武将、7 种玩法，可联机，也可和机器人单人玩，双击即可启动，图片和声音可选装"
+    },
+    {
+      "full_name": "zziyoo/UltraStar",
+      "size_kb": 104930,
+      "stars": 1,
+      "pushed_at": "2026-12-30T18:17:52Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "OneorTwoSmallFruits/ThunderAndFire",
+      "size_kb": 220649,
+      "stars": 3,
+      "pushed_at": "2026-12-30T11:13:10Z",
+      "license": null,
+      "desc": "无名杀 - 《银竹离火》武将扩展"
+    },
+    {
+      "full_name": "yinyanfr/xxtp",
+      "size_kb": 115897,
+      "stars": 0,
+      "pushed_at": "2026-12-29T14:24:36Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀扩展：下限突破"
+    },
+    {
+      "full_name": "watcher145/qunyousheji",
+      "size_kb": 107211,
+      "stars": 2,
+      "pushed_at": "2026-12-28T11:25:21Z",
+      "license": null,
+      "desc": "无名杀扩展，从B站，贴吧，Q群收集的好设，强度至少为阳顶天"
+    },
+    {
+      "full_name": "AYK521-1314/xiaoyuansha-v3",
+      "size_kb": 455651,
+      "stars": 0,
+      "pushed_at": "2026-12-26T10:22:55Z",
+      "license": "GPL-3.0",
+      "desc": "《校园杀 v3.0》源码仓库（基于无名杀 Noname 开源内核二次创作，遵循 GPL-3.0 协议）"
+    },
+    {
+      "full_name": "KoWming/Noname-PSVita",
+      "size_kb": 128047,
+      "stars": 7,
+      "pushed_at": "2026-12-25T07:33:01Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀 PS Vita 移植版 (libnoname/noname v1.11.7 + pocketjs-core + QuickJS-ng, 960x544, ATTRIBUTE2=12, 全量自包含 VPK)"
+    },
+    {
+      "full_name": "tangyeyu/shousha-ui-wumingsha",
+      "size_kb": 456872,
+      "stars": 0,
+      "pushed_at": "2026-12-24T10:14:28Z",
+      "license": "GPL-3.0",
+      "desc": "零前置、零本体侵入的无名杀 1.11+ 手杀（移动版）原版 UI 整合单插件（含四主题手杀大厅、武将图鉴与内置 728 款皮肤、端游键鼠操作、2v2 排位自由选将修复）"
+    },
+    {
+      "full_name": "nigthmoon/ybsl",
+      "size_kb": 340797,
+      "stars": 2,
+      "pushed_at": "2026-12-24T08:41:34Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "L-9527666/noname-shenzuoci",
+      "size_kb": 60299,
+      "stars": 0,
+      "pushed_at": "2026-12-19T13:28:43Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "Xixingsiuuz/noname-genshin",
+      "size_kb": 1910051,
+      "stars": 4,
+      "pushed_at": "2026-12-15T05:58:04Z",
+      "license": null,
+      "desc": "基于无名杀 v1.11.6 的原神同人武将扩展，包含原创技能、配套立绘、中文语音与 AI 策略，持续维护更新。"
+    },
+    {
+      "full_name": "LisBam/hsr-kill",
+      "size_kb": 439563,
+      "stars": 1,
+      "pushed_at": "2026-12-13T17:07:06Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "NihilismOracle/noname-Nihilism-Oracle",
+      "size_kb": 396571,
+      "stars": 2,
+      "pushed_at": "2026-12-12T16:58:54Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "jinyan438/HHyouhua",
+      "size_kb": 320931,
+      "stars": 0,
+      "pushed_at": "2026-12-08T13:36:51Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "Nadoric/Sanguosha.Wpf",
+      "size_kb": 118905,
+      "stars": 0,
+      "pushed_at": "2026-12-07T03:51:22Z",
+      "license": "GPL-3.0",
+      "desc": "C# WPF 三国策略卡牌：25将，4/5/8人身份局与2V2，官方素材与武将语音。"
+    },
+    {
+      "full_name": "fendouai/awesome-deepseek-harness",
+      "size_kb": 53977,
+      "stars": 74,
+      "pushed_at": "2026-12-04T14:35:50Z",
+      "license": "MIT",
+      "desc": "Awesome DeepSeek Harness"
+    },
+    {
+      "full_name": "Alisa3028/sanguosha-heroes",
+      "size_kb": 462226,
+      "stars": 0,
+      "pushed_at": "2026-11-29T11:02:32Z",
+      "license": null,
+      "desc": "三国杀（无名杀）武将图鉴：1692 名武将 / 225 个包，含立绘与语音"
+    },
+    {
+      "full_name": "ch1shanghan-dev/chizi-mojiang",
+      "size_kb": 256964,
+      "stars": 1,
+      "pushed_at": "2026-11-29T08:51:36Z",
+      "license": "GPL-3.0",
+      "desc": "无名杀武将扩展"
+    },
+    {
+      "full_name": "hongmoxian/sanguo-kill2",
+      "size_kb": 848977,
+      "stars": 1,
+      "pushed_at": "2026-10-30T13:41:25Z",
+      "license": "GPL-3.0",
+      "desc": "add diy"
+    },
+    {
+      "full_name": "Loihan/noname-damengqianqiu",
+      "size_kb": 278747,
+      "stars": 3,
+      "pushed_at": "2026-10-26T04:54:42Z",
+      "license": "GPL-3.0",
+      "desc": "一个无名杀武将扩展包"
+    }
+  ],
+  "十周年UI in:name,description,readme size:>20000": [
+    {
+      "full_name": "hailingudhhd-arch/countdown_days",
+      "size_kb": 21918,
+      "stars": 3,
+      "pushed_at": "2026-12-31T00:09:50Z",
+      "license": "MIT",
+      "desc": "倒数日 —— 跨平台 Flutter 倒数日应用（Windows / Android / iOS / Linux / macOS）"
+    },
+    {
+      "full_name": "TheGuest0/jingyintang-remake",
+      "size_kb": 204439,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:06:44Z",
+      "license": "GPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "poepoe33/nexus-data",
+      "size_kb": 127101,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:06:17Z",
+      "license": null,
+      "desc": "Macao DSAT public carpark realtime occupancy scraper (GitHub Actions, every 30 min)"
+    },
+    {
+      "full_name": "7CCCCC21X/huice",
+      "size_kb": 26790,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:06:13Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "iceshu/mu-study",
+      "size_kb": 246818,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:03:04Z",
+      "license": "NOASSERTION",
+      "desc": "学习项目"
+    },
+    {
+      "full_name": "kejun/blogpost",
+      "size_kb": 42256,
+      "stars": 39,
+      "pushed_at": "2026-12-31T00:02:39Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "wenxiangxiao/design-skills-center",
+      "size_kb": 104602,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:02:03Z",
+      "license": null,
+      "desc": "Design Skills Center — 去AI化網頁風格圖書館：完整 Demo 範例站 + AI 可用的 SKILL 風格規格書"
+    },
+    {
+      "full_name": "alvisliu818/siyuan-virtual-tree",
+      "size_kb": 40428,
+      "stars": 1,
+      "pushed_at": "2026-12-31T00:01:15Z",
+      "license": "AGPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "LetMeFly666/LeetCode",
+      "size_kb": 2597848,
+      "stars": 13,
+      "pushed_at": "2026-12-31T00:02:39Z",
+      "license": "NOASSERTION",
+      "desc": "本仓库将会长期更新【力扣题解】、【解题技巧】等，欢迎各位大佬共同参与、提交PR，目标包括但不限于力扣中数字开头的2k多道题 | 除AI声明外均手写"
+    },
+    {
+      "full_name": "knoro-hue/shukkin-musou",
+      "size_kb": 325682,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:58:36Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "WeiKhjan/kampung-melaka",
+      "size_kb": 145536,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:56:51Z",
+      "license": null,
+      "desc": "耕田打猎养成游戏 · Malacca Sultanate farming, hunting & village-building game"
+    },
+    {
+      "full_name": "yujian0815/fnmedia-ext",
+      "size_kb": 52962,
+      "stars": 778,
+      "pushed_at": "2026-12-30T23:55:51Z",
+      "license": "MIT",
+      "desc": "飞牛影视在线扩展 2.0：原生搜索 AI 找片、懂片帝内置引擎、豆瓣/海量媒体库、TVBox 多引擎订阅解析、小雅/网盘、二级线路墙与实时播放诊断（fnOS FPK）"
+    },
+    {
+      "full_name": "sulebox/genso_simulator",
+      "size_kb": 74078,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:52:55Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "Rhitta122/Ceobe-Bento-Public",
+      "size_kb": 153419,
+      "stars": 8,
+      "pushed_at": "2026-12-31T00:03:18Z",
+      "license": "AGPL-3.0",
+      "desc": "小刻的肉鸽便当 · 明日方舟集成战略四主题桌面助手 | Ceobe’s Bento · Arknights Integrated Strategies companion for Windows"
+    },
+    {
+      "full_name": "Andy-Zhang-22/chailease-work",
+      "size_kb": 1601920,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:09:18Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "byst4nder/starList",
+      "size_kb": 96089,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:43:42Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "Moodzzzz/shenzhou-hitch-monitor",
+      "size_kb": 37531,
+      "stars": 8,
+      "pushed_at": "2026-12-31T00:10:31Z",
+      "license": null,
+      "desc": "神州顺风车监控：神州租车顺风车盯盘工具，含接口逆向报告、生命周期判定、邮件通知与可视看板"
+    },
+    {
+      "full_name": "longkum/trending-agent-skills",
+      "size_kb": 34726,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:32:22Z",
+      "license": "MIT",
+      "desc": "Daily-tracked trending AI agent skills & AI repositories from GitHub Trending — bilingual summaries, refreshed daily. 每日"
+    },
+    {
+      "full_name": "Ezra-Zhao/CPA-Tax-Study",
+      "size_kb": 56176,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:23:24Z",
+      "license": "MIT",
+      "desc": "US CPA exam & tax study notes (trilingual 中文/English/Español): CPA exam prep, case studies, everyday tax basics, US tax "
+    },
+    {
+      "full_name": "luismanfroni/awesome-stars",
+      "size_kb": 61131,
+      "stars": 10,
+      "pushed_at": "2026-12-30T23:23:20Z",
+      "license": null,
+      "desc": "A curated list of my GitHub stars by stargazed"
+    }
+  ],
+  "手杀UI in:name,description,readme size:>20000": [
+    {
+      "full_name": "iMENGiCHAO/imRocket",
+      "size_kb": 140074,
+      "stars": 2,
+      "pushed_at": "2026-12-31T00:11:47Z",
+      "license": "NOASSERTION",
+      "desc": "iMrocket v2 · 跨平台桌面代理客户端（macOS 原生壳 / Windows / Linux · mihomo + sing-box 双内核 · 智能优选 · 订阅与规则管理 · 本地 MCP/CLI）"
+    },
+    {
+      "full_name": "1111111111111111111111a/zombie-3D",
+      "size_kb": 586038,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:08:24Z",
+      "license": null,
+      "desc": "3D版本的僵尸末日游戏"
+    },
+    {
+      "full_name": "iceshu/mu-study",
+      "size_kb": 246818,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:03:04Z",
+      "license": "NOASSERTION",
+      "desc": "学习项目"
+    },
+    {
+      "full_name": "alvisliu818/siyuan-virtual-tree",
+      "size_kb": 40428,
+      "stars": 1,
+      "pushed_at": "2026-12-31T00:01:15Z",
+      "license": "AGPL-3.0",
+      "desc": ""
+    },
+    {
+      "full_name": "LetMeFly666/LeetCode",
+      "size_kb": 2597848,
+      "stars": 13,
+      "pushed_at": "2026-12-31T00:02:39Z",
+      "license": "NOASSERTION",
+      "desc": "本仓库将会长期更新【力扣题解】、【解题技巧】等，欢迎各位大佬共同参与、提交PR，目标包括但不限于力扣中数字开头的2k多道题 | 除AI声明外均手写"
+    },
+    {
+      "full_name": "kekee0724/eldercare-saas-prototype",
+      "size_kb": 156013,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:59:35Z",
+      "license": "NOASSERTION",
+      "desc": ""
+    },
+    {
+      "full_name": "LerkoX/flowx-pixelforge-nodes",
+      "size_kb": 21534,
+      "stars": 0,
+      "pushed_at": "2026-12-31T00:01:52Z",
+      "license": "GPL-3.0",
+      "desc": "flowx-pixelforge-nodes"
+    },
+    {
+      "full_name": "pixian5/oneknife999",
+      "size_kb": 385432,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:58:58Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "FunnyGold/GTBox",
+      "size_kb": 812112,
+      "stars": 1,
+      "pushed_at": "2026-12-30T23:52:40Z",
+      "license": "NOASSERTION",
+      "desc": "GTBox 游戏翻译工作台 —— RPG Maker / Ren'Py / Tyrano / Godot 等游戏的文本提取、AI 批量翻译与回写"
+    },
+    {
+      "full_name": "krishna3163/best_shizuku_apps_for_android_no_root",
+      "size_kb": 33894,
+      "stars": 225,
+      "pushed_at": "2026-12-30T23:51:20Z",
+      "license": "MIT",
+      "desc": "Curated Shizuku and no-root Android apps, wireless ADB tools, debloat utilities, privacy tools, and root alternatives."
+    },
+    {
+      "full_name": "VANs135/OCS_EASTERN_Godot",
+      "size_kb": 39709,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:50:13Z",
+      "license": null,
+      "desc": "独立的 OCS 东线 Godot 项目"
+    },
+    {
+      "full_name": "stmharry/MilkyHonor",
+      "size_kb": 94584,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:48:55Z",
+      "license": null,
+      "desc": "奶蛙榮耀 · Honor of Milky — 經典峽谷 5v5 MOBA 與 1v1 單挑，17 位奶氏家族英雄"
+    },
+    {
+      "full_name": "byst4nder/starList",
+      "size_kb": 96089,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:43:42Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "gggbin2026/AP-WDS-ZTJM",
+      "size_kb": 66383,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:34:47Z",
+      "license": null,
+      "desc": ""
+    },
+    {
+      "full_name": "longkum/trending-agent-skills",
+      "size_kb": 34726,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:32:22Z",
+      "license": "MIT",
+      "desc": "Daily-tracked trending AI agent skills & AI repositories from GitHub Trending — bilingual summaries, refreshed daily. 每日"
+    },
+    {
+      "full_name": "MIX77Q/tvbox-ios",
+      "size_kb": 89350,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:31:23Z",
+      "license": null,
+      "desc": "TVBox iOS client (SwiftUI): CMS / drpy JS / embedded CPython / XBPQ engines"
+    },
+    {
+      "full_name": "ockham001/dztrader",
+      "size_kb": 43195,
+      "stars": 0,
+      "pushed_at": "2026-12-30T23:23:21Z",
+      "license": "MIT",
+      "desc": ""
+    },
+    {
+      "full_name": "luismanfroni/awesome-stars",
+      "size_kb": 61131,
+      "stars": 10,
+      "pushed_at": "2026-12-30T23:23:20Z",
+      "license": null,
+      "desc": "A curated list of my GitHub stars by stargazed"
+    },
+    {
+      "full_name": "LinXueyuanStdio/dsh-invest",
+      "size_kb": 178408,
+      "stars": 13,
+      "pushed_at": "2026-12-30T23:21:25Z",
+      "license": "MIT",
+      "desc": "让 DeepSeek Harness 创造财富"
+    },
+    {
+      "full_name": "yeahdongcn-mk2/playground",
+      "size_kb": 306146,
+      "stars": 1,
+      "pushed_at": "2026-12-31T00:10:55Z",
+      "license": null,
+      "desc": ""
+    }
+  ],
+  "fullskin_ in:readme,description 无名杀": [
+    {
+      "full_name": "lops0414/sgs",
+      "size_kb": 1793,
+      "stars": 0,
+      "pushed_at": "2026-12-29T08:43:47Z",
+      "license": null,
+      "desc": "Mirror of https://gitlab.com/xiaoyi19722006/sgs (auto-synced)"
+    }
+  ],
+  "无名杀 将灵 in:name,description,readme size:>20000": [
+    {
+      "full_name": "reeeeeeeeeeeeex/noname_extension",
+      "size_kb": 51241,
+      "stars": 0,
+      "pushed_at": "2026-11-08T14:36:20Z",
+      "license": null,
+      "desc": "无名杀拓展"
+    },
+    {
+      "full_name": "ankhspirit/10thjl",
+      "size_kb": 937036,
+      "stars": 3,
+      "pushed_at": "2025-01-18T08:06:49Z",
+      "license": "AGPL-3.0",
+      "desc": ""
+    }
+  ],
+  "sanguosha extension skin size:>50000 pushed:>2026-01-01": []
+}

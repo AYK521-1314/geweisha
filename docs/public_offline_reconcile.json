@@ -1,0 +1,105 @@
+{
+  "zips": 19,
+  "zip_bytes": 6025059170,
+  "raw_bytes": 6555658233,
+  "raw_files": 80975,
+  "unique_blobs": 39494,
+  "unique_bytes": 3576999775,
+  "per_repo": {
+    "1429825668/qianhuan": [
+      1128,
+      104998913,
+      102141472
+    ],
+    "Helasisy1984/Noname-Liuli-Modified": [
+      559,
+      132883883,
+      69560154
+    ],
+    "PZ157/noname_daluandou": [
+      12,
+      691058,
+      596189
+    ],
+    "Tipx-L/decade-ui": [
+      947,
+      170652566,
+      155888650
+    ],
+    "Viridian8520/decadeUI--mx": [
+      3318,
+      148945609,
+      142140674
+    ],
+    "Ykinya/noname": [
+      17439,
+      719447612,
+      648030831
+    ],
+    "ankhspirit/10thjl": [
+      369,
+      355403690,
+      349569204
+    ],
+    "buwansgs/noname-extension": [
+      52,
+      2305579,
+      2205788
+    ],
+    "juanowen/cc3-spine-clothes": [
+      41,
+      495697,
+      337500
+    ],
+    "libnoname/noname": [
+      15880,
+      1338304838,
+      1241346345
+    ],
+    "lieren2023/noname-for-dummies": [
+      14604,
+      1676124066,
+      1537943978
+    ],
+    "noname-jilue/jilue": [
+      1351,
+      116140446,
+      106243249
+    ],
+    "nonameMaodie/PS-character": [
+      352,
+      91183254,
+      88715266
+    ],
+    "pryusnut/jiangling": [
+      7,
+      279564,
+      76521
+    ],
+    "shibaiderman096/noname-extension-hufenghuanyu": [
+      56,
+      12449181,
+      11684276
+    ],
+    "tangyeyu/shousha-ui-wumingsha": [
+      5258,
+      205107998,
+      198183701
+    ],
+    "wumouren114/reconstruct-sgs-noname": [
+      15968,
+      1347790767,
+      1250655466
+    ],
+    "yx-lingmeng/Dream-of-Stars": [
+      214,
+      13763428,
+      11938242
+    ],
+    "zziyoo/decadeUI": [
+      3420,
+      118690084,
+      107801664
+    ]
+  }
+}

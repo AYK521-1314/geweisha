@@ -1,0 +1,19 @@
+{
+  "unique_blobs": 3229,
+  "unique_skel": 1482,
+  "unique_atlas": 1747,
+  "character_sets": 270,
+  "servant_sets": 25,
+  "by_structure": {
+    "assets/dynamic/fullskin_*": 4,
+    "assets/dynamic/skin_*": 85,
+    "assets/dynamic/servant/skin_*": 3,
+    "dynamic/<武将>/<皮肤>/多部件": 632,
+    "image/servant/*.skel": 1,
+    "image/servant/dynamic/*": 21,
+    "皮肤切换/assets/<武将>/skin_*": 2
+  },
+  "spec_filled_rows": 1677,
+  "characters_with_dynamic": 171,
+  "servants": 25
+}

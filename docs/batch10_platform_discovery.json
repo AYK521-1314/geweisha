@@ -1,0 +1,92 @@
+[
+  {
+    "platform": "gitee",
+    "q": "无名杀 动皮",
+    "items": []
+  },
+  {
+    "platform": "gitlab",
+    "q": "无名杀 动皮",
+    "items": [
+      {
+        "name": "ansory-solution/projects/noname-apiwish/extension",
+        "desc": "wishAPI 无名杀扩展 文件仓库"
+      },
+      {
+        "name": "rExtension/senior-guide",
+        "desc": "无名杀代码编写进阶教程"
+      },
+      {
+        "name": "rExtension/designing",
+        "desc": "无名杀技能设计+代码实现"
+      },
+      {
+        "name": "rExtension/extension-star",
+        "desc": "一个无名杀扩展"
+      },
+      {
+        "name": "rExtension/extension-rain",
+        "desc": "一个无名杀扩展"
+      },
+      {
+        "name": "wqk317/noname",
+        "desc": "无名杀镜像仓库, 同步自: https://github.com/libccy/noname"
+      }
+    ]
+  },
+  {
+    "platform": "gitee",
+    "q": "十周年UI",
+    "items": []
+  },
+  {
+    "platform": "gitlab",
+    "q": "十周年UI",
+    "items": []
+  },
+  {
+    "platform": "gitee",
+    "q": "手杀UI",
+    "items": []
+  },
+  {
+    "platform": "gitlab",
+    "q": "手杀UI",
+    "items": []
+  },
+  {
+    "platform": "gitee",
+    "q": "无名杀 扩展",
+    "items": []
+  },
+  {
+    "platform": "gitlab",
+    "q": "无名杀 扩展",
+    "items": [
+      {
+        "name": "ansory-solution/projects/noname-apiwish/extension",
+        "desc": "wishAPI 无名杀扩展 文件仓库"
+      },
+      {
+        "name": "rExtension/senior-guide",
+        "desc": "无名杀代码编写进阶教程"
+      },
+      {
+        "name": "rExtension/designing",
+        "desc": "无名杀技能设计+代码实现"
+      },
+      {
+        "name": "rExtension/extension-star",
+        "desc": "一个无名杀扩展"
+      },
+      {
+        "name": "rExtension/extension-rain",
+        "desc": "一个无名杀扩展"
+      },
+      {
+        "name": "wqk317/noname",
+        "desc": "无名杀镜像仓库, 同步自: https://github.com/libccy/noname"
+      }
+    ]
+  }
+]

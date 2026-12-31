@@ -1,0 +1,78 @@
+[
+  {
+    "repo": "he2009/PifuQiehuan",
+    "lic": [],
+    "verified": false,
+    "deny": [],
+    "ai": [],
+    "head": "### 皮肤切换使用文档. | #### **说明** | 介绍使用文档之前先说明几个问题."
+  },
+  {
+    "repo": "hongmoxian/sanguo-kill2",
+    "lic": [
+      "LICENSE"
+    ],
+    "verified": true,
+    "deny": [],
+    "ai": [],
+    "head": "GNU GENERAL PUBLIC LICENSE | Version 3, 29 June 2007 | Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/> | Everyone is permitted to copy and distribute verbatim copies"
+  },
+  {
+    "repo": "ch1shanghan-dev/chizi-mojiang",
+    "lic": [
+      "LICENSE"
+    ],
+    "verified": true,
+    "deny": [
+      "仅供个人学习"
+    ],
+    "ai": [],
+    "head": "GNU GENERAL PUBLIC LICENSE | Version 3, 29 June 2007 | Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/> | Everyone is permitted to copy and distribute verbatim copies"
+  },
+  {
+    "repo": "Nadoric/Sanguosha.Wpf",
+    "lic": [
+      "LICENSE"
+    ],
+    "verified": true,
+    "deny": [
+      "版权归原权利人。本项目不代表三国杀或无名杀的官方"
+    ],
+    "ai": [],
+    "head": "GNU GENERAL PUBLIC LICENSE | Version 3, 29 June 2007 | Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/> | Everyone is permitted to copy and distribute verbatim copies"
+  },
+  {
+    "repo": "L-9527666/noname-shenzuoci",
+    "lic": [],
+    "verified": false,
+    "deny": [],
+    "ai": [],
+    "head": "# 无名杀 · 神左慈移植 | **1.4.0 · 云鹤 05**　[下载仓库 ZIP](https://github.com/L-9527666/noname-shenzuoci/archive/refs/heads/main.zip) · [安装与升级](#安装与升级) · [版本记录](CHANGELOG.md) | 在无名杀中独立使用神左慈、神左慈改和 K·神左慈。适配参考为 Android 无名杀 1.11.5.2。三名武将均"
+  },
+  {
+    "repo": "Viridian8520/skin-swicth",
+    "lic": [],
+    "verified": false,
+    "deny": [],
+    "ai": [],
+    "head": "### 皮肤切换使用文档. | #### **说明** | 介绍使用文档之前先说明几个问题."
+  },
+  {
+    "repo": "reeeeeeeeeeeeex/noname_extension",
+    "lic": [],
+    "verified": false,
+    "deny": [],
+    "ai": [],
+    "head": "# 无名杀自制扩展合集 | 本仓库收录四个适用于[无名杀](https://github.com/libnoname/noname)的个人自制武将扩展。扩展使用现代无名杀的扩展接口编写，技能代码同时包含 legacy step 与 async/await 两种事件写法。 | ## 扩展内容"
+  },
+  {
+    "repo": "PaoZero0/noname",
+    "lic": [
+      "LICENSE"
+    ],
+    "verified": true,
+    "deny": [],
+    "ai": [],
+    "head": "GNU GENERAL PUBLIC LICENSE | Version 3, 29 June 2007 | Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/> | Everyone is permitted to copy and distribute verbatim copies"
+  }
+]

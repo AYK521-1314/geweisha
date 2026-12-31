@@ -1,0 +1,998 @@
+[
+  {
+    "repo": "ZhuYing-official/diy_noname",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3408
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/ZhuYing-official/diy_noname/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "<h1 align=\"center\">无名杀</h1> | <p align=\"center\"> | <a href=\"https://github.com/libnoname/noname/actions/workflows/build.yml\"><img alt=\"构建状态\" src=\"https://img.shields.io/github/actions/workflow/status/libnoname/noname/build.yml?branch=main&style=flat-square\"></a> | <a href=\"https://github.com/libnona"
+  },
+  {
+    "repo": "1TheLeaderOne/WhichWay",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 426
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/1TheLeaderOne/WhichWay/blob/output/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "仅供 **学习"
+    ],
+    "readmeHead": "本扩展为 **[无名杀（noname）](https://github.com/libnoname/noname)** 添加了大量 **《明日方舟》** 的干员 | ## 使用方法 | 1.下载output分支,直接导入无名杀(推荐) | 2.下载dev分支,手动打包"
+  },
+  {
+    "repo": "Ethereal1679/DIY-NoName-Genuine",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 2690
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Ethereal1679/DIY-NoName-Genuine/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 无名杀-联机版 + UI美化 | # 1. 写在前面 | **动机**：笔者最近看到有人使用GPT 6 ASTRA制作了可联机版我的世界，因此心血来潮想做一个美化过的可联机的三国杀，看到从前佬们其实已经实现了codebase part，但是总是缺少一个集成手杀UI，且联机效果较好的版本（其实只是大多数版本并不是很和自己的胃口hhh 所以想做一个），因此借助AI工具（我用的API中转站版的gpt-5.6-sol xhigh），我搞了下面这个小项目（烧了大概130+rmb），可以局域网或者非局域网联机，安装和启动只需“一键启动”即可，可以DIY武将，且进行游戏界面的UI美化，看着更舒服一些。（"
+  },
+  {
+    "repo": "dark789g-ux/noname_agent",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 2504
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/dark789g-ux/noname_agent/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 无名杀 | ## 项目使用约定 | 本项目基于 GPL 3.0 协议开源，使用此项目时请遵守开源协议。 | 除此外，希望你在使用代码时已经了解以下额外说明："
+  },
+  {
+    "repo": "xincheng213618/sanguosha-dotnet",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 1088
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 4685
+      },
+      "README.en.md": {
+        "branch": "master",
+        "len": 4925
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/xincheng213618/sanguosha-dotnet/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "MIT",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# Sanguosha.NET · 群雄逐鹿 | [English](README.en.md) · [开发起步](docs/GETTING_STARTED.md) · [文档目录](docs/README.md) · [参与贡献](CONTRIBUTING.md) | [![CI](https://github.com/xincheng213618/sanguosha-dotnet/actions/workflows/ci.yml/badge.svg)](https://github.com/xincheng213618/sanguosha-dotnet/actions/workflows/"
+  },
+  {
+    "repo": "fossifer/noname-sgs",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3383
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/fossifer/noname-sgs/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 无名杀 | 无名杀是一款使用 JavaScript 实现的非官方版三国杀桌游，能够在多个平台上运行。这是一个[无名杀原始仓库][origin]的分支，鉴于原仓库 pull request 审核似乎不活跃，这里分离出单独的仓库。 | ## 安装与运行"
+  },
+  {
+    "repo": "yusanshi/noname",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 263
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/yusanshi/noname/blob/pwa/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# noname (forked from [RainEggplant/noname](https://github.com/RainEggplant/noname)) | 无名杀（仿三国杀） | 校园网：<https://sanguosha.dorm.yusanshi.com/>"
+  },
+  {
+    "repo": "zhuhongd/sanguosha",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 2783
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/zhuhongd/sanguosha/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# hongda三国杀 | 一个基于开源项目 **[无名杀 / noname](https://github.com/libnoname/noname)** 的定制版三国杀，部署在 **[hongda.app](https://hongda.app)**，主打**朋友点开链接、浏览器里零下载即玩**。 | > 私人朋友局自用的定制 fork，非商业用途。游戏引擎来自 libnoname/noname，遵循 GPL-3.0。"
+  },
+  {
+    "repo": "TypeThe0ry/NoName-Plus",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1479
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/TypeThe0ry/NoName-Plus/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 无名杀 | ## 项目使用约定 | 本项目基于 GPL 3.0 协议开源，使用此项目时请遵守开源协议。 | 除此外，希望你在使用代码时已经了解以下额外说明："
+  },
+  {
+    "repo": "YiZiyang321/noname-guozhan",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1113
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/YiZiyang321/noname-guozhan/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "非商业使用"
+    ],
+    "readmeHead": "# 八人双将国战 | [**下载 Windows x64 免安装版**](https://github.com/YiZiyang321/noname-guozhan/releases/download/guozhan-d77056c/Guozhan-win32-x64.zip) · [版本说明和校验文件](https://github.com/YiZiyang321/noname-guozhan/releases/tag/guozhan-d77056c) · [技能一览](资料/国战技能正文.md) | 提供势备、怀旧、应变三套规则。当前测试版为 `d77056c`，收录 142 位武将、26"
+  },
+  {
+    "repo": "WuXiaTux/noname-for-dummies",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35149
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 4696
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/WuXiaTux/noname-for-dummies/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "### 完整版效果截图 | ![1.png](1.png) | ### 一、无名杀介绍"
+  },
+  {
+    "repo": "RancherJie/noname_xingbei_extension",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35823
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 120
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/RancherJie/noname_xingbei_extension/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "### pr要求 | - 新扩展所有文件上传至根目录 | - 在根目录文件catalog.js中填写扩展信息，可以参考导出扩展时自动生成的package.js‎，文件信息推荐手动填写，自动生成有些许bug，比如无法处理文件夹文件、非角色图片文件等"
+  },
+  {
+    "repo": "yaozongchao/colin-sanguosha",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 531
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/yaozongchao/colin-sanguosha/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# Colin's 三国杀 (Sanguosha PWA) | > 专为 Colin 定制的单机卡牌《三国杀》网页应用 (Progressive Web App)，支持离线畅玩、跨平台安装。 | ## 特性亮点"
+  },
+  {
+    "repo": "karimvern/YongYe-kar",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 13
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/karimvern/YongYe-kar/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "无名杀《永夜之境》扩展"
+  },
+  {
+    "repo": "Ysky114/yzs_Extension",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {},
+    "htmlLicenseLinks": [
+      "href=\"/Ysky114/yzs_Extension/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "steveeyre/SGSOffline",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35149
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 5339
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/steveeyre/SGSOffline/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "--- | created: 2026-1220-1812-17 | modified: 2026-1222-0047-59 | --- | # 三国杀单机版 | **版本 1.0.0** ｜ 纯前端单机对战 ｜ 无需注册、无需联网"
+  },
+  {
+    "repo": "libccy/noname-extension",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "nonameShijian/noname-android-extension",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 146
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# pull | git pull --recurse-submodules | git submodule update --init --recursive | # 生成update.js"
+  },
+  {
+    "repo": "chenbenkong/sanguosha-cards",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 7001
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [
+      "TTS"
+    ],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀武将卡牌图鉴 · Sanguosha Card Gallery | > 一个可交互的《三国杀》武将卡牌数字藏品馆：704 位武将、733 张高清卡面、3036 条官方真人语音，支持 3D 拖拽旋转、翻面、逐句语音跟读与完整武将档案。 | > | > 纯静态站点，无后端、无数据库、无构建运行时依赖，打开即用。"
+  },
+  {
+    "repo": "Alisa3028/sanguosha-heroes",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1292
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀武将图鉴 · 无名杀 | ### ▶ 在线打开：<https://alisa3028.github.io/sanguosha-heroes/> | [**点这里直接进入 →**](https://alisa3028.github.io/sanguosha-heroes/)"
+  },
+  {
+    "repo": "lolisix/Sanguoshatuchuang",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3174
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀图床 | # 2025年8月15日 | 补充 | >图国篇的6个彩蛋武将."
+  },
+  {
+    "repo": "holynova/sanguosha_hero_images",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 59914
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三国杀武将图片 (Sanguosha Hero Images) | 本项目包含三国杀武将的相关数据和图片资源。项目主要由两部分组成： | 1. **JSON 文件** (`sanguosha_heroes.json`): 包含武将的相关数据信息。 | 2. **图片集** (`images/`): 包含所有武将的图片资源。"
+  },
+  {
+    "repo": "huoshullll/sanguosha-heroes",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3665
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 三分归晋 · 武将速查（本地副本） | 从 `https://sgs-heroes-lite.app.workbuddy.host/`（sharecode U6QZAAJ74L）完整拷贝的轻量版站点， | 版本 **3.0.63**（2026-12-08）。纯静态，无构建步骤，改完文件刷新即可。 | ## 怎么跑"
+  },
+  {
+    "repo": "Xixingsiuuz/noname-genshin",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 726
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 无名杀·原神扩展 | 基于无名杀 v1.11.6 的原神同人武将扩展，包含原创技能、配套立绘、中文语音与游戏 AI 策略，持续维护更新。目前收录了从原神开服至月至八版本大部分五星和四星角色。未收录角色：洛恩，须弥版本的四星角色。 | ## 实体卡牌"
+  },
+  {
+    "repo": "roxysunrise/noname-mushoku",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "lwtmusou/touhoukill",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 757
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 1325
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/lwtmusou/touhoukill/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "Open Source Sanguosha | ========== | | Homepage:      | https://qsanguosha.org                        | | |----------------|-----------------------------------------------| | | API reference: | http://gaodayihao.github.com/QSanguosha/api   |"
+  },
+  {
+    "repo": "feisuzhu/thbattle",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 32473
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 37858
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/feisuzhu/thbattle/blob/master/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "东方符斗祭 | ========== | 简介 | ----------"
+  },
+  {
+    "repo": "cvlunicorn/Rkill_heroes",
+    "branch": null,
+    "licenseFiles": {},
+    "docFiles": {},
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "WindySmile512/Touhou-Project",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 33
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# Touhou-Project | 无名杀扩展：东方Project"
+  },
+  {
+    "repo": "a11034/genshinEnhanced",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 35
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/a11034/genshinEnhanced/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# genshinEnhanced | 无名杀—原梗Enhanced扩展"
+  },
+  {
+    "repo": "Antarctics/GirlsBand-Noname-Expansion",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35821
+      }
+    },
+    "docFiles": {},
+    "htmlLicenseLinks": [
+      "href=\"/Antarctics/GirlsBand-Noname-Expansion/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": ""
+  },
+  {
+    "repo": "OneorTwoSmallFruits/ThunderAndFire",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 3223
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [
+      "仅供学习"
+    ],
+    "readmeHead": "# 银竹离火 | **《银竹离火》** 是面向无名杀的武将扩展包，旨在为离线单机、联机与陪玩场景带来更多武将、技能、卡牌、皮肤、语音及界面内容。 | - **作者：** 一两只小果子（B站同名） | - **QQ：** 80361302"
+  },
+  {
+    "repo": "watcher145/qunyousheji",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 10516
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 群友设计（模块化扩展） | 一个很简陋的无名杀扩展，大量武将没有配图，没有语音，而且都是搜集来的，我自己想玩。 | 结构与同目录的其它扩展对齐，便于只改数据与技能、不动入口装配逻辑。 | 搜集设计，然后做出来玩玩，有意见可以提出 | ## 目录说明"
+  },
+  {
+    "repo": "aaxzzxa/noname-extensionWarehouse",
+    "branch": "master",
+    "licenseFiles": {},
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 461
+      }
+    },
+    "htmlLicenseLinks": [],
+    "htmlSpdx": [
+      "mit"
+    ],
+    "licenseTextVerified": false,
+    "spdx": [
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# noname-server | > 无名杀扩展网站 | ## Build Setup"
+  },
+  {
+    "repo": "Mushi1212/ShuiPoNiangShan",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 23
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/Mushi1212/ShuiPoNiangShan/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "# 水泊娘山 | 无名杀娘化水浒传人物的武将扩展"
+  },
+  {
+    "repo": "RIsiSky/noname-yys",
+    "branch": "master",
+    "licenseFiles": {
+      "LICENSE": {
+        "branch": "master",
+        "len": 35147
+      }
+    },
+    "docFiles": {
+      "README.md": {
+        "branch": "master",
+        "len": 369
+      }
+    },
+    "htmlLicenseLinks": [
+      "href=\"/RIsiSky/noname-yys/blob/main/LICENSE\""
+    ],
+    "htmlSpdx": [
+      "GPL-3.0",
+      "mit"
+    ],
+    "licenseTextVerified": true,
+    "spdx": [
+      "GPL-3.0",
+      "MIT",
+      "mit"
+    ],
+    "aiStatements": [],
+    "denyStatements": [],
+    "readmeHead": "### noname/无名杀—阴阳师扩展 | - 以无名杀为基础，依据网易阴阳师手游进行编写的武将扩展。 | - 作为阴阳师的牢玩家，在网易反复的背刺玩家、伤害玩家的操作下，在削减奖励、不降肝度的情况下，本人毅然决定退游，但是仍然舍不得痒痒鼠的崽崽们。 | - 考虑到本人有一定编程基础且为三国杀资深面杀玩家，决定为痒痒鼠的式神编写无名杀的扩展，同时也感谢无名杀这个开源的平台。 | - 扩展包含了三十多位阴势力武将，另外还有几位依据王者和三体编写的武将，由于起初是自用娱乐，因此存在一些作者的私货。 | - 欢迎同时喜爱着阴阳师和无名杀的伙伴们一起交流"
+  }
+]

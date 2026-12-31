@@ -1,0 +1,70 @@
+{
+  "scope_marker": "已核验下界",
+  "official_track_status": "unresolved",
+  "verified_sets": 154,
+  "announcements_fetched": 11,
+  "announcements": [
+    {
+      "url": "https://sanguosha.com/news/20160406_6750_1115",
+      "year": "2016",
+      "table_B_entries": 3
+    },
+    {
+      "url": "https://sanguosha.com/news/20260401_4710_2113",
+      "year": "2026",
+      "table_B_entries": 30
+    },
+    {
+      "url": "https://sanguosha.com/news/20260902_7781_1913",
+      "year": "2026",
+      "table_B_entries": 14
+    },
+    {
+      "url": "https://sanguosha.mobi/news/20260924_4191_0815",
+      "year": "2026",
+      "table_B_entries": 11
+    },
+    {
+      "url": "https://www.sanguosha.cn/news/detail/2362.html",
+      "year": "未标注年份",
+      "table_B_entries": 6
+    },
+    {
+      "url": "https://www.sanguosha.cn/pc/news-detail-2189.html",
+      "year": "未标注年份",
+      "table_B_entries": 4
+    },
+    {
+      "url": "https://www.sanguosha.com/news/20251226_8957_2913",
+      "year": "2025",
+      "table_B_entries": 22
+    },
+    {
+      "url": "https://www.sanguosha.com/news/20260106_5276_5914",
+      "year": "2026",
+      "table_B_entries": 26
+    },
+    {
+      "url": "https://www.sanguosha.mobi/news/20261103_5025_0810",
+      "year": "2026",
+      "table_B_entries": 21
+    },
+    {
+      "url": "https://www.sanguosha.mobi/news/20261201_2994_3415",
+      "year": "2026",
+      "table_B_entries": 17
+    }
+  ],
+  "year_distribution": {
+    "2025": 22,
+    "2026": 119,
+    "未标注年份": 10,
+    "2016": 3
+  },
+  "uncovered_scope": [
+    "2016–2025 其余官方公告内的传说动态/限定动态条目",
+    "三国杀 OL / 移动版 / 十周年 / 欢乐杀 / 国际服逐将图鉴 JS 渲染数据（纯文本不可逐条取）",
+    "各端逐套皮肤动效标注清单与历史下架/返场公告"
+  ],
+  "incremental_rule": "下一步仅按官方公告纯文本增量补未覆盖部分，零素材文件；四重零残留 0 命中 PASS 不变"
+}

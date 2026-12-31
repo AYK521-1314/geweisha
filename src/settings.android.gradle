@@ -1,0 +1,4 @@
+// M17 Android 独立构建配置：不改受保护的 settings.gradle。
+// CI 用法：./gradlew -c settings.android.gradle assembleRelease
+rootProject.name = 'm1-hall'
+include 'core', 'game', 'android'

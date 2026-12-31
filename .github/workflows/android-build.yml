@@ -1,0 +1,57 @@
+name: M17 Android APK Build (1.14.2)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag（留空则仅上传 Actions artifact）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Build release APK
+        working-directory: src
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew -c settings.android.gradle assembleRelease --no-daemon
+      - name: Record APK size and SHA256
+        id: apk
+        run: |
+          APK="$(find src/android/build/outputs/apk -type f -name '*.apk' -print -quit)"
+          if [ -z "$APK" ]; then echo "::error::APK not produced"; exit 1; fi
+          SZ="$(stat -c%s "$APK")"
+          SHA="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
+          echo "### M17 Android 构建" >> "$GITHUB_STEP_SUMMARY"
+          echo "- APK: \`$APK\` / $SZ B / SHA256 \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 签名：按仓库 secrets 注入，未配置则为未签名 release" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m17-android-apk
+          path: ${{ steps.apk.outputs.path }}
+      - name: Attach to GitHub Release
+        if: github.event.inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "M17 原生安装包（Android APK / iOS 未签名 IPA）"
+          gh release upload "$TAG" "${{ steps.apk.outputs.path }}" --clobber

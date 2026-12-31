@@ -1,0 +1,25 @@
+{
+  "official_index": 3544,
+  "packs": [
+    {
+      "file": "/workspace/public_packs/dist/body_pack.zip",
+      "zip_bytes": 9445494357,
+      "entries": 48546,
+      "path_hits": 0,
+      "sha_crc_hits": 0,
+      "text_hits": 0,
+      "examples": []
+    },
+    {
+      "file": "/workspace/public_packs/dist/full_extension_pack.zip",
+      "zip_bytes": 7668814455,
+      "entries": 95548,
+      "path_hits": 0,
+      "sha_crc_hits": 0,
+      "text_hits": 0,
+      "examples": []
+    }
+  ],
+  "hits": 0,
+  "ok": true
+}

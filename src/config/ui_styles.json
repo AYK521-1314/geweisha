@@ -1,0 +1,132 @@
+{
+  "schema": "M14-1A-public-ui-style-registry",
+  "date": "2026-12-30",
+  "defaultStyle": "palm_hall",
+  "defaultSubTheme": "经典主题",
+  "distribution": {
+    "basePack": "实测 9445494357 B（8.797 GiB，48546 条目；SHA256 d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a）",
+    "fullExtensionPack": "实测 7668814455 B（7.142 GiB，95548 条目；SHA256 c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82）；随授权源并入按实测回填，不写死 20G、不隐藏差额",
+    "optionalFineGrained": "按包/按角色细粒度仅可选，不主推、不强制分次下载",
+    "reconciliation": "docs/public_asset_size_report.md §2.1–2.4 / docs/site/download_manifest.json"
+  },
+  "switcher": {
+    "entry": "游戏大厅 → 设置/视觉 → UI风格 页签（M11VisualPage tab=style）",
+    "persistFile": "m1_hall/config/ui_style.txt",
+    "registryFile": "m1_hall/config/ui_styles.json",
+    "guardedFilesUntouched": [
+      "SettingsPage.java(0cb7a45e…4c2f)",
+      "HallGame.java(6f4eeeb3…d5b，M14-2 未改)"
+    ],
+    "m142Touched": [
+      "UiStyleSwitcher.java(新增公开命名映射)",
+      "M11VisualPage.java(UI风格页签公开名)"
+    ]
+  },
+  "styles": [
+    {
+      "id": "palm_hall",
+      "label": "掌中群英大厅（默认）",
+      "default": true,
+      "stage": "1103x514 (21:9 移动端横屏基准)",
+      "sourceRepo": "tangyeyu/shousha-ui-wumingsha",
+      "license": "GPL-3.0",
+      "sourceZipSha256": "f3bcd92d4a4b00bc45ac2366299afdfa0b49a8aa0b39dcdd1b66dcefec5b8299",
+      "subThemes": [
+        "经典主题",
+        "至臻黑金",
+        "龙腾万里",
+        "花朝月夕"
+      ],
+      "lobbyScene": "hall(shousha)",
+      "features": [
+        "四主题主大厅",
+        "100% 还原二级大厅(经典场/斗地主/排位天梯/自由场/至尊场)",
+        "右下角＋弹出菜单",
+        "主题即时切换",
+        "武将图鉴＋728 静态皮肤",
+        "选将/2v2 自由选将",
+        "MVP 结算",
+        "Spine 骨骼表情与动皮",
+        "三通道音量"
+      ],
+      "layoutSpec": "docs/lobby_layout_spec.tsv (hall(shousha)/hall_secondary(shousha)/choose(shousha)/gallery(shousha)/mvp(shousha))"
+    },
+    {
+      "id": "classic_table",
+      "label": "经典牌局风格",
+      "default": false,
+      "sourceRepo": "libnoname/noname + Viridian8520/decadeUI--mx",
+      "license": "GPL-3.0",
+      "subThemes": [
+        "经典"
+      ],
+      "lobbyScene": "hall(YJModeScene)"
+    },
+    {
+      "id": "hero_codex",
+      "label": "名将谱风格",
+      "default": false,
+      "sourceRepo": "Viridian8520/decadeUI--mx + zziyoo/decadeUI",
+      "license": "GPL-3.0",
+      "subThemes": [
+        "名将谱"
+      ],
+      "lobbyScene": "hall(YJModeScene)",
+      "apiDocs": "docs/ext_api/decadeUI/"
+    },
+    {
+      "id": "online_table",
+      "label": "线上对战风格",
+      "default": false,
+      "sourceRepo": "Viridian8520/decadeUI--mx",
+      "license": "GPL-3.0",
+      "subThemes": [
+        "线上经典版",
+        "线上重制版"
+      ],
+      "lobbyScene": "hall(YJModeScene)"
+    },
+    {
+      "id": "tenyear_hall",
+      "label": "十载庆典风格",
+      "default": false,
+      "sourceRepo": "zziyoo/decadeUI + Tipx-L/decade-ui",
+      "license": "GPL-3.0",
+      "sourceZipSha256": "195d418302c11366faf8a624e00d17a2de3797aa91da4034f94e030f9a3cec77",
+      "subThemes": [
+        "十载庆典"
+      ],
+      "lobbyScene": "hall(YJModeScene)",
+      "apiDocs": "docs/ext_api/decadeUI/"
+    },
+    {
+      "id": "multi_hall",
+      "label": "多元风格合集",
+      "default": false,
+      "sourceRepo": "Viridian8520/decadeUI--mx",
+      "license": "GPL-3.0",
+      "sourceZipSha256": "537f8dce0e9ea09452495a7a0557353416ac74aa05106df5427703c57740fb63",
+      "subThemes": [
+        "十载庆典",
+        "移动端",
+        "名将谱",
+        "线上版",
+        "欢乐对弈",
+        "群英争锋"
+      ],
+      "lobbyScene": "hall(YJModeScene)"
+    },
+    {
+      "id": "spirit_hall",
+      "label": "灵契养成风格",
+      "default": false,
+      "sourceRepo": "ankhspirit/10thjl",
+      "license": "AGPL-3.0",
+      "sourceZipSha256": "fd1daf10d3e54333d7e5efaf5b427d583ec2fbbbe5d533526e8accb061496031",
+      "subThemes": [
+        "灵契重置版"
+      ],
+      "lobbyScene": "hall(YJModeScene)"
+    }
+  ]
+}

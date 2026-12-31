@@ -1,0 +1,36 @@
+{
+  "official_track_status": "unresolved",
+  "official_verified_announcements": 11,
+  "official_verified_scope_sets": 154,
+  "official_verified_scope_heroes": 130,
+  "official_verified_scope_matched": 9,
+  "official_verified_scope_variant_shared": 50,
+  "official_verified_scope_missing_authorized": 95,
+  "official_verified_scope_missing_heroes": 85,
+  "official_dynamic_true_gap": "unresolved",
+  "sanguosha_2102_split": {
+    "verified_no_motion": 0,
+    "pending_unresolved": 2102
+  },
+  "table_B_community_rows": 295,
+  "table_B_official_rows": 154,
+  "variant_shared_candidates": 110,
+  "servant_reference": {
+    "servant_total_reference": 57,
+    "by_status": {
+      "unresolved_or_no_motion": 11,
+      "not_applicable_no_motion": 11,
+      "authorized_servant_dynamic": 15,
+      "real_gap": 20
+    },
+    "authorized_servant_dynamic_people": 15,
+    "authorized_servant_dynamic_sets": 19,
+    "official_dynamic_people": 35,
+    "official_dynamic_skins": 79,
+    "real_gap_people": 20,
+    "real_gap_skins": 38,
+    "no_motion_or_unresolved_people": 22
+  },
+  "table_B_servant_rows": 57,
+  "catalog_rows": "147 (88纳入/59排除)"
+}

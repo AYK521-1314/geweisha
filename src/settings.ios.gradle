@@ -1,0 +1,5 @@
+// M17 iOS 独立构建配置：不改受保护的 settings.gradle，
+// 避免在桌面/Linux 离线单测中引入 RoboVM/AGP 插件依赖。
+// CI 用法：./gradlew -c settings.ios.gradle ios:createIPA
+rootProject.name = 'm1-hall'
+include 'core', 'game', 'ios'
