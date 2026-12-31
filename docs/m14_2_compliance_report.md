@@ -141,3 +141,9 @@
 - 3 次 `Deploy M15 Pages` 均失败于 `actions/configure-pages@v5`，日志原文：`HttpError: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site`（提示 `consider exploring the enablement parameter for this action`）。根因是未在仓库 Settings → Pages 启用站点，非内容或权限问题。
 - 仓库侧清理：删除根 `index.html`（避免与 `m15_site/index.html` 混淆）与 `.github/workflows/pages.yml`（改用 Settings → Pages 的 **Deploy from a branch / main / /m15_site**，消除 Actions 红标）；`m15_site/` 与模板内 `../docs`、`../licenses` 文本改为仓库内对应文件链接，避免 Pages 只发布 `/m15_site` 时出现失效上级路径；`manifest.json` 下载字段改指 Releases。
 - README 路径核对：12 条引用全部与实存文件一致（含 `docs/public_name_mapping.tsv`、`docs/public_naming_map.json`、`.github/workflows/ios-build.yml`、`licenses/INDEX.tsv`、`src/scripts/check_core_pure.sh`）。
+
+## GitHub Pages Actions 发布成功 · M15 官网上线（2026-12-31 12:47）
+- 新增 `.github/workflows/pages.yml`（push main + workflow_dispatch；permissions contents:read / pages:write / id-token:write；checkout@v4 → configure-pages@v5 with enablement:true → upload-pages-artifact@v3 path m15_site → deploy-pages@v4）与 `m15_site/.nojekyll` 空文件；**仅新增两文件**，未复制官网到根或 docs/，未改 core / 1692 单测 / 四锚点 / `b2Pack1TraceSha256` / README / 三处同源署名。
+- commit `b8e3b5c`（累计 8 commits）推送至 `AYK521-1314/geweisha` main；`Deploy M15 Pages` 首跑 run `52903791901` **completed success**。
+- **实测** `https://ayk521-1314.github.io/geweisha/` **HTTP 200**，标题「戈帷杀 · 下载区（geweisha）」，`credits.html` 与 `.nojekyll` 均 HTTP 200；页面实数 295 套骨骼动皮 / 官方下界 154 套 / 20 人 38 套将灵真缺口 / 自研等效表现覆盖 / 88 纳入仓 / 59 排除仓齐全，无旧占位名、无 APK/IPA 链接、无「原生 120fps 已验证」。
+- 由此 M15 官网正式上线；按里程碑「M15 上线方可开 M16」，M16 进入可开启条件，但本轮未启动 M16。四重零残留 0 命中 PASS、`check_core_pure.sh` PASS 保持。
