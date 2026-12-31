@@ -669,6 +669,16 @@ def main():
             .replace('__M20C_L1_STATE__', l1_state)
             .replace('__M20C_L1_URL__', l1_url)
             .replace('__M20C_L1_DESC__', l1_desc))
+    # 2027-01-01 官网首页 UI 改版（三线并行下载 + 88 仓致谢 + 开源义务）：index.html 成为唯一真源。
+    # 检测到改版标记时不再用旧模板覆盖 index.html / enter-v3.html，只在文件缺失时回填旧版兜底页。
+    if 'id="trinity"' in (SITE / 'index.html').read_text(encoding='utf-8'):
+        made = []
+        for name in ('index.html', 'enter-v3.html'):
+            if not (SITE / name).exists():
+                (SITE / name).write_text(html, encoding='utf-8')
+                made.append(name)
+        print('kept redesigned index.html as source of truth', ('; backfilled ' + ', '.join(made)) if made else '')
+        return
     (SITE / 'index.html').write_text(html, encoding='utf-8')
     # M18 同步入口（随 apk_release.json 自动更新下载区）
 # 全新路径入口：绕过个别浏览器/代理对根路径的旧缓存（忽略 query 的中间层也能命中新页）；每次部署自动同步

@@ -842,8 +842,14 @@ html.compact .ext-item{padding:10px 14px}
       <h3>已安装扩展</h3>
       <div id="extList" class="ext-list"></div>
       <div class="ext-import">
-        <button class="gw-btn" id="extPick">导入扩展包（ZIP）</button>
-        <span class="ext-hint" id="extHint">只解压 ZIP 里的 extension/&lt;扩展名&gt;/ 段（自动剥外层壳，跳过 game/character/image/audio 等主体目录）；先解到临时目录再原子改名，覆盖前自动备份可回滚；启用/停用后重进对局生效。</span>
+        <button class="gw-btn" id="extPick">导入扩展包（ZIP / 懒人包 APK）</button>
+        <button class="gw-btn ghost" id="extPickDir">从文件夹导入</button>
+        <span class="ext-hint" id="extHint">三源一等入口：ZIP / 29G 全量包、懒人包 APK（APK=ZIP，自动双层解析抽 assets 内嵌包，只读两份中央目录、STORE 直取零拷贝、不安装不运行 APK）、文件夹（SAF 目录树，只复制 extension/ 段）。只解压 extension/&lt;扩展名&gt;/（自动剥外层壳，跳过 game/character 等主体目录）；临时目录原子改名，覆盖前备份可回滚；.7z 资源包请先解压出 extension/ 目录用「从文件夹导入」。安装后默认不启用，启用后重进对局生效。</span>
+        <div id="extEnableBar" style="display:none;width:100%">
+          <span class="ext-hint">刚安装的扩展尚未启用。</span>
+          <button class="ext-switch on" id="extEnableAll">立即启用全部新装扩展</button>
+          <button class="gw-btn ghost" id="extEnableLater">稍后手动启用</button>
+        </div>
       </div>
     </div>
     <div class="ext-pane" id="extProbePane" style="display:none">
@@ -1635,6 +1641,7 @@ html.compact .ext-item{padding:10px 14px}
     document.getElementById('extProgressBox').style.display='none';
     document.getElementById('extPick').style.display='inline-block';
     EXT.probe=null; EXT.delArm='';
+    document.getElementById('extEnableBar').style.display='none';
     extRender();
     if(!BR){
       document.getElementById('extHint').innerHTML='当前为桌面预览：仅 Android 客户端支持调用系统文件选择器导入扩展（接口已按 extPickZip / extState / extInstall 就绪）。';
@@ -1676,6 +1683,16 @@ html.compact .ext-item{padding:10px 14px}
     se.addEventListener('click', function(e){
       var t=e.target;
       if(t.id==='extPick'){ if(!BR){ toast('桌面预览不支持导入，请在 Android 客户端使用'); return; } call('extPickZip',[]); return; }
+      if(t.id==='extPickDir'){ if(!BR){ toast('桌面预览不支持目录导入，请在 Android 客户端使用'); return; } call('extPickDir',[]); return; }
+      if(t.id==='extEnableAll'){
+        var L=EXT.lastInstalled||[];
+        if(!L.length){ toast('没有刚安装的扩展'); return; }
+        L.forEach(function(nm){ call('extSetEnabled',[nm,true]); });
+        document.getElementById('extEnableBar').style.display='none';
+        toast('已启用 '+L.length+' 个扩展：'+L.join('、')+'（重进对局生效）');
+        return;
+      }
+      if(t.id==='extEnableLater'){ document.getElementById('extEnableBar').style.display='none'; return; }
       if(t.id==='extInstall'){
         var names=Object.keys(EXT.sel||{});
         if(!names.length){ toast('请先勾选要安装的扩展'); return; }
@@ -1760,6 +1777,10 @@ html.compact .ext-item{padding:10px 14px}
           if((r.failed||[]).length) msg+='；失败：'+(r.failed||[]).join('；');
           if((r.skipped||[]).length) msg+='；已拒绝非法条目 '+(r.skipped||[]).length+' 个';
           toast(msg);
+          EXT.lastInstalled=r.installed||[];
+          if(EXT.lastInstalled.length){
+            document.getElementById('extEnableBar').style.display='flex';
+          }
         }
         extRender();
         return;

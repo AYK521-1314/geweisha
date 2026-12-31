@@ -1,5 +1,5 @@
 /* 戈帷杀官网：强制网络优先，绕过浏览器 HTTP 缓存，清理历史页面缓存。 */
-const VER = 'geweisha-site-v1';
+const VER = 'geweisha-site-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

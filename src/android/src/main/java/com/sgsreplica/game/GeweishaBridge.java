@@ -57,6 +57,11 @@ public final class GeweishaBridge {
         launcher.runOnUiThread(() -> launcher.extPickZip());
     }
 
+    /** 从文件夹导入（SAF 目录树，只取 extension/ 段）。 */
+    public void extPickDir() {
+        launcher.runOnUiThread(() -> launcher.extPickDir());
+    }
+
     /** 安装勾选的扩展（逗号分隔的扩展名；进度/结果经 onExt 回调）。 */
     @JavascriptInterface
     public void extInstall(String namesCsv) {

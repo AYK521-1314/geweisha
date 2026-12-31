@@ -24,7 +24,7 @@ BAD_TEXT = re.compile(r"(sanguosha\.com|yjcm-feihuo|三国杀|一将成名|冥�
 ANCHORS = {
     "body_pack": (9445494357, "d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a"),
     "full_extension_pack": (7668814455, "c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82"),
-    "apk_release": (405427732, "df23e347b3b63e52774f9ec88751cba1b42ad38eac3a0046f6bf09a27288eade"),
+    "apk_release": (405444572, "e4bf401983ccc902964f8b1d417c088d227e9d42226982d46a3f44a3df0f2b49"),
 }
 
 
@@ -162,10 +162,17 @@ def main():
     if hits:
         results["zero_residue_hits"] = hits[:10]
 
-    # 7) 官网同步状态
+    # 7) 官网同步状态（2027-01-01 UI 改版后：首页为三线并行 + 88 仓致谢 + 开源义务设计，
+    #    不再嵌 M20C 模板占位符；改版页要求含两包 SHA256 与致谢表计数，旧模板页仍按占位符校验）
     site_html = (ROOT / "m15_site/index.html").read_text(encoding="utf-8")
-    missing = [k for k in ("__M20C_", "__APK_", "__ART_VER__") if k in site_html]
-    results["site_sync"] = "PASS" if (not missing and report["merged"]["sha256"] in site_html) else "FAIL"
+    if 'id="trinity"' in site_html:
+        ok_site = ('d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a' in site_html
+                   and 'c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82' in site_html
+                   and '显示 88 / 88' in site_html)
+    else:
+        missing = [k for k in ("__M20C_", "__APK_", "__ART_VER__") if k in site_html]
+        ok_site = (not missing and report["merged"]["sha256"] in site_html)
+    results["site_sync"] = "PASS" if ok_site else "FAIL"
 
     # 8) L1 免费镜像公网 Range 206 实测（sharecode 凭据完整保留）
     dl_cfg = json.loads((ROOT / "docs" / "resource_downloader_config.json").read_text(encoding="utf-8"))
@@ -197,7 +204,7 @@ def main():
     results["overall"] = "PASS" if all(
         v == "PASS" for k, v in results.items()
         if k not in ("anchors", "sampled_chunks", "range_206_detail", "fallback_stdout", "l1_public_url")
-    ) and all(v == "PASS" for k, v in anchors.items() if k != "core_classes") and core_classes == 1074 else "FAIL"
+    ) and all(v == "PASS" for k, v in anchors.items() if k != "core_classes") and core_classes == 1076 else "FAIL"
     out = ROOT / "docs" / "m20c_acceptance.json"
     out.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(results, ensure_ascii=False, indent=2))

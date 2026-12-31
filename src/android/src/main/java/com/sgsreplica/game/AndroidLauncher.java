@@ -18,7 +18,10 @@ import com.sgsreplica.core.extslot.ExtSlotManager;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -36,6 +39,7 @@ import java.util.zip.ZipFile;
  */
 public final class AndroidLauncher extends AndroidApplication {
     private static final int REQ_EXT_ZIP = 8801;
+    private static final int REQ_EXT_DIR = 8802;
     private static final long EXT_COPY_LIMIT = 1536L * 1024 * 1024;
 
     private WebView hallWeb;
@@ -49,6 +53,11 @@ public final class AndroidLauncher extends AndroidApplication {
     private File extTempCopy;
     private final AtomicBoolean extCancel = new AtomicBoolean(false);
     private final AtomicBoolean extBusy = new AtomicBoolean(false);
+    // 三源导入状态：ZIP / 懒人包 APK（双层解析）/ SAF 目录
+    private String extSourceName = "";
+    private boolean extSafMode;
+    private android.net.Uri extSafTree;
+    private ExtSlotManager.ProbeResult extLastProbe;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -168,9 +177,21 @@ public final class AndroidLauncher extends AndroidApplication {
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.setType("*/*");
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                startActivityForResult(Intent.createChooser(i, "选择无名杀扩展包 ZIP"), REQ_EXT_ZIP);
+                startActivityForResult(Intent.createChooser(i, "选择扩展包（ZIP / 懒人包 APK）"), REQ_EXT_ZIP);
             } catch (Throwable t) {
                 postExtError("无法打开文件选择器：" + t.getMessage());
+            }
+        });
+    }
+
+    /** 从文件夹导入：SAF 目录树，遍历元数据定位 extension/ 段，只复制勾选扩展（流式直写，不双倍占空间）。 */
+    void extPickDir() {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                startActivityForResult(i, REQ_EXT_DIR);
+            } catch (Throwable t) {
+                postExtError("无法打开目录选择器：" + t.getMessage());
             }
         });
     }
@@ -178,6 +199,43 @@ public final class AndroidLauncher extends AndroidApplication {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_EXT_DIR) {
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+                postExtError("已取消选择目录");
+                return;
+            }
+            if (extMgr == null) {
+                postExtError("扩展插槽不可用");
+                return;
+            }
+            final android.net.Uri tree = data.getData();
+            extExec.execute(() -> {
+                try {
+                    extSafMode = true;
+                    extSafTree = tree;
+                    extZipFile = null;
+                    extSourceName = "文件夹导入";
+                    List<String> names = new java.util.ArrayList<>();
+                    java.util.Map<String, Long> sizes = new java.util.LinkedHashMap<>();
+                    walkTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree), "",
+                            (rel, size, doc, isDir) -> {
+                                if (!isDir && rel.contains("extension/")) {
+                                    names.add(rel);
+                                    sizes.put(rel, size);
+                                }
+                            });
+                    ExtSlotManager.ProbeResult pr = extMgr.probeFromManifest(displayName(tree), names, sizes);
+                    extLastProbe = pr;
+                    postExt("probe", ExtSlotManager.probeJson(pr));
+                } catch (Throwable t) {
+                    extSafMode = false;
+                    extSafTree = null;
+                    extLastProbe = null;
+                    postExtError("目录探测失败：" + t.getMessage());
+                }
+            });
+            return;
+        }
         if (requestCode != REQ_EXT_ZIP) {
             return;
         }
@@ -193,15 +251,77 @@ public final class AndroidLauncher extends AndroidApplication {
         extExec.execute(() -> {
             try {
                 releaseZipHandle(false);
-                File zip = resolveZipFile(uri);
-                ExtSlotManager.ProbeResult pr = extMgr.probe(zip.toPath());
-                extZipFile = zip;
+                File src = resolveZipFile(uri);
+                extSourceName = displayName(uri);
+                extSafMode = false;
+                extSafTree = null;
+                ExtSlotManager.ProbeResult pr = extMgr.probeAny(src.toPath());
+                extZipFile = src;
+                extLastProbe = pr;
                 postExt("probe", ExtSlotManager.probeJson(pr));
             } catch (Throwable t) {
                 releaseZipHandle(false);
+                extLastProbe = null;
                 postExtError("探测失败：" + t.getMessage());
             }
         });
+    }
+
+    // ================= SAF 目录树遍历 =================
+
+    /** 目录树条目回调。 */
+    private interface TreeEntry {
+        void on(String rel, long size, Uri doc, boolean isDir) throws Exception;
+    }
+
+    private void walkTree(Uri treeUri, String docId, String rel, TreeEntry cb) throws Exception {
+        walkTree(treeUri, docId, rel, cb, new int[] {0});
+    }
+
+    private void walkTree(Uri treeUri, String docId, String rel, TreeEntry cb, int[] counter) throws Exception {
+        if (counter[0]++ > 200_000) {
+            throw new IllegalStateException("目录条目过多（超过 20 万），请改用 ZIP 导入或分目录导入");
+        }
+        Uri kids = android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, docId);
+        String[] cols = {
+                android.provider.DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                android.provider.DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                android.provider.DocumentsContract.Document.COLUMN_MIME_TYPE,
+                android.provider.DocumentsContract.Document.COLUMN_SIZE};
+        try (android.database.Cursor c = getContentResolver().query(kids, cols, null, null, null)) {
+            if (c == null) {
+                return;
+            }
+            while (c.moveToNext()) {
+                String id = c.getString(0);
+                String name = c.getString(1);
+                String mime = c.getString(2);
+                long size = c.isNull(3) ? 0L : c.getLong(3);
+                boolean dir = android.provider.DocumentsContract.Document.MIME_TYPE_DIR.equals(mime);
+                String childRel = rel.isEmpty() ? name : rel + "/" + name;
+                if (dir) {
+                    walkTree(treeUri, id, childRel, cb, counter);
+                } else {
+                    cb.on(childRel, size,
+                            android.provider.DocumentsContract.buildDocumentUriUsingTree(treeUri, id), false);
+                }
+            }
+        }
+    }
+
+    private String displayName(Uri uri) {
+        try (android.database.Cursor c = getContentResolver().query(uri, null, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int i = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                if (i >= 0 && c.getString(i) != null && !c.getString(i).isEmpty()) {
+                    return c.getString(i);
+                }
+            }
+        } catch (Throwable ignored) {
+            // 回退到路径名
+        }
+        String p = uri.getPath();
+        return p == null ? "导入来源" : new File(p).getName();
     }
 
     /**
@@ -279,8 +399,12 @@ public final class AndroidLauncher extends AndroidApplication {
             postExtError("扩展插槽不可用");
             return;
         }
-        if (extZipFile == null || !extZipFile.isFile()) {
-            postExtError("请先选择扩展包 ZIP 并等待探测完成");
+        if (extSafMode && extSafTree == null) {
+            postExtError("请先选择导入目录并等待探测完成");
+            return;
+        }
+        if (!extSafMode && (extZipFile == null || !extZipFile.isFile())) {
+            postExtError("请先选择扩展包（ZIP / 懒人包 APK）并等待探测完成");
             return;
         }
         if (!extBusy.compareAndSet(false, true)) {
@@ -297,15 +421,22 @@ public final class AndroidLauncher extends AndroidApplication {
                 }
             }
         }
-        final String zipPath = extZipFile.getAbsolutePath();
+        final boolean saf = extSafMode;
+        final String srcName = extSourceName;
+        final String srcPath = extZipFile == null ? "" : extZipFile.getAbsolutePath();
         postExt("progress", "{\"name\":\"\",\"done\":0,\"total\":0,\"files\":0,\"totalFiles\":0}");
         extExec.execute(() -> {
             try {
-                ExtSlotManager.InstallReport rep = extMgr.install(new File(zipPath).toPath(), want,
-                        (name, done, total, df, tf) -> postExt("progress",
-                                "{\"name\":\"" + esc(name) + "\",\"done\":" + done + ",\"total\":" + total
-                                        + ",\"files\":" + df + ",\"totalFiles\":" + tf + "}"),
-                        extCancel);
+                ExtSlotManager.InstallReport rep;
+                if (saf) {
+                    rep = installSaf(want, srcName);
+                } else {
+                    rep = extMgr.installAny(new File(srcPath).toPath(), want,
+                            (name, done, total, df, tf) -> postExt("progress",
+                                    "{\"name\":\"" + esc(name) + "\",\"done\":" + done + ",\"total\":" + total
+                                            + ",\"files\":" + df + ",\"totalFiles\":" + tf + "}"),
+                            extCancel);
+                }
                 postExt("done", ExtSlotManager.reportJson(rep));
                 releaseZipHandle(true);
             } catch (Throwable t) {
@@ -315,6 +446,94 @@ public final class AndroidLauncher extends AndroidApplication {
                 postExtState();
             }
         });
+    }
+
+    /**
+     * SAF 目录源安装：二次遍历文档树，把勾选扩展的文件流式直写 root/.tmp_&lt;名&gt;/，
+     * 完成后交给 commitStaged 校验落盘；全程可取消、失败清理暂存。
+     */
+    private ExtSlotManager.InstallReport installSaf(Set<String> want, String srcName) throws Exception {
+        ExtSlotManager.ProbeResult pr = extLastProbe;
+        if (pr == null) {
+            throw new IllegalStateException("探测结果已失效，请重新选择目录");
+        }
+        Map<String, ExtSlotManager.ProbeItem> wanted = new LinkedHashMap<>();
+        final long[] need = {0};
+        final int[] totalFiles = {0};
+        for (ExtSlotManager.ProbeItem it : pr.items) {
+            if (want.contains(it.name)) {
+                wanted.put(it.name, it);
+                need[0] += it.bytes;
+                totalFiles[0] += (int) it.files;
+            }
+        }
+        if (wanted.isEmpty()) {
+            throw new IllegalStateException("勾选的扩展不在该目录中");
+        }
+        extMgr.clearStaged(wanted.keySet());
+        String base = pr.prefix + "extension/";
+        long[] doneBytes = {0};
+        int[] doneFiles = {0};
+        boolean[] cancelled = {false};
+        java.nio.file.Path rootPath = extMgr.root();
+        walkTree(extSafTree, android.provider.DocumentsContract.getTreeDocumentId(extSafTree), "",
+                (rel, size, doc, isDir) -> {
+                    if (isDir || cancelled[0] || extCancel.get()) {
+                        if (extCancel.get()) {
+                            cancelled[0] = true;
+                        }
+                        return;
+                    }
+                    if (!rel.startsWith(base)) {
+                        return;
+                    }
+                    String rest = rel.substring(base.length());
+                    int slash = rest.indexOf('/');
+                    if (slash <= 0) {
+                        return;
+                    }
+                    String extName = rest.substring(0, slash);
+                    if (!wanted.containsKey(extName)) {
+                        return;
+                    }
+                    String rel2 = rest.substring(slash + 1);
+                    if (!ExtSlotManager.safeRelative(rel2)) {
+                        return;
+                    }
+                    java.nio.file.Path target = rootPath.resolve(".tmp_" + extName).resolve(rel2).normalize();
+                    if (!target.startsWith(rootPath) || !target.startsWith(rootPath.resolve(".tmp_" + extName))) {
+                        return;
+                    }
+                    java.nio.file.Path parent = target.getParent();
+                    if (parent != null) {
+                        java.nio.file.Files.createDirectories(parent);
+                    }
+                    long written = 0;
+                    try (InputStream in = getContentResolver().openInputStream(doc);
+                         java.io.FileOutputStream out = new java.io.FileOutputStream(target.toFile())) {
+                        if (in == null) {
+                            throw new IllegalStateException("无法读取：" + rel);
+                        }
+                        byte[] buf = new byte[256 * 1024];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            out.write(buf, 0, n);
+                            written += n;
+                        }
+                    }
+                    doneFiles[0]++;
+                    doneBytes[0] += written;
+                    postExt("progress", "{\"name\":\"" + esc(extName) + "\",\"done\":" + doneBytes[0]
+                            + ",\"total\":" + need[0] + ",\"files\":" + doneFiles[0] + ",\"totalFiles\":"
+                            + totalFiles[0] + "}");
+                });
+        if (cancelled[0] || extCancel.get()) {
+            extMgr.clearStaged(wanted.keySet());
+            ExtSlotManager.InstallReport rep = new ExtSlotManager.InstallReport();
+            rep.cancelled = true;
+            return rep;
+        }
+        return extMgr.commitStaged(wanted.keySet(), srcName, wanted);
     }
 
     void extCancel() {

@@ -6,6 +6,9 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,6 +26,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
+import java.util.zip.InflaterInputStream;
 
 /**
  * V1 扩展插槽管理器（纯 Java，无 Android/libGDX 依赖）。
@@ -161,8 +165,86 @@ public final class ExtSlotManager {
         } catch (IOException e) {
             throw new ExtSlotException("不是有效的 ZIP 文件：" + fileName, e);
         }
+        return aggregate(fileName, names, sizes);
+    }
 
-        // 找所有 <prefix>extension/<name>/extension.js
+    /**
+     * 三源一等入口：目录 / .zip / .apk（懒人包双层解析）/ .7z（明确报错）。
+     * 与规格第五节一致：格式自动探测，无需用户区分。
+     */
+    public ProbeResult probeAny(Path source) {
+        if (source == null) {
+            throw new ExtSlotException("未选择导入来源");
+        }
+        if (Files.isDirectory(source)) {
+            return probeDirectory(source);
+        }
+        String fn = source.getFileName().toString().toLowerCase();
+        if (fn.endsWith(".zip")) {
+            return probe(source);
+        }
+        if (fn.endsWith(".apk")) {
+            return probeApk(source);
+        }
+        if (fn.endsWith(".7z")) {
+            throw new ExtSlotException("暂不支持 .7z 资源包：请先把 7z 解压出 extension/ 目录用「从文件夹导入」，或转存为 ZIP 后导入");
+        }
+        // 其他扩展名按 ZIP 试一次（懒人包作者命名随意），失败给出统一口径
+        try {
+            return probe(source);
+        } catch (ExtSlotException e) {
+            throw new ExtSlotException("不支持的导入来源（仅支持 ZIP / 懒人包 APK / 目录）：" + source.getFileName());
+        }
+    }
+
+    /**
+     * 三源安装入口：按来源类型分发到 ZIP / APK 双层 / 目录安装。
+     */
+    public InstallReport installAny(Path source, Set<String> selected, ProgressListener listener, AtomicBoolean cancel) {
+        if (source == null) {
+            throw new ExtSlotException("未选择导入来源");
+        }
+        if (Files.isDirectory(source)) {
+            return installFromDirectory(source, selected, listener, cancel);
+        }
+        String fn = source.getFileName().toString().toLowerCase();
+        if (fn.endsWith(".apk")) {
+            return installApk(source, selected, listener, cancel);
+        }
+        return install(source, selected, listener, cancel);
+    }
+
+    /**
+     * 探测目录：递归遍历，找 {@code [外层壳/]extension/<名>/extension.js}（目录本身就是扩展根时前缀为空）。
+     */
+    public ProbeResult probeDirectory(Path dir) {
+        if (dir == null || !Files.isDirectory(dir)) {
+            throw new ExtSlotException("目录不存在或不可读：" + dir);
+        }
+        List<String> names = new ArrayList<>();
+        Map<String, Long> sizes = new LinkedHashMap<>();
+        final Path baseDir = dir.toAbsolutePath().normalize();
+        try {
+            Files.walk(baseDir).filter(Files::isRegularFile).forEach(f -> {
+                String rel = baseDir.relativize(f.toAbsolutePath().normalize()).toString().replace('\\', '/');
+                if (rel.isEmpty()) {
+                    return;
+                }
+                names.add(rel);
+                try {
+                    sizes.put(rel, Files.size(f));
+                } catch (IOException ignored) {
+                    sizes.put(rel, 0L);
+                }
+            });
+        } catch (IOException e) {
+            throw new ExtSlotException("无法遍历目录：" + dir, e);
+        }
+        return aggregate(dir.getFileName().toString(), names, sizes);
+    }
+
+    /** 共用聚合：从「文件名 → 大小」清单中剥离外层壳并汇总各扩展。 */
+    private ProbeResult aggregate(String sourceName, List<String> names, Map<String, Long> sizes) {
         String prefix = null;
         Set<String> extNames = new LinkedHashSet<>();
         for (String n : names) {
@@ -190,14 +272,12 @@ public final class ExtSlotManager {
             }
         }
         if (prefix == null || extNames.isEmpty()) {
-            throw new ExtSlotException("不是无名杀扩展包：未找到 extension/<扩展名>/extension.js");
+            throw new ExtSlotException("不是无名杀扩展包：未找到 extension/<扩展名>/extension.js（来源：" + sourceName + "）");
         }
 
         Map<String, long[]> agg = new LinkedHashMap<>(); // name -> {files, bytes}
-        Map<String, Boolean> hasEntry = new LinkedHashMap<>();
         for (String ex : extNames) {
             agg.put(ex, new long[] {0L, 0L});
-            hasEntry.put(ex, true);
         }
         String base = prefix + EXT_SEG;
         for (String n : names) {
@@ -214,7 +294,7 @@ public final class ExtSlotManager {
             if (a == null) {
                 continue;
             }
-            if (rest.endsWith("/")) {
+            if (n.endsWith("/")) {
                 continue;
             }
             a[0]++;
@@ -223,8 +303,7 @@ public final class ExtSlotManager {
         List<ProbeItem> items = new ArrayList<>();
         for (Map.Entry<String, long[]> e : agg.entrySet()) {
             String ex = e.getKey();
-            items.add(new ProbeItem(ex, e.getValue()[0], e.getValue()[1], Boolean.TRUE.equals(hasEntry.get(ex)),
-                    findEntry(ex) != null));
+            items.add(new ProbeItem(ex, e.getValue()[0], e.getValue()[1], true, findEntry(ex) != null));
         }
         items.sort(Comparator.comparingLong((ProbeItem p) -> p.bytes).reversed());
         return new ProbeResult(prefix, items, true);
@@ -360,8 +439,13 @@ public final class ExtSlotManager {
             }
             return report;
         }
+        commitAll(tmpDirs, wanted, zipFile.getFileName().toString(), report, hex(digest.digest()));
+        return report;
+    }
 
-        String sha = hex(digest.digest());
+    /** 共用提交：临时目录 → 原子改名落盘（覆盖前备份 .bak_，可回滚），并更新索引。 */
+    private void commitAll(Map<String, Path> tmpDirs, Map<String, ProbeItem> wanted, String srcName,
+            InstallReport report, String sha) {
         for (Map.Entry<String, Path> e : tmpDirs.entrySet()) {
             String name = e.getKey();
             Path tmp = e.getValue();
@@ -399,8 +483,8 @@ public final class ExtSlotManager {
                 }
                 entry.source = srcName;
                 entry.installedAt = System.currentTimeMillis();
-                entry.files = item.files;
-                entry.bytes = item.bytes;
+                entry.files = item == null ? 0 : item.files;
+                entry.bytes = item == null ? 0 : item.bytes;
                 entry.hasEntry = true;
                 entry.sha = sha;
                 entry.enabled = false; // 规格：安装后不自动启用
@@ -412,10 +496,576 @@ public final class ExtSlotManager {
                 report.failed.add(name + "：" + ioe.getMessage());
             }
         }
+    }
+
+    /**
+     * 从目录安装：只复制 {@code [外层壳/]extension/<勾选扩展>/} 下的文件到临时目录，
+     * 成功后原子改名落盘（与 ZIP 安装同一套备份/回滚/索引逻辑）。
+     */
+    public InstallReport installFromDirectory(Path dir, Set<String> selected, ProgressListener listener,
+            AtomicBoolean cancel) {
+        if (selected == null || selected.isEmpty()) {
+            throw new ExtSlotException("未勾选任何扩展");
+        }
+        ProbeResult pr = probeDirectory(dir);
+        Map<String, ProbeItem> wanted = new LinkedHashMap<>();
+        for (ProbeItem it : pr.items) {
+            if (selected.contains(it.name)) {
+                wanted.put(it.name, it);
+            }
+        }
+        if (wanted.isEmpty()) {
+            throw new ExtSlotException("勾选的扩展不在该目录中");
+        }
+        return copyTreeAndCommit(dir, pr.prefix + EXT_SEG, wanted, dir.getFileName().toString(), listener, cancel);
+    }
+
+    /** 目录源共用拷贝流程：建临时目录 → 逐文件复制 → 提交。 */
+    private InstallReport copyTreeAndCommit(Path dir, String base, Map<String, ProbeItem> wanted, String srcName,
+            ProgressListener listener, AtomicBoolean cancel) {
+        long need = 0;
+        int totalFiles = 0;
+        for (ProbeItem it : wanted.values()) {
+            need += it.bytes;
+            totalFiles += (int) it.files;
+        }
+        long usable = root.toFile().getUsableSpace();
+        if (usable > 0 && need > 0 && usable < need + 8L * 1024 * 1024) {
+            throw new ExtSlotException("存储空间不足：需 " + fmtBytes(need) + " / 剩余 " + fmtBytes(usable));
+        }
+        InstallReport report = new InstallReport();
+        MessageDigest digest = sha256();
+        Map<String, Path> tmpDirs = new LinkedHashMap<>();
+        for (String name : wanted.keySet()) {
+            Path tmp = root.resolve(".tmp_" + name);
+            deleteTree(tmp);
+            try {
+                Files.createDirectories(tmp);
+            } catch (IOException e) {
+                throw new ExtSlotException("无法创建临时目录: " + tmp, e);
+            }
+            tmpDirs.put(name, tmp);
+        }
+        boolean ok = false;
+        long doneBytes = 0;
+        int doneFiles = 0;
+        final Path baseDir = dir.toAbsolutePath().normalize();
+        try {
+            List<Path> files;
+            try {
+                files = Files.walk(baseDir).filter(Files::isRegularFile).collect(java.util.stream.Collectors.toList());
+            } catch (IOException e) {
+                throw new ExtSlotException("无法遍历目录：" + dir, e);
+            }
+            for (Path f : files) {
+                if (cancel != null && cancel.get()) {
+                    report.cancelled = true;
+                    break;
+                }
+                String rel = baseDir.relativize(f).toString().replace('\\', '/');
+                if (!rel.startsWith(base)) {
+                    continue;
+                }
+                String rest = rel.substring(base.length());
+                int slash = rest.indexOf('/');
+                if (slash <= 0) {
+                    continue;
+                }
+                String extName = rest.substring(0, slash);
+                if (!wanted.containsKey(extName)) {
+                    continue;
+                }
+                String fileRel = rest.substring(slash + 1);
+                if (!safeRelative(fileRel)) {
+                    report.skipped.add(extName + ":" + fileRel + "（非法路径，已拒绝）");
+                    continue;
+                }
+                Path tmp = tmpDirs.get(extName);
+                Path target = tmp.resolve(fileRel).normalize();
+                if (!target.startsWith(tmp)) {
+                    report.skipped.add(extName + ":" + fileRel + "（路径越界，已拒绝）");
+                    continue;
+                }
+                try {
+                    Path parent = target.getParent();
+                    if (parent != null) {
+                        Files.createDirectories(parent);
+                    }
+                    long written;
+                    try (InputStream in = new BufferedInputStream(Files.newInputStream(f))) {
+                        written = copy(in, target);
+                    }
+                    doneFiles++;
+                    doneBytes += written;
+                    report.bytesWritten += written;
+                    digest.update((extName + "/" + fileRel + "\n").getBytes(StandardCharsets.UTF_8));
+                    if (listener != null) {
+                        listener.onProgress(extName, doneBytes, need, doneFiles, totalFiles);
+                    }
+                } catch (IOException ioe) {
+                    throw new ExtSlotException("复制失败：" + extName + "/" + fileRel + " - " + ioe.getMessage(), ioe);
+                }
+            }
+            ok = true;
+        } finally {
+            if (!ok) {
+                for (Path tmp : tmpDirs.values()) {
+                    deleteTree(tmp);
+                }
+            }
+        }
+        if (report.cancelled) {
+            for (Path tmp : tmpDirs.values()) {
+                deleteTree(tmp);
+            }
+            return report;
+        }
+        commitAll(tmpDirs, wanted, srcName, report, hex(digest.digest()));
         return report;
     }
 
+    // ================= APK 双层解析（懒人包：APK=ZIP，内嵌 assets/*.zip） =================
+
+    /** 中央目录条目：懒人包双层解析所需的最小字段集。 */
+    static final class CdEntry {
+        final String name;
+        final long compSize;
+        final int method; // 0=STORE, 8=DEFLATE
+        final long dataOffset; // 条目数据区在所属容器内的绝对偏移
+
+        CdEntry(String name, long compSize, int method, long dataOffset) {
+            this.name = name;
+            this.compSize = compSize;
+            this.method = method;
+            this.dataOffset = dataOffset;
+        }
+
+        @Override
+        public String toString() {
+            return name + " comp=" + compSize + " method=" + method + " data@" + dataOffset;
+        }
+    }
+
+    private static final long EOCD_SIG = 0x06054b50L;
+    private static final long CDH_SIG = 0x02014b50L;
+    private static final long LFH_SIG = 0x04034b50L;
+
+    /**
+     * 解析一份 ZIP 的中央目录（base=0 时为普通 ZIP；base>0 时为内嵌在 APK 里的资源包，
+     * size 为内嵌包字节数，所有偏移都以 base 为基准换算成宿主文件绝对偏移）。
+     * 不处理 ZIP64（扩展包分卷场景单包 <4GB）。
+     */
+    private static List<CdEntry> parseCentralDir(FileChannel ch, long base, long size) throws IOException {
+        int scanLen = (int) Math.min(size, 22L + 65535L);
+        ByteBuffer tail = ByteBuffer.allocate(scanLen);
+        ch.position(base + size - scanLen);
+        readFully(ch, tail);
+        byte[] b = tail.array();
+        int eocd = -1;
+        for (int i = b.length - 22; i >= 0; i--) {
+            if (b[i] == 0x50 && b[i + 1] == 0x4b && b[i + 2] == 0x05 && b[i + 3] == 0x06) {
+                eocd = i;
+                break;
+            }
+        }
+        if (eocd < 0) {
+            throw new IOException("找不到 ZIP 中央目录（EOCD）");
+        }
+        int total = u16(b, eocd + 10);
+        long cdOffset = u32(b, eocd + 16) + base;
+        int cdSize = (int) u32(b, eocd + 12);
+        ByteBuffer cd = ByteBuffer.allocate(cdSize);
+        ch.position(cdOffset);
+        readFully(ch, cd);
+        byte[] c = cd.array();
+        List<CdEntry> out = new ArrayList<>(total);
+        int p = 0;
+        for (int i = 0; i < total && p + 46 <= c.length; i++) {
+            if (u32(c, p) != CDH_SIG) {
+                break;
+            }
+            int method = u16(c, p + 10);
+            long compSize = u32(c, p + 20);
+            int nameLen = u16(c, p + 28);
+            int extraLen = u16(c, p + 30);
+            int commentLen = u16(c, p + 32);
+            long localOffset = u32(c, p + 42) + base;
+            if (p + 46 + nameLen > c.length) {
+                break;
+            }
+            String name = new String(c, p + 46, nameLen, StandardCharsets.UTF_8);
+            // 读本地头（30B 固定段 + 实际 name/extra 长度），换算数据区绝对偏移
+            ByteBuffer lfh = ByteBuffer.allocate(30);
+            ch.position(localOffset);
+            readFully(ch, lfh);
+            byte[] l = lfh.array();
+            if (u32(l, 0) != LFH_SIG) {
+                throw new IOException("本地头签名错误：" + name);
+            }
+            int lNameLen = u16(l, 26);
+            int lExtraLen = u16(l, 28);
+            long dataOffset = localOffset + 30 + lNameLen + lExtraLen;
+            out.add(new CdEntry(name, compSize, method, dataOffset));
+            p += 46 + nameLen + extraLen + commentLen;
+        }
+        return out;
+    }
+
+    private static void readFully(FileChannel ch, ByteBuffer buf) throws IOException {
+        while (buf.hasRemaining()) {
+            int n = ch.read(buf);
+            if (n < 0) {
+                throw new IOException("文件被截断");
+            }
+        }
+    }
+
+    private static int u16(byte[] b, int off) {
+        return (b[off] & 0xFF) | ((b[off + 1] & 0xFF) << 8);
+    }
+
+    private static long u32(byte[] b, int off) {
+        return (b[off] & 0xFFL) | ((b[off + 1] & 0xFFL) << 8) | ((b[off + 2] & 0xFFL) << 16)
+                | ((b[off + 3] & 0xFFL) << 24);
+    }
+
+    /** 在宿主文件的 [dataOffset, dataOffset+compSize) 区间上打开条目流；STORE 直取、DEFLATE 边读边解压。 */
+    private static InputStream entryStream(FileChannel ch, long dataOffset, long compSize, int method) {
+        InputStream raw = new BoundedChannelStream(ch, dataOffset, compSize);
+        return method == 8 ? new InflaterInputStream(raw, new java.util.zip.Inflater(true), 64 * 1024) : raw;
+    }
+
+    /** 定界通道流：单线程顺序读，read 前定位，最多读到 dataOffset+limit。 */
+    private static final class BoundedChannelStream extends InputStream {
+        private final FileChannel ch;
+        private long pos;
+        private final long limit;
+        private final byte[] one = new byte[1];
+
+        BoundedChannelStream(FileChannel ch, long start, long limit) {
+            this.ch = ch;
+            this.pos = start;
+            this.limit = start + limit;
+        }
+
+        @Override
+        public int read() throws IOException {
+            int n = read(one, 0, 1);
+            return n < 0 ? -1 : (one[0] & 0xFF);
+        }
+
+        @Override
+        public int read(byte[] buf, int off, int len) throws IOException {
+            if (len == 0) {
+                return 0;
+            }
+            long remain = limit - pos;
+            if (remain <= 0) {
+                return -1;
+            }
+            int want = (int) Math.min(len, remain);
+            ch.position(pos);
+            ByteBuffer bb = ByteBuffer.wrap(buf, off, want);
+            int total = 0;
+            while (bb.hasRemaining()) {
+                int n = ch.read(bb);
+                if (n < 0) {
+                    break;
+                }
+                total += n;
+                pos += n;
+            }
+            return total == 0 ? -1 : total;
+        }
+    }
+
+    /**
+     * 探测懒人包 APK：APK 本身就是 ZIP。读外层中央目录定位内嵌资源包
+     * （优先 assets/noname-decade.zip，其次 assets/*.zip / *.obb；*.7z 明确报错），
+     * 内嵌包 STORE 直取（零拷贝）再解析其中央目录，找出 extension/ 段。
+     * 全程只读两份中央目录，不整体解压 APK。
+     */
+    public ProbeResult probeApk(Path apkFile) {
+        try (RandomAccessFile raf = new RandomAccessFile(apkFile.toFile(), "r");
+             FileChannel ch = raf.getChannel()) {
+            long size = raf.length();
+            List<CdEntry> outer = parseCentralDir(ch, 0, size);
+            CdEntry inner = findInnerPack(outer);
+            if (inner.method == 8) {
+                // DEFLATE 内嵌包回退：整体解到临时 zip 再按普通 ZIP 探测（调用方负责删除）
+                Path tmpZip = java.nio.file.Files.createTempFile("ext_inner_", ".zip");
+                extractRange(ch, inner.dataOffset, inner.compSize, inner.method, tmpZip);
+                try (ZipFile zf = new ZipFile(tmpZip.toFile())) {
+                    List<String> names = new ArrayList<>();
+                    Map<String, Long> sizes = new LinkedHashMap<>();
+                    Enumeration<? extends ZipEntry> en = zf.entries();
+                    while (en.hasMoreElements()) {
+                        ZipEntry ze = en.nextElement();
+                        String n = cleanName(ze.getName());
+                        if (n.isEmpty()) {
+                            continue;
+                        }
+                        names.add(n);
+                        if (!ze.isDirectory()) {
+                            sizes.put(n, ze.getSize() < 0 ? 0L : ze.getSize());
+                        }
+                    }
+                    return aggregate(apkFile.getFileName().toString(), names, sizes);
+                } finally {
+                    java.nio.file.Files.deleteIfExists(tmpZip);
+                }
+            }
+            List<CdEntry> innerCd = parseCentralDir(ch, inner.dataOffset, inner.compSize);
+            List<String> names = new ArrayList<>();
+            Map<String, Long> sizes = new LinkedHashMap<>();
+            for (CdEntry e : innerCd) {
+                String n = cleanName(e.name);
+                if (n.isEmpty() || n.endsWith("/")) {
+                    continue;
+                }
+                names.add(n);
+                sizes.put(n, e.compSize);
+            }
+            return aggregate(apkFile.getFileName().toString(), names, sizes);
+        } catch (ExtSlotException e) {
+            throw e;
+        } catch (IOException e) {
+            throw new ExtSlotException("不是有效的懒人包 APK（ZIP 解析失败）：" + apkFile.getFileName(), e);
+        }
+    }
+
+    /** 在外层中央目录中找内嵌资源包：优先 assets/noname-decade.zip，其次 assets/*.zip / *.obb / *.7z。 */
+    private static CdEntry findInnerPack(List<CdEntry> outer) {
+        CdEntry fallback = null;
+        CdEntry sevenZ = null;
+        for (CdEntry e : outer) {
+            String n = e.name.toLowerCase();
+            if ("assets/noname-decade.zip".equals(e.name)) {
+                return e;
+            }
+            if (fallback == null && n.startsWith("assets/") && n.endsWith(".zip")) {
+                fallback = e;
+            } else if (fallback == null && sevenZ == null && n.startsWith("assets/") && n.endsWith(".7z")) {
+                sevenZ = e;
+            }
+        }
+        if (fallback != null) {
+            return fallback;
+        }
+        if (sevenZ != null) {
+            throw new ExtSlotException("APK 内嵌的是 .7z 资源包（" + sevenZ.name
+                    + "）：请先解压出 extension/ 目录用「从文件夹导入」，或转存为 ZIP 后导入");
+        }
+        throw new ExtSlotException("不是懒人包 APK：assets/ 下未找到内嵌资源包（noname-decade.zip / *.zip / *.obb）");
+    }
+
+    /** 把宿主文件中某条目的数据区（自动处理 STORE/DEFLATE）流式写到目标文件（DEFLATE 内嵌包回退用）。 */
+    private static void extractRange(FileChannel ch, long start, long len, int method, Path target) throws IOException {
+        try (InputStream in = entryStream(ch, start, len, method);
+             OutputStream out = new BufferedOutputStream(Files.newOutputStream(target))) {
+            byte[] buf = new byte[128 * 1024];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+            }
+        }
+    }
+
+    /**
+     * 从懒人包 APK 安装：跨两层 ZIP 直取勾选条目（STORE 直取零拷贝，DEFLATE 边读边解压），
+     * 不安装、不运行该 APK，不整体解压；落盘流程与 ZIP 安装一致（临时目录 → 原子改名 → 备份可回滚）。
+     */
+    public InstallReport installApk(Path apkFile, Set<String> selected, ProgressListener listener,
+            AtomicBoolean cancel) {
+        if (selected == null || selected.isEmpty()) {
+            throw new ExtSlotException("未勾选任何扩展");
+        }
+        try (RandomAccessFile raf = new RandomAccessFile(apkFile.toFile(), "r");
+             FileChannel ch = raf.getChannel()) {
+            long size = raf.length();
+            List<CdEntry> outer = parseCentralDir(ch, 0, size);
+            CdEntry inner = findInnerPack(outer);
+            if (inner.method == 8) {
+                // DEFLATE 内嵌包回退：解到临时 zip 再按普通 ZIP 安装
+                Path tmpZip = Files.createTempFile("ext_inner_", ".zip");
+                try {
+                    extractRange(ch, inner.dataOffset, inner.compSize, inner.method, tmpZip);
+                    return install(tmpZip, selected, listener, cancel);
+                } finally {
+                    Files.deleteIfExists(tmpZip);
+                }
+            }
+            List<CdEntry> innerCd = parseCentralDir(ch, inner.dataOffset, inner.compSize);
+            List<String> names = new ArrayList<>();
+            Map<String, Long> sizes = new LinkedHashMap<>();
+            for (CdEntry e : innerCd) {
+                String n = cleanName(e.name);
+                if (n.isEmpty() || n.endsWith("/")) {
+                    continue;
+                }
+                names.add(n);
+                sizes.put(n, e.compSize);
+            }
+            ProbeResult pr = aggregate(apkFile.getFileName().toString(), names, sizes);
+            Map<String, ProbeItem> wanted = new LinkedHashMap<>();
+            for (ProbeItem it : pr.items) {
+                if (selected.contains(it.name)) {
+                    wanted.put(it.name, it);
+                }
+            }
+            if (wanted.isEmpty()) {
+                throw new ExtSlotException("勾选的扩展不在该 APK 内嵌包中");
+            }
+            long need = 0;
+            int totalFiles = 0;
+            for (ProbeItem it : wanted.values()) {
+                need += it.bytes;
+                totalFiles += (int) it.files;
+            }
+            long usable = root.toFile().getUsableSpace();
+            if (usable > 0 && need > 0 && usable < need + 8L * 1024 * 1024) {
+                throw new ExtSlotException("存储空间不足：需 " + fmtBytes(need) + " / 剩余 " + fmtBytes(usable));
+            }
+
+            InstallReport report = new InstallReport();
+            String base = pr.prefix + EXT_SEG;
+            MessageDigest digest = sha256();
+            Map<String, Path> tmpDirs = new LinkedHashMap<>();
+            for (String name : wanted.keySet()) {
+                Path tmp = root.resolve(".tmp_" + name);
+                deleteTree(tmp);
+                Files.createDirectories(tmp);
+                tmpDirs.put(name, tmp);
+            }
+            boolean ok = false;
+            long doneBytes = 0;
+            int doneFiles = 0;
+            try {
+                for (CdEntry e : innerCd) {
+                    if (cancel != null && cancel.get()) {
+                        report.cancelled = true;
+                        break;
+                    }
+                    String n = cleanName(e.name);
+                    if (!n.startsWith(base)) {
+                        continue;
+                    }
+                    String rest = n.substring(base.length());
+                    int slash = rest.indexOf('/');
+                    if (slash <= 0) {
+                        continue;
+                    }
+                    String extName = rest.substring(0, slash);
+                    if (!wanted.containsKey(extName)) {
+                        continue;
+                    }
+                    String rel = rest.substring(slash + 1);
+                    if (!safeRelative(rel)) {
+                        report.skipped.add(extName + ":" + rel + "（非法路径，已拒绝）");
+                        continue;
+                    }
+                    Path tmp = tmpDirs.get(extName);
+                    Path target = tmp.resolve(rel).normalize();
+                    if (!target.startsWith(tmp)) {
+                        report.skipped.add(extName + ":" + rel + "（路径越界，已拒绝）");
+                        continue;
+                    }
+                    Path parent = target.getParent();
+                    if (parent != null) {
+                        Files.createDirectories(parent);
+                    }
+                    long written;
+                    try (InputStream in = entryStream(ch, e.dataOffset, e.compSize, e.method)) {
+                        written = copy(in, target);
+                    }
+                    doneFiles++;
+                    doneBytes += written;
+                    report.bytesWritten += written;
+                    digest.update((extName + "/" + rel + "\n").getBytes(StandardCharsets.UTF_8));
+                    if (listener != null) {
+                        listener.onProgress(extName, doneBytes, need, doneFiles, totalFiles);
+                    }
+                }
+                ok = true;
+            } catch (IOException ioe) {
+                throw new ExtSlotException("从 APK 提取失败：" + ioe.getMessage(), ioe);
+            } finally {
+                if (!ok) {
+                    for (Path tmp : tmpDirs.values()) {
+                        deleteTree(tmp);
+                    }
+                }
+            }
+            if (report.cancelled) {
+                for (Path tmp : tmpDirs.values()) {
+                    deleteTree(tmp);
+                }
+                return report;
+            }
+            commitAll(tmpDirs, wanted, apkFile.getFileName().toString(), report, hex(digest.digest()));
+            return report;
+        } catch (ExtSlotException e) {
+            throw e;
+        } catch (IOException e) {
+            throw new ExtSlotException("读取懒人包 APK 失败：" + e.getMessage(), e);
+        }
+    }
+
     // ================= 管理 =================
+
+    /**
+     * SAF 目录源的探测：Android 侧遍历文档树拿到「相对路径 → 大小」清单（不复制文件），
+     * 由本方法做剥壳与聚合。清单必须含 {@code [壳/]extension/<名>/extension.js}。
+     */
+    public ProbeResult probeFromManifest(String sourceName, List<String> names, Map<String, Long> sizes) {
+        return aggregate(sourceName == null ? "目录" : sourceName, names, sizes);
+    }
+
+    /**
+     * SAF 目录源的提交：调用方已把勾选扩展的文件直接写入 {@code root/.tmp_<名>/}（流式直写，
+     * 避免整目录双倍拷贝），本方法校验入口文件、重算 SHA256 并原子改名落盘。
+     */
+    public InstallReport commitStaged(Set<String> names, String srcName, Map<String, ProbeItem> wanted) {        InstallReport report = new InstallReport();
+        Map<String, Path> tmpDirs = new LinkedHashMap<>();
+        for (String name : names) {
+            Path tmp = root.resolve(".tmp_" + name);
+            if (!Files.isDirectory(tmp)) {
+                report.failed.add(name + "：暂存目录不存在");
+                continue;
+            }
+            tmpDirs.put(name, tmp);
+        }
+        MessageDigest digest = sha256();
+        for (Map.Entry<String, Path> e : tmpDirs.entrySet()) {
+            String name = e.getKey();
+            try {
+                List<Path> files = Files.walk(e.getValue()).filter(Files::isRegularFile)
+                        .sorted(Comparator.comparing(Path::toString)).collect(java.util.stream.Collectors.toList());
+                for (Path f : files) {
+                    String rel = e.getValue().relativize(f).toString().replace('\\', '/');
+                    digest.update((name + "/" + rel + "\n").getBytes(StandardCharsets.UTF_8));
+                    try (InputStream in = Files.newInputStream(f)) {
+                        byte[] buf = new byte[64 * 1024];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            digest.update(buf, 0, n);
+                        }
+                    }
+                }
+            } catch (IOException ioe) {
+                report.failed.add(name + "：暂存内容读取失败 - " + ioe.getMessage());
+            }
+        }
+        commitAll(tmpDirs, wanted, srcName, report, hex(digest.digest()));
+        return report;
+    }
+
+    /** 清理 SAF 直写暂存目录（重试/取消/失败时调用，保证 extension/ 下无 .tmp_ 残留）。 */
+    public void clearStaged(Set<String> names) {
+        for (String n : names) {
+            deleteTree(root.resolve(".tmp_" + n));
+        }
+    }
 
     public List<Entry> installed() {
         List<Entry> out = new ArrayList<>(entries);
@@ -717,8 +1367,8 @@ public final class ExtSlotManager {
         return n;
     }
 
-    /** 相对路径安全：拒绝 .. 段、空段、绝对路径、控制字符。 */
-    static boolean safeRelative(String rel) {
+    /** 相对路径安全：拒绝 .. 段、空段、绝对路径、控制字符（SAF 目录导入也用它把关）。 */
+    public static boolean safeRelative(String rel) {
         if (rel == null || rel.isEmpty() || rel.startsWith("/") || rel.indexOf('\0') >= 0) {
             return false;
         }
