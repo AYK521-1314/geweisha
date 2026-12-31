@@ -1,0 +1,174 @@
+{
+  "schema": "M17-resource-downloader-config-v1",
+  "status": "design-and-interface-only",
+  "app": {
+    "name": "戈帷杀",
+    "slug": "geweisha",
+    "package": "com.geweisha.game",
+    "gdxVersion": "1.14.2",
+    "orientation": "landscape"
+  },
+  "apkPolicy": {
+    "maxBytes": 2147483648,
+    "contains": ["core-jar", "palm_hall", "L0-base", "credits-88-repos", "offline-metadata-snapshot"],
+    "note": "APK 只含核心程序 JAR、默认掌中群英大厅与基础资源；不全量内嵌 17,114,308,812 B 资源，不牺牲本体完整性"
+  },
+  "baselines": {
+    "body": {
+      "zip_bytes": 9445494357,
+      "sha256": "d716ca53ebaa6ee7be206d481435a2793b9765d220329c0f6f06eae2f371fe2a"
+    },
+    "ext": {
+      "zip_bytes": 7668814455,
+      "sha256": "c9283c16890c23a5c9c1f623beea5ee8893bd45cf538a9e40cafb23d6808ce82"
+    },
+    "totalZipBytes": 17114308812
+  },
+  "layers": [
+    {
+      "id": "BASE",
+      "level": 0,
+      "name": "基础层（随 APK）",
+      "bundle": "apk",
+      "defaultDownload": true,
+      "contents": ["核心程序 JAR", "默认掌中群英大厅 palm_hall", "基础 UI/字体/基础音效", "88 仓署名", "只读离线元数据快照"]
+    },
+    {
+      "id": "HALLS_UI",
+      "level": 1,
+      "name": "大厅与 UI 风格",
+      "bundle": "ext",
+      "defaultDownload": false,
+      "contents": ["classic_table", "hero_codex", "online_table", "tenyear_hall", "multi_hall", "spirit_hall"],
+      "note": "名将谱风格（hero_codex）视觉优先展示，默认大厅仍为 palm_hall"
+    },
+    {
+      "id": "PORTRAITS",
+      "level": 2,
+      "name": "武将立绘",
+      "bundle": "ext",
+      "defaultDownload": false,
+      "verifiedCount": 14631,
+      "verifiedCharacters": 2601
+    },
+    {
+      "id": "STATIC_SKINS",
+      "level": 3,
+      "name": "静态皮肤",
+      "bundle": "ext",
+      "defaultDownload": false,
+      "verifiedCount": 8789,
+      "verifiedCharacters": 1015
+    },
+    {
+      "id": "SKELETON_SKINS",
+      "level": 4,
+      "name": "骨骼动皮",
+      "bundle": "ext",
+      "defaultDownload": false,
+      "communitySkeletonSets": 295,
+      "communityHeroes": 276,
+      "communityServants": 19,
+      "officialVerifiedLowerBound": 154,
+      "officialDenominator": "unresolved",
+      "note": "骨骼动效不全处标「自研等效表现覆盖」，不冒充官方动皮"
+    },
+    {
+      "id": "VOICES",
+      "level": 5,
+      "name": "语音",
+      "bundle": "ext",
+      "defaultDownload": false,
+      "verifiedCount": 28117,
+      "verifiedCharacters": 1746
+    }
+  ],
+  "presets": {
+    "default": ["BASE"],
+    "incremental": "按角色/风格触发单层或多层下载",
+    "downloadAll": ["HALLS_UI", "PORTRAITS", "STATIC_SKINS", "SKELETON_SKINS", "VOICES"]
+  },
+  "transport": {
+    "protocol": "HTTP/1.1 Range",
+    "chunkBytes": 8388608,
+    "allowedChunkBytes": [4194304, 8388608, 16777216],
+    "maxConcurrency": 3,
+    "retry": {"maxAttempts": 5, "baseDelayMs": 1000, "maxDelayMs": 30000, "jitter": true},
+    "wifiOnlyDefault": true,
+    "wifiPromptThresholdBytes": 209715200,
+    "background": "Android foreground service (dataSync) + WorkManager resume",
+    "ui": ["progressPercent", "downloadedBytes", "remainingBytes", "speedBytesPerSec", "etaSeconds", "pause", "resume", "cancel"]
+  },
+  "sources": {
+    "active": "github-releases",
+    "fallbackOrder": ["github-releases", "oss-cdn", "custom"],
+    "list": [
+      {
+        "id": "github-releases",
+        "kind": "github_releases",
+        "enabled": true,
+        "baseUrl": "https://github.com/AYK521-1314/geweisha/releases/download/m17-android-latest/",
+        "mode": "volumes",
+        "volumes": {
+          "maxVolumeBytes": 1900000000,
+          "body": {"count": 5, "template": "geweisha-body-part-%02d.bin", "lastVolumeBytes": 1845494357, "sha256": null},
+          "ext": {"count": 5, "template": "geweisha-ext-part-%02d.bin", "lastVolumeBytes": 68814455, "sha256": null},
+          "note": "单卷严格小于 GitHub Releases 2 GiB 上限；卷 SHA256 待实际分卷产出后回填，未产出前不填推测值"
+        }
+      },
+      {
+        "id": "oss-cdn",
+        "kind": "object_storage_cdn",
+        "enabled": false,
+        "baseUrl": "",
+        "mode": "range-on-full-zip",
+        "note": "对象存储/CDN 部署后填入 baseUrl，直接对完整 zip 做 Range 分片"
+      },
+      {
+        "id": "custom",
+        "kind": "custom",
+        "enabled": false,
+        "baseUrl": "",
+        "mode": "range-on-full-zip",
+        "note": "预留用户自定义源地址，须遵循同一 manifest 与分片/SHA256 校验协议"
+      }
+    ]
+  },
+  "verification": {
+    "chunkSha256": true,
+    "volumeSha256": true,
+    "mergedTotalSha256": true,
+    "zipEntryCrc32": true,
+    "onMismatch": "discard-chunk-and-retry; abort-and-rollback-layer-if-merged-mismatch"
+  },
+  "storage": {
+    "streamingExtract": true,
+    "keepDownloadedVolumes": false,
+    "keepMergedZip": false,
+    "peakExtraDisk": "约 1 个下载分片 + 1 个解压条目，避免解压导致存储翻倍",
+    "textureFormats": ["ETC2", "ASTC"],
+    "textureProbe": "GLES3 ETC2 基线；GL_KHR_texture_compression_astc_ldr 可用时优先 ASTC",
+    "lruCache": {"enabled": true, "scope": "per-layer", "policy": "least-recently-used-eviction"}
+  },
+  "metadata": {
+    "files": [
+      "docs/gap_ledger.tsv",
+      "docs/public_character_gap.tsv",
+      "docs/dynamic_skin_existence_index.tsv"
+    ],
+    "credits": ["m1_hall/config/credits.txt", "docs/LEGAL_NOTICE.md", "m15_site/credits.html"],
+    "includedRepos": 88,
+    "excludedRepos": 59,
+    "excludedListedInCredits": false
+  },
+  "compliance": {
+    "officialAssets": 0,
+    "zeroResidueOfficialIndex": 3544,
+    "zeroResidueHits": 0,
+    "commercial": false,
+    "connectsOfficialServers": false,
+    "fpsClaim": "原生 120Hz 渲染（逻辑 60Hz 固定步长 + 帧间姿态插值）",
+    "realDevice30Min120fpsVerified": false,
+    "iosIpaLinked": false
+  }
+}
