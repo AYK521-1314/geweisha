@@ -76,7 +76,19 @@ final class HallView {
         }
     }
 
+    /** 切到开源主题时用主题背景覆盖轮播背景（null 用默认轮播）。 */
+    private String bgOverride = null;
+
     private void drawBackground() {
+        if (bgOverride != null) {
+            if (!ui.drawCover(bgOverride, ui.offX, 0, ui.worldW, 1080)) {
+                ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
+            }
+            ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0.02f, 0.015f, 0.01f, 0.32f));
+            ui.vignetteTop(220, 0.55f);
+            ui.vignetteBottom(360, 0.85f);
+            return;
+        }
         String[] art = {"hall_orig/art/hall_main.png", "hall_orig/art/hall_curtain.png", "hall_orig/art/hall_halberd.png"};
         if (!ui.drawCover(art[carouselIndex], ui.offX, 0, ui.worldW, 1080)) {
             ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
@@ -353,26 +365,19 @@ final class HallView {
         ui.textC(g.bodyFont, 0.44f, new Color(0x2b1a0bff), 402, 1080 - 906, "返回大厅");
     }
 
-    /** 原有 7 套开源 UI 主题（KEEP）：保留背景与名称，一键切回默认大厅。 */
+    /** 原有 7 套开源 UI 主题（KEEP）：用主题背景展示完整大厅，顶部横幅提示双击返回原创国风大厅。 */
     void drawLegacyTheme() {
-        String bg = g.legacyBackgroundPath();
-        if (bg == null || !ui.drawCover(bg, ui.offX, 0, ui.worldW, 1080)) {
-            ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
-        }
-        ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0f, 0f, 0f, 0.45f));
-        ui.panelTop(ui.panelHiNp, 360, 200, 1200, 640);
-        ui.text(g.titleFont, 0.48f, UiKit.GOLD_HI, 420, 1080 - 300, "原有开源 UI 主题");
-        ui.text(g.bodyFont, 0.56f, UiKit.CREAM, 424, 1080 - 372, "KEEP 原样保留：" + g.themeName);
-        ui.text(g.bodyFont, 0.34f, UiKit.SAND, 424, 1080 - 428, "7 套开源主题均保留原名与背景，双击大厅或点下方按钮可返回原创国风默认大厅。");
-        String[] styles = AndroidHallGame.STYLES;
-        for (int i = 0; i < styles.length; i++) {
-            float x = 424 + (i % 4) * 280, dy = 490 + (i / 4) * 96;
-            boolean on = styles[i].equals(g.themeName);
-            ui.panelTop(on ? ui.buttonOnNp : ui.buttonNp, x, dy, 252, 72);
-            ui.textC(g.bodyFont, 0.34f, on ? new Color(0x2b1a0bff) : UiKit.CREAM, x + 126, 1080 - dy - 44, styles[i]);
-        }
-        ui.panelTop(ui.buttonOnNp, 424, 720, 300, 58);
-        ui.textC(g.bodyFont, 0.42f, new Color(0x2b1a0bff), 574, 1080 - 757, "返回原创默认大厅");
+        bgOverride = g.legacyBackgroundPath();
+        draw();
+        bgOverride = null;
+        // 顶部横幅（覆盖原顶栏）
+        ui.full(0, 68, new Color(0.03f, 0.02f, 0.015f, 0.94f));
+        ui.sepLine(ui.offX, 68, ui.worldW, new Color(0.784f, 0.643f, 0.361f, 0.35f));
+        ui.text(g.bodyFont, 0.40f, UiKit.GOLD_HI, 36, 1080 - 44,
+                "开源 UI 主题：" + g.themeName + "  ·  KEEP 原样保留");
+        ui.text(g.bodyFont, 0.30f, UiKit.SAND, 980, 1080 - 42, "双击任意处返回原创国风大厅");
+        ui.panelTop(ui.buttonOnNp, 1560, 12, 312, 46);
+        ui.textC(g.bodyFont, 0.32f, new Color(0x2b1a0bff), 1716, 1080 - 40, "返回原创国风大厅");
     }
 
     // ================= 点击 =================
@@ -406,7 +411,7 @@ final class HallView {
         }
         // 右栏
         if (ui.hit(tx, ty, 1666, 104, 86, 122)) { g.showInfo("累计馈赠", "", "#累计馈赠", "离线演示：累计登录与对局进度可在「成长之路」查看。"); return true; }
-        if (ui.hit(tx, ty, 1788, 104, 86, 122)) { g.showInfo("觅贤", "", "#觅贤", "离线演示：武将谱已内置 26 名标准武将，可直接查看立绘与技能。"); return true; }
+        if (ui.hit(tx, ty, 1788, 104, 86, 122)) { g.showInfo("觅贤", "", "#觅贤", "武将谱已收录 " + g.codex.totalHeroes() + " 名武将（26 名标准武将可真实对局），可直接查看立绘与技能。"); return true; }
         if (ui.hit(tx, ty, 1666, 236, 236, 96)) { g.showToast("帷幄礼：限时外观为离线演示，无真实售卖"); return true; }
         if (ui.hit(tx, ty, 1740, 372, 90, 90)) { g.showInfo("活动", "", "#活动", "离线演示：活动签到/排行/祈福包裹均为原创展示位，不联网。"); return true; }
         if (ui.hit(tx, ty, 1666, 550, 226, 56)) { g.showToast("将令：离线演示，暂无可用将令任务"); return true; }
@@ -449,7 +454,7 @@ final class HallView {
             case 1: g.go(AndroidHallGame.Page.CODEX); break;
             case 2: g.go(AndroidHallGame.Page.SKINS); break;
             case 3: g.showInfo("将灵", "", "#将灵", "将灵系统为 M13 资料层内容，离线版本尚未接入对局。", "可在对局中体验 26 名标准武将的完整技能。"); break;
-            case 4: g.showInfo("招募", "", "#招募", "离线演示：暂无抽卡/招募逻辑，26 名标准武将已全部开放使用。"); break;
+            case 4: g.showInfo("招募", "", "#招募", "离线演示：暂无抽卡/招募逻辑，26 名标准武将与 " + g.codex.libraryHeroes() + " 名图鉴武将已全部开放查看。"); break;
             case 5: g.showInfo("公会", "", "#公会", "离线演示：未接入联网公会系统。"); break;
             case 6: g.showInfo("包裹", "", "#包裹", "离线演示：暂无道具背包数据。", "资源下载器请在大厅双击主题页或官网查看按需分包说明。"); break;
             default: g.go(AndroidHallGame.Page.MORE); break;
@@ -501,18 +506,11 @@ final class HallView {
     }
 
     private boolean tapLegacy(float tx, float ty) {
-        if (ui.hit(tx, ty, 424, 720, 300, 58)) {
+        if (ui.hit(tx, ty, 1560, 12, 312, 46)) {
             g.backToHall();
             return true;
         }
-        String[] styles = AndroidHallGame.STYLES;
-        for (int i = 0; i < styles.length; i++) {
-            float x = 424 + (i % 4) * 280, dy = 490 + (i / 4) * 96;
-            if (ui.hit(tx, ty, x, dy, 252, 72)) {
-                g.setTheme(styles[i]);
-                return true;
-            }
-        }
+        g.showToast("开源主题「" + g.themeName + "」：双击任意处返回原创国风大厅");
         return true;
     }
 

@@ -1,0 +1,23 @@
+{
+  "schema": "geweisha-hero-library-v1",
+  "source": "public_packs/dist/geweisha_full.zip#DuYu1305__noname-HeroCodexEdition",
+  "license": "开源社区武将包（DuYu1305__noname-HeroCodexEdition，随全量包已通过四重零残留扫描）",
+  "count": 2270,
+  "coreExcluded": 26,
+  "artTotalBytes": 58401930,
+  "srcTotalBytes": 665327042,
+  "rawToWebpRatio": 0.0878,
+  "artMaxSide": 472,
+  "webpQuality": 82,
+  "perFaction": {
+    "魏": 526,
+    "蜀": 397,
+    "吴": 353,
+    "群": 784,
+    "晋": 44,
+    "神": 74,
+    "幻": 83,
+    "西": 5,
+    "魔": 4
+  }
+}

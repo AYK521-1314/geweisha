@@ -345,6 +345,18 @@ final class UiKit {
         return true;
     }
 
+    /** 用调用方自管的 Texture 绘制居中裁切图（武将库分页用，避免污染全局缓存）。 */
+    boolean drawCoverTex(Texture t, float x, float y, float w, float h) {
+        if (t == null) return false;
+        float tw = t.getWidth(), th = t.getHeight();
+        float scale = Math.max(w / tw, h / th);
+        float sw = w / scale, sh = h / scale;
+        float sx = (tw - sw) / 2f, sy = (th - sh) / 2f;
+        batch.setColor(Color.WHITE);
+        batch.draw(t, x, y, w, h, (int) sx, (int) sy, (int) sw, (int) sh, false, false);
+        return true;
+    }
+
     /** 绘制图片（拉伸填充指定区域）。 */
     boolean drawStretch(String path, float x, float y, float w, float h) {
         Texture t = tex(path);

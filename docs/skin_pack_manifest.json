@@ -1,0 +1,709 @@
+{
+  "schema": "geweisha-skin-pack-v1",
+  "license": "MIT (Mogara/QSanguosha-v2)",
+  "source": "public_packs/dist/geweisha_full.zip#DuYu1305__noname-HeroCodexEdition/image/character/",
+  "heroes": [
+    {
+      "pinyin": "liubei",
+      "name": "刘备",
+      "skins": [
+        {
+          "file": "../skins/liubei/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/liubei.jpg",
+          "srcSha256": "624d9fedd5d83858d1d62819317eab34bd9a245a5a539b48d51de61f75d00186",
+          "bytes": 23110
+        },
+        {
+          "file": "../skins/liubei/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_liubei.jpg",
+          "srcSha256": "16f032463163a121f6276328a703dc63d10b3e67d84b3d5680a757c25b4532a2",
+          "bytes": 22124
+        },
+        {
+          "file": "../skins/liubei/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jd_sb_liubei.jpg",
+          "srcSha256": "b4139fb47d1a7433dcb036cb6cfd595c2fbf83309ac538d28073a0b7d09b6372",
+          "bytes": 38668
+        }
+      ]
+    },
+    {
+      "pinyin": "guanyu",
+      "name": "关羽",
+      "skins": [
+        {
+          "file": "../skins/guanyu/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/guanyu.jpg",
+          "srcSha256": "2fd8ffecf64070f5eb11fee2e6485b06cea90f0163d6a56a346df3e363a4c352",
+          "bytes": 27644
+        },
+        {
+          "file": "../skins/guanyu/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_jsp_guanyu.jpg",
+          "srcSha256": "c59eb9bfc4f30f3e69b4b9e3f4da18adbf8999b7ee4737b0e73ae3093375aad0",
+          "bytes": 25904
+        },
+        {
+          "file": "../skins/guanyu/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/drag_guanyu.jpg",
+          "srcSha256": "0020177215cb5e5658eaaa55dfb6a41981b520dc320da3ce8525cc4d22be8e12",
+          "bytes": 38804
+        }
+      ]
+    },
+    {
+      "pinyin": "zhangfei",
+      "name": "张飞",
+      "skins": [
+        {
+          "file": "../skins/zhangfei/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/zhangfei.jpg",
+          "srcSha256": "c0649bd0b7e01edc53c30bc6b06330e5d9612b143d0504aa6b0ff4aed921a035",
+          "bytes": 17384
+        },
+        {
+          "file": "../skins/zhangfei/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jd_sb_zhangfei.jpg",
+          "srcSha256": "5a9ed1d0ce144d91e409cdb93eb39d4cfb91b2ffa8b761f7a50a165c8ae690d5",
+          "bytes": 30460
+        },
+        {
+          "file": "../skins/zhangfei/2.webp",
+          "label": "江山绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jsrg_zhangfei.jpg",
+          "srcSha256": "f698f83d0632c9afb07be6363704f027c94857a09fbde7919156da49fd991bd4",
+          "bytes": 34754
+        }
+      ]
+    },
+    {
+      "pinyin": "zhugeliang",
+      "name": "诸葛亮",
+      "skins": [
+        {
+          "file": "../skins/zhugeliang/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/zhugeliang.jpg",
+          "srcSha256": "d988db58433c0aec4743a884629895148d4a6feecf62b7fe10c5996a0d28ba17",
+          "bytes": 26996
+        },
+        {
+          "file": "../skins/zhugeliang/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/friend_zhugeliang.jpg",
+          "srcSha256": "a52e99dade87e0b960577ba630f9d9d0d5e37e975f2ad7748c33ed0dfdf04af3",
+          "bytes": 26568
+        },
+        {
+          "file": "../skins/zhugeliang/2.webp",
+          "label": "国战绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/gz_sp_zhugeliang.jpg",
+          "srcSha256": "8a897511498f9e1516071fa15d41e45bf516f389be86a3b98d7692af30968038",
+          "bytes": 21892
+        }
+      ]
+    },
+    {
+      "pinyin": "zhaoyun",
+      "name": "赵云",
+      "skins": [
+        {
+          "file": "../skins/zhaoyun/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/zhaoyun.jpg",
+          "srcSha256": "391ceaca9de745410b5ce40fd3e91f9b045f7fcdb27d30a29fd5a947083bdf99",
+          "bytes": 27842
+        },
+        {
+          "file": "../skins/zhaoyun/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_zhaoyun.jpg",
+          "srcSha256": "3af91f8bb6a48a76531d6df2435f2ca7fdb6f9180b1768d32318fc9453ae9c3a",
+          "bytes": 33928
+        },
+        {
+          "file": "../skins/zhaoyun/2.webp",
+          "label": "幻绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/huan_zhaoyun.jpg",
+          "srcSha256": "2314e9f13a6c7df0131c14466b7f91bbfe92380ed936410374f0dc8c93db745e",
+          "bytes": 25748
+        }
+      ]
+    },
+    {
+      "pinyin": "machao",
+      "name": "马超",
+      "skins": [
+        {
+          "file": "../skins/machao/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/machao.jpg",
+          "srcSha256": "3fb90413880158b18864d77c6086d5cdb8be5e74e7c65f7ea2926a0c9e321eed",
+          "bytes": 25452
+        },
+        {
+          "file": "../skins/machao/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_sp_machao.jpg",
+          "srcSha256": "638842682e55a8ebec95496b4acdf8d2250b4fd396311931aeb1fc234d92c894",
+          "bytes": 23752
+        },
+        {
+          "file": "../skins/machao/2.webp",
+          "label": "江山绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jsrg_machao.jpg",
+          "srcSha256": "33c652b4853ab4ba4a699e53b173c4871b6270c720df80845406e98332de7d23",
+          "bytes": 43182
+        }
+      ]
+    },
+    {
+      "pinyin": "huangyueying",
+      "name": "黄月英",
+      "skins": [
+        {
+          "file": "../skins/huangyueying/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/huangyueying.jpg",
+          "srcSha256": "90a6b80e13fa3a37cba82b6682ba6b838e822bfc4e870a76e22a2f35104c3ef1",
+          "bytes": 15478
+        },
+        {
+          "file": "../skins/huangyueying/1.webp",
+          "label": "国战绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/gz_huangyueying.jpg",
+          "srcSha256": "136a0b28c720b4d0aa84037dba65e14984c9d4d783f8f216113cf1d209ac9ab9",
+          "bytes": 23032
+        },
+        {
+          "file": "../skins/huangyueying/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jd_sb_huangyueying.jpg",
+          "srcSha256": "e63246223a7d8b057359b600a55d56c4467fa3c7f4dac64a4511c2143d5bb996",
+          "bytes": 35448
+        }
+      ]
+    },
+    {
+      "pinyin": "tw_sunquan",
+      "name": "孙权",
+      "skins": [
+        {
+          "file": "../skins/tw_sunquan/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/sunquan.jpg",
+          "srcSha256": "f52a7e92f5a9b3f134b353637046071b8bf9e24751691128ff86379c83ca4dd1",
+          "bytes": 24756
+        },
+        {
+          "file": "../skins/tw_sunquan/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_shen_sunquan.jpg",
+          "srcSha256": "bcf30ac53ad2b4e3718ea3f6d8a13af84cf8ca85dad3547d27f4343e6d05b172",
+          "bytes": 27338
+        },
+        {
+          "file": "../skins/tw_sunquan/2.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_sunquan.jpg",
+          "srcSha256": "e732ec26d89b3359675f0fac6d85f7dccae591ed6664334c811a471e6ade58a7",
+          "bytes": 30556
+        }
+      ]
+    },
+    {
+      "pinyin": "ganning",
+      "name": "甘宁",
+      "skins": [
+        {
+          "file": "../skins/ganning/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/ganning.jpg",
+          "srcSha256": "9bfb5af00b30ea9049bbe4b4f3845ffb9289ac3fb6d400764736b8ed23354fbe",
+          "bytes": 28862
+        },
+        {
+          "file": "../skins/ganning/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jd_sb_ganning.jpg",
+          "srcSha256": "15b11a930ddffb109da03cd7030d1d5b98ca52988e103cef4faef3e084add0c7",
+          "bytes": 28226
+        },
+        {
+          "file": "../skins/ganning/2.webp",
+          "label": "RE 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/re_ganning.jpg",
+          "srcSha256": "4700c43fd095d0d9b6a18c779f8fbc53eac0ec4e39213c23e72405a574670b48",
+          "bytes": 25970
+        }
+      ]
+    },
+    {
+      "pinyin": "lvmeng",
+      "name": "吕蒙",
+      "skins": [
+        {
+          "file": "../skins/lvmeng/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/lvmeng.jpg",
+          "srcSha256": "5a4de880787e8325aefa1f25804d0ff3cf99b68889893200786483c255b5260e",
+          "bytes": 15482
+        },
+        {
+          "file": "../skins/lvmeng/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_sb_lvmeng.jpg",
+          "srcSha256": "475119491d3db802edc8d8d9a5c517f48e95c862899621524904a672a5e3414a",
+          "bytes": 33786
+        },
+        {
+          "file": "../skins/lvmeng/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/ns_lvmeng.jpg",
+          "srcSha256": "60452aa5d346a9d805029ab719df2118dc387cbadb05ce5185f99e306c2c4ee1",
+          "bytes": 21782
+        }
+      ]
+    },
+    {
+      "pinyin": "huanggai",
+      "name": "黄盖",
+      "skins": [
+        {
+          "file": "../skins/huanggai/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/huanggai.jpg",
+          "srcSha256": "037591d57ff96a1dcf234e2b3ae6a62197e6c18573bc856714c0d87e85ff4233",
+          "bytes": 22286
+        },
+        {
+          "file": "../skins/huanggai/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_sb_huanggai.jpg",
+          "srcSha256": "fa915d19e03b267812ca40b99ff53f9880082298a80d4fdb46090a3f9ef1047f",
+          "bytes": 31224
+        },
+        {
+          "file": "../skins/huanggai/2.webp",
+          "label": "幻绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/huan_huanggai.jpg",
+          "srcSha256": "50c329b40a17034c7993b1dea5832214f06e4b745f5e797c9b372fcf79682859",
+          "bytes": 31042
+        }
+      ]
+    },
+    {
+      "pinyin": "zhouyu",
+      "name": "周瑜",
+      "skins": [
+        {
+          "file": "../skins/zhouyu/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/zhouyu.jpg",
+          "srcSha256": "590213bd0cf547b50a491170a68de11b3178f2701de1e8adce982a1ab58368fc",
+          "bytes": 25698
+        },
+        {
+          "file": "../skins/zhouyu/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_sb_zhouyu.jpg",
+          "srcSha256": "82318563fba23d516d015240724f1b0d34c11b126934ecfa880aedb30079c73e",
+          "bytes": 36184
+        },
+        {
+          "file": "../skins/zhouyu/2.webp",
+          "label": "国战绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/gz_zhouyu.jpg",
+          "srcSha256": "d97fbfb15db6f7c81cc831e2ae765d3cdf31f8e6058d025c49c7601222e634e6",
+          "bytes": 29410
+        }
+      ]
+    },
+    {
+      "pinyin": "daqiao",
+      "name": "大乔",
+      "skins": [
+        {
+          "file": "../skins/daqiao/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/daqiao.jpg",
+          "srcSha256": "85f08254854aeffa6425959902f2fb5646fac002882ec37833ab4c5c16f1e390",
+          "bytes": 21512
+        },
+        {
+          "file": "../skins/daqiao/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jd_sb_daqiao.jpg",
+          "srcSha256": "c84c0c6c2c14b20fb168f5752873874d2ffb4eb50ab24a4cd10cd05c3671aff6",
+          "bytes": 31066
+        },
+        {
+          "file": "../skins/daqiao/2.webp",
+          "label": "RE 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/re_daqiao.jpg",
+          "srcSha256": "2c9984e77da8f1f6fa39a7789435ae713a4a3b882e1265045cffe0621e6617d2",
+          "bytes": 30396
+        }
+      ]
+    },
+    {
+      "pinyin": "luxun",
+      "name": "陆逊",
+      "skins": [
+        {
+          "file": "../skins/luxun/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/luxun.jpg",
+          "srcSha256": "e44f50b310ab7c40f625bd04b51327fbec1d44f48e7b7dab55de5c7c14446ac1",
+          "bytes": 23710
+        },
+        {
+          "file": "../skins/luxun/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_sb_luxun.jpg",
+          "srcSha256": "adc4fb737b9ba0a9a9dbd4011e0f485deb23ee0dbbbcb155373edd9497d89b4c",
+          "bytes": 28166
+        },
+        {
+          "file": "../skins/luxun/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/drag_luxun.jpg",
+          "srcSha256": "a38ba98eeaa5d7d9611b6c5608a4307bf15f8fdf1bc09bdb6cd0061116ef32be",
+          "bytes": 42100
+        }
+      ]
+    },
+    {
+      "pinyin": "sunshangxiang",
+      "name": "孙尚香",
+      "skins": [
+        {
+          "file": "../skins/sunshangxiang/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/sunshangxiang.jpg",
+          "srcSha256": "d6e99b100574b79336111a4dd970c68f7fba3e65a6ae099d0d49675327c0471a",
+          "bytes": 20042
+        },
+        {
+          "file": "../skins/sunshangxiang/1.webp",
+          "label": "国战绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/gz_sunshangxiang.jpg",
+          "srcSha256": "0b9c1cec2458ebc483ac342a91df516de3d236001445f42bde81fa38cd1b36f0",
+          "bytes": 22318
+        },
+        {
+          "file": "../skins/sunshangxiang/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jd_sb_sunshangxiang.jpg",
+          "srcSha256": "39a2528d52ae0112c4a5b38f059cec3fe73d4d0931621ba0ee944c9424fccfe9",
+          "bytes": 32846
+        }
+      ]
+    },
+    {
+      "pinyin": "caocao",
+      "name": "曹操",
+      "skins": [
+        {
+          "file": "../skins/caocao/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/caocao.jpg",
+          "srcSha256": "f197f695a0daf4a90f36d3b8ad25ffe7e58d1353b03b74018568ef9f730f8316",
+          "bytes": 30610
+        },
+        {
+          "file": "../skins/caocao/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/ca_shen_caocao.jpg",
+          "srcSha256": "fab9b47a3be1a0c5bf53537267744a8aab1d1bf992446db8adf22c168257d448",
+          "bytes": 55402
+        },
+        {
+          "file": "../skins/caocao/2.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_caocao.jpg",
+          "srcSha256": "9dad6ea905d696fd8720e65c8f2fb88f93aebe0e26e58aaa85e5b6d91eff5a11",
+          "bytes": 35454
+        }
+      ]
+    },
+    {
+      "pinyin": "simayi",
+      "name": "司马懿",
+      "skins": [
+        {
+          "file": "../skins/simayi/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/simayi.jpg",
+          "srcSha256": "ac1534eaa0e7096765a49d4cebb49da101e0cb8c20127a53a79232dc678c581b",
+          "bytes": 19074
+        },
+        {
+          "file": "../skins/simayi/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_sb_simayi.jpg",
+          "srcSha256": "32ab341d11d4e49c84a945eead333430d847487dce1b424b070ed645454d1932",
+          "bytes": 26358
+        },
+        {
+          "file": "../skins/simayi/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dm_simayi.jpg",
+          "srcSha256": "2f666d3027b1184f0d07472aba8018bf9e6b7c6279e687409a63d7327348f065",
+          "bytes": 35938
+        }
+      ]
+    },
+    {
+      "pinyin": "xiahoudun",
+      "name": "夏侯惇",
+      "skins": [
+        {
+          "file": "../skins/xiahoudun/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/xiahoudun.jpg",
+          "srcSha256": "b1140dcec5e327e0c2ea7077818c0513b49e5b71da6e27148f0f05f9b0d10161",
+          "bytes": 30148
+        },
+        {
+          "file": "../skins/xiahoudun/1.webp",
+          "label": "RE 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/re_xiahoudun.jpg",
+          "srcSha256": "8d5d041a98a4c0e62ef890cf18949e689d71a410d457778944dd511894717241",
+          "bytes": 31788
+        },
+        {
+          "file": "../skins/xiahoudun/2.webp",
+          "label": "SB 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/sb_xiahoudun.jpg",
+          "srcSha256": "5d4eecfa6c57209f61cfdf3dab8843f0237240e7b961bfe920ebf05b1c367876",
+          "bytes": 37110
+        }
+      ]
+    },
+    {
+      "pinyin": "zhangliao",
+      "name": "张辽",
+      "skins": [
+        {
+          "file": "../skins/zhangliao/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/zhangliao.jpg",
+          "srcSha256": "2ee33e46842a3efd14cd11de094af10b214cf72446926090c026155f0539567d",
+          "bytes": 23648
+        },
+        {
+          "file": "../skins/zhangliao/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/eu_zhangliao.jpg",
+          "srcSha256": "403c93a478efd94cfddf552ba9d36b97ebcc403de510eec4cd95753c70bffe52",
+          "bytes": 40322
+        },
+        {
+          "file": "../skins/zhangliao/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/hefei_zhangliao.jpg",
+          "srcSha256": "4b495e03d806d29b89ccb927b8dacbcf49296341ba56b35f829159c7ed832b63",
+          "bytes": 35960
+        }
+      ]
+    },
+    {
+      "pinyin": "xuchu",
+      "name": "许褚",
+      "skins": [
+        {
+          "file": "../skins/xuchu/0.webp",
+          "label": "经典立绘",
+          "src": "Mogara__QQunyingce-For-Hegemony/image/fullskin/generals/full/xuchu.png",
+          "srcSha256": "16c38af894a29817648b06e9211a57d2ddbcca3e8d3df97f6a022ec4939db496",
+          "bytes": 17416
+        },
+        {
+          "file": "../skins/xuchu/1.webp",
+          "label": "经典立绘",
+          "src": "Mogara__QQunyingce-v2/image/fullskin/generals/full/xuchu.png",
+          "srcSha256": "1727ab3caf999134c3e2161cf106ba5a5a116839088741b54e0794e74207233a",
+          "bytes": 18458
+        },
+        {
+          "file": "../skins/xuchu/2.webp",
+          "label": "KOF 绚",
+          "src": "Mogara__QQunyingce-v2/image/fullskin/generals/full/kof_nos_xuchu.png",
+          "srcSha256": "ee7bb578e03dc887e5214053ad8b881e7bc4065fdb22d63a9fdd8d5115637841",
+          "bytes": 16130
+        }
+      ]
+    },
+    {
+      "pinyin": "guojia",
+      "name": "郭嘉",
+      "skins": [
+        {
+          "file": "../skins/guojia/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/guojia.jpg",
+          "srcSha256": "90bb11e2e3331e624112a23783637905380112f3b5b5bd51c41934c4b7268e18",
+          "bytes": 22276
+        },
+        {
+          "file": "../skins/guojia/1.webp",
+          "label": "国战绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/gz_guojia.jpg",
+          "srcSha256": "dfe4d25aaba19cab8560b75170d46eaeaccebf9b892ca7b3f8937d7287527f42",
+          "bytes": 25528
+        },
+        {
+          "file": "../skins/guojia/2.webp",
+          "label": "江山绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/jsrg_guojia.jpg",
+          "srcSha256": "1e5800e9dd417f9e2554e45a4447c46ead999fb7ca4633314f662c2180529ca0",
+          "bytes": 38098
+        }
+      ]
+    },
+    {
+      "pinyin": "zhenji",
+      "name": "甄姬",
+      "skins": [
+        {
+          "file": "../skins/zhenji/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/zhenji.jpg",
+          "srcSha256": "7b50da395225cc05dce9d499a7e89089920583aa090b27fdd29dbe16294237f0",
+          "bytes": 27934
+        },
+        {
+          "file": "../skins/zhenji/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/awaken_shinin_zhenji.jpg",
+          "srcSha256": "b86a5fbb595f50529dc73c6f10dffe39ba7afe4d41f759fd19561809c84462ac",
+          "bytes": 38244
+        },
+        {
+          "file": "../skins/zhenji/2.webp",
+          "label": "国战绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/gz_zhenji.jpg",
+          "srcSha256": "99500ae7580b55c250a67df75c714fe2248d968c0a150eb2ff1687b86d0ba2ce",
+          "bytes": 32028
+        }
+      ]
+    },
+    {
+      "pinyin": "huatuo",
+      "name": "华佗",
+      "skins": [
+        {
+          "file": "../skins/huatuo/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/huatuo.jpg",
+          "srcSha256": "0b544c57e829c076d0bc540f71eb3698c9426fcafe07b99decfe8d67db5ec883",
+          "bytes": 19508
+        },
+        {
+          "file": "../skins/huatuo/1.webp",
+          "label": "DC 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dc_shen_huatuo.jpg",
+          "srcSha256": "8eb8731e89f0652ca3d8993f507714e9a7dd2e203da97ec74e2ee66c549e322c",
+          "bytes": 34972
+        },
+        {
+          "file": "../skins/huatuo/2.webp",
+          "label": "RE 绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/re_huatuo.jpg",
+          "srcSha256": "e9f8d19191e31bd143e785694b7bcb64b3187212656ccf91eb56b4b43a25992f",
+          "bytes": 29988
+        }
+      ]
+    },
+    {
+      "pinyin": "lvbu",
+      "name": "吕布",
+      "skins": [
+        {
+          "file": "../skins/lvbu/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/lvbu.jpg",
+          "srcSha256": "53b84c31aac54d77ed0a091855cc8dd1880b51a3e4d7640f5347472b0a110ded",
+          "bytes": 22950
+        },
+        {
+          "file": "../skins/lvbu/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/ca_lvbu.jpg",
+          "srcSha256": "17a133738a687a507594810852a0cb2d8af3fcee34a6cf03d4a5b2eb3e170226",
+          "bytes": 32770
+        },
+        {
+          "file": "../skins/lvbu/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dm_lvbu.jpg",
+          "srcSha256": "a09e6915857543042f556e0c438bddb8c8062ead6ac8999d1380088fb80306d1",
+          "bytes": 44030
+        }
+      ]
+    },
+    {
+      "pinyin": "diaochan",
+      "name": "貂蝉",
+      "skins": [
+        {
+          "file": "../skins/diaochan/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/diaochan.jpg",
+          "srcSha256": "d0ed3ec281faf0738e370e0d8a0a96d825ccdbb4f729cf773ed3b4228421e8b4",
+          "bytes": 24346
+        },
+        {
+          "file": "../skins/diaochan/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/dm_diaochan.jpg",
+          "srcSha256": "245df8053c68330df08c9286745b8a5b94494fe07cba0fedbe47da8c70de78f7",
+          "bytes": 30110
+        },
+        {
+          "file": "../skins/diaochan/2.webp",
+          "label": "国战绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/gz_diaochan.jpg",
+          "srcSha256": "caf3c2f16d2bcedcb9b44fe74bf1773a84035dfd4e839296de72dfd66030442c",
+          "bytes": 29506
+        }
+      ]
+    },
+    {
+      "pinyin": "huaxiong",
+      "name": "华雄",
+      "skins": [
+        {
+          "file": "../skins/huaxiong/0.webp",
+          "label": "经典立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/huaxiong.jpg",
+          "srcSha256": "9dfb62fb3b601846376592ca88b5e8b876beb5e3ff052db47682b88dbe90bf58",
+          "bytes": 22660
+        },
+        {
+          "file": "../skins/huaxiong/1.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/ol_huaxiong.jpg",
+          "srcSha256": "084ea52da833d59e0ca6acf544185158a663e06282739eea0aca5bba19bc7e1a",
+          "bytes": 24346
+        },
+        {
+          "file": "../skins/huaxiong/2.webp",
+          "label": "皮肤立绘",
+          "src": "DuYu1305__noname-HeroCodexEdition/image/character/ol_sb_huaxiong.jpg",
+          "srcSha256": "69fb7a8021de69e78423f39e8140b0edd398e8faa0516c6d1c82a476f25b4ae2",
+          "bytes": 29268
+        }
+      ]
+    }
+  ]
+}

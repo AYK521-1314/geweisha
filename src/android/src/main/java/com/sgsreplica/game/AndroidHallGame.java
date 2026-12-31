@@ -179,7 +179,7 @@ public final class AndroidHallGame implements ApplicationListener {
         };
         for (String a : arts) if (Gdx.files.internal(a).exists()) art++;
         int heroes = codex.availableHeroPortraits();
-        resourceCheckNote = "已校验：美术 " + art + "/" + arts.length + " · 武将立绘 " + heroes + "/26";
+        resourceCheckNote = "已校验：美术 " + art + "/" + arts.length + " · 标准将立绘 " + heroes + "/26 · 武将库 " + codex.libraryHeroes() + " 名（共 " + codex.totalHeroes() + " 名）";
         showToast("资源校验完成：" + resourceCheckNote);
     }
 
