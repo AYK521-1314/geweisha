@@ -12,7 +12,7 @@
 | 合并单包 SHA256 | `1633cab47bef1509432836ff7e8d9db4c7041ed8c3e91a2f48cbf8c98767648d` |
 | 全量 CRC32 | `zipfile.testzip()` PASS（144,094 条目逐条校验），8 点抽样内容与源逐字节一致 |
 | 溯源锚点（未动） | body `9,445,494,357 B / d716ca53…371fe2a`；ext `7,668,814,455 B / c9283c16…ce82` |
-| APK 锚点（CI 重建实测） | Release `293,778,110 B / 6e2e633b…23ccb98`（本轮 Android CI 覆盖上传后体积不变、SHA256 由 `3a35f36e…` 漂移为实测新值，已同步 `apk_release.json`、官网、镜像与验收基线） |
+| APK 锚点（样张 v2 可玩版实测） | Release `301,470,732 B / b3182bb2…b2e5d1`（固定公开自签证书 `43e82a3a…d5` 连续；含 1920×1080 样张 v2 可玩大厅、真实身份局、26 将武将谱/皮肤鉴赏与 6,950 字 OFL 思源宋体子集；已同步 `apk_release.json`、官网、镜像与验收基线） |
 | 按需分包 | **82 个**连续字节区间分包（目标 200 MiB/包），逐包独立 SHA256 |
 | 标准档（默认） | 42 包 / **8,754,797,278 B**（约 8.16 GiB） |
 | 高清档（可选） | 40 包 / **8,340,723,556 B**（约 7.77 GiB） |
@@ -46,7 +46,7 @@
 - 服务：`tools/range_http_server.py`（`ThreadingHTTPServer` 子类，支持 `Range / If-Range / ETag / HEAD`，监听 `$PORT` 并绑定 `0.0.0.0`，单端口并发、路径穿越防护、1 MiB 流式发送）。覆盖默认 `python3 -m http.server` 不支持 Range 的致命问题。
 - APK 前置验证（本地构建 `android-release.apk` 299,272,687 B，与官网 Release 293,778,110 B 不同，仅作服务协议验证）：`curl -r 0-1023` → **206 Partial Content**，`Accept-Ranges: bytes`，`Content-Range: bytes 0-1023/299272687`；3 路并发 8 MiB Range 全部 206，本机回环 1,868.5 MB/s（**非公网速率承诺**）。
 - 合并单包 206 与哈希一致性由 `tools/verify_m20c.py` 对真实 17,114,621,986 B 单包实测。
-- **L1 公网镜像站（已发布）**：镜像目录 `public_packs/dist/mirror_l1/`，分享链接 `https://af87faa5b813cc9b7.app.workbuddy.host/?sharecode=ZHPO33QJMH`。镜像根页提供两个直下按钮：`geweisha-android-v0.1.0.apk`（293,778,110 B，整包公网下载 SHA256 与 Release 实测一致）与 `geweisha_full.bin`（17,114,621,986 B，ZIP64 字节流）。公网 WAF 仅拦截 `.zip` 后缀（403），与文件体积无关；改用中性后缀 `.bin` 后整包 `curl -r 0-1023` 返回 **206**、并发 3×1 MiB（含尾段）0.83 s 通过。分享链接的 `sharecode` 为访问凭据，配置、官网、`TieredSourceResolver.fileUrl()` 与镜像页自动跟随脚本均完整保留。
+- **L1 公网镜像站（已发布）**：镜像目录 `public_packs/dist/mirror_l1/`，分享链接 `https://af87faa5b813cc9b7.app.workbuddy.host/?sharecode=ZHPO33QJMH`。镜像根页提供两个直下按钮：`geweisha-android-v0.1.0.apk`（301,470,732 B，整包公网下载 SHA256 与 Release 实测一致）与 `geweisha_full.bin`（17,114,621,986 B，ZIP64 字节流）。公网 WAF 仅拦截 `.zip` 后缀（403），与文件体积无关；改用中性后缀 `.bin` 后整包 `curl -r 0-1023` 返回 **206**、并发 3×1 MiB（含尾段）0.83 s 通过。分享链接的 `sharecode` 为访问凭据，配置、官网、`TieredSourceResolver.fileUrl()` 与镜像页自动跟随脚本均完整保留。
 
 ## 五、工具链与测试
 
