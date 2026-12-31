@@ -121,3 +121,8 @@
 - 合规首发 commit `c804b06`：**1 commit / 826 文件 / 41.15 MB 原始**（不含 zip/jar/apk/ipa/png/jpg/mp3/skel/atlas；离线去重池 33G 与 dist 16G 不进 Git，官网下载改指 Releases 入口）。四重零残留 0 命中 PASS、`check_core_pure.sh` PASS。
 - **推送受阻（如实）**：`gh` 未登录、无 PAT/SSH 凭据，`GIT_TERMINAL_PROMPT=0 git push -u origin main` 报 `fatal: could not read Username for 'https://github.com': terminal prompts disabled`；仓库首页许可证/描述与 Pages 地址尚未产生。
 - **Deploy key 方案**：已生成专用 ed25519 部署公钥（`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEi5bk36+/f8LGQu7+XRYTymVwGBbr3sH71Wdj9NzEnB geweisha-deploy-key`），待用户在仓库 Settings → Deploy keys / Add new 粘贴并**勾选 Allow write access** 后，沙箱切换 SSH 远端推送；Pages 待推送后在 Settings → Pages 选 GitHub Actions（`.github/workflows/pages.yml`）。
+
+## Deploy key 已添加但沙箱 SSH 通道受阻（2026-12-31 11:57）
+- 用户在 `AYKS21-1314/geweisha` Settings → Deploy keys 添加 `geweisha-deploy-key`（SHA256 `SH01ukiYGDCV90Bd7lsj9omYAB0b11jb56J1aIv0qyw`，Read/write，截图实证）。
+- 沙箱实测 SSH 不可达：`git@github.com:22` 返回 `Connection closed by 119.29.240.247 port 22`；`ssh.github.com:443` 超时；HTTPS `github.com` 可达（`HTTP 404`，0.75s）。
+- **因此推送仍未完成**：需改用 HTTPS + 带 `repo` 权限的 fine-grained PAT（仅内存环境变量传入、不落盘、不写日志，用完即撤销），或由用户在可连 SSH 的网络环境本地推送。本地 2 commits / 826 文件已就绪。
