@@ -166,9 +166,8 @@ function loadImage(url) {
 	});
 }
 
-// file:// 域下 Android WebView 的 fetch() 会被 CORS 拦截（WebView 文件权限只放行 XHR），
-// 仅当 fetch 因网络/CORS 抛 TypeError 时回落 XHR（file:// 下 status=0 视为成功）；
-// http 部署仍走原生 fetch，返回已解析的 JSON 对象。
+// file:// 域下 Android WebView 的 fetch() 一律被 CORS 拦截（setAllowFileAccessFromFileURLs
+// 只放行 XHR），fetch 直接 reject；因此先用 fetch（http 部署），失败回落 XHR（file:// 真机）。
 function fetchJSON(url) {
 	return fetch(url)
 		.then(res => {
@@ -176,15 +175,17 @@ function fetchJSON(url) {
 			return res.json();
 		})
 		.catch(err => {
+			// 仅网络类失败（file:// 被 CORS 拦截等 TypeError）回落 XHR；HTTP 状态错误直接上抛
 			if (!(err instanceof TypeError)) throw err;
 			return new Promise((resolve, reject) => {
 				const xhr = new XMLHttpRequest();
 				xhr.open('GET', url, true);
 				xhr.onload = () => {
+					// file:// 协议成功时 status 为 0
 					if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
 						try {
 							resolve(JSON.parse(xhr.responseText));
-						} catch {
+						} catch (err2) {
 							reject(new Error(`图集描述 JSON 解析失败: ${url}`));
 						}
 					} else {
@@ -595,12 +596,12 @@ const LOBBY_CSS = `
 	85% { opacity: 0.55; }
 	100% { transform: translateY(-760px) translateX(36px) scale(1.25); opacity: 0; }
 }
-/* M25b: 弃用 flex 居中（对未缩放 1103px 盒居中会在 WebView 偏移），改为显式中心锚点 + 自身宽高回拉 */
 .sl-stage-wrap {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
 }
+/* M25b: 弃用 flex/auto-margin 居中，改显式中心锚点 + 自身宽高回拉，免疫 WebView 单侧偏移 */
 .sl-stage {
 	position: absolute;
 	left: var(--sl-cx, 50%);
@@ -1297,7 +1298,7 @@ class ShoushaLobbySplash {
 			const ox = vv ? (Number(vv.offsetLeft) || 0) : 0;
 			const oy = vv ? (Number(vv.offsetTop) || 0) : 0;
 			// 20:9 长屏由高度定 scale（FIT_HEIGHT），16:9 窄屏由宽度约束以保证模式卡不被裁；
-			// 两者都缩放后严格居中，超出部分左右/上下对称裁剪或由背景对称延伸。
+			// 缩放后严格居中，超出部分左右/上下对称裁剪或由背景对称延伸。
 			const scale = Math.min(vh / STAGE_H, vw / STAGE_W);
 			const cx = ox + vw / 2;
 			const cy = oy + vh / 2;
@@ -1323,13 +1324,12 @@ class ShoushaLobbySplash {
 						st.setProperty('--sl-cx', `${cx + dx}px`);
 						st.setProperty('--sl-cy', `${cy + dy}px`);
 					}
-					// 根节点自身被系统/WebView 平移时，把背景与舞台一并拉回可见视口原点
 					if (Math.abs(rr.left) > 0.5 || Math.abs(rr.top) > 0.5) {
 						st.setProperty('--sl-vx', `${ox - rr.left}px`);
 						st.setProperty('--sl-vy', `${oy - rr.top}px`);
 					}
 					if (window.__GW_ADAPT_DEBUG) {
-						console.log('[M25b]', JSON.stringify({
+						console.log('[M25b-redraw]', JSON.stringify({
 							inner: [window.innerWidth, window.innerHeight],
 							vv: vv ? [vv.width, vv.height, vv.offsetLeft, vv.offsetTop] : null,
 							dpr: window.devicePixelRatio,
@@ -1346,6 +1346,7 @@ class ShoushaLobbySplash {
 		};
 		this.updateScale();
 		this.onResize = () => this.updateScale();
+		// 原生对局返回大厅时复位：允许再次点模式开局、恢复大厅音乐、重算等比缩放
 		this.onReturn = () => {
 			this.exiting = false;
 			this.closeOverlay();
@@ -1396,7 +1397,7 @@ class ShoushaLobbySplash {
 		const themeBase = `${base}themes/${encodeURIComponent(validTheme)}/`;
 		const spBase = `${base}sprites/`;
 
-		this.bgEl.style.backgroundImage = `url("${themeBase}bg.jpg")`;
+		this.bgEl.style.backgroundImage = `url("${themeBase}bg.webp")`;
 
 		try {
 			const [uiAtlas, modeAtlas, vipAtlas, lightAtlas, btnAtlas, menuAtlas] = await Promise.all([
@@ -3347,7 +3348,7 @@ class ShoushaLobbySplash {
 		node.style.alignItems = 'center';
 		node.style.backgroundSize = 'cover';
 		node.style.backgroundPosition = 'center';
-		node.style.backgroundImage = `url("${getLobbyBase()}themes/${theme}/bg.jpg")`;
+		node.style.backgroundImage = `url("${getLobbyBase()}themes/${theme}/bg.webp")`;
 	}
 }
 
