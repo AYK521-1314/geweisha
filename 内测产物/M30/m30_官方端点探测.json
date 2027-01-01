@@ -1,0 +1,24 @@
+{
+  "milestone": "M30 官方端点只读探测",
+  "at": "2027-01-01T17:36:17+08:00",
+  "PASS": true,
+  "no_credentials_used": true,
+  "no_user_data_read": true,
+  "checks": {
+    "oauth_device_code": {
+      "pass": true,
+      "http": 400,
+      "host": "openapi.baidu.com",
+      "response": "{\"error\":\"invalid_request\",\"error_description\":\"The request is missing a required parameter\"}"
+    },
+    "xpan_file_list": {
+      "pass": true,
+      "http": 200,
+      "host": "pan.baidu.com",
+      "response": "{\"errno\":-6,\"request_id\":17012661646015707}"
+    }
+  },
+  "unexecuted": [
+    "真实用户百度网盘扫码授权 / 文件列表读取 / 会员速度下载与导入（需开放平台 AppKey/SecretKey 与真机）"
+  ]
+}

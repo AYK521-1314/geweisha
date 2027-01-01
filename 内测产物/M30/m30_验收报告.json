@@ -1,0 +1,80 @@
+{
+  "milestone": "M30 网盘连接器：读取自己网盘的扩展包直连导入",
+  "PASS": true,
+  "passed": 17,
+  "total": 17,
+  "checks": {
+    "official_baidu_oauth_api": {
+      "pass": true
+    },
+    "official_xpan_endpoints": {
+      "pass": true
+    },
+    "host_whitelist": {
+      "pass": true
+    },
+    "no_reverse_engineered_api_or_cookie": {
+      "pass": true,
+      "hits": []
+    },
+    "no_server_relay_in_connector": {
+      "pass": true,
+      "hits": []
+    },
+    "fixed_compliance_notice": {
+      "pass": true
+    },
+    "unsupported_providers_not_listed_as_connectable": {
+      "pass": true
+    },
+    "local_encrypted_token_and_disconnect": {
+      "pass": true
+    },
+    "no_hardcoded_dev_credentials": {
+      "pass": true
+    },
+    "resumable_download_contract": {
+      "pass": true
+    },
+    "zip64_reused_from_m26": {
+      "pass": true
+    },
+    "bridge_methods_complete": {
+      "pass": true,
+      "missing": []
+    },
+    "ui_entry_and_handoff": {
+      "pass": true
+    },
+    "ui_js_syntax": {
+      "pass": true,
+      "stderr": ""
+    },
+    "junit_netdisk_connector_tests": {
+      "pass": true,
+      "junit": "src/core/build/test-results/test/TEST-com.sgsreplica.core.extslot.NetdiskConnectorTest.xml"
+    },
+    "banned_assets_gate": {
+      "pass": true,
+      "tail": [
+        "PASS：0 命中（B 类官方原生素材未进公开仓库/大厅资产）"
+      ]
+    },
+    "doc_declares_unexecuted": {
+      "pass": true
+    }
+  },
+  "executed": [
+    "百度网盘官方开放平台 OAuth2.0 设备码 / xpan API 契约实现",
+    "AndroidKeyStore AES-GCM 本机加密 token 与断连清除",
+    "官方域名白名单 + 禁 Cookie / 禁逆向接口 / 禁服务端中转",
+    "Range 断点续传 + 退避重试 + SHA256 + M26 probeAny/applyPresetBytes 衔接",
+    "core 模块 1688 项 JUnit 单测（含 NetdiskConnectorTest）与 Android 编译",
+    "合规门禁 check_banned_assets.py"
+  ],
+  "unexecuted": [
+    "真机百度网盘扫码授权与会员速度下载（需用户自己申请开放平台 AppKey/SecretKey 并真机实测）",
+    "29GB 级 ZIP64 大包经网盘下载→M26 导入的全链路真机实测",
+    "夸克网盘连接（无个人开放平台授权资质，按合规红线不接入，不列出可点按钮）"
+  ]
+}

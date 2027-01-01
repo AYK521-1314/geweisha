@@ -64,6 +64,9 @@ public final class AndroidLauncher extends AndroidApplication {
     private boolean extSafMode;
     private android.net.Uri extSafTree;
     private ExtSlotManager.ProbeResult extLastProbe;
+    /** M30：百度网盘官方开放平台连接器（本机私有目录加密 token，直连官方 API）。 */
+    private NetdiskAndroid m30;
+    private volatile boolean m30CleanAfterImport;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -78,6 +81,7 @@ public final class AndroidLauncher extends AndroidApplication {
             // M32：预填腾讯云 CloudBase 云托管联机地址到 lib.config（本体联机入口直接读取，用户可改）
             PresetConfig.ensureOnlineDefaults(base.toPath());
             extExec = Executors.newSingleThreadExecutor();
+            m30 = new NetdiskAndroid(this, extMgr, this::onM30Event);
         } catch (Throwable t) {
             android.util.Log.e("Geweisha", "扩展插槽初始化失败", t);
         }
@@ -761,6 +765,11 @@ public final class AndroidLauncher extends AndroidApplication {
                     applyCurrentPreset(extPresetEntry);
                 }
                 postExt("done", ExtSlotManager.reportJson(rep));
+                // M30：用户勾选了「导入后清理下载缓存」，仅在导入成功后清理
+                if (m30CleanAfterImport && m30 != null) {
+                    m30CleanAfterImport = false;
+                    m30.cleanCache();
+                }
                 // M26：重载引擎，使默认启用的 UI 扩展与键位预设立即生效
                 extReload();
                 releaseZipHandle(true);
@@ -917,6 +926,66 @@ public final class AndroidLauncher extends AndroidApplication {
         }
     }
 
+    // ================= M30 网盘连接器桥接实现 =================
+    private void onM30Event(String type, String dataJson) {
+        if ("m30Ready".equals(type)) {
+            // 下载完成：把文件交给 M26 现有导入流程，用户点「开始一键导入」即无缝衔接
+            Map<String, Object> m = com.sgsreplica.core.extslot.NetdiskConnector.Json.parseObject(dataJson);
+            String path = String.valueOf(m.get("path") == null ? "" : m.get("path"));
+            String name = String.valueOf(m.get("name") == null ? "" : m.get("name"));
+            File f = new File(path);
+            if (f.isFile()) {
+                extZipFile = f;
+                extSourceName = name;
+                extSafMode = false;
+                extLastProbe = null;
+                m30CleanAfterImport = Boolean.TRUE.equals(m.get("deleteAfterImport"));
+                postExtState();
+            }
+        } else if ("m30Preset".equals(type)) {
+            postExtState();
+        }
+        postExt(type, dataJson);
+    }
+
+    void m30SetCredentials(String appKey, String secretKey) {
+        if (m30 == null) { postExtError("网盘连接器不可用"); return; }
+        m30.setCredentials(appKey, secretKey);
+    }
+
+    void m30Connect() {
+        if (m30 == null) { postExtError("网盘连接器不可用"); return; }
+        m30.connect();
+    }
+
+    void m30CancelAuth() {
+        if (m30 != null) m30.cancelAuth();
+    }
+
+    String m30Status() {
+        return m30 == null ? "{\"connected\":false}" : m30.statusJson();
+    }
+
+    void m30Browse(String dir, String keyword, int start) {
+        if (m30 == null) { postExtError("网盘连接器不可用"); return; }
+        m30.browse(dir, keyword, start);
+    }
+
+    void m30Download(String itemsJson, boolean deleteAfterImport) {
+        if (m30 == null) { postExtError("网盘连接器不可用"); return; }
+        m30.download(itemsJson, deleteAfterImport);
+    }
+
+    void m30Disconnect() {
+        if (m30 == null) { postExtError("网盘连接器不可用"); return; }
+        m30.disconnect();
+        m30CleanAfterImport = false;
+    }
+
+    void m30CleanCache() {
+        if (m30 != null) m30.cleanCache();
+    }
+
     private void postExt(String type, String dataJson) {
         final String script = "window.Geweisha&&window.Geweisha.onExt&&window.Geweisha.onExt({\"type\":\""
                 + type + "\",\"data\":" + dataJson + "});";
@@ -973,6 +1042,10 @@ public final class AndroidLauncher extends AndroidApplication {
     @Override
     protected void onDestroy() {
         AndroidHallGame.setHost(null);
+        if (m30 != null) {
+            m30.shutdown();
+            m30 = null;
+        }
         releaseZipHandle(true);
         if (extExec != null) {
             extExec.shutdownNow();

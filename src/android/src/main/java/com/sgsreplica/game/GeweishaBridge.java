@@ -166,6 +166,54 @@ public final class GeweishaBridge {
         return launcher.marketCopy(text);
     }
 
+    /** M30：本机加密保存用户自己申请的百度网盘开放平台 AppKey / SecretKey（仅存私有目录）。 */
+    @JavascriptInterface
+    public void m30SetCredentials(String appKey, String secretKey) {
+        launcher.m30SetCredentials(appKey, secretKey);
+    }
+
+    /** M30：发起百度官方设备码 OAuth 授权（结果经 onExt m30Auth / m30Connected 回调）。 */
+    @JavascriptInterface
+    public void m30Connect() {
+        launcher.m30Connect();
+    }
+
+    /** M30：取消设备码轮询。 */
+    @JavascriptInterface
+    public void m30CancelAuth() {
+        launcher.m30CancelAuth();
+    }
+
+    /** M30：连接状态（不含任何令牌）。 */
+    @JavascriptInterface
+    public String m30Status() {
+        return launcher.m30Status();
+    }
+
+    /** M30：目录浏览 / 文件名搜索。 */
+    @JavascriptInterface
+    public void m30Browse(String dir, String keyword, int start) {
+        launcher.m30Browse(dir, keyword, start);
+    }
+
+    /** M30：勾选下载并衔接 M26 导入器（单项与总进度经 onExt m30Progress 回调）。 */
+    @JavascriptInterface
+    public void m30Download(String itemsJson, boolean deleteAfterImport) {
+        launcher.m30Download(itemsJson, deleteAfterImport);
+    }
+
+    /** M30：断开并清除本机加密 token。 */
+    @JavascriptInterface
+    public void m30Disconnect() {
+        launcher.m30Disconnect();
+    }
+
+    /** M30：手动清理私有下载缓存。 */
+    @JavascriptInterface
+    public void m30CleanCache() {
+        launcher.m30CleanCache();
+    }
+
     /** 安装勾选的扩展（逗号分隔的扩展名；进度/结果经 onExt 回调）。 */
     @JavascriptInterface
     public void extInstall(String namesCsv) {
