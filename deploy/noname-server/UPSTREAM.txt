@@ -1,0 +1,19 @@
+M27 联机服务端上游署名与差异说明
+================================
+
+上游仓库：https://github.com/libnoname/noname
+上游作者：libnoname
+上游提交：15c898ce02fef4fe9c0da7aba7b2e6dd3b255b29 (2026-12-31)
+上游路径：packages/server/src/server/createServer.ts、src/cli.ts、Dockerfile、package.json
+上游许可：packages/server/package.json 声明 ISC；libnoname/noname 主仓 GPL-3.0。
+          本目录保留两者署名；不修改上游协议、不接入官方服务器、不破解官方联机。
+
+同源署名主清单：docs/LEGAL_NOTICE.md、m15_site/credits.html、m1_hall/config/credits.txt
+
+M27 相对上游的补充（全部集中在 src/createServer.mjs 标记为 [M27+] 的段落与 src/entry.mjs）：
+1. 同一端口提供 GET /api/health -> 200（Render 免费 Web Service 健康检查；上游仅 WS 会返回 426）
+2. WebSocketServer 改为 noServer + 挂载到同一 HTTP server；maxPayload 1 MiB
+3. 全局并发、单 IP 连接频率、单房间人数（上限 8，与本体一致）、每连接每秒消息数限流
+4. 新增非对局控制消息 extRoster（仅转发已启用扩展名称/版本/分类，供房间扩展一致性提示）
+
+上游大厅/房间/心跳/成员转发/约战/黑名单等全部指令的语义与参数顺序保持不变。

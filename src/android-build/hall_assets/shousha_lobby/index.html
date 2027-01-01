@@ -15,6 +15,8 @@ html, body { margin: 0; padding: 0; height: 100%; background: #14100E; overflow:
 </head>
 <body>
 <div id="splash-root"></div>
+<button id="gw-online-entry" type="button" style="position:fixed;right:16px;bottom:14px;z-index:90000;padding:8px 14px;border:1px solid #C8A45C;border-radius:6px;background:rgba(28,20,15,.88);color:#F0E4C8;font:600 13px/1.2 'Noto Sans CJK SC',sans-serif;cursor:pointer">联机 · 导入扩展</button>
+<script>document.getElementById('gw-online-entry').onclick=function(){try{window.GeweishaBridge&&window.GeweishaBridge.extOpenPanel();}catch(e){console.error(e);}};</script>
 <script type="module" src="./main.js"></script>
 
 <div id="gw-thanks" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(10,7,5,.88);

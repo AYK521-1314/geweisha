@@ -32,6 +32,8 @@ import java.util.Set;
  */
 public final class PresetConfig {
     private static final String PREFIX = "noname_0.9_";
+    /** M27：默认预置的 Render 免费联机服务端（部署后生效，用户可在联机入口随时改）。 */
+    public static final String DEFAULT_ONLINE_SERVER = "wss://geweisha-noname-server.onrender.com";
     public static final long MAX_PRESET_LIMIT = 16L * 1024 * 1024;
     private static final long MAX_PRESET_BYTES = MAX_PRESET_LIMIT;
 
@@ -294,6 +296,130 @@ public final class PresetConfig {
             throw new ExtSlotException("合入设置预设失败：" + e.getMessage(), e);
         }
         return merged.size();
+    }
+
+    /**
+     * M27：若本机尚无联机地址，预填咱们的 Render 服务端地址到 {@code lib.config}。
+     * 对应本体 v1.11.7 联机入口读取的 {@code last_ip} / {@code hall_ip}，仅填默认值，
+     * 用户一旦改过就不覆盖。
+     */
+    public static void ensureOnlineDefaults(Path nonameDir) throws ExtSlotException {
+        Path cfgFile = nonameDir.resolve("lib.config");
+        Map<String, String> merged = new LinkedHashMap<>();
+        if (Files.isRegularFile(cfgFile)) {
+            try {
+                String text = new String(Files.readAllBytes(cfgFile), StandardCharsets.UTF_8).trim();
+                if (text.startsWith("{")) {
+                    Object parsed = MiniJson.parse(text);
+                    if (parsed instanceof Map) {
+                        for (Map.Entry<?, ?> e : ((Map<?, ?>) parsed).entrySet()) {
+                            merged.put(String.valueOf(e.getKey()), scalar(e.getValue()));
+                        }
+                    }
+                }
+            } catch (IOException | RuntimeException ignored) {
+                // 损坏的旧配置按空处理
+            }
+        }
+        boolean changed = false;
+        for (String key : new String[] { PREFIX + "last_ip", PREFIX + "hall_ip" }) {
+            String cur = merged.get(key);
+            if (cur == null || cur.trim().isEmpty()) {
+                merged.put(key, DEFAULT_ONLINE_SERVER);
+                changed = true;
+            }
+        }
+        if (!changed) {
+            return;
+        }
+        try {
+            Files.createDirectories(nonameDir);
+            Path tmp = nonameDir.resolve(".lib.config.tmp");
+            Files.write(tmp, MiniJson.stringify(merged).getBytes(StandardCharsets.UTF_8));
+            try {
+                Files.move(tmp, cfgFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (IOException noAtomic) {
+                Files.move(tmp, cfgFile, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            throw new ExtSlotException("写入默认联机地址失败：" + e.getMessage(), e);
+        }
+    }
+
+    /** M27：保存用户在联机入口填写的服务端地址（同时写 last_ip 与 hall_ip，供本体预填）。 */
+    public static void setOnlineServer(Path nonameDir, String url) throws ExtSlotException {
+        if (url == null || url.trim().isEmpty()) {
+            throw new ExtSlotException("联机地址不能为空");
+        }
+        String clean = url.trim().replaceAll("\\s+", "");
+        String low = clean.toLowerCase();
+        if (!low.startsWith("ws://") && !low.startsWith("wss://")
+                && !low.startsWith("http://") && !low.startsWith("https://")) {
+            clean = "wss://" + clean;
+        }
+        ensureOnlineDefaults(nonameDir);
+        Path cfgFile = nonameDir.resolve("lib.config");
+        Map<String, String> merged = new LinkedHashMap<>();
+        try {
+            Object parsed = MiniJson.parse(new String(Files.readAllBytes(cfgFile), StandardCharsets.UTF_8));
+            if (parsed instanceof Map) {
+                for (Map.Entry<?, ?> e : ((Map<?, ?>) parsed).entrySet()) {
+                    merged.put(String.valueOf(e.getKey()), scalar(e.getValue()));
+                }
+            }
+        } catch (IOException | RuntimeException e) {
+            throw new ExtSlotException("读取 lib.config 失败：" + e.getMessage(), e);
+        }
+        merged.put(PREFIX + "last_ip", clean);
+        merged.put(PREFIX + "hall_ip", clean);
+        try {
+            Path tmp = nonameDir.resolve(".lib.config.tmp");
+            Files.write(tmp, MiniJson.stringify(merged).getBytes(StandardCharsets.UTF_8));
+            try {
+                Files.move(tmp, cfgFile, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (IOException noAtomic) {
+                Files.move(tmp, cfgFile, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException e) {
+            throw new ExtSlotException("保存联机地址失败：" + e.getMessage(), e);
+        }
+    }
+
+    /** 读取当前预置的联机地址；未设置时返回默认 Render 地址。 */
+    public static String readOnlineServer(Path nonameDir) {
+        Path cfgFile = nonameDir.resolve("lib.config");
+        if (Files.isRegularFile(cfgFile)) {
+            try {
+                Object parsed = MiniJson.parse(new String(Files.readAllBytes(cfgFile), StandardCharsets.UTF_8));
+                if (parsed instanceof Map) {
+                    Object v = ((Map<?, ?>) parsed).get(PREFIX + "last_ip");
+                    if (v != null && !String.valueOf(v).trim().isEmpty()) {
+                        return String.valueOf(v).trim();
+                    }
+                }
+            } catch (IOException | RuntimeException ignored) {
+                // 回落默认地址
+            }
+        }
+        return DEFAULT_ONLINE_SERVER;
+    }
+
+    /** 读取 lib.config 中任意配置键（如 noname_0.9_key）。 */
+    public static String readConfigValue(Path nonameDir, String key) {
+        Path cfgFile = nonameDir.resolve("lib.config");
+        if (!Files.isRegularFile(cfgFile)) {
+            return "";
+        }
+        try {
+            Object parsed = MiniJson.parse(new String(Files.readAllBytes(cfgFile), StandardCharsets.UTF_8));
+            if (parsed instanceof Map) {
+                Object v = ((Map<?, ?>) parsed).get(key);
+                return v == null ? "" : String.valueOf(v);
+            }
+        } catch (IOException | RuntimeException ignored) {
+            // 无效配置返回空
+        }
+        return "";
     }
 
     /** 读取 lib.config 中的启用扩展列表。 */

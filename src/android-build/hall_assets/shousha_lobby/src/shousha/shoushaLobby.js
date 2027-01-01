@@ -2378,7 +2378,9 @@ class ShoushaLobbySplash {
 			{ frame: 'menuyi5', x: 703, y: 155, title: '排位赛 · 天梯段位', fn: () => this.openPaiweiHome() },
 			{ frame: 'menuyi6', x: 818, y: 155, title: '皮肤典藏 · 728 款内置皮肤', fn: () => openShoushaGallery({ mode: 'skins' }) },
 			// Row 1 y=233
-			{ frame: 'menuer1', x: 238, y: 233 },
+			{ frame: 'menuer1', x: 238, y: 233, title: '好友同局联机 · 一键导入扩展（M27）', fn: () => {
+				try { window.GeweishaBridge?.extOpenPanel(); } catch (err) { console.error(err); }
+			} },
 			// Row 2 (奖励) y=315
 			{ frame: 'menusan1', x: 238, y: 315 },
 			{ frame: 'menusan2', x: 354, y: 315 },

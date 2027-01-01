@@ -143,6 +143,11 @@ public final class ExtSlotManager {
 
     private final boolean probeOnly;
 
+    /** JSON 字符串转义（供 Android 层拼装桥接 JSON）。 */
+    public static String escape(String s) {
+        return J.esc(s);
+    }
+
     public Path root() {
         return root;
     }
@@ -1325,6 +1330,15 @@ public final class ExtSlotManager {
         }
         return "{\"installed\":" + entries.size() + ",\"enabled\":" + enabled + ",\"usedBytes\":" + used
                 + ",\"lastInstallAt\":" + last + ",\"root\":\"" + J.esc(root.toString()) + "\"}";
+    }
+
+    /** 已启用条目快照（M27 房间扩展一致性清单用，按 order 排序）。 */
+    public List<Entry> enabledEntries() {
+        List<Entry> out = new ArrayList<>();
+        for (Entry e : installed()) {
+            if (e.enabled) out.add(e);
+        }
+        return out;
     }
 
     /** 已安装扩展 + 启用状态 JSON（供 WebView 扩展管理页渲染）。 */

@@ -14,6 +14,7 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
+import com.sgsreplica.core.extslot.ExtensionCompat;
 import com.sgsreplica.core.extslot.ExtSlotManager;
 import com.sgsreplica.core.extslot.PresetConfig;
 import java.io.File;
@@ -74,6 +75,8 @@ public final class AndroidLauncher extends AndroidApplication {
             extMgr = new ExtSlotManager(new File(base, "extension").toPath());
             // M26：导入的 UI / 皮肤 / 主题扩展默认启用，重载后直接呈现夜雨形态
             extMgr.setAutoEnableUiExtensions(true);
+            // M27：预填 Render 免费联机地址到 lib.config（本体联机入口直接读取，用户可改）
+            PresetConfig.ensureOnlineDefaults(base.toPath());
             extExec = Executors.newSingleThreadExecutor();
         } catch (Throwable t) {
             android.util.Log.e("Geweisha", "扩展插槽初始化失败", t);
@@ -248,8 +251,88 @@ public final class AndroidLauncher extends AndroidApplication {
         }
     }
 
+    /** M27：本端已启用扩展清单（名称+版本+类别）JSON。 */
+    String extRosterJson() {
+        try {
+            return ExtensionCompat.buildLocalRosterJson(extMgr);
+        } catch (Throwable t) {
+            return "[]";
+        }
+    }
+
+    /** M27：联机入口初始化信息（默认/已保存服务端地址、本机联机 key、本体安装状态）。 */
+    String extOnlineInfoJson() {
+        String server;
+        String key;
+        try {
+            File base = new File(getFilesDir(), "noname");
+            server = PresetConfig.readOnlineServer(base.toPath());
+            key = PresetConfig.readConfigValue(base.toPath(), "noname_0.9_key");
+        } catch (Throwable t) {
+            server = PresetConfig.DEFAULT_ONLINE_SERVER;
+            key = "";
+        }
+        if (key.isEmpty()) {
+            key = "gw" + java.util.UUID.randomUUID().toString().replace("-", "").substring(0, 12);
+        }
+        boolean bodyInstalled = false;
+        try {
+            getPackageManager().getPackageInfo("com.libnoname.noname", 0);
+            bodyInstalled = true;
+        } catch (Throwable ignored) {
+            // 未安装官方本体
+        }
+        return "{\"defaultServer\":\"" + ExtSlotManager.escape(PresetConfig.DEFAULT_ONLINE_SERVER)
+            + "\",\"server\":\"" + ExtSlotManager.escape(server)
+            + "\",\"onlineKey\":\"" + ExtSlotManager.escape(key)
+            + "\",\"bodyInstalled\":" + bodyInstalled + "}";
+    }
+
+    /** M27：保存用户填写的联机服务端地址（同时供薄壳与本体 v1.11.7 读取）。 */
+    void extOnlineSetServer(String url) {
+        try {
+            PresetConfig.setOnlineServer(new File(getFilesDir(), "noname").toPath(), url);
+            postExt("state", "{}");
+        } catch (Throwable t) {
+            postExtError("保存联机地址失败：" + t.getMessage());
+        }
+    }
+
+    /** M27：房间扩展一致性比对（仅 gameplay 差异告警；皮肤/语音不拦截）。 */
+    String extOnlineDiff(String remoteRosterJson) {
+        try {
+            return ExtensionCompat.diff(
+                ExtensionCompat.parseRoster(extRosterJson()),
+                ExtensionCompat.parseRoster(remoteRosterJson)).toJson();
+        } catch (Throwable t) {
+            return "{\"warn\":false,\"message\":\"\",\"onlyLocal\":[],\"onlyRemote\":[],\"versionMismatch\":[],\"ignoredCosmetic\":[]}";
+        }
+    }
+
+    /** M27：拉起已安装的无名杀本体 v1.11.7（选将/对牌由本体引擎承载）。 */
+    void extLaunchNoname() {
+        runOnUiThread(() -> {
+            try {
+                Intent i = getPackageManager().getLaunchIntentForPackage("com.libnoname.noname");
+                if (i == null) {
+                    postExtError("未安装无名杀本体 v1.11.7，请先安装本体 APK");
+                    return;
+                }
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } catch (Throwable t) {
+                postExtError("无法启动无名杀本体：" + t.getMessage());
+            }
+        });
+    }
+
     /** 重载引擎，使新导入扩展与设置预设（键位 / 启动显示项）立即生效。 */
     void extReload() {
+        try {
+            PresetConfig.ensureOnlineDefaults(new File(getFilesDir(), "noname").toPath());
+        } catch (Throwable ignored) {
+            // 已有自定义地址时不会覆写
+        }
         runOnUiThread(() -> {
             if (hallWeb != null) {
                 hallWeb.evaluateJavascript("window.location.reload()", null);

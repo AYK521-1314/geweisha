@@ -1,0 +1,165 @@
+{
+  "mode": "synthetic",
+  "checks": {
+    "preset_decode": {
+      "format": "base64",
+      "bytes": 436,
+      "keyCount": 8,
+      "keybindCount": 3,
+      "extensions": [
+        "手杀ui",
+        "十周年UI",
+        "皮肤切换"
+      ],
+      "keybindKeys": [
+        "noname_0.9_keybind_skill_1",
+        "noname_0.9_keybind_skill_2",
+        "noname_0.9_hotkey_confirm"
+      ]
+    },
+    "preset_sha256": "ab2dd79fef8323cbed8575c8a5f4dd9c7a00fe989f262b2ad17356de5a36685f",
+    "probe_apk": {
+      "elapsed_s": 0.057,
+      "count": 1,
+      "prefix": "",
+      "preset": {
+        "entry": "无名杀 - 数据 - by夜雨触花开",
+        "decoded": {
+          "format": "base64",
+          "bytes": 436,
+          "keyCount": 8,
+          "keybindCount": 3,
+          "extensions": [
+            "手杀ui",
+            "十周年UI",
+            "皮肤切换"
+          ],
+          "keybindKeys": [
+            "noname_0.9_keybind_skill_1",
+            "noname_0.9_keybind_skill_2",
+            "noname_0.9_hotkey_confirm"
+          ]
+        }
+      }
+    },
+    "probe_zip": {
+      "elapsed_s": 0.057,
+      "count": 2,
+      "prefix": "30G手杀懒人包/",
+      "preset": null
+    },
+    "probe_update": {
+      "elapsed_s": 0.053,
+      "count": 1,
+      "prefix": "",
+      "preset": null
+    },
+    "probe_apk_subsecond": true,
+    "install_apk": {
+      "elapsed_s": 0.103,
+      "installed": [
+        "手杀ui"
+      ],
+      "failed": [],
+      "preset_applied": {
+        "format": "base64",
+        "bytes": 436,
+        "keyCount": 8,
+        "keybindCount": 3,
+        "extensions": [
+          "手杀ui",
+          "十周年UI",
+          "皮肤切换"
+        ],
+        "keybindKeys": [
+          "noname_0.9_keybind_skill_1",
+          "noname_0.9_keybind_skill_2",
+          "noname_0.9_hotkey_confirm"
+        ]
+      },
+      "post": {
+        "tmp_residue": [],
+        "lib_config_exists": true,
+        "keybind_in_lib_config": true,
+        "ui_enabled": true,
+        "body_dir_absent": true
+      }
+    },
+    "install_zip": {
+      "elapsed_s": 0.108,
+      "installed": [
+        "手杀ui"
+      ],
+      "failed": [],
+      "preset_applied": {
+        "format": "base64",
+        "bytes": 436,
+        "keyCount": 8,
+        "keybindCount": 3,
+        "extensions": [
+          "手杀ui",
+          "十周年UI",
+          "皮肤切换"
+        ],
+        "keybindKeys": [
+          "noname_0.9_keybind_skill_1",
+          "noname_0.9_keybind_skill_2",
+          "noname_0.9_hotkey_confirm"
+        ]
+      },
+      "post": {
+        "tmp_residue": [],
+        "lib_config_exists": true,
+        "keybind_in_lib_config": true,
+        "ui_enabled": true,
+        "body_dir_absent": true
+      }
+    },
+    "probe_dir": [
+      {
+        "name": "手杀ui",
+        "files": 1,
+        "bytes": 31,
+        "hasEntry": true,
+        "installed": false
+      }
+    ],
+    "real_bundle_smoke": {
+      "path": "public_packs/offline_unique_pool.zip",
+      "bytes": 17341278144,
+      "probe_elapsed_s": 0.414,
+      "extensions": 7,
+      "install_name": "搬运自用",
+      "install_elapsed_s": 0.519,
+      "installed": [
+        "搬运自用"
+      ],
+      "post": {
+        "tmp_residue": [],
+        "lib_config_exists": false,
+        "keybind_in_lib_config": false,
+        "ui_enabled": false,
+        "body_dir_absent": true
+      }
+    }
+  },
+  "sources": {
+    "apk": {
+      "path": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-207517528000/m26/acceptance/fixtures/yeyu-lazy-3.9G-style.apk",
+      "bytes": 1571
+    },
+    "zip": {
+      "path": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-207517528000/m26/acceptance/fixtures/30G-style.zip",
+      "bytes": 570
+    },
+    "update": {
+      "path": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-207517528000/m26/acceptance/fixtures/update-3.05G-style.zip",
+      "bytes": 191
+    },
+    "data": {
+      "path": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-207517528000/m26/acceptance/fixtures/无名杀 - 数据 - by夜雨触花开",
+      "bytes": 436
+    }
+  },
+  "PASS": true
+}

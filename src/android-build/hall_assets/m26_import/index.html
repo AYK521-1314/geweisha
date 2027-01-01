@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>戈帷杀 · 一键导入扩展（M26）</title>
+<title>戈帷杀 · 一键导入扩展与好友联机（M26 / M27）</title>
 <style>
   :root { --bg:#14100e; --panel:#1e1815; --line:#3b2d26; --gold:#c8a45c; --red:#8c2a22; --jade:#6e9b8e; --text:#efe4d2; --muted:#a69782; }
   * { box-sizing:border-box; }
@@ -27,11 +27,15 @@
   .msg { color:var(--jade); font-size:13px; min-height:20px; }
   .err { color:#e07b6d; }
   .note { color:var(--muted); font-size:12px; }
+  input { border:1px solid var(--line); background:#120e0c; color:var(--text); padding:9px 10px; border-radius:6px; font-size:14px; }
+  input.wide { min-width:280px; flex:1; }
+  .warnbox { margin-top:10px; padding:10px 12px; border:1px solid #b06a3c; background:#2b1a12; border-radius:6px; color:#f3c58f; font-size:13px; white-space:pre-wrap; display:none; }
+  .okbox { margin-top:8px; padding:8px 10px; border:1px solid var(--jade); border-radius:6px; color:var(--jade); font-size:13px; display:none; }
 </style>
 </head>
 <body>
-<h1>一键导入扩展 <span class="badge" id="modeBadge">M26 · 私有目录 · 鸿蒙 7 适配</span></h1>
-<div class="sub">ZIP / 懒人包 APK（双层解析）/ 文件夹三源自动识别；「无名杀 - 数据」设置预设自动解码合入键位。全程应用私有目录，不申请外部存储权限。</div>
+<h1>一键导入扩展 · 好友同局联机 <span class="badge" id="modeBadge">M26 + M27 · 私有目录 · 鸿蒙 7 适配</span></h1>
+<div class="sub">ZIP / 懒人包 APK（双层解析）/ 文件夹三源自动识别；「无名杀 - 数据」设置预设自动解码合入键位。联机直接采用无名杀 v1.11.7 官方协议（Render 免费机托管），建房/加入自动核对双方扩展差异。全程应用私有目录，不申请外部存储权限。</div>
 
 <div class="card">
   <h2>状态</h2>
@@ -68,6 +72,29 @@
 <div class="card">
   <h2>3 · 已安装扩展</h2>
   <div id="installedBox" class="note">暂无。</div>
+  <div class="note" style="margin-top:8px">本端联机清单：<span id="localRoster">读取中…</span></div>
+</div>
+
+<div class="card">
+  <h2>4 · 好友同局联机（M27 · 官方协议 / Render 免费实例）</h2>
+  <div class="row">
+    <input class="wide" id="onlineAddr" placeholder="wss://geweisha-noname-server.onrender.com">
+    <input id="onlineNick" value="戈帷玩家" style="width:110px" placeholder="昵称">
+    <button class="primary" id="onlineConnect">连接 / 保存地址</button>
+    <button id="onlineDisconnect" disabled>断开</button>
+  </div>
+  <div class="row">
+    <button class="primary" id="onlineCreate" disabled>创建房间（得房号）</button>
+    <input id="joinCode" style="width:150px" placeholder="输入房号">
+    <button id="onlineJoin" disabled>加入房间</button>
+    <button id="onlineLaunch" disabled>打开无名杀本体进房</button>
+  </div>
+  <div class="stat" id="onlineStat" style="margin-top:6px">未连接 · 默认地址预置 Render 免费机（部署后生效，可改）</div>
+  <div class="note" style="margin-top:6px" id="roomInfo">房号与座位由服务端自动分配（单房最多 8 人）。建房/加入会发送本端扩展清单并比对；<b>选将与对牌由无名杀本体 v1.11.7 引擎承载</b>，请用同一地址进入同一房号。</div>
+  <div id="roomsBox" class="note" style="margin-top:8px"></div>
+  <div id="peerRoster" class="note" style="margin-top:6px"></div>
+  <div id="compatWarn" class="warnbox"></div>
+  <div id="compatOk" class="okbox"></div>
 </div>
 
 <div class="msg" id="toast"></div>
@@ -157,6 +184,188 @@ $('installedBox').addEventListener('click',e=>{
   if(b.dataset.en)B.extSetEnabled(b.dataset.en,b.dataset.on==='1');
   if(b.dataset.del&&confirm('确认删除扩展「'+b.dataset.del+'」？'))B.extUninstall(b.dataset.del);
 });
+
+/* ================= M27 好友同局联机（官方 WebSocket 协议） ================= */
+const ON = {
+  ws:null, wsid:'', key:'', roomKey:'', seat:'', roster:[], peers:new Map(), hb:null, server:'',
+};
+const DEFAULT_ADDR = 'wss://geweisha-noname-server.onrender.com';
+function wsUrl(input){
+  let s=String(input||'').normalize('NFKC').replace(/\s+/g,'');
+  if(!s)return null;
+  let href;
+  const m=/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\//.exec(s);
+  if(m){
+    const p=m[1].toLowerCase(), rest=s.slice(m[0].length);
+    if(p==='http')href='ws://'+rest;
+    else if(p==='https')href='wss://'+rest;
+    else if(p==='ws'||p==='wss')href=p+'://'+rest;
+    else return null;
+  }else href='wss://'+s;
+  try{const u=new URL(href);if(u.protocol!=='ws:'&&u.protocol!=='wss:')return null;return u.href;}
+  catch{return null;}
+}
+function onlineSend(arr){
+  if(ON.ws&&ON.ws.readyState===1){ON.ws.send(JSON.stringify(arr));return true;}
+  return false;
+}
+function refreshRoster(){
+  ON.roster = (B&&B.extRoster)?JSON.parse(B.extRoster()||'[]'):[];
+  const txt=ON.roster.length?ON.roster.map(x=>x.name+'@'+x.version+(x.kind==='cosmetic'?'（外观）':'')).join('、'):'（未导入扩展，纯本体武将）';
+  $('localRoster').textContent=txt;
+  return ON.roster;
+}
+function cosmeticName(n){
+  const s=String(n||'').toLowerCase();
+  return /皮肤|语音|音效|立绘|背景|主题|外观|skin|voice|audio|bgm|sound|theme|ui/.test(s);
+}
+function jsDiff(local,remote){
+  const lm=new Map((local||[]).map(x=>[x.name,x])), rm=new Map((remote||[]).map(x=>[x.name,x]));
+  const onlyLocal=[],onlyRemote=[],ver=[],ignored=[];let warn=false;
+  for(const [n,l] of lm){
+    const r=rm.get(n);
+    if(!r){ if(cosmeticName(n))ignored.push(n); else {onlyLocal.push(n+'@'+l.version);warn=true;} }
+    else if(!cosmeticName(n)){ if(l.version!==r.version){ver.push(n+'（本地 '+l.version+' / 对方 '+r.version+'）');warn=true;} }
+    else ignored.push(n);
+  }
+  for(const [n,r] of rm)if(!lm.has(n)){if(cosmeticName(n))ignored.push(n);else{onlyRemote.push(n+'@'+r.version);warn=true;}}
+  let message='';
+  if(warn){
+    message='双方扩展不同，武将可能无法互选';
+    if(onlyLocal.length)message+='\n仅本端有：'+onlyLocal.join('、');
+    if(onlyRemote.length)message+='\n仅对方有：'+onlyRemote.join('、');
+    if(ver.length)message+='\n版本不同：'+ver.join('、');
+  }
+  return {warn,message,onlyLocal,onlyRemote,versionMismatch:ver,ignoredCosmetic:ignored};
+}
+function renderCompat(diff,peerRoster){
+  const w=$('compatWarn'), ok=$('compatOk');
+  if(diff&&diff.warn){
+    w.style.display='block';w.textContent='⚠ '+diff.message;ok.style.display='none';
+  }else{
+    w.style.display='none';
+    ok.style.display='block';
+    ok.textContent='✓ 双方武将/规则扩展一致'+(diff&&diff.ignoredCosmetic&&diff.ignoredCosmetic.length?'（已忽略皮肤/语音差异：'+diff.ignoredCosmetic.map(x=>typeof x==='string'?x:x.name).join('、')+'）':'');
+  }
+  if(peerRoster)$('peerRoster').textContent='对端清单：'+peerRoster.map(x=>x.name+'@'+x.version+(cosmeticName(x.name)?'（外观）':'')).join('、')||'对端清单：（无扩展）';
+}
+function renderRooms(list){
+  const box=$('roomsBox');
+  if(!list||!list.length){box.textContent='当前无房间。';return;}
+  let h='房间列表（点房号加入）：<br>';
+  for(const r of list){
+    if(r==='server'||!Array.isArray(r))continue;
+    const [nick,avatar,cfg,count,key]=r;
+    h+='<button data-room="'+esc(key)+'" style="margin:3px 4px 0 0;padding:5px 10px;font-size:12px">'+esc(key)+' · '+esc(nick)+' · '+count+'/'+(cfg&&cfg.number?cfg.number:8)+' 座</button>';
+  }
+  box.innerHTML=h;
+}
+$('roomsBox').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-room]');if(!b)return;
+  $('joinCode').value=b.dataset.room;
+  if(ON.ws&&ON.ws.readyState===1)doJoin();
+});
+function publishRoster(roomKey){
+  if(!roomKey||!onlineSend(['server','extRoster',roomKey,refreshRoster()]))return;
+}
+function onSocketMessage(ev){
+  const raw=ev.data;
+  if(raw==='heartbeat'){if(ON.ws)ON.ws.send('heartbeat');return;}
+  let m;try{m=JSON.parse(raw);}catch{return;}
+  if(!Array.isArray(m))return;
+  const t=m[0];
+  if(t==='roomlist'){
+    ON.wsid=m[4];
+    renderRooms(m[1]||[]);
+    onlineSend(['server','key',[ON.key,'1.11.7']]);
+    onlineSend(['server','changeAvatar',$('onlineNick').value.trim()||'戈帷玩家','caocao']);
+    if(ON.roomKey)publishRoster(ON.roomKey);
+    $('onlineStat').innerHTML='已连接 <b>'+esc(ON.server)+'</b> · 服务端 ID '+esc(ON.wsid);
+  }else if(t==='updaterooms'){
+    renderRooms(m[1]||[]);
+  }else if(t==='createroom'){
+    ON.roomKey=m[1];ON.seat='房主';
+    onlineSend(['server','config',{mode:'identity',number:8,gameStarted:false}]);
+    publishRoster(ON.roomKey);
+    $('roomInfo').innerHTML='<b>房号：'+esc(ON.roomKey)+'</b> · 座位：房主（最多 8 人）· 把房号发给好友，双方用同一服务端地址进入。';
+    toast('建房成功，房号 '+ON.roomKey);
+  }else if(t==='onconnection'){
+    ON.seat='房间成员';
+    publishRoster(ON.roomKey);
+    toast('好友已加入房间，正在比对扩展…');
+  }else if(t==='extRoster'){
+    const peerRoster=m[3]||[];
+    let diff;
+    if(B&&B.extOnlineDiff)diff=JSON.parse(B.extOnlineDiff(JSON.stringify(peerRoster)));
+    else diff=jsDiff(ON.roster,peerRoster);
+    renderCompat(diff,peerRoster);
+    if(diff.warn)toast('⚠ '+diff.message,true);
+  }else if(t==='denied'){
+    toast('服务端拒绝：'+String(m[1]||''),true);
+  }else if(t==='enterroomfailed'){
+    toast('加入失败：房号不存在或已开局',true);
+  }else if(t==='selfclose'){
+    toast('房主断开，房间已关闭',true);
+  }
+}
+function doConnect(){
+  const url=wsUrl($('onlineAddr').value||DEFAULT_ADDR);
+  if(!url){toast('联机地址无效，请输入 wss:// 或 ws:// 地址',true);return;}
+  ON.server=url;
+  if(B&&B.extOnlineSetServer)B.extOnlineSetServer(url);
+  try{
+    if(ON.ws){ON.ws._manual=true;ON.ws.close();}
+    const ws=new WebSocket(url);
+    ON.ws=ws;
+    ws.onopen=()=>{
+      clearInterval(ON.hb);
+      ON.hb=setInterval(()=>{if(ws.readyState===1)ws.send('heartbeat');},55000);
+      $('onlineConnect').disabled=true;$('onlineDisconnect').disabled=false;
+      $('onlineCreate').disabled=false;$('onlineJoin').disabled=false;
+      toast('已连接 '+url);
+    };
+    ws.onmessage=onSocketMessage;
+    ws.onerror=()=>toast('连接失败：请确认 Render 服务已部署且地址正确',true);
+    ws.onclose=()=>{
+      clearInterval(ON.hb);
+      ON.ws=null;ON.roomKey='';
+      $('onlineConnect').disabled=false;$('onlineDisconnect').disabled=true;
+      $('onlineCreate').disabled=true;$('onlineJoin').disabled=true;
+      if(!ws._manual)toast('联机连接已断开');
+    };
+  }catch(e){toast('无法创建 WebSocket：'+e.message,true);}
+}
+function doCreate(){
+  if(!onlineSend(['server','create',ON.key,$('onlineNick').value.trim()||'戈帷玩家','caocao'])){
+    toast('请先连接服务端',true);return;
+  }
+}
+function doJoin(){
+  const code=$('joinCode').value.trim();
+  if(!code){toast('请输入房号',true);return;}
+  if(!onlineSend(['server','enter',code,$('onlineNick').value.trim()||'戈帷玩家','caocao'])){
+    toast('请先连接服务端',true);return;
+  }
+  ON.roomKey=code;ON.seat='房间成员';
+  publishRoster(code);
+  $('roomInfo').innerHTML='<b>房号：'+esc(code)+'</b> · 座位：房间成员 · 等待房主开局…';
+}
+$('onlineConnect').onclick=doConnect;
+$('onlineDisconnect').onclick=()=>{if(ON.ws){ON.ws._manual=true;ON.ws.close();}};
+$('onlineCreate').onclick=doCreate;
+$('onlineJoin').onclick=doJoin;
+$('onlineLaunch').onclick=()=>B&&B.extLaunchNoname&&B.extLaunchNoname();
+
+(function initOnline(){
+  let info={};
+  try{info=B&&B.extOnlineInfo?JSON.parse(B.extOnlineInfo()):{};}catch{}
+  ON.key=info.onlineKey||('gw'+Math.random().toString(36).slice(2,14));
+  ON.server=info.server||DEFAULT_ADDR;
+  $('onlineAddr').value=ON.server;
+  $('onlineLaunch').disabled=!(info.bodyInstalled);
+  if(!info.bodyInstalled)$('roomInfo').innerHTML+='<br><span style="color:#e07b6d">未检测到无名杀本体 v1.11.7，选将对牌需先安装本体。</span>';
+  refreshRoster();
+})();
 refresh();
 </script>
 </body>

@@ -98,6 +98,50 @@ public final class GeweishaBridge {
         launcher.runOnUiThread(launcher::extReturn);
     }
 
+    // ================= M27 好友同局联机 =================
+
+    /** 本端已启用扩展清单（名称+版本+类别）JSON 数组。 */
+    @JavascriptInterface
+    public String extRoster() {
+        try {
+            return launcher.extRosterJson();
+        } catch (Throwable t) {
+            return "[]";
+        }
+    }
+
+    /** 联机初始化信息：默认/已保存 Render 地址、联机 key、本体安装状态。 */
+    @JavascriptInterface
+    public String extOnlineInfo() {
+        try {
+            return launcher.extOnlineInfoJson();
+        } catch (Throwable t) {
+            return "{}";
+        }
+    }
+
+    /** 保存用户填写的联机地址（薄壳与本体共用 lib.config）。 */
+    @JavascriptInterface
+    public void extOnlineSetServer(String url) {
+        launcher.runOnUiThread(() -> launcher.extOnlineSetServer(url));
+    }
+
+    /** 比对双方扩展清单返回差异 JSON（gameplay 差异告警，皮肤/语音忽略）。 */
+    @JavascriptInterface
+    public String extOnlineDiff(String remoteRosterJson) {
+        try {
+            return launcher.extOnlineDiff(remoteRosterJson);
+        } catch (Throwable t) {
+            return "{\"warn\":false}";
+        }
+    }
+
+    /** 拉起已安装的无名杀本体 v1.11.7 进入同一 Render 房间选将对牌。 */
+    @JavascriptInterface
+    public void extLaunchNoname() {
+        launcher.extLaunchNoname();
+    }
+
     /** 安装勾选的扩展（逗号分隔的扩展名；进度/结果经 onExt 回调）。 */
     @JavascriptInterface
     public void extInstall(String namesCsv) {

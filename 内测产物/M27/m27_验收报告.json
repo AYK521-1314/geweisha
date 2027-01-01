@@ -1,0 +1,159 @@
+{
+  "milestone": "M27",
+  "mode": "local_acceptance",
+  "PASS": true,
+  "checks": {
+    "server_unit": {
+      "pass": true,
+      "tap": [
+        "# cancelled 0",
+        "# skipped 0",
+        "# todo 0",
+        "# duration_ms 294.411428"
+      ]
+    },
+    "two_client_e2e": {
+      "pass": true,
+      "detail": {
+        "health": {
+          "status": "ok",
+          "service": "geweisha-noname-online",
+          "upstream": "libnoname/noname@15c898ce02fef4fe9c0da7aba7b2e6dd3b255b29",
+          "protocol": "noname-official-websocket",
+          "clients": 0,
+          "rooms": 0,
+          "limits": {
+            "maxClients": 160,
+            "maxRooms": 48,
+            "maxRoomMembers": 2,
+            "maxPerIp": 20,
+            "maxMsgPerSec": 120
+          }
+        },
+        "wsidA": "5935967211",
+        "roomCode": "KEY_A",
+        "wsidB": "7229291969",
+        "roomVisible": true,
+        "rosterAReceived": [
+          {
+            "name": "标准武将",
+            "version": "1.0",
+            "kind": "gameplay"
+          },
+          {
+            "name": "手杀ui",
+            "version": "1.0",
+            "kind": "cosmetic"
+          }
+        ],
+        "rosterBReceived": [
+          {
+            "name": "标准武将",
+            "version": "2.0",
+            "kind": "gameplay"
+          },
+          {
+            "name": "新武将包",
+            "version": "3.1",
+            "kind": "gameplay"
+          },
+          {
+            "name": "语音包",
+            "version": "1.0",
+            "kind": "cosmetic"
+          }
+        ],
+        "gameplayRelay": "gameplay-select-general-json",
+        "hostReply": "gameplay-host-reply",
+        "roomFullDenied": "number",
+        "aliveAfterHeartbeat": true
+      }
+    },
+    "extension_compat": {
+      "pass": true,
+      "gameplay_diff": {
+        "warn": true,
+        "message": "双方扩展不同，武将可能无法互选\n仅对方有：新武将包@3.1\n版本不同：标准武将（本地 1.0 / 对方 2.0）",
+        "onlyLocal": [],
+        "onlyRemote": [
+          {
+            "name": "新武将包",
+            "version": "3.1",
+            "kind": "gameplay"
+          }
+        ],
+        "versionMismatch": [
+          {
+            "name": "标准武将",
+            "version": "1.0",
+            "kind": "gameplay"
+          }
+        ],
+        "ignoredCosmetic": [
+          {
+            "name": "语音包",
+            "version": "1.0",
+            "kind": "cosmetic"
+          }
+        ]
+      },
+      "cosmetic_only_diff": {
+        "warn": false,
+        "message": "",
+        "onlyLocal": [],
+        "onlyRemote": [],
+        "versionMismatch": [],
+        "ignoredCosmetic": [
+          {
+            "name": "手杀ui",
+            "version": "1.0",
+            "kind": "cosmetic"
+          },
+          {
+            "name": "语音包",
+            "version": "2.0",
+            "kind": "cosmetic"
+          }
+        ]
+      }
+    },
+    "default_server_prefill": {
+      "pass": true,
+      "server": "wss://geweisha-noname-server.onrender.com"
+    },
+    "banned_assets_gate": {
+      "pass": true,
+      "tail": [
+        "PASS：0 命中（B 类官方原生素材未进公开仓库/大厅资产）"
+      ]
+    },
+    "m26_regression": {
+      "pass": true,
+      "mode": "synthetic"
+    },
+    "thin_shell_apk": {
+      "pass": true,
+      "detail": {
+        "bytes": 60763203,
+        "sha256": "85ca151ff9cafbab62638edee8dac4e4a285ecde25bdfb72edae8e1fe416144f",
+        "signed": true,
+        "online_panel": true,
+        "hall_entry": true
+      }
+    },
+    "html_js_syntax": {
+      "pass": true
+    }
+  },
+  "not_executed": [
+    "Render 云端 Blueprint 部署与 wss://geweisha-noname-server.onrender.com 公网联通（缺 RENDER_API_KEY/部署凭据）",
+    "Supabase 云端执行 m27_room_ext_roster.sql 与账号/云存档/房间聊天 E2E（缺 Supabase 凭据）",
+    "两台真机（含一台鸿蒙）安装同一版本建房→加入→选将→对牌→结算回大厅",
+    "对局中网络闪断后续局实测：本体自带 reconnect_info / 重连机制按上游能力实现，但未真机验证"
+  ],
+  "architecture": {
+    "match_sync": "libnoname/noname v1.11.7 packages/server 官方 WebSocket 协议（Render 免费机）",
+    "accounts_cloudsave_chat": "Supabase（沿用 M10/M23 免费后端）",
+    "official_server": "不接入官方服务器、不破解官方联机"
+  }
+}

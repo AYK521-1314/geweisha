@@ -84,3 +84,6 @@ docs/m20c_zip_layout.json
 # 完整真实大厅仅存产区目录（work/ 之下，gitignored，内测线专用）。
 !src/android-build/hall_assets/shousha_lobby/assets/
 !src/android-build/hall_assets/shousha_lobby/assets/**
+
+# M27：Node.js 联机服务端本地依赖不入库
+deploy/noname-server/node_modules/

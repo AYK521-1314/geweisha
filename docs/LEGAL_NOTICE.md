@@ -9,7 +9,9 @@
 
 | 仓库 | 作者 | 许可证 | URL |
 |---|---|---|---|
-| libnoname/noname | libnoname | GPL-3.0 | https://github.com/libnoname/noname |
+| libnoname/noname | libnoname | GPL-3.0（主仓）/ ISC（`packages/server`） | https://github.com/libnoname/noname |
+
+> M27 联机服务端署名：`deploy/noname-server/src/createServer.mjs` 源自 `libnoname/noname` 提交 `15c898ce02fef4fe9c0da7aba7b2e6dd3b255b29` 的 `packages/server/src/server/createServer.ts`，官方联机协议逐条保留，仅补 `/api/health`、免费机限流与 `extRoster` 非对局控制消息；详细差异见 `deploy/noname-server/UPSTREAM.txt`。
 | lieren2023/noname-for-dummies | lieren2023 | GPL-3.0 | https://github.com/lieren2023/noname-for-dummies |
 | wumouren114/reconstruct-sgs-noname | wumouren114 | GPL-3.0 | https://github.com/wumouren114/reconstruct-sgs-noname |
 | Tipx-L/decade-ui | Tipx-L | GPL-3.0 | https://github.com/Tipx-L/decade-ui |
