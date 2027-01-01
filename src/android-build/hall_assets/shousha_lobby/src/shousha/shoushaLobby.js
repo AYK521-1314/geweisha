@@ -166,8 +166,9 @@ function loadImage(url) {
 	});
 }
 
-// file:// 域下 Android WebView 的 fetch() 一律被 CORS 拦截（setAllowFileAccessFromFileURLs
-// 只放行 XHR），fetch 直接 reject；因此先用 fetch（http 部署），失败回落 XHR（file:// 真机）。
+// file:// 域下 Android WebView 的 fetch() 会被 CORS 拦截（WebView 文件权限只放行 XHR），
+// 仅当 fetch 因网络/CORS 抛 TypeError 时回落 XHR（file:// 下 status=0 视为成功）；
+// http 部署仍走原生 fetch，返回已解析的 JSON 对象。
 function fetchJSON(url) {
 	return fetch(url)
 		.then(res => {
@@ -175,17 +176,15 @@ function fetchJSON(url) {
 			return res.json();
 		})
 		.catch(err => {
-			// 仅网络类失败（file:// 被 CORS 拦截等 TypeError）回落 XHR；HTTP 状态错误直接上抛
 			if (!(err instanceof TypeError)) throw err;
 			return new Promise((resolve, reject) => {
 				const xhr = new XMLHttpRequest();
 				xhr.open('GET', url, true);
 				xhr.onload = () => {
-					// file:// 协议成功时 status 为 0
 					if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
 						try {
 							resolve(JSON.parse(xhr.responseText));
-						} catch (err2) {
+						} catch {
 							reject(new Error(`图集描述 JSON 解析失败: ${url}`));
 						}
 					} else {
@@ -551,11 +550,15 @@ const LOBBY_CSS = `
 	width: 100%;
 	height: 100%;
 	overflow: hidden;
-	background: #1a120a;
+	background: #070504;
 }
+/* M25b: 背景按真实可见视口铺满，绝不因 layout viewport 偏移露出单侧黑边 */
 .sl-bg {
 	position: absolute;
-	inset: 0;
+	left: var(--sl-vx, 0px);
+	top: var(--sl-vy, 0px);
+	width: var(--sl-vw, 100%);
+	height: var(--sl-vh, 100%);
 	background-size: cover;
 	background-position: center center;
 	transition: opacity 0.35s ease;
@@ -569,7 +572,10 @@ const LOBBY_CSS = `
 }
 .sl-embers {
 	position: absolute;
-	inset: 0;
+	left: var(--sl-vx, 0px);
+	top: var(--sl-vy, 0px);
+	width: var(--sl-vw, 100%);
+	height: var(--sl-vh, 100%);
 	pointer-events: none;
 	overflow: hidden;
 }
@@ -589,20 +595,20 @@ const LOBBY_CSS = `
 	85% { opacity: 0.55; }
 	100% { transform: translateY(-760px) translateX(36px) scale(1.25); opacity: 0; }
 }
+/* M25b: 弃用 flex 居中（对未缩放 1103px 盒居中会在 WebView 偏移），改为显式中心锚点 + 自身宽高回拉 */
 .sl-stage-wrap {
 	position: absolute;
 	inset: 0;
 	pointer-events: none;
 }
-/* 官方 1103×514 整体等比缩放：舞台恒定居中，所有 UI 保持原始相对坐标，绝不拆层平移 */
 .sl-stage {
 	position: absolute;
-	inset: 0;
-	margin: auto;
+	left: var(--sl-cx, 50%);
+	top: var(--sl-cy, 50%);
 	width: ${STAGE_W}px;
 	height: ${STAGE_H}px;
 	transform-origin: center center;
-	transform: scale(var(--sl-scale, 1));
+	transform: translate(-50%, -50%) scale(var(--sl-scale, 1));
 	pointer-events: auto;
 }
 .sl-layer {
@@ -1278,20 +1284,68 @@ class ShoushaLobbySplash {
 		this.bgEl = bgEl;
 		this.stageEl = stageEl;
 
+		// M25b: FIT_HEIGHT + 可见视口严格水平/垂直居中 + 对称溢出，禁止任何单侧偏移。
+		// 不写死分辨率，尺寸只来自运行时真实可见视口（visualViewport / clientWidth）。
 		this.updateScale = () => {
 			if (!this.stageEl || !this.root) return;
-			// 官方等比缩放：只以大厅根节点实际可见 CSS 视口为准（.sl-root 恒 fixed inset:0 铺满 WebView），
-			// scale = min(视口宽/基准宽, 视口高/基准高)，整张 1103×514 舞台一起缩放并恒定居中，
-			// 所有 UI 元素的相对坐标 100% 保持官方原版；背景由 .sl-bg cover 铺满任意宽高比。
-			// 绝不使用原生物理像素或拆分四边平移——那会导致坐标偏移、比例错乱与点击错位。
-			const vw = Math.max(1, this.root.clientWidth || document.documentElement.clientWidth || window.innerWidth || 1);
-			const vh = Math.max(1, this.root.clientHeight || document.documentElement.clientHeight || window.innerHeight || 1);
-			const scale = Math.min(vw / STAGE_W, vh / STAGE_H);
-			this.root.style.setProperty('--sl-scale', `${scale}`);
+			const vv = window.visualViewport;
+			const vw = Math.max(1, vv && vv.width > 0 ? vv.width
+				: (this.root.clientWidth || document.documentElement.clientWidth || window.innerWidth || 1));
+			const vh = Math.max(1, vv && vv.height > 0 ? vv.height
+				: (this.root.clientHeight || document.documentElement.clientHeight || window.innerHeight || 1));
+			// 可见区域相对 layout viewport 的平移（刘海/系统栏/WebView 视口偏移）
+			const ox = vv ? (Number(vv.offsetLeft) || 0) : 0;
+			const oy = vv ? (Number(vv.offsetTop) || 0) : 0;
+			// 20:9 长屏由高度定 scale（FIT_HEIGHT），16:9 窄屏由宽度约束以保证模式卡不被裁；
+			// 两者都缩放后严格居中，超出部分左右/上下对称裁剪或由背景对称延伸。
+			const scale = Math.min(vh / STAGE_H, vw / STAGE_W);
+			const cx = ox + vw / 2;
+			const cy = oy + vh / 2;
+			const st = this.root.style;
+			st.setProperty('--sl-vx', `${ox}px`);
+			st.setProperty('--sl-vy', `${oy}px`);
+			st.setProperty('--sl-vw', `${vw}px`);
+			st.setProperty('--sl-vh', `${vh}px`);
+			st.setProperty('--sl-scale', String(scale));
+			st.setProperty('--sl-cx', `${cx}px`);
+			st.setProperty('--sl-cy', `${cy}px`);
+			// 渲染后回读闭环纠偏：免疫 WebView layout viewport 与绘制区域不一致造成的整体偏移
+			if (!this._adaptCheckQueued) {
+				this._adaptCheckQueued = true;
+				requestAnimationFrame(() => {
+					this._adaptCheckQueued = false;
+					const r = this.stageEl && this.stageEl.getBoundingClientRect();
+					const rr = this.root && this.root.getBoundingClientRect();
+					if (!r || !r.width || !rr) return;
+					const dx = cx - (r.left + r.width / 2);
+					const dy = cy - (r.top + r.height / 2);
+					if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+						st.setProperty('--sl-cx', `${cx + dx}px`);
+						st.setProperty('--sl-cy', `${cy + dy}px`);
+					}
+					// 根节点自身被系统/WebView 平移时，把背景与舞台一并拉回可见视口原点
+					if (Math.abs(rr.left) > 0.5 || Math.abs(rr.top) > 0.5) {
+						st.setProperty('--sl-vx', `${ox - rr.left}px`);
+						st.setProperty('--sl-vy', `${oy - rr.top}px`);
+					}
+					if (window.__GW_ADAPT_DEBUG) {
+						console.log('[M25b]', JSON.stringify({
+							inner: [window.innerWidth, window.innerHeight],
+							vv: vv ? [vv.width, vv.height, vv.offsetLeft, vv.offsetTop] : null,
+							dpr: window.devicePixelRatio,
+							stageDesign: [STAGE_W, STAGE_H],
+							scale: +scale.toFixed(4),
+							rootOrigin: [rr.left | 0, rr.top | 0],
+							centerBefore: [(r.left + r.width / 2) | 0, (r.top + r.height / 2) | 0],
+							delta: [+dx.toFixed(2), +dy.toFixed(2)],
+							target: [cx | 0, cy | 0],
+						}));
+					}
+				});
+			}
 		};
 		this.updateScale();
 		this.onResize = () => this.updateScale();
-		// 原生对局返回大厅时复位：允许再次点模式开局、恢复大厅音乐、重算等比缩放
 		this.onReturn = () => {
 			this.exiting = false;
 			this.closeOverlay();
@@ -1301,6 +1355,7 @@ class ShoushaLobbySplash {
 		};
 		window.addEventListener('geweisha-return', this.onReturn);
 		window.addEventListener('resize', this.onResize);
+		window.addEventListener('orientationchange', this.onResize);
 		if (window.visualViewport) {
 			window.visualViewport.addEventListener('resize', this.onResize);
 			window.visualViewport.addEventListener('scroll', this.onResize);
@@ -1341,7 +1396,7 @@ class ShoushaLobbySplash {
 		const themeBase = `${base}themes/${encodeURIComponent(validTheme)}/`;
 		const spBase = `${base}sprites/`;
 
-		this.bgEl.style.backgroundImage = `url("${themeBase}bg.webp")`;
+		this.bgEl.style.backgroundImage = `url("${themeBase}bg.jpg")`;
 
 		try {
 			const [uiAtlas, modeAtlas, vipAtlas, lightAtlas, btnAtlas, menuAtlas] = await Promise.all([
@@ -3251,6 +3306,7 @@ class ShoushaLobbySplash {
 		if (this.onReturn) window.removeEventListener('geweisha-return', this.onReturn);
 		if (this.onResize) {
 			window.removeEventListener('resize', this.onResize);
+			window.removeEventListener('orientationchange', this.onResize);
 			if (window.visualViewport) {
 				window.visualViewport.removeEventListener('resize', this.onResize);
 				window.visualViewport.removeEventListener('scroll', this.onResize);
@@ -3291,7 +3347,7 @@ class ShoushaLobbySplash {
 		node.style.alignItems = 'center';
 		node.style.backgroundSize = 'cover';
 		node.style.backgroundPosition = 'center';
-		node.style.backgroundImage = `url("${getLobbyBase()}themes/${theme}/bg.webp")`;
+		node.style.backgroundImage = `url("${getLobbyBase()}themes/${theme}/bg.jpg")`;
 	}
 }
 

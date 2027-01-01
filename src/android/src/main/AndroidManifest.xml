@@ -5,7 +5,8 @@
         android:allowBackup="false"
         android:label="戈帷杀"
         android:hardwareAccelerated="true"
-        android:resizeableActivity="false">
+        android:resizeableActivity="false"
+        android:windowLayoutInDisplayCutoutMode="shortEdges">
         <activity
             android:name=".AndroidLauncher"
             android:exported="true"

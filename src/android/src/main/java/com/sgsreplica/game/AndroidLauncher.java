@@ -87,6 +87,8 @@ public final class AndroidLauncher extends AndroidApplication {
         }
 
         FrameLayout root = new FrameLayout(this);
+        // M25b: 不做系统栏/刘海避让推挤，内容区完整铺满屏幕，避免左侧黑边 + 右侧裁切
+        root.setFitsSystemWindows(false);
         root.addView(glView, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -94,6 +96,10 @@ public final class AndroidLauncher extends AndroidApplication {
         hallWeb.setBackgroundColor(0xFF070504);
         WebSettings ws = hallWeb.getSettings();
         ws.setJavaScriptEnabled(true);
+        // M25b: WebView 视口与可见 CSS 像素 1:1，禁止宽视口/概览缩放引入单侧偏移
+        ws.setUseWideViewPort(false);
+        ws.setLoadWithOverviewMode(false);
+        hallWeb.setInitialScale(0);
         ws.setAllowFileAccess(true);
         ws.setAllowFileAccessFromFileURLs(true);
         ws.setAllowUniversalAccessFromFileURLs(false);
@@ -123,6 +129,7 @@ public final class AndroidLauncher extends AndroidApplication {
             }
         });
         hallWeb.addJavascriptInterface(new GeweishaBridge(this, game), "GeweishaBridge");
+        hallWeb.setFitsSystemWindows(false);
         root.addView(hallWeb, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         hallWeb.bringToFront();
@@ -150,6 +157,13 @@ public final class AndroidLauncher extends AndroidApplication {
             if (window != null && android.os.Build.VERSION.SDK_INT >= 30) {
                 android.view.WindowManager.LayoutParams lp = window.getAttributes();
                 lp.preferredRefreshRate = 120f;
+                window.setAttributes(lp);
+            }
+            if (android.os.Build.VERSION.SDK_INT >= 28) {
+                android.view.WindowManager.LayoutParams lp = window.getAttributes();
+                // M25b: 横屏刘海短边允许内容延伸入 safe-area，禁止系统把内容整体右推
+                lp.layoutInDisplayCutoutMode =
+                    android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
                 window.setAttributes(lp);
             }
         } catch (RuntimeException ignored) {
