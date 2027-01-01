@@ -1294,7 +1294,7 @@ class ShoushaLobbySplash {
 		const themeBase = `${base}themes/${encodeURIComponent(validTheme)}/`;
 		const spBase = `${base}sprites/`;
 
-		this.bgEl.style.backgroundImage = `url("${themeBase}bg.jpg")`;
+		this.bgEl.style.backgroundImage = `url("${themeBase}bg.webp")`;
 
 		try {
 			const [uiAtlas, modeAtlas, vipAtlas, lightAtlas, btnAtlas, menuAtlas] = await Promise.all([
@@ -3229,7 +3229,7 @@ class ShoushaLobbySplash {
 		node.style.alignItems = 'center';
 		node.style.backgroundSize = 'cover';
 		node.style.backgroundPosition = 'center';
-		node.style.backgroundImage = `url("${getLobbyBase()}themes/${theme}/bg.jpg")`;
+		node.style.backgroundImage = `url("${getLobbyBase()}themes/${theme}/bg.webp")`;
 	}
 }
 

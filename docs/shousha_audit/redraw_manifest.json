@@ -67,56 +67,56 @@
     },
     "assets/lobby/modeb/doudizhu.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/doudizhu.webp",
-      "sha256": "b9d285b4cb239cd4437ca8de16198fc03cf33d55268ddf7082d32baa9c1b1347",
-      "bytes": 3306,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
+      "sha256": "c9d58acac693447d1b467c78e02c59021cfd554b9a020d79d6c8bc97f2bb2412",
+      "bytes": 815450,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:20:57Z",
       "width": 1070,
       "height": 660
     },
     "assets/lobby/modeb/identity.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/identity.webp",
-      "sha256": "123d488e23ed8e019e58fa7ad3cf2b4841a60a066fde39dc72550b7200af5b86",
-      "bytes": 2944,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
+      "sha256": "bd8ca3ba3848f513694fec4de0a8ed9e5af836e2084fe81633c8684e187b9aae",
+      "bytes": 653740,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:20:58Z",
       "width": 950,
       "height": 555
     },
     "assets/lobby/modeb/shilian.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/shilian.webp",
-      "sha256": "44217ee1ea5e577742deb602b162f5a647a47368f88b4eaa3846e36fb2c971ca",
-      "bytes": 1712,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
+      "sha256": "31a4ffad9a25afebb23393994c501060c9f73a8cfdc9f706f3d7c2b4bc584c82",
+      "bytes": 227142,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:20:58Z",
       "width": 869,
       "height": 321
     },
     "assets/lobby/modeb/versus.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/versus.webp",
-      "sha256": "123d488e23ed8e019e58fa7ad3cf2b4841a60a066fde39dc72550b7200af5b86",
-      "bytes": 2944,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
+      "sha256": "b1232fca3bf3a76032943237554dd437ca3c899dad2b9bcf62eb6c97928a647e",
+      "bytes": 571344,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:20:59Z",
       "width": 950,
       "height": 555
     },
     "assets/lobby/sprites/avatar.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/avatar.webp",
-      "sha256": "09137c42a2c581cc3b5684c004e86c45ebc354d548a0a7117484d845a5d73101",
-      "bytes": 516,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
+      "sha256": "2d663260e94f80862adf4756281fef7e34a27595e5f19ab6ede8c9ea92ca4456",
+      "bytes": 10518,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:20:59Z",
       "width": 88,
       "height": 88
     },
@@ -208,28 +208,6 @@
       "width": 249,
       "height": 612
     },
-    "assets/lobby/themes/经典主题/bg.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/bg.jpg",
-      "sha256": "2517ada5b367da6aa8da570842bd7b77bde0e39fe20f512f15797ffcfebb2703",
-      "bytes": 53118,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
-    },
-    "assets/lobby/themes/经典主题/bgs.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/bgs.jpg",
-      "sha256": "3736880d03ae4548189b422557c856dcd463e527338aba832a2ce75658232faa",
-      "bytes": 72108,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
-    },
     "assets/lobby/themes/经典主题/ui.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/ui.webp",
       "sha256": "38636d8649f182980e1c85e6b50301189e15be9581fedc520ec37a142cb10a86",
@@ -240,28 +218,6 @@
       "registered_at": "2027-01-01T02:07:02Z",
       "width": 1294,
       "height": 948
-    },
-    "assets/lobby/themes/至臻黑金/bg.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/bg.jpg",
-      "sha256": "e8f818b853df8880dda4fa1a0a6bc944cf381706149547458b2b3c4e2c2e541c",
-      "bytes": 93956,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
-    },
-    "assets/lobby/themes/至臻黑金/bgs.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/bgs.jpg",
-      "sha256": "46208c91ee48e3a245f4642e1735f11ac52992494049b3be3a46a153530b921e",
-      "bytes": 75488,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
     },
     "assets/lobby/themes/至臻黑金/ui.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/ui.webp",
@@ -274,28 +230,6 @@
       "width": 1022,
       "height": 1267
     },
-    "assets/lobby/themes/花朝月夕/bg.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/bg.jpg",
-      "sha256": "f6511df468a15eb9a6b7a3ca882de86c2e443916740edbfa58d48f72fd9871fe",
-      "bytes": 114559,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
-    },
-    "assets/lobby/themes/花朝月夕/bgs.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/bgs.jpg",
-      "sha256": "f305058eec5e201f8270951a1922a14a51420b7ec68bf96e3c5c08d98889b2c6",
-      "bytes": 111113,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
-    },
     "assets/lobby/themes/花朝月夕/ui.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/ui.webp",
       "sha256": "933504edc8502282f4fcb0d8cd8f11b9379e310fe5d73aa7b9421b3cde352348",
@@ -307,28 +241,6 @@
       "width": 1013,
       "height": 1310
     },
-    "assets/lobby/themes/龙腾万里/bg.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/bg.jpg",
-      "sha256": "ccf0c79508490923d751762924f036052ce75fd7983279ee1b67c2f91286158e",
-      "bytes": 61184,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
-    },
-    "assets/lobby/themes/龙腾万里/bgs.jpg": {
-      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/bgs.jpg",
-      "sha256": "6b2dd2cea631c2028bcb9822a0b2f821c521b31da509d751866472e73047d584",
-      "bytes": 25258,
-      "category": "A'-placeholder",
-      "source": "原创占位图/静音音频，非官方素材",
-      "model": "",
-      "registered_at": "2027-01-01T02:07:02Z",
-      "width": 1334,
-      "height": 750
-    },
     "assets/lobby/themes/龙腾万里/ui.webp": {
       "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/ui.webp",
       "sha256": "cc5c4fb34ef2e73d1df18c5b2c41810c3497308b74b09894dcd92822482a6ac5",
@@ -339,6 +251,94 @@
       "registered_at": "2027-01-01T02:07:02Z",
       "width": 923,
       "height": 1368
+    },
+    "assets/lobby/themes/经典主题/bg.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/bg.webp",
+      "sha256": "cf7300f8af12a7f1aa406804e1761146c86d6c101092ab7686e4e19b3bfc6a22",
+      "bytes": 2946924,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:21:17Z",
+      "width": 2560,
+      "height": 1439
+    },
+    "assets/lobby/themes/经典主题/bgs.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/bgs.webp",
+      "sha256": "76d0c04a8c79d57fa3000bdc9f9c333f75d55d023c20c254fafbefaef5c664b0",
+      "bytes": 2955030,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:21:19Z",
+      "width": 2560,
+      "height": 1439
+    },
+    "assets/lobby/themes/至臻黑金/bg.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/bg.webp",
+      "sha256": "840862fe440e38d38cae82626dda3d01cf7128d8ff362669d2df3f96498f026d",
+      "bytes": 4784072,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:21:22Z",
+      "width": 2560,
+      "height": 1257
+    },
+    "assets/lobby/themes/至臻黑金/bgs.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/bgs.webp",
+      "sha256": "b83571da470065eac4cdac37859a2ac62959553a95ef774f1a204c8447a03de7",
+      "bytes": 2952258,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "ImageGen edit (2K+, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:21:24Z",
+      "width": 2560,
+      "height": 1253
+    },
+    "assets/lobby/themes/花朝月夕/bg.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/bg.webp",
+      "sha256": "d9bbdda2c36e632823ef97c03239dbcda341c1de1cc0ba0751b12fb38ae8fdc9",
+      "bytes": 9268744,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "Kling Image 4.0 edit (4K/6K source, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:23:55Z",
+      "width": 5591,
+      "height": 2651
+    },
+    "assets/lobby/themes/花朝月夕/bgs.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/bgs.webp",
+      "sha256": "27738c0c61dda04b8df211fdb830bee051ed536d66d8fce58f58face065cf05b",
+      "bytes": 3079180,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "Kling Image 4.0 edit (4K/6K source, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:23:58Z",
+      "width": 2560,
+      "height": 1211
+    },
+    "assets/lobby/themes/龙腾万里/bg.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/bg.webp",
+      "sha256": "4f5a7392c26159a15cbb1385ddf00384ad5027b74e982aab73f312f881469e47",
+      "bytes": 2638460,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "Kling Image 4.0 edit (4K/6K source, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:24:00Z",
+      "width": 2560,
+      "height": 1213
+    },
+    "assets/lobby/themes/龙腾万里/bgs.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/bgs.webp",
+      "sha256": "68f05b870787e836fb4ebb41c18e7baae1837475ca733708e15b3b217633d395",
+      "bytes": 2727396,
+      "category": "A'-ai-redraw",
+      "source": "AI 重绘（参考图：官方 UI），非官方素材",
+      "model": "Kling Image 4.0 edit (4K/6K source, WEBP lossless, reference: official UI)",
+      "registered_at": "2027-01-01T02:24:02Z",
+      "width": 2560,
+      "height": 1213
     }
   }
 }
