@@ -32,8 +32,8 @@ import java.util.Set;
  */
 public final class PresetConfig {
     private static final String PREFIX = "noname_0.9_";
-    /** M27：默认预置的 Render 免费联机服务端（部署后生效，用户可在联机入口随时改）。 */
-    public static final String DEFAULT_ONLINE_SERVER = "wss://geweisha-noname-server.onrender.com";
+    /** M32：默认预置的腾讯云 CloudBase 云托管联机服务端（已部署，用户可在联机入口随时改）。 */
+    public static final String DEFAULT_ONLINE_SERVER = "wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/";
     public static final long MAX_PRESET_LIMIT = 16L * 1024 * 1024;
     private static final long MAX_PRESET_BYTES = MAX_PRESET_LIMIT;
 
@@ -299,7 +299,7 @@ public final class PresetConfig {
     }
 
     /**
-     * M27：若本机尚无联机地址，预填咱们的 Render 服务端地址到 {@code lib.config}。
+     * M32：若本机尚无联机地址，预填咱们的 CloudBase 云托管服务端地址到 {@code lib.config}。
      * 对应本体 v1.11.7 联机入口读取的 {@code last_ip} / {@code hall_ip}，仅填默认值，
      * 用户一旦改过就不覆盖。
      */
@@ -385,7 +385,7 @@ public final class PresetConfig {
         }
     }
 
-    /** 读取当前预置的联机地址；未设置时返回默认 Render 地址。 */
+    /** 读取当前预置的联机地址；未设置时返回默认 CloudBase 地址。 */
     public static String readOnlineServer(Path nonameDir) {
         Path cfgFile = nonameDir.resolve("lib.config");
         if (Files.isRegularFile(cfgFile)) {

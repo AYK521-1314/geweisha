@@ -1,14 +1,19 @@
 {
-  "note": "M32：CloudBase 文档数据库集合权限映射（与 m32_schema.sql / Supabase 表一一对应）；仅登录用户可读写本人存档，房间聊天仅房间成员可读，所有写操作经云函数并做限流",
+  "note": "M32：已部署 CloudBase PostgreSQL 表访问映射（非文档数据库集合）。真实环境 relative-catshark-d8d9pidcf8c875，迁移号 20270101163000；执行端经 /v1/rdb/rest/{table} 以用户 AccessToken 访问，联机实时通道为 CloudRun WebSocket 直连。",
+  "runtimeMode": "postgresql",
+  "migration": "20270101163000",
   "collections": [
-    { "name": "profiles", "permission": "READONLY_OWNER", "indexes": ["uid", "username"] },
-    { "name": "saves", "permission": "PRIVATE", "indexes": ["uid", "uid+key"] },
-    { "name": "activity_calendar", "permission": "READONLY", "indexes": ["id", "start_epoch_ms"] },
-    { "name": "season_schedule", "permission": "READONLY", "indexes": ["season_id+stage"] },
-    { "name": "rooms", "permission": "READONLY", "indexes": ["code", "owner_uid"] },
-    { "name": "room_members", "permission": "READONLY", "indexes": ["room_id+uid", "uid"] },
-    { "name": "room_chats", "permission": "PRIVATE", "indexes": ["room_id+created_at"] },
-    { "name": "match_logs", "permission": "PRIVATE", "indexes": ["room_code+seq"] }
+    { "name": "profiles", "pk": "id", "access": "用户本人读写 / 资料展示", "indexes": ["id"] },
+    { "name": "saves", "pk": "user_id", "access": "用户本人整包 upsert（JSONB data）", "indexes": ["user_id"] },
+    { "name": "matches", "pk": "id", "access": "用户本人对局记录", "indexes": ["user_id", "created_at"] },
+    { "name": "rooms", "pk": "room_id", "access": "房间状态（与 WS 房间服务互补）", "indexes": ["room_id", "owner_id"] },
+    { "name": "room_messages", "pk": "id", "access": "房间聊天历史，进房后拉取", "indexes": ["room_id", "created_at"] },
+    { "name": "friends", "pk": "user_id+friend_id", "access": "好友关系", "indexes": ["user_id", "friend_id"] }
   ],
-  "realtime": ["rooms", "room_members", "room_chats"]
+  "realtime": [],
+  "websocket": {
+    "url": "wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/",
+    "protocol": "libnoname/noname v1.11.7 官方联机协议",
+    "note": "不经过 HTTP API 或 SDK，无域名白名单问题"
+  }
 }

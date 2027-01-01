@@ -1,0 +1,66 @@
+{
+  "note": "M32 已部署 CloudBase 环境事实配置（来源：CloudBase环境对接文档_20270101.md）。仅含公开端点与表结构，不含任何 SecretKey / AccessToken；凭据只在运行时由登录流程获取或由用户本地注入。",
+  "envId": "relative-catshark-d8d9pidcf8c875",
+  "alias": "relative-catshark",
+  "region": "ap-shanghai",
+  "runtimeMode": "postgresql",
+  "functionBackend": "function_v2",
+  "migration": "20270101163000",
+  "endpoints": {
+    "httpApiBase": "https://relative-catshark-d8d9pidcf8c875.api.tcloudbasegateway.com",
+    "authSignIn": "https://relative-catshark-d8d9pidcf8c875.api.tcloudbasegateway.com/auth/v1/signin",
+    "rdbRest": "https://relative-catshark-d8d9pidcf8c875.api.tcloudbasegateway.com/v1/rdb/rest",
+    "functions": "https://relative-catshark-d8d9pidcf8c875.api.tcloudbasegateway.com/v1/functions"
+  },
+  "gameServer": {
+    "serverName": "noname-server",
+    "wssUrl": "wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/",
+    "containerPort": 8082,
+    "spec": "1C2G",
+    "status": "normal",
+    "version": "noname-server-003",
+    "source": "libnoname/noname packages/server（GPL 系列，upstream Dockerfile 修复 corepack→npm i -g pnpm@10）",
+    "verified": "WebSocket 握手成功，服务端推送 roomlist 并分配 wsid",
+    "protocol": {
+      "firstMessageWithinMs": 2000,
+      "keyCommand": "[\"server\",\"key\",[联网key]]",
+      "heartbeat": "heartbeat（60s，收到 \"heartbeat\" 回发同名消息）",
+      "commands": ["createroom", "enterroom", "config", "send", "close", "heartbeat"]
+    }
+  },
+  "tables": ["profiles", "saves", "matches", "rooms", "room_messages", "friends"],
+  "tableSchema": {
+    "profiles": {
+      "pk": "id",
+      "columns": ["id", "nickname", "avatar", "created_at", "updated_at"],
+      "usage": "用户资料（对接 CloudBase 内置登录的 uid）"
+    },
+    "saves": {
+      "pk": "user_id",
+      "columns": ["user_id", "data", "updated_at"],
+      "dataType": "jsonb",
+      "usage": "云端存档：战绩/设置/扩展启用列表/键位，按 user_id 整包 upsert"
+    },
+    "matches": {
+      "pk": "id",
+      "columns": ["id", "user_id", "mode", "result", "detail", "created_at"],
+      "usage": "对局记录"
+    },
+    "rooms": {
+      "pk": "room_id",
+      "columns": ["room_id", "owner_id", "status", "settings", "created_at", "updated_at"],
+      "usage": "房间状态（与 WS 房间服务互补）"
+    },
+    "room_messages": {
+      "pk": "id",
+      "columns": ["id", "room_id", "sender_id", "sender_name", "content", "created_at"],
+      "usage": "房间聊天记录，进房后拉一次历史"
+    },
+    "friends": {
+      "pk": "user_id+friend_id",
+      "columns": ["user_id", "friend_id", "created_at"],
+      "usage": "好友关系"
+    }
+  },
+  "untouchedTablesNote": "环境内另有 player/gacha/gm_admin 等先前存在的表，非本次创建，暂不改动。"
+}

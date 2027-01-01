@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M32 离线验收：BackendAdapter 契约/回落/限流、schema 平移、云函数语法、部署件与合规门禁。"""
+"""M32 离线验收：BackendAdapter 契约/回落/限流、已部署 PG 表映射、云函数语法、部署件与合规门禁。"""
 
 from __future__ import annotations
 
@@ -28,17 +28,20 @@ def check_adapter():
 
 
 def check_schema():
+    env = json.loads((CB / "cloudbase_env.json").read_text(encoding="utf-8"))
     sql = (CB / "schema" / "m32_schema.sql").read_text(encoding="utf-8")
     cols = json.loads((CB / "schema" / "collections.json").read_text(encoding="utf-8"))
-    supa = (ROOT / "deploy" / "supabase" / "m10_schema.sql").read_text(encoding="utf-8")
-    supa += (ROOT / "deploy" / "supabase" / "m27_room_ext_roster.sql").read_text(encoding="utf-8")
-    supa_tables = set(re.findall(r"create table if not exists public\.([a-z_]+)", supa))
-    cb_tables = set(re.findall(r"create table if not exists public\.([a-z_]+)", sql))
-    missing = sorted(supa_tables - cb_tables)
-    coll_names = {c["name"] for c in cols["collections"]}
-    return {"pass": not missing and cb_tables <= coll_names and set(cols["realtime"]) <= coll_names,
-            "supabase_tables": sorted(supa_tables), "cloudbase_tables": sorted(cb_tables),
-            "missing": missing, "realtime": cols["realtime"]}
+    deployed = env["tables"]
+    mapped = [c["name"] for c in cols["collections"]]
+    mentioned = [t for t in deployed if t in sql]
+    return {"pass": (deployed == mapped == mentioned
+                     and env["runtimeMode"] == "postgresql"
+                     and env["migration"] == "20270101163000"
+                     and "create table" not in sql.lower()
+                     and cols["websocket"]["url"] == env["gameServer"]["wssUrl"]),
+            "runtimeMode": env["runtimeMode"], "migration": env["migration"],
+            "deployed_tables": deployed, "mapped_tables": mapped, "contract_tables": mentioned,
+            "websocket": cols["websocket"]["url"]}
 
 
 def check_scripts():
@@ -51,12 +54,18 @@ def check_scripts():
     rc_srv, _, err_srv = run(["node", "--check", str(ROOT / "deploy" / "noname-server" / "src" / "entry.mjs")])
     rc_docker = (CB / "container" / "Dockerfile").exists()
     rc_mcp = json.loads((CB / "mcp_config.template.json").read_text(encoding="utf-8"))["mcpServers"]["cloudbase"]
-    rc_rc = json.loads((CB / "cloudbaserc.json").read_text(encoding="utf-8"))
+    env_file = CB / "cloudbase_env.json"
+    env_text = env_file.read_text(encoding="utf-8")
+    rc_path = CB / "cloudbaserc.json"  # 被 .gitignore 忽略，仅在本地存在时做一致性校验
+    rc_json = rc_path.read_text(encoding="utf-8") if rc_path.is_file() else ""
+    rc_ok = (not rc_json or json.loads(rc_json)["envId"] == json.loads(env_text)["envId"])
     no_secret = ("YOUR_SECRET_ID" in rc_mcp["headers"]["X-TencentCloud-SecretId"]
                  and "YOUR_SECRET_KEY" in rc_mcp["headers"]["X-TencentCloud-SecretKey"]
-                 and "{{CLOUDBASE_ENV_ID}}" == rc_rc["envId"])
+                 and rc_ok
+                 and not re.search(r'AKID[A-Za-z0-9]{10,}|"(?:SecretKey|secret_key|access_token)"\s*:\s*"[^"]+"',
+                                   env_text + rc_json))
     return {"pass": all(x["ok"] for x in syntax) and rc_bash == 0 and rc_srv == 0 and rc_docker and no_secret,
-            "functions": syntax, "bash_ok": rc_bash == 0, "server_ok": rc_srv == 0,
+            "functions_draft_syntax": syntax, "bash_ok": rc_bash == 0, "server_ok": rc_srv == 0,
             "dockerfile": rc_docker, "no_secret_in_repo": no_secret,
             "errors": [err_bash.strip()[:200], err_srv.strip()[:200]]}
 
@@ -67,12 +76,16 @@ def check_config_and_docs():
     guide = (ROOT / "docs" / "m32_cloudbase_backend.md").read_text(encoding="utf-8")
     ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
     sel = (ADAPTER / "src" / "selector.mjs").read_text(encoding="utf-8")
-    return {"pass": ("海外备用源" in render and "CloudBase" in upstream and "未实际开通" in guide
-                     and ".mcp.json" in ignore and "GEWEISHA_BACKEND_FALLBACK" in sel),
+    live = ROOT / "内测产物" / "M32" / "m32_cloudbase_对接报告.json"
+    live_pass = live.is_file() and json.loads(live.read_text(encoding="utf-8")).get("PASS") is True
+    return {"pass": ("海外备用源" in render and "CloudBase-MCP" in upstream
+                     and "已部署环境" in guide and "未实测" in guide
+                     and ".mcp.json" in ignore and "GEWEISHA_BACKEND_FALLBACK" in sel and live_pass),
             "render_marked_backup": "海外备用源" in render,
             "upstream_signed": "CloudBase-MCP" in upstream,
-            "unexecuted_declared": "未实际开通" in guide,
-            "credentials_ignored": ".mcp.json" in ignore and "cloudbaserc.json" in ignore}
+            "deployed_env_declared": "已部署环境" in guide,
+            "credentials_ignored": ".mcp.json" in ignore and "cloudbaserc.json" in ignore,
+            "live_report_pass": live_pass}
 
 
 def main():
@@ -85,8 +98,10 @@ def main():
     rc, out, err = run(["python3", "tools/check_banned_assets.py"])
     checks["compliance"] = {"pass": rc == 0, "tail": (out.strip().splitlines() or [err.strip()])[-1]}
     report = {"PASS": all(v.get("pass") for v in checks.values()), "checks": checks,
-              "unexecuted": ["CloudBase 环境开通与 MCP 实连", "国内/鸿蒙真机登录 ≤2s 与云存档 E2E",
-                             "双设备 CloudBase 云托管联机全链路", "Supabase 备用源云端回落实测"]}
+              "unexecuted": ["控制台启用邮箱/用户名密码登录与真实 AccessToken 获取",
+                             "真实账号 profiles/saves JSONB 读写与换设备恢复 E2E",
+                             "双设备 Android/HarmonyOS 真机 CloudBase WSS 联机全链路",
+                             "Supabase 备用源云端回落实测（默认不部署）"]}
     p = ROOT / "内测产物" / "M32" / "m32_验收报告.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

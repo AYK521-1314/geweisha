@@ -75,7 +75,7 @@ public final class AndroidLauncher extends AndroidApplication {
             extMgr = new ExtSlotManager(new File(base, "extension").toPath());
             // M26：导入的 UI / 皮肤 / 主题扩展默认启用，重载后直接呈现夜雨形态
             extMgr.setAutoEnableUiExtensions(true);
-            // M27：预填 Render 免费联机地址到 lib.config（本体联机入口直接读取，用户可改）
+            // M32：预填腾讯云 CloudBase 云托管联机地址到 lib.config（本体联机入口直接读取，用户可改）
             PresetConfig.ensureOnlineDefaults(base.toPath());
             extExec = Executors.newSingleThreadExecutor();
         } catch (Throwable t) {
@@ -285,7 +285,9 @@ public final class AndroidLauncher extends AndroidApplication {
         return "{\"defaultServer\":\"" + ExtSlotManager.escape(PresetConfig.DEFAULT_ONLINE_SERVER)
             + "\",\"server\":\"" + ExtSlotManager.escape(server)
             + "\",\"onlineKey\":\"" + ExtSlotManager.escape(key)
-            + "\",\"bodyInstalled\":" + bodyInstalled + "}";
+            + "\",\"cloudbaseEnvId\":\"relative-catshark-d8d9pidcf8c875\""
+            + ",\"cloudbaseApiBase\":\"https://relative-catshark-d8d9pidcf8c875.api.tcloudbasegateway.com\""
+            + ",\"bodyInstalled\":" + bodyInstalled + "}";
     }
 
     /** M27：保存用户填写的联机服务端地址（同时供薄壳与本体 v1.11.7 读取）。 */

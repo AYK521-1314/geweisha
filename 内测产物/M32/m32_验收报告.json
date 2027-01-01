@@ -3,40 +3,43 @@
   "checks": {
     "adapter": {
       "pass": true,
-      "passed": 6,
+      "passed": 8,
       "failed": 0,
       "error": ""
     },
     "schema_mapping": {
       "pass": true,
-      "supabase_tables": [
-        "activity_calendar",
-        "match_logs",
-        "room_chats",
-        "room_members",
-        "rooms",
-        "season_schedule"
-      ],
-      "cloudbase_tables": [
-        "activity_calendar",
-        "match_logs",
+      "runtimeMode": "postgresql",
+      "migration": "20270101163000",
+      "deployed_tables": [
         "profiles",
-        "room_chats",
-        "room_members",
-        "rooms",
         "saves",
-        "season_schedule"
-      ],
-      "missing": [],
-      "realtime": [
+        "matches",
         "rooms",
-        "room_members",
-        "room_chats"
-      ]
+        "room_messages",
+        "friends"
+      ],
+      "mapped_tables": [
+        "profiles",
+        "saves",
+        "matches",
+        "rooms",
+        "room_messages",
+        "friends"
+      ],
+      "contract_tables": [
+        "profiles",
+        "saves",
+        "matches",
+        "rooms",
+        "room_messages",
+        "friends"
+      ],
+      "websocket": "wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/"
     },
     "deploy_scripts": {
       "pass": true,
-      "functions": [
+      "functions_draft_syntax": [
         {
           "file": "deploy/cloudbase/functions/room-chat/index.js",
           "ok": true,
@@ -71,8 +74,9 @@
       "pass": true,
       "render_marked_backup": true,
       "upstream_signed": true,
-      "unexecuted_declared": true,
-      "credentials_ignored": true
+      "deployed_env_declared": true,
+      "credentials_ignored": true,
+      "live_report_pass": true
     },
     "compliance": {
       "pass": true,
@@ -80,9 +84,9 @@
     }
   },
   "unexecuted": [
-    "CloudBase 环境开通与 MCP 实连",
-    "国内/鸿蒙真机登录 ≤2s 与云存档 E2E",
-    "双设备 CloudBase 云托管联机全链路",
-    "Supabase 备用源云端回落实测"
+    "控制台启用邮箱/用户名密码登录与真实 AccessToken 获取",
+    "真实账号 profiles/saves JSONB 读写与换设备恢复 E2E",
+    "双设备 Android/HarmonyOS 真机 CloudBase WSS 联机全链路",
+    "Supabase 备用源云端回落实测（默认不部署）"
   ]
 }

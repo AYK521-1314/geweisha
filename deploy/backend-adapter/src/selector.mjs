@@ -1,11 +1,12 @@
-// M32：国内默认 CloudBase，异常回落 Supabase（回落策略可配置）
+// M32：国内默认 CloudBase；按对接文档 Supabase 备用适配器不部署，仅保留代码层接口，
+// 因此默认关闭回落。需要时显式设 GEWEISHA_BACKEND_FALLBACK=1 或构造参数 fallbackEnabled=true。
 
 export class BackendSelector {
   constructor(opts = {}) {
     this.mode = opts.mode || process.env.GEWEISHA_BACKEND_MODE || "auto"; // auto | cloudbase | supabase
     this.fallbackEnabled = opts.fallbackEnabled !== undefined
       ? Boolean(opts.fallbackEnabled)
-      : (process.env.GEWEISHA_BACKEND_FALLBACK !== "0");
+      : (process.env.GEWEISHA_BACKEND_FALLBACK === "1");
     this.failureThreshold = opts.failureThreshold || 3;
     this.cloudbase = opts.cloudbase;
     this.supabase = opts.supabase;

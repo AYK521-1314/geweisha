@@ -106,6 +106,6 @@ class ExtSlotM27Test {
         PresetConfig.ensureOnlineDefaults(noname);
         String cfg2 = Files.readString(noname.resolve("lib.config"), StandardCharsets.UTF_8);
         assertTrue(cfg2.contains("wss://my-own-server.example"));
-        assertFalse(cfg2.contains("geweisha-noname-server.onrender.com"));
+        assertFalse(cfg2.contains("noname-server-377465-6-1564448086.sh.run.tcloudbase.com"));
     }
 }

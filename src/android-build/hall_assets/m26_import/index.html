@@ -52,8 +52,8 @@
 </style>
 </head>
 <body>
-<h1>一键导入扩展 · 好友同局联机 <span class="badge" id="modeBadge">M26 + M27 · 私有目录 · 鸿蒙 7 适配</span></h1>
-<div class="sub">ZIP / 懒人包 APK（双层解析）/ 文件夹三源自动识别；「无名杀 - 数据」设置预设自动解码合入键位。联机直接采用无名杀 v1.11.7 官方协议（Render 免费机托管），建房/加入自动核对双方扩展差异。全程应用私有目录，不申请外部存储权限。</div>
+<h1>一键导入扩展 · 好友同局联机 <span class="badge" id="modeBadge">M26 + M32 · 私有目录 · 鸿蒙 7 适配</span></h1>
+<div class="sub">ZIP / 懒人包 APK（双层解析）/ 文件夹三源自动识别；「无名杀 - 数据」设置预设自动解码合入键位。联机直连腾讯云 CloudBase 云托管（无名杀 v1.11.7 官方协议），建房/加入自动核对双方扩展差异。全程应用私有目录，不申请外部存储权限。</div>
 
 <div class="card">
   <h2>状态</h2>
@@ -94,9 +94,9 @@
 </div>
 
 <div class="card">
-  <h2>4 · 好友同局联机（M27 · 官方协议 / Render 免费实例）</h2>
+  <h2>4 · 好友同局联机（M32 · 官方协议 / 腾讯云 CloudBase 云托管）</h2>
   <div class="row">
-    <input class="wide" id="onlineAddr" placeholder="wss://geweisha-noname-server.onrender.com">
+    <input class="wide" id="onlineAddr" placeholder="wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/">
     <input id="onlineNick" value="戈帷玩家" style="width:110px" placeholder="昵称">
     <button class="primary" id="onlineConnect">连接 / 保存地址</button>
     <button id="onlineDisconnect" disabled>断开</button>
@@ -107,7 +107,7 @@
     <button id="onlineJoin" disabled>加入房间</button>
     <button id="onlineLaunch" disabled>打开无名杀本体进房</button>
   </div>
-  <div class="stat" id="onlineStat" style="margin-top:6px">未连接 · 默认地址预置 Render 免费机（部署后生效，可改）</div>
+  <div class="stat" id="onlineStat" style="margin-top:6px">未连接 · 默认地址预置腾讯云 CloudBase 云托管（已部署，可改）</div>
   <div class="note" style="margin-top:6px" id="roomInfo">房号与座位由服务端自动分配（单房最多 8 人）。建房/加入会发送本端扩展清单并比对；<b>选将与对牌由无名杀本体 v1.11.7 引擎承载</b>，请用同一地址进入同一房号。</div>
   <div id="roomsBox" class="note" style="margin-top:8px"></div>
   <div id="peerRoster" class="note" style="margin-top:6px"></div>
@@ -220,7 +220,7 @@ $('installedBox').addEventListener('click',e=>{
 const ON = {
   ws:null, wsid:'', key:'', roomKey:'', seat:'', roster:[], peers:new Map(), hb:null, server:'',
 };
-const DEFAULT_ADDR = 'wss://geweisha-noname-server.onrender.com';
+const DEFAULT_ADDR = 'wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/';
 function wsUrl(input){
   let s=String(input||'').normalize('NFKC').replace(/\s+/g,'');
   if(!s)return null;
@@ -356,7 +356,7 @@ function doConnect(){
       toast('已连接 '+url);
     };
     ws.onmessage=onSocketMessage;
-    ws.onerror=()=>toast('连接失败：请确认 Render 服务已部署且地址正确',true);
+    ws.onerror=()=>toast('连接失败：请确认 CloudBase 云托管服务正常且地址正确',true);
     ws.onclose=()=>{
       clearInterval(ON.hb);
       ON.ws=null;ON.roomKey='';
