@@ -1,0 +1,33 @@
+name: M29 扩展市场内容预分析（每周）
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 只读 Range 扫描候选仓库 Release 中央目录
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/m29_market_scan.py --all --publish
+      - name: 提交清单变化
+        run: |
+          git config user.name 'geweisha-ci'
+          git config user.email 'geweisha@users.noreply.github.com'
+          git add m15_site/market_manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "M29: 刷新扩展市场内容统计清单"
+            git push
+          else
+            echo "清单无变化，跳过提交"
+          fi

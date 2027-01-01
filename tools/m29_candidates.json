@@ -1,0 +1,95 @@
+{
+  "note": "M29 扩展市场候选仓库；元信息来自 docs/authorized_pack_catalog.tsv 与仓库公开页，仅作只读分析入口，不分发上游素材",
+  "items": [
+    {
+      "repo": "zziyoo/decadeUI",
+      "displayName": "十周年UI",
+      "author": "子右（zziyoo）",
+      "license": "GPL-3.0",
+      "stars": 300,
+      "category": "UI 主题",
+      "summaryFallback": "无名杀游戏的界面美化扩展"
+    },
+    {
+      "repo": "Tipx-L/decade-ui",
+      "displayName": "decade-ui",
+      "author": "Tipx-L",
+      "license": "GPL-3.0",
+      "stars": null,
+      "category": "UI 主题",
+      "summaryFallback": "无名杀界面美化主题"
+    },
+    {
+      "repo": "yx-lingmeng/Dream-of-Stars",
+      "displayName": "Dream-of-Stars",
+      "author": "yx-lingmeng",
+      "license": "GPL-3.0",
+      "stars": null,
+      "category": "扩展包",
+      "summaryFallback": "无名杀扩展包"
+    },
+    {
+      "repo": "shibaiderman096/noname-extension-hufenghuanyu",
+      "displayName": "呼风唤雨",
+      "author": "shibaiderman096",
+      "license": "GPL-3.0",
+      "stars": null,
+      "category": "扩展包",
+      "summaryFallback": "无名杀扩展包"
+    },
+    {
+      "repo": "buwansgs/noname-extension",
+      "displayName": "buwansgs/noname-extension",
+      "author": "buwansgs",
+      "license": "MIT",
+      "stars": null,
+      "category": "扩展包",
+      "summaryFallback": "无名杀扩展包"
+    },
+    {
+      "repo": "libnoname/noname",
+      "displayName": "无名杀本体（v1.11.7）",
+      "author": "libnoname",
+      "license": "GPL-3.0",
+      "stars": null,
+      "category": "本体",
+      "summaryFallback": "无名杀官方开源本体"
+    },
+    {
+      "repo": "1429825668/qianhuan",
+      "displayName": "千幻",
+      "author": "1429825668",
+      "license": "GPL-3.0",
+      "stars": null,
+      "category": "扩展包",
+      "summaryFallback": "无名杀扩展仓"
+    },
+    {
+      "repo": "pryusnut/jiangling",
+      "displayName": "将灵",
+      "author": "pryusnut",
+      "license": "AGPL-3.0",
+      "stars": null,
+      "category": "规则扩展",
+      "summaryFallback": "无名杀将灵规则扩展"
+    },
+    {
+      "repo": "nonameMaodie/PS-character",
+      "displayName": "PS-character",
+      "author": "nonameMaodie",
+      "license": "GPL-3.0",
+      "stars": null,
+      "category": "武将包",
+      "summaryFallback": "无名杀武将扩展"
+    },
+    {
+      "repo": "noname-jilue/jilue",
+      "displayName": "记略",
+      "author": "noname-jilue",
+      "license": "LGPL-2.1",
+      "stars": null,
+      "category": "扩展包",
+      "summaryFallback": "无名杀扩展仓"
+    }
+  ]
+}

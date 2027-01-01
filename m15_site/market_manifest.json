@@ -1,0 +1,1822 @@
+{
+  "schemaVersion": 1,
+  "manifestVersion": "58123f656f9e",
+  "generatedAt": "2027-01-01T07:22:02Z",
+  "cacheTtlMinutes": 30,
+  "note": "只读分析上游仓库 Release 包中央目录，不分发素材；统计仅含可验证文件事实",
+  "factLineTemplate": "统计基于仓库 Release 包（日期），以实际包内容为准",
+  "items": [
+    {
+      "id": "zziyoo/decadeUI",
+      "name": "十周年UI",
+      "category": "UI 主题",
+      "summary": "无名杀游戏的界面美化扩展",
+      "repoUrl": "https://github.com/zziyoo/decadeUI",
+      "author": "子右（zziyoo）",
+      "license": "GPL-3.0",
+      "stars": 300,
+      "updatedAt": "2026-12-08",
+      "scanDate": "2027-01-01",
+      "releaseTag": "v1.5.2",
+      "downloadUrl": "https://github.com/zziyoo/decadeUI/releases/download/v1.5.2/UI-1.5.2.zip",
+      "releaseBytes": 107609114,
+      "assetSha256": "2953a6540a0c495b8877918ba2b6bb383e21d181fb4c33de63697610bc3a2b7e",
+      "hasStats": true,
+      "statsStatus": "已统计",
+      "factLine": "统计基于仓库 Release 包（2026-12-08），以实际包内容为准",
+      "stats": {
+        "extensionName": "十周年UI",
+        "bytes": 118137790,
+        "files": 3384,
+        "characters": 0,
+        "skins": 1016,
+        "voices": 249,
+        "voiceFormats": {
+          "mp3": 249
+        },
+        "skeletonAnimations": {
+          "has": true,
+          "skel": 94,
+          "atlas": 95,
+          "pairedSets": 94
+        },
+        "fonts": 8,
+        "fontFormats": {
+          "woff2": 5,
+          "ttf": 3
+        },
+        "images": 2698,
+        "characterImages": 0,
+        "categoryShare": [
+          {
+            "name": "图片",
+            "bytes": 68766888,
+            "percent": 58.2
+          },
+          {
+            "name": "字体",
+            "bytes": 35519532,
+            "percent": 30.1
+          },
+          {
+            "name": "音频",
+            "bytes": 10412537,
+            "percent": 8.8
+          },
+          {
+            "name": "代码与文本",
+            "bytes": 2270379,
+            "percent": 1.9
+          },
+          {
+            "name": "骨骼动画",
+            "bytes": 1132633,
+            "percent": 1.0
+          },
+          {
+            "name": "其他",
+            "bytes": 35821,
+            "percent": 0.0
+          }
+        ],
+        "topDirs": [
+          {
+            "path": "ui/assets",
+            "files": 1023,
+            "bytes": 55789580
+          },
+          {
+            "path": "image/card-skins",
+            "files": 1016,
+            "bytes": 21500762
+          },
+          {
+            "path": "assets/animation",
+            "files": 289,
+            "bytes": 13094060
+          },
+          {
+            "path": "audio/caidan",
+            "files": 226,
+            "bytes": 9960888
+          },
+          {
+            "path": "image/ui",
+            "files": 209,
+            "bytes": 9515410
+          },
+          {
+            "path": "image/styles",
+            "files": 368,
+            "bytes": 5161701
+          },
+          {
+            "path": "src/libs",
+            "files": 2,
+            "bytes": 1156075
+          },
+          {
+            "path": "audio",
+            "files": 14,
+            "bytes": 351356
+          },
+          {
+            "path": "ui/styles",
+            "files": 32,
+            "bytes": 337361
+          },
+          {
+            "path": "src/styles",
+            "files": 18,
+            "bytes": 330225
+          },
+          {
+            "path": "ui/lbtn",
+            "files": 10,
+            "bytes": 144885
+          },
+          {
+            "path": "ui/character",
+            "files": 9,
+            "bytes": 118844
+          }
+        ],
+        "notes": [
+          "character/ 下武将定义文件 0 个",
+          "皮肤/立绘目录图片 1016 张",
+          "音频 249 条（mp3 249）",
+          "骨骼动画 有：.skel 94 / .atlas 95，同名配对 94 套",
+          "字体文件 8 个（woff2 5, ttf 3）"
+        ],
+        "layout": "包根即扩展",
+        "infoVersion": "1.5.2",
+        "author": "子右",
+        "dependencies": [],
+        "dependenciesNote": "包元数据未声明其他扩展依赖",
+        "nonameVersion": "1.11.6.1"
+      },
+      "extensions": [
+        {
+          "extensionName": "十周年UI",
+          "bytes": 118137790,
+          "files": 3384,
+          "characters": 0,
+          "skins": 1016,
+          "voices": 249,
+          "voiceFormats": {
+            "mp3": 249
+          },
+          "skeletonAnimations": {
+            "has": true,
+            "skel": 94,
+            "atlas": 95,
+            "pairedSets": 94
+          },
+          "fonts": 8,
+          "fontFormats": {
+            "woff2": 5,
+            "ttf": 3
+          },
+          "images": 2698,
+          "characterImages": 0,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 68766888,
+              "percent": 58.2
+            },
+            {
+              "name": "字体",
+              "bytes": 35519532,
+              "percent": 30.1
+            },
+            {
+              "name": "音频",
+              "bytes": 10412537,
+              "percent": 8.8
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 2270379,
+              "percent": 1.9
+            },
+            {
+              "name": "骨骼动画",
+              "bytes": 1132633,
+              "percent": 1.0
+            },
+            {
+              "name": "其他",
+              "bytes": 35821,
+              "percent": 0.0
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "ui/assets",
+              "files": 1023,
+              "bytes": 55789580
+            },
+            {
+              "path": "image/card-skins",
+              "files": 1016,
+              "bytes": 21500762
+            },
+            {
+              "path": "assets/animation",
+              "files": 289,
+              "bytes": 13094060
+            },
+            {
+              "path": "audio/caidan",
+              "files": 226,
+              "bytes": 9960888
+            },
+            {
+              "path": "image/ui",
+              "files": 209,
+              "bytes": 9515410
+            },
+            {
+              "path": "image/styles",
+              "files": 368,
+              "bytes": 5161701
+            },
+            {
+              "path": "src/libs",
+              "files": 2,
+              "bytes": 1156075
+            },
+            {
+              "path": "audio",
+              "files": 14,
+              "bytes": 351356
+            },
+            {
+              "path": "ui/styles",
+              "files": 32,
+              "bytes": 337361
+            },
+            {
+              "path": "src/styles",
+              "files": 18,
+              "bytes": 330225
+            },
+            {
+              "path": "ui/lbtn",
+              "files": 10,
+              "bytes": 144885
+            },
+            {
+              "path": "ui/character",
+              "files": 9,
+              "bytes": 118844
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 0 个",
+            "皮肤/立绘目录图片 1016 张",
+            "音频 249 条（mp3 249）",
+            "骨骼动画 有：.skel 94 / .atlas 95，同名配对 94 套",
+            "字体文件 8 个（woff2 5, ttf 3）"
+          ],
+          "layout": "包根即扩展",
+          "infoVersion": "1.5.2",
+          "author": "子右",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "1.11.6.1"
+        }
+      ],
+      "hints": [
+        "包元数据声明适配无名杀版本：1.11.6.1",
+        "扩展依赖：包元数据未声明其他扩展依赖",
+        "解压后约 112.7 MB，下载与导入耗时较长",
+        "含 94 套骨骼动画与 249 条音频，对低配设备内存有压力"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true,
+      "cacheKey": "v1.5.2|UI-1.5.2.zip|2953a6540a0c495b8877918ba2b6bb383e21d181fb4c33de63697610bc3a2b7e"
+    },
+    {
+      "id": "Tipx-L/decade-ui",
+      "name": "decade-ui",
+      "category": "UI 主题",
+      "summary": "无名杀界面美化主题",
+      "repoUrl": "https://github.com/Tipx-L/decade-ui",
+      "author": "Tipx-L",
+      "license": "GPL-3.0",
+      "stars": null,
+      "updatedAt": "2023-10-31",
+      "scanDate": "2027-01-01",
+      "releaseTag": "v1.2.0.220114.37",
+      "downloadUrl": "https://github.com/Tipx-L/decade-ui/releases/download/v1.2.0.220114.37/decade-ui.zip",
+      "releaseBytes": 155498000,
+      "assetSha256": null,
+      "hasStats": true,
+      "statsStatus": "已统计",
+      "factLine": "统计基于仓库 Release 包（2023-10-31），以实际包内容为准",
+      "stats": {
+        "extensionName": "decade-ui",
+        "bytes": 170471015,
+        "files": 943,
+        "characters": 0,
+        "skins": 0,
+        "voices": 2,
+        "voiceFormats": {
+          "mp3": 2
+        },
+        "skeletonAnimations": {
+          "has": true,
+          "skel": 127,
+          "atlas": 129,
+          "pairedSets": 127
+        },
+        "fonts": 0,
+        "fontFormats": {},
+        "images": 660,
+        "characterImages": 0,
+        "categoryShare": [
+          {
+            "name": "图片",
+            "bytes": 148854433,
+            "percent": 87.3
+          },
+          {
+            "name": "骨骼动画",
+            "bytes": 20570076,
+            "percent": 12.1
+          },
+          {
+            "name": "代码与文本",
+            "bytes": 914492,
+            "percent": 0.5
+          },
+          {
+            "name": "音频",
+            "bytes": 96865,
+            "percent": 0.1
+          },
+          {
+            "name": "其他",
+            "bytes": 35149,
+            "percent": 0.0
+          }
+        ],
+        "topDirs": [
+          {
+            "path": "assets/dynamic",
+            "files": 265,
+            "bytes": 121038553
+          },
+          {
+            "path": "image/card",
+            "files": 322,
+            "bytes": 39325236
+          },
+          {
+            "path": "assets/animation",
+            "files": 171,
+            "bytes": 5941557
+          },
+          {
+            "path": "image/decoration",
+            "files": 127,
+            "bytes": 2417456
+          },
+          {
+            "path": "(根文件)",
+            "files": 23,
+            "bytes": 949641
+          },
+          {
+            "path": "assets/image",
+            "files": 33,
+            "bytes": 701707
+          },
+          {
+            "path": "audio",
+            "files": 2,
+            "bytes": 96865
+          }
+        ],
+        "notes": [
+          "character/ 下武将定义文件 0 个",
+          "皮肤/立绘目录图片 0 张",
+          "音频 2 条（mp3 2）",
+          "骨骼动画 有：.skel 127 / .atlas 129，同名配对 127 套",
+          "字体文件 0 个"
+        ],
+        "layout": "包根即扩展",
+        "infoVersion": "",
+        "author": "",
+        "dependencies": [],
+        "dependenciesNote": "包元数据未声明其他扩展依赖",
+        "nonameVersion": "包元数据未声明"
+      },
+      "extensions": [
+        {
+          "extensionName": "decade-ui",
+          "bytes": 170471015,
+          "files": 943,
+          "characters": 0,
+          "skins": 0,
+          "voices": 2,
+          "voiceFormats": {
+            "mp3": 2
+          },
+          "skeletonAnimations": {
+            "has": true,
+            "skel": 127,
+            "atlas": 129,
+            "pairedSets": 127
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 660,
+          "characterImages": 0,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 148854433,
+              "percent": 87.3
+            },
+            {
+              "name": "骨骼动画",
+              "bytes": 20570076,
+              "percent": 12.1
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 914492,
+              "percent": 0.5
+            },
+            {
+              "name": "音频",
+              "bytes": 96865,
+              "percent": 0.1
+            },
+            {
+              "name": "其他",
+              "bytes": 35149,
+              "percent": 0.0
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "assets/dynamic",
+              "files": 265,
+              "bytes": 121038553
+            },
+            {
+              "path": "image/card",
+              "files": 322,
+              "bytes": 39325236
+            },
+            {
+              "path": "assets/animation",
+              "files": 171,
+              "bytes": 5941557
+            },
+            {
+              "path": "image/decoration",
+              "files": 127,
+              "bytes": 2417456
+            },
+            {
+              "path": "(根文件)",
+              "files": 23,
+              "bytes": 949641
+            },
+            {
+              "path": "assets/image",
+              "files": 33,
+              "bytes": 701707
+            },
+            {
+              "path": "audio",
+              "files": 2,
+              "bytes": 96865
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 0 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 2 条（mp3 2）",
+            "骨骼动画 有：.skel 127 / .atlas 129，同名配对 127 套",
+            "字体文件 0 个"
+          ],
+          "layout": "包根即扩展",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        }
+      ],
+      "hints": [
+        "扩展依赖：包元数据未声明其他扩展依赖",
+        "解压后约 162.6 MB，下载与导入耗时较长",
+        "含 127 套骨骼动画与 2 条音频，对低配设备内存有压力"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true,
+      "cacheKey": "v1.2.0.220114.37|decade-ui.zip|"
+    },
+    {
+      "id": "yx-lingmeng/Dream-of-Stars",
+      "name": "Dream-of-Stars",
+      "category": "扩展包",
+      "summary": "自用扩展，主要用于保留在正式服削弱前的牢武将，外加一些功能和美化。",
+      "repoUrl": "https://github.com/yx-lingmeng/Dream-of-Stars",
+      "author": "yx-lingmeng",
+      "license": "GPL-3.0",
+      "stars": null,
+      "updatedAt": "2026-09-22",
+      "scanDate": "2027-01-01",
+      "releaseTag": "1.11.5",
+      "downloadUrl": "https://github.com/yx-lingmeng/Dream-of-Stars/releases/download/1.11.5/Dream-of-Stars.zip",
+      "releaseBytes": 12186703,
+      "assetSha256": "6d63c4bd33789abe5f907666d13a92428761597f069b61a9934bcf1957114597",
+      "hasStats": true,
+      "statsStatus": "已统计",
+      "factLine": "统计基于仓库 Release 包（2026-09-22），以实际包内容为准",
+      "stats": {
+        "extensionName": "星之梦",
+        "bytes": 13984095,
+        "files": 211,
+        "characters": 10,
+        "skins": 0,
+        "voices": 69,
+        "voiceFormats": {
+          "mp3": 69
+        },
+        "skeletonAnimations": {
+          "has": false,
+          "skel": 0,
+          "atlas": 0,
+          "pairedSets": 0
+        },
+        "fonts": 0,
+        "fontFormats": {},
+        "images": 112,
+        "characterImages": 8,
+        "categoryShare": [
+          {
+            "name": "图片",
+            "bytes": 8613698,
+            "percent": 61.6
+          },
+          {
+            "name": "音频",
+            "bytes": 3947693,
+            "percent": 28.2
+          },
+          {
+            "name": "代码与文本",
+            "bytes": 1387557,
+            "percent": 9.9
+          },
+          {
+            "name": "其他",
+            "bytes": 35147,
+            "percent": 0.3
+          }
+        ],
+        "topDirs": [
+          {
+            "path": "image/card",
+            "files": 33,
+            "bytes": 5379813
+          },
+          {
+            "path": "audio/effect",
+            "files": 35,
+            "bytes": 2815309
+          },
+          {
+            "path": "image/character",
+            "files": 8,
+            "bytes": 2681605
+          },
+          {
+            "path": "character",
+            "files": 11,
+            "bytes": 1079641
+          },
+          {
+            "path": "copy/effect",
+            "files": 26,
+            "bytes": 693584
+          },
+          {
+            "path": "copy/throw_emotion",
+            "files": 20,
+            "bytes": 316885
+          },
+          {
+            "path": "audio/die",
+            "files": 3,
+            "bytes": 247407
+          },
+          {
+            "path": "audio/skill",
+            "files": 5,
+            "bytes": 191393
+          },
+          {
+            "path": "js",
+            "files": 4,
+            "bytes": 159567
+          },
+          {
+            "path": "image/pause",
+            "files": 35,
+            "bytes": 153437
+          },
+          {
+            "path": "image/JDTS",
+            "files": 16,
+            "bytes": 81958
+          },
+          {
+            "path": "main",
+            "files": 7,
+            "bytes": 78480
+          }
+        ],
+        "notes": [
+          "character/ 下武将定义文件 10 个",
+          "皮肤/立绘目录图片 0 张",
+          "音频 69 条（mp3 69）",
+          "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+          "字体文件 0 个"
+        ],
+        "layout": "包根即扩展",
+        "infoVersion": "1.11.5",
+        "author": "<br>自写&搬运：<span class='legendtext'>凌梦</span>",
+        "dependencies": [],
+        "dependenciesNote": "包元数据未声明其他扩展依赖",
+        "nonameVersion": "包元数据未声明"
+      },
+      "extensions": [
+        {
+          "extensionName": "星之梦",
+          "bytes": 13984095,
+          "files": 211,
+          "characters": 10,
+          "skins": 0,
+          "voices": 69,
+          "voiceFormats": {
+            "mp3": 69
+          },
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 112,
+          "characterImages": 8,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 8613698,
+              "percent": 61.6
+            },
+            {
+              "name": "音频",
+              "bytes": 3947693,
+              "percent": 28.2
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 1387557,
+              "percent": 9.9
+            },
+            {
+              "name": "其他",
+              "bytes": 35147,
+              "percent": 0.3
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "image/card",
+              "files": 33,
+              "bytes": 5379813
+            },
+            {
+              "path": "audio/effect",
+              "files": 35,
+              "bytes": 2815309
+            },
+            {
+              "path": "image/character",
+              "files": 8,
+              "bytes": 2681605
+            },
+            {
+              "path": "character",
+              "files": 11,
+              "bytes": 1079641
+            },
+            {
+              "path": "copy/effect",
+              "files": 26,
+              "bytes": 693584
+            },
+            {
+              "path": "copy/throw_emotion",
+              "files": 20,
+              "bytes": 316885
+            },
+            {
+              "path": "audio/die",
+              "files": 3,
+              "bytes": 247407
+            },
+            {
+              "path": "audio/skill",
+              "files": 5,
+              "bytes": 191393
+            },
+            {
+              "path": "js",
+              "files": 4,
+              "bytes": 159567
+            },
+            {
+              "path": "image/pause",
+              "files": 35,
+              "bytes": 153437
+            },
+            {
+              "path": "image/JDTS",
+              "files": 16,
+              "bytes": 81958
+            },
+            {
+              "path": "main",
+              "files": 7,
+              "bytes": 78480
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 10 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 69 条（mp3 69）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "包根即扩展",
+          "infoVersion": "1.11.5",
+          "author": "<br>自写&搬运：<span class='legendtext'>凌梦</span>",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        }
+      ],
+      "hints": [
+        "扩展依赖：包元数据未声明其他扩展依赖"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true,
+      "cacheKey": "1.11.5|Dream-of-Stars.zip|6d63c4bd33789abe5f907666d13a92428761597f069b61a9934bcf1957114597"
+    },
+    {
+      "id": "shibaiderman096/noname-extension-hufenghuanyu",
+      "name": "呼风唤雨",
+      "category": "扩展包",
+      "summary": "无名杀武将扩展 · 22 名武将 + 2 张专属卡牌 · 势力交错 × 标记机制 × 使命双分支",
+      "repoUrl": "https://github.com/shibaiderman096/noname-extension-hufenghuanyu",
+      "author": "shibaiderman096",
+      "license": "GPL-3.0",
+      "stars": null,
+      "updatedAt": "2026-10-11",
+      "scanDate": "2027-01-01",
+      "releaseTag": "v1.8.6",
+      "downloadUrl": "https://github.com/shibaiderman096/noname-extension-hufenghuanyu/releases/download/v1.8.6/hufenghuanyu-v1.8.6.zip",
+      "releaseBytes": 11671828,
+      "assetSha256": "2f1a3bafade3b8cb534f781abd876f93b19be949b0dac82ed1cf0d12730132d4",
+      "hasStats": true,
+      "statsStatus": "已统计",
+      "factLine": "统计基于仓库 Release 包（2026-10-11），以实际包内容为准",
+      "stats": {
+        "extensionName": "呼风唤雨",
+        "bytes": 12452181,
+        "files": 54,
+        "characters": 0,
+        "skins": 0,
+        "voices": 3,
+        "voiceFormats": {
+          "mp3": 3
+        },
+        "skeletonAnimations": {
+          "has": false,
+          "skel": 0,
+          "atlas": 0,
+          "pairedSets": 0
+        },
+        "fonts": 0,
+        "fontFormats": {},
+        "images": 32,
+        "characterImages": 0,
+        "categoryShare": [
+          {
+            "name": "图片",
+            "bytes": 8638659,
+            "percent": 69.4
+          },
+          {
+            "name": "音频",
+            "bytes": 3220355,
+            "percent": 25.9
+          },
+          {
+            "name": "代码与文本",
+            "bytes": 552283,
+            "percent": 4.4
+          },
+          {
+            "name": "其他",
+            "bytes": 40884,
+            "percent": 0.3
+          }
+        ],
+        "topDirs": [
+          {
+            "path": "image",
+            "files": 32,
+            "bytes": 8638659
+          },
+          {
+            "path": "audio",
+            "files": 3,
+            "bytes": 3220355
+          },
+          {
+            "path": "(根文件)",
+            "files": 12,
+            "bytes": 490520
+          },
+          {
+            "path": "ui",
+            "files": 7,
+            "bytes": 102647
+          }
+        ],
+        "notes": [
+          "character/ 下武将定义文件 0 个",
+          "皮肤/立绘目录图片 0 张",
+          "音频 3 条（mp3 3）",
+          "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+          "字体文件 0 个"
+        ],
+        "layout": "包根即扩展",
+        "infoVersion": "1.8.6",
+        "author": "无名玩家",
+        "dependencies": [],
+        "dependenciesNote": "包元数据未声明其他扩展依赖",
+        "nonameVersion": "包元数据未声明"
+      },
+      "extensions": [
+        {
+          "extensionName": "呼风唤雨",
+          "bytes": 12452181,
+          "files": 54,
+          "characters": 0,
+          "skins": 0,
+          "voices": 3,
+          "voiceFormats": {
+            "mp3": 3
+          },
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 32,
+          "characterImages": 0,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 8638659,
+              "percent": 69.4
+            },
+            {
+              "name": "音频",
+              "bytes": 3220355,
+              "percent": 25.9
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 552283,
+              "percent": 4.4
+            },
+            {
+              "name": "其他",
+              "bytes": 40884,
+              "percent": 0.3
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "image",
+              "files": 32,
+              "bytes": 8638659
+            },
+            {
+              "path": "audio",
+              "files": 3,
+              "bytes": 3220355
+            },
+            {
+              "path": "(根文件)",
+              "files": 12,
+              "bytes": 490520
+            },
+            {
+              "path": "ui",
+              "files": 7,
+              "bytes": 102647
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 0 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 3 条（mp3 3）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "包根即扩展",
+          "infoVersion": "1.8.6",
+          "author": "无名玩家",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        }
+      ],
+      "hints": [
+        "扩展依赖：包元数据未声明其他扩展依赖"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true,
+      "cacheKey": "v1.8.6|hufenghuanyu-v1.8.6.zip|2f1a3bafade3b8cb534f781abd876f93b19be949b0dac82ed1cf0d12730132d4"
+    },
+    {
+      "id": "buwansgs/noname-extension",
+      "name": "buwansgs/noname-extension",
+      "category": "扩展包",
+      "summary": "自制武将 是一个为《无名杀》制作的独立扩展，包含自制武将及其技能、立绘和音频等内容。",
+      "repoUrl": "https://github.com/buwansgs/noname-extension",
+      "author": "buwansgs",
+      "license": "MIT",
+      "stars": null,
+      "updatedAt": "2026-12-25",
+      "scanDate": "2027-01-01",
+      "releaseTag": "v1.0.0",
+      "downloadUrl": "https://github.com/buwansgs/noname-extension/releases/download/v1.0.0/extension.zip",
+      "releaseBytes": 2199440,
+      "assetSha256": "e8128fa491fbb6b49868dd98be53dd52199ff51fea0995ca219c19833573c893",
+      "hasStats": true,
+      "statsStatus": "已统计",
+      "factLine": "统计基于仓库 Release 包（2026-12-25），以实际包内容为准",
+      "stats": {
+        "extensionName": "自制武将",
+        "bytes": 2302579,
+        "files": 50,
+        "characters": 12,
+        "skins": 0,
+        "voices": 25,
+        "voiceFormats": {
+          "mp3": 25
+        },
+        "skeletonAnimations": {
+          "has": false,
+          "skel": 0,
+          "atlas": 0,
+          "pairedSets": 0
+        },
+        "fonts": 0,
+        "fontFormats": {},
+        "images": 6,
+        "characterImages": 6,
+        "categoryShare": [
+          {
+            "name": "音频",
+            "bytes": 1676026,
+            "percent": 72.8
+          },
+          {
+            "name": "图片",
+            "bytes": 566721,
+            "percent": 24.6
+          },
+          {
+            "name": "代码与文本",
+            "bytes": 59832,
+            "percent": 2.6
+          }
+        ],
+        "topDirs": [
+          {
+            "path": "audio/skill",
+            "files": 21,
+            "bytes": 1329688
+          },
+          {
+            "path": "image/character",
+            "files": 6,
+            "bytes": 566721
+          },
+          {
+            "path": "audio/die",
+            "files": 4,
+            "bytes": 346338
+          },
+          {
+            "path": "character/skills",
+            "files": 5,
+            "bytes": 48520
+          },
+          {
+            "path": "character",
+            "files": 5,
+            "bytes": 5174
+          },
+          {
+            "path": "character/translates",
+            "files": 5,
+            "bytes": 4555
+          },
+          {
+            "path": "main",
+            "files": 2,
+            "bytes": 799
+          },
+          {
+            "path": "(根文件)",
+            "files": 2,
+            "bytes": 784
+          }
+        ],
+        "notes": [
+          "character/ 下武将定义文件 12 个",
+          "皮肤/立绘目录图片 0 张",
+          "音频 25 条（mp3 25）",
+          "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+          "字体文件 0 个"
+        ],
+        "layout": "包根即扩展",
+        "infoVersion": "1.1.0",
+        "author": "buwansgs",
+        "dependencies": [],
+        "dependenciesNote": "包元数据未声明其他扩展依赖",
+        "nonameVersion": "包元数据未声明"
+      },
+      "extensions": [
+        {
+          "extensionName": "自制武将",
+          "bytes": 2302579,
+          "files": 50,
+          "characters": 12,
+          "skins": 0,
+          "voices": 25,
+          "voiceFormats": {
+            "mp3": 25
+          },
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 6,
+          "characterImages": 6,
+          "categoryShare": [
+            {
+              "name": "音频",
+              "bytes": 1676026,
+              "percent": 72.8
+            },
+            {
+              "name": "图片",
+              "bytes": 566721,
+              "percent": 24.6
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 59832,
+              "percent": 2.6
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "audio/skill",
+              "files": 21,
+              "bytes": 1329688
+            },
+            {
+              "path": "image/character",
+              "files": 6,
+              "bytes": 566721
+            },
+            {
+              "path": "audio/die",
+              "files": 4,
+              "bytes": 346338
+            },
+            {
+              "path": "character/skills",
+              "files": 5,
+              "bytes": 48520
+            },
+            {
+              "path": "character",
+              "files": 5,
+              "bytes": 5174
+            },
+            {
+              "path": "character/translates",
+              "files": 5,
+              "bytes": 4555
+            },
+            {
+              "path": "main",
+              "files": 2,
+              "bytes": 799
+            },
+            {
+              "path": "(根文件)",
+              "files": 2,
+              "bytes": 784
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 12 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 25 条（mp3 25）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "包根即扩展",
+          "infoVersion": "1.1.0",
+          "author": "buwansgs",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        }
+      ],
+      "hints": [
+        "扩展依赖：包元数据未声明其他扩展依赖"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true,
+      "cacheKey": "v1.0.0|extension.zip|e8128fa491fbb6b49868dd98be53dd52199ff51fea0995ca219c19833573c893"
+    },
+    {
+      "id": "libnoname/noname",
+      "name": "无名杀本体（v1.11.7）",
+      "category": "本体",
+      "summary": "无名杀官方开源本体",
+      "repoUrl": "https://github.com/libnoname/noname",
+      "author": "libnoname",
+      "license": "GPL-3.0",
+      "stars": null,
+      "updatedAt": "2026-12-25",
+      "scanDate": "2027-01-01",
+      "releaseTag": "v1.11.7",
+      "downloadUrl": "https://github.com/libnoname/noname/releases/download/v1.11.7/noname.full.zip",
+      "releaseBytes": 1246539483,
+      "assetSha256": "9fe5917b9c8020e5eb50df1ec52665f1e151417d95b888630289fa9880d20357",
+      "hasStats": true,
+      "statsStatus": "已统计",
+      "factLine": "统计基于仓库 Release 包（2026-12-25），以实际包内容为准",
+      "stats": {
+        "extensionName": "3D精选",
+        "bytes": 2999872,
+        "files": 47,
+        "characters": 10,
+        "skins": 0,
+        "voices": 0,
+        "voiceFormats": {},
+        "skeletonAnimations": {
+          "has": false,
+          "skel": 0,
+          "atlas": 0,
+          "pairedSets": 0
+        },
+        "fonts": 0,
+        "fontFormats": {},
+        "images": 31,
+        "characterImages": 31,
+        "categoryShare": [
+          {
+            "name": "图片",
+            "bytes": 2756115,
+            "percent": 91.9
+          },
+          {
+            "name": "代码与文本",
+            "bytes": 208610,
+            "percent": 7.0
+          },
+          {
+            "name": "其他",
+            "bytes": 35147,
+            "percent": 1.2
+          }
+        ],
+        "topDirs": [
+          {
+            "path": "extension/3D精选",
+            "files": 47,
+            "bytes": 2999872
+          }
+        ],
+        "notes": [
+          "character/ 下武将定义文件 10 个",
+          "皮肤/立绘目录图片 0 张",
+          "音频 0 条（无）",
+          "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+          "字体文件 0 个"
+        ],
+        "layout": "extension/<名>/",
+        "infoVersion": "",
+        "author": "",
+        "dependencies": [],
+        "dependenciesNote": "包元数据未声明其他扩展依赖",
+        "nonameVersion": "包元数据未声明"
+      },
+      "extensions": [
+        {
+          "extensionName": "3D精选",
+          "bytes": 2999872,
+          "files": 47,
+          "characters": 10,
+          "skins": 0,
+          "voices": 0,
+          "voiceFormats": {},
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 31,
+          "characterImages": 31,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 2756115,
+              "percent": 91.9
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 208610,
+              "percent": 7.0
+            },
+            {
+              "name": "其他",
+              "bytes": 35147,
+              "percent": 1.2
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/3D精选",
+              "files": 47,
+              "bytes": 2999872
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 10 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 0 条（无）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        },
+        {
+          "extensionName": "boss",
+          "bytes": 4897,
+          "files": 1,
+          "characters": 0,
+          "skins": 0,
+          "voices": 0,
+          "voiceFormats": {},
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 0,
+          "characterImages": 0,
+          "categoryShare": [
+            {
+              "name": "代码与文本",
+              "bytes": 4897,
+              "percent": 100.0
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/boss",
+              "files": 1,
+              "bytes": 4897
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 0 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 0 条（无）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        },
+        {
+          "extensionName": "cardpile",
+          "bytes": 1774,
+          "files": 1,
+          "characters": 0,
+          "skins": 0,
+          "voices": 0,
+          "voiceFormats": {},
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 0,
+          "characterImages": 0,
+          "categoryShare": [
+            {
+              "name": "代码与文本",
+              "bytes": 1774,
+              "percent": 100.0
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/cardpile",
+              "files": 1,
+              "bytes": 1774
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 0 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 0 条（无）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        },
+        {
+          "extensionName": "coin",
+          "bytes": 43380,
+          "files": 1,
+          "characters": 0,
+          "skins": 0,
+          "voices": 0,
+          "voiceFormats": {},
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 0,
+          "characterImages": 0,
+          "categoryShare": [
+            {
+              "name": "代码与文本",
+              "bytes": 43380,
+              "percent": 100.0
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/coin",
+              "files": 1,
+              "bytes": 43380
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 0 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 0 条（无）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        },
+        {
+          "extensionName": "杀海拾遗",
+          "bytes": 42289744,
+          "files": 687,
+          "characters": 45,
+          "skins": 0,
+          "voices": 4,
+          "voiceFormats": {
+            "mp3": 4
+          },
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 573,
+          "characterImages": 341,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 40858369,
+              "percent": 96.6
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 1339895,
+              "percent": 3.2
+            },
+            {
+              "name": "音频",
+              "bytes": 56333,
+              "percent": 0.1
+            },
+            {
+              "name": "其他",
+              "bytes": 35147,
+              "percent": 0.1
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/杀海拾遗",
+              "files": 687,
+              "bytes": 42289744
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 45 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 4 条（mp3 4）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        },
+        {
+          "extensionName": "欢乐卡牌",
+          "bytes": 5604600,
+          "files": 29,
+          "characters": 0,
+          "skins": 0,
+          "voices": 14,
+          "voiceFormats": {
+            "mp3": 14
+          },
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 6,
+          "characterImages": 0,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 4830867,
+              "percent": 86.2
+            },
+            {
+              "name": "音频",
+              "bytes": 729954,
+              "percent": 13.0
+            },
+            {
+              "name": "其他",
+              "bytes": 35147,
+              "percent": 0.6
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 8632,
+              "percent": 0.2
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/欢乐卡牌",
+              "files": 29,
+              "bytes": 5604600
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 0 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 14 条（mp3 14）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        },
+        {
+          "extensionName": "玩点论杀",
+          "bytes": 854404,
+          "files": 33,
+          "characters": 9,
+          "skins": 0,
+          "voices": 1,
+          "voiceFormats": {
+            "mp3": 1
+          },
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 12,
+          "characterImages": 9,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 763497,
+              "percent": 89.4
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 45469,
+              "percent": 5.3
+            },
+            {
+              "name": "其他",
+              "bytes": 35147,
+              "percent": 4.1
+            },
+            {
+              "name": "音频",
+              "bytes": 10291,
+              "percent": 1.2
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/玩点论杀",
+              "files": 33,
+              "bytes": 854404
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 9 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 1 条（mp3 1）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        },
+        {
+          "extensionName": "英雄杀",
+          "bytes": 1688844,
+          "files": 55,
+          "characters": 5,
+          "skins": 0,
+          "voices": 0,
+          "voiceFormats": {},
+          "skeletonAnimations": {
+            "has": false,
+            "skel": 0,
+            "atlas": 0,
+            "pairedSets": 0
+          },
+          "fonts": 0,
+          "fontFormats": {},
+          "images": 44,
+          "characterImages": 44,
+          "categoryShare": [
+            {
+              "name": "图片",
+              "bytes": 1534828,
+              "percent": 90.9
+            },
+            {
+              "name": "代码与文本",
+              "bytes": 118869,
+              "percent": 7.0
+            },
+            {
+              "name": "其他",
+              "bytes": 35147,
+              "percent": 2.1
+            }
+          ],
+          "topDirs": [
+            {
+              "path": "extension/英雄杀",
+              "files": 55,
+              "bytes": 1688844
+            }
+          ],
+          "notes": [
+            "character/ 下武将定义文件 5 个",
+            "皮肤/立绘目录图片 0 张",
+            "音频 0 条（无）",
+            "骨骼动画 无：.skel 0 / .atlas 0，同名配对 0 套",
+            "字体文件 0 个"
+          ],
+          "layout": "extension/<名>/",
+          "infoVersion": "",
+          "author": "",
+          "dependencies": [],
+          "dependenciesNote": "包元数据未声明其他扩展依赖",
+          "nonameVersion": "包元数据未声明"
+        }
+      ],
+      "hints": [
+        "扩展依赖：包元数据未声明其他扩展依赖"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true,
+      "cacheKey": "v1.11.7|noname.full.zip|9fe5917b9c8020e5eb50df1ec52665f1e151417d95b888630289fa9880d20357"
+    },
+    {
+      "id": "1429825668/qianhuan",
+      "name": "千幻",
+      "category": "扩展包",
+      "summary": "无名杀扩展仓",
+      "repoUrl": "https://github.com/1429825668/qianhuan",
+      "author": "1429825668",
+      "license": "GPL-3.0",
+      "stars": null,
+      "updatedAt": null,
+      "scanDate": "2027-01-01",
+      "releaseTag": null,
+      "downloadUrl": null,
+      "releaseBytes": null,
+      "assetSha256": null,
+      "hasStats": false,
+      "statsStatus": "未提供打包内容统计",
+      "factLine": "",
+      "stats": null,
+      "extensions": [],
+      "hints": [
+        "该仓库无打包 Release ZIP，仅提供源码仓 README 摘要"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true
+    },
+    {
+      "id": "pryusnut/jiangling",
+      "name": "将灵",
+      "category": "规则扩展",
+      "summary": "将灵X（无名杀将灵功能扩展）",
+      "repoUrl": "https://github.com/pryusnut/jiangling",
+      "author": "pryusnut",
+      "license": "AGPL-3.0",
+      "stars": null,
+      "updatedAt": null,
+      "scanDate": "2027-01-01",
+      "releaseTag": null,
+      "downloadUrl": null,
+      "releaseBytes": null,
+      "assetSha256": null,
+      "hasStats": false,
+      "statsStatus": "未提供打包内容统计",
+      "factLine": "",
+      "stats": null,
+      "extensions": [],
+      "hints": [
+        "该仓库无打包 Release ZIP，仅提供源码仓 README 摘要"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true
+    },
+    {
+      "id": "nonameMaodie/PS-character",
+      "name": "PS-character",
+      "category": "武将包",
+      "summary": "本扩展主要是对无名杀本体武将进行不同方向的强化设计或重构，设计来源于本人和广大网友。当然，除了对本体武将的重新设计外，本扩展还有一些奇奇怪怪的特殊武将。",
+      "repoUrl": "https://github.com/nonameMaodie/PS-character",
+      "author": "nonameMaodie",
+      "license": "GPL-3.0",
+      "stars": null,
+      "updatedAt": "2026-01-20",
+      "scanDate": "2027-01-01",
+      "releaseTag": null,
+      "downloadUrl": null,
+      "releaseBytes": null,
+      "assetSha256": null,
+      "hasStats": false,
+      "statsStatus": "未提供打包内容统计",
+      "factLine": "",
+      "stats": null,
+      "extensions": [],
+      "hints": [
+        "该仓库无打包 Release ZIP，仅提供源码仓 README 摘要"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true
+    },
+    {
+      "id": "noname-jilue/jilue",
+      "name": "记略",
+      "category": "扩展包",
+      "summary": "jilue is a extension pack for noname kill. This repository hosts the source files of the p",
+      "repoUrl": "https://github.com/noname-jilue/jilue",
+      "author": "noname-jilue",
+      "license": "LGPL-2.1",
+      "stars": null,
+      "updatedAt": "2024-10-03",
+      "scanDate": "2027-01-01",
+      "releaseTag": null,
+      "downloadUrl": null,
+      "releaseBytes": null,
+      "assetSha256": null,
+      "hasStats": false,
+      "statsStatus": "未提供打包内容统计",
+      "factLine": "",
+      "stats": null,
+      "extensions": [],
+      "hints": [
+        "该仓库无打包 Release ZIP，仅提供源码仓 README 摘要"
+      ],
+      "rangeBytes": 0,
+      "rangeRequests": 0,
+      "skipped": true
+    }
+  ]
+}

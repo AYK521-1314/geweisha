@@ -1,0 +1,62 @@
+{
+  "PASS": true,
+  "checks": {
+    "range_zero_error": {
+      "pass": true,
+      "entries": 3500,
+      "exact_entry_match": true,
+      "stat_error_count": 0,
+      "manifest_error_count": 0,
+      "range_bytes": 437512,
+      "archive_bytes": 107609114,
+      "saved_percent": 99.59,
+      "stats": {
+        "characters": 0,
+        "skins": 1016,
+        "voices": 249,
+        "fonts": 8,
+        "skeletonAnimations": {
+          "has": true,
+          "skel": 94,
+          "atlas": 95,
+          "pairedSets": 94
+        }
+      }
+    },
+    "manifest": {
+      "pass": true,
+      "items": 10,
+      "with_stats": 6,
+      "fallback": 4,
+      "manifest_version": "58123f656f9e",
+      "site_identical": true,
+      "fact_line_ok": true
+    },
+    "app_chain": {
+      "pass": true,
+      "checks": {
+        "one_line_card": true,
+        "stats_present": true,
+        "source_and_hints": true,
+        "two_buttons": true,
+        "download_and_copy_wired": true,
+        "fact_line_shown": true,
+        "cache_30min": true,
+        "version_date_refresh": true,
+        "fallback_repo": true
+      },
+      "manifest_date": "2027-01-08"
+    },
+    "apk": {
+      "pass": true,
+      "size": 60766123,
+      "signed": true,
+      "market_ui_in_apk": true,
+      "internet_permission": true
+    },
+    "compliance": {
+      "pass": true,
+      "tail": "PASS：0 命中（B 类官方原生素材未进公开仓库/大厅资产）"
+    }
+  }
+}

@@ -326,6 +326,75 @@ public final class AndroidLauncher extends AndroidApplication {
         });
     }
 
+    /** M29：后台预分析清单主源（GitHub 静态直链）；备用源见 m26_import 页。 */
+    String marketManifestUrl() {
+        return "https://raw.githubusercontent.com/AYK521-1314/geweisha/main/m15_site/market_manifest.json";
+    }
+
+    /** M29：后台网络线程拉取预分析清单，结果经 onExt(market / marketError) 回传前端。 */
+    void marketFetch() {
+        final String[] urls = new String[] {
+            marketManifestUrl(),
+            "https://af87faa5b813cc9b7.app.workbuddy.host/market_manifest.json?sharecode=ZHPO33QJMH"
+        };
+        new Thread(() -> {
+            for (String u : urls) {
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(u).openConnection();
+                    c.setConnectTimeout(12000);
+                    c.setReadTimeout(15000);
+                    c.setRequestProperty("User-Agent", "geweisha-m29-market/1.0");
+                    if (c.getResponseCode() == 200) {
+                        java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+                        try (InputStream in = c.getInputStream()) {
+                            byte[] buf = new byte[8192];
+                            int n;
+                            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+                        }
+                        String json = new String(bos.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+                        if (json.contains("\"items\"")) {
+                            postExt("market", json);
+                            return;
+                        }
+                    }
+                } catch (Throwable ignored) {
+                    // 尝试备用源
+                }
+            }
+            postExt("marketError", "{}");
+        }, "m29-market-fetch").start();
+    }
+
+    /** M29：下载到本机——调起系统浏览器/下载器打开上游 Release 直链，用户自行拉取，不经过我们分发。 */
+    void marketDownload(String url) {
+        runOnUiThread(() -> {
+            try {
+                if (url == null || !url.startsWith("https://github.com/")) {
+                    postExtError("下载链接无效（仅允许上游仓库 Release 直链）");
+                    return;
+                }
+                Intent i = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } catch (Throwable t) {
+                postExtError("无法调起系统下载器：" + t.getMessage());
+            }
+        });
+    }
+
+    /** M29：复制仓库地址到系统剪贴板。 */
+    String marketCopy(String text) {
+        try {
+            android.content.ClipboardManager cm =
+                    (android.content.ClipboardManager) getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+            if (cm == null) return "fail";
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("仓库地址", String.valueOf(text)));
+            return "ok";
+        } catch (Throwable t) {
+            return "fail";
+        }
+    }
+
     /** 重载引擎，使新导入扩展与设置预设（键位 / 启动显示项）立即生效。 */
     void extReload() {
         try {

@@ -31,6 +31,24 @@
   input.wide { min-width:280px; flex:1; }
   .warnbox { margin-top:10px; padding:10px 12px; border:1px solid #b06a3c; background:#2b1a12; border-radius:6px; color:#f3c58f; font-size:13px; white-space:pre-wrap; display:none; }
   .okbox { margin-top:8px; padding:8px 10px; border:1px solid var(--jade); border-radius:6px; color:var(--jade); font-size:13px; display:none; }
+  /* M29：扩展市场一行卡 + 折叠详情 */
+  .mk-item { border:1px solid var(--line); border-radius:6px; margin:8px 0; background:#181310; }
+  .mk-head { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:9px 12px; }
+  .mk-name { color:var(--gold); font-weight:600; font-size:15px; }
+  .mk-meta { color:var(--muted); font-size:12px; white-space:nowrap; }
+  .mk-sum { color:var(--text); font-size:13px; flex:1; min-width:160px; }
+  .mk-toggle { padding:5px 10px; font-size:12px; }
+  .mk-detail { border-top:1px solid var(--line); padding:10px 12px; display:none; }
+  .mk-detail.open { display:block; }
+  .mk-sec { margin-bottom:10px; }
+  .mk-sec>h3 { font-size:12px; color:var(--gold); margin:0 0 5px; font-weight:600; }
+  .mk-kv { font-size:12px; color:var(--muted); line-height:1.8; }
+  .mk-kv b { color:var(--text); }
+  .mk-share { margin:3px 0; font-size:12px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .mk-share>i { display:inline-block; height:7px; background:var(--jade); border-radius:3px; min-width:2px; }
+  .mk-fact { font-size:11px; color:var(--muted); border-top:1px dashed var(--line); padding-top:6px; margin-top:6px; }
+  .mk-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .mk-actions button { font-size:12px; padding:7px 12px; }
 </style>
 </head>
 <body>
@@ -97,6 +115,17 @@
   <div id="compatOk" class="okbox"></div>
 </div>
 
+<div class="card">
+  <h2>5 · 扩展市场（M29 · 后台预分析 + 折叠详情）</h2>
+  <div class="row" style="margin:6px 0">
+    <input class="wide" id="marketSearch" placeholder="按扩展名 / 仓库 / 许可证筛选">
+    <button id="marketRefresh">刷新清单</button>
+  </div>
+  <div class="stat" id="marketMeta">清单读取中…</div>
+  <div id="marketList" class="note">正在加载 market_manifest.json…</div>
+  <div class="note" style="margin-top:8px">内容统计由云电脑后台仅用 HTTP Range 读取上游 Release 包尾部中央目录生成，<b>只读分析、不解包分发任何素材</b>；下载由用户经系统下载器自行拉取上游 ZIP，再回到上方「选择 ZIP / 懒人包 APK」一键导入。清单缓存 30 分钟自动刷新。</div>
+</div>
+
 <div class="msg" id="toast"></div>
 
 <script>
@@ -161,6 +190,8 @@ window.Geweisha = {
     }
     else if(t==='state'){refresh();}
     else if(t==='reloaded'){toast('引擎已重载，夜雨形态与键位生效');}
+    else if(t==='market'){try{marketAccept(typeof d==='string'?JSON.parse(d):d);}catch(e){toast('清单解析失败：'+e.message,true);}}
+    else if(t==='marketError'){toast('清单拉取失败，已显示本地缓存（若有）',true);}
     else if(t==='error'){busy=false;$('install').disabled=false;$('progressWrap').style.display='none';toast(ev.message||'导入失败',true);}
   },
   onReturn(){refresh();}
@@ -366,6 +397,114 @@ $('onlineLaunch').onclick=()=>B&&B.extLaunchNoname&&B.extLaunchNoname();
   if(!info.bodyInstalled)$('roomInfo').innerHTML+='<br><span style="color:#e07b6d">未检测到无名杀本体 v1.11.7，选将对牌需先安装本体。</span>';
   refreshRoster();
 })();
+/* ================= M29 扩展市场：后台预分析 + 折叠详情 ================= */
+const MK = {
+  cacheKey:'geweisha_market_manifest_v1', ttl:30*60*1000,
+  data:null, open:new Set(),
+  fallback:'https://af87faa5b813cc9b7.app.workbuddy.host/market_manifest.json?sharecode=ZHPO33QJMH'
+};
+function marketCacheRead(){
+  try{
+    const s=localStorage.getItem(MK.cacheKey);if(!s)return null;
+    const o=JSON.parse(s);
+    return (o&&o.data&&Date.now()-o.ts<MK.ttl)?o:null;
+  }catch{return null;}
+}
+function marketCacheWrite(data){
+  try{localStorage.setItem(MK.cacheKey,JSON.stringify({ts:Date.now(),version:data.manifestVersion,data}));}catch{}
+}
+function marketLoad(force){
+  if(!force){const c=marketCacheRead();if(c&&c.data){marketAccept(c.data,true);return;}}
+  if(B&&B.marketFetch){B.marketFetch();return;}
+  const primary=(B&&B.marketManifestUrl)?B.marketManifestUrl():'https://raw.githubusercontent.com/AYK521-1314/geweisha/main/m15_site/market_manifest.json';
+  fetch(primary).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(d=>marketAccept(d,false))
+    .catch(()=>fetch(MK.fallback).then(r=>r.json()).then(d=>marketAccept(d,false)))
+    .catch(e=>toast('扩展市场清单读取失败：'+e.message,true));
+}
+function marketAccept(data,fromCache){
+  if(!data||!Array.isArray(data.items))return;
+  const oldVer=MK.data&&MK.data.manifestVersion;
+  MK.data=data;
+  if(!fromCache)marketCacheWrite(data);
+  const dates=[...new Set(data.items.map(x=>x.scanDate).filter(Boolean))].sort();
+  $('marketMeta').innerHTML='清单版本 <b>'+esc(data.manifestVersion||'—')+'</b> · 生成 <b>'+esc(data.generatedAt||'—')+'</b> · 统计日期 <b>'+esc(dates.slice(-1)[0]||'—')+'</b> · 条目 <b>'+data.items.length+'</b> · 缓存 <b>'+(data.cacheTtlMinutes||30)+'</b> 分钟'+(fromCache?'（本地缓存）':(oldVer&&oldVer!==data.manifestVersion?'（已更新）':''));
+  marketRender();
+  if(!fromCache&&oldVer&&oldVer!==data.manifestVersion)toast('扩展市场清单已更新至 '+data.manifestVersion);
+}
+function shareBar(c){
+  const pct=Math.max(0,Math.min(100,Number(c.percent)||0));
+  return '<div class="mk-share"><span style="min-width:64px">'+esc(c.name)+'</span><i style="width:'+(pct*2.4)+'px"></i><span>'+pct+'% · '+fmt(c.bytes)+'</span></div>';
+}
+function marketDetailHtml(it){
+  const st=it.stats||{};
+  let h='<div class="mk-detail'+(MK.open.has(it.id)?' open':'')+'" data-detail="'+esc(it.id)+'">';
+  h+='<div class="mk-sec"><h3>内容统计</h3>';
+  if(it.hasStats&&st.files!=null){
+    h+='<div class="mk-kv">武将 <b>'+st.characters+'</b> 名 · 皮肤/立绘 <b>'+st.skins+'</b> 款 · 语音 <b>'+st.voices+'</b> 条'
+      +' · 骨骼动画 <b>'+(st.skeletonAnimations?st.skeletonAnimations.pairedSets:0)+'</b> 套'
+      +' · 字体 <b>'+st.fonts+'</b> 套<br>扩展名 <b>'+esc(st.extensionName||it.name)+'</b> · 解压体积 <b>'+fmt(st.bytes)+'</b> · 文件 <b>'+st.files+'</b> 个'
+      +(st.nonameVersion&&st.nonameVersion!=='包元数据未声明'?' · 适配版本 <b>'+esc(st.nonameVersion)+'</b>':'')+'</div>';
+    if(st.voiceFormats&&Object.keys(st.voiceFormats).length)h+='<div class="mk-kv">语音格式：'+esc(Object.entries(st.voiceFormats).map(([k,v])=>k+' '+v).join('、'))+'</div>';
+    if(st.categoryShare&&st.categoryShare.length)h+='<div style="margin-top:6px">'+st.categoryShare.map(shareBar).join('')+'</div>';
+  }else{
+    h+='<div class="mk-kv"><b>暂无内容统计</b> · '+esc(it.statsStatus||'未提供打包内容统计')+'</div>';
+    h+='<div class="mk-kv">README 摘要：'+esc(it.summary||'未提供 README 摘要')+'</div>';
+  }
+  if(it.factLine)h+='<div class="mk-fact">'+esc(it.factLine)+'</div>';
+  h+='</div>';
+  h+='<div class="mk-sec"><h3>来源</h3><div class="mk-kv">'
+    +'仓库：<b>'+esc(it.repoUrl)+'</b><br>作者：<b>'+esc(it.author||'—')+'</b> · 许可证：<b>'+esc(it.license||'未标注')+'</b>'
+    +' · 最近更新：<b>'+esc(it.updatedAt||'—')+'</b> · 统计日期：<b>'+esc(it.scanDate||'—')+'</b>'
+    +' · 清单版本：<b>'+esc((MK.data&&MK.data.manifestVersion)||'—')+'</b>'
+    +(it.releaseTag?'<br>Release：<b>'+esc(it.releaseTag)+'</b>'+(it.releaseBytes?' · 包体 '+fmt(it.releaseBytes):''):'')
+    +'</div></div>';
+  h+='<div class="mk-sec"><h3>提示</h3><div class="mk-kv">'
+    +(it.hints&&it.hints.length?it.hints.map(x=>'· '+esc(x)).join('<br>'):'· 无可验证的额外提示')
+    +'</div></div>';
+  h+='<div class="mk-actions">'
+    +'<button class="primary" data-mk-dl="'+esc(it.downloadUrl||it.repoUrl+'/releases')+'">下载到本机</button>'
+    +'<button data-mk-copy="'+esc(it.repoUrl)+'">仅复制仓库地址</button>'
+    +'</div></div>';
+  return h;
+}
+function marketRender(){
+  const q=($('marketSearch').value||'').trim().toLowerCase();
+  const items=(MK.data&&MK.data.items)||[];
+  const list=items.filter(it=>!q||[it.name,it.id,it.license,it.summary,it.category].some(x=>String(x||'').toLowerCase().includes(q)));
+  if(!list.length){$('marketList').innerHTML='<div class="note">无匹配条目。</div>';return;}
+  let h='';
+  for(const it of list){
+    const st=it.stats||{};
+    const meta=[st.bytes!=null?fmt(st.bytes):(it.releaseBytes?fmt(it.releaseBytes):'—'),
+      '★'+(it.stars==null?'—':it.stars),esc(it.license||'未标注')].join(' · ');
+    h+='<div class="mk-item"><div class="mk-head">'
+      +'<span class="mk-name">'+esc(it.name)+'</span>'
+      +'<span class="mk-meta">'+meta+'</span>'
+      +'<span class="mk-sum">'+esc(it.summary||'')+'</span>'
+      +'<button class="mk-toggle" data-mk-id="'+esc(it.id)+'">'+(MK.open.has(it.id)?'收起详情 ▴':'展开详情 ▾')+'</button>'
+      +'</div>'+marketDetailHtml(it)+'</div>';
+  }
+  $('marketList').innerHTML=h;
+}
+$('marketList').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.mkId){
+    const id=t.dataset.mkId;
+    if(MK.open.has(id))MK.open.delete(id);else MK.open.add(id);
+    marketRender();
+  }else if(t.dataset.mkDl){
+    if(B&&B.marketDownload)B.marketDownload(t.dataset.mkDl);
+    else window.open(t.dataset.mkDl,'_blank');
+    toast('已调起系统下载器；下载完成后回到上方「选择 ZIP / 懒人包 APK」一键导入');
+  }else if(t.dataset.mkCopy){
+    const ok=(B&&B.marketCopy)?B.marketCopy(t.dataset.mkCopy)==='ok':false;
+    toast(ok?'已复制仓库地址：'+t.dataset.mkCopy:'复制失败：'+t.dataset.mkCopy,!ok);
+  }
+});
+$('marketSearch').addEventListener('input',marketRender);
+$('marketRefresh').onclick=()=>{toast('正在刷新扩展市场清单…');marketLoad(true);};
+marketLoad(false);
 refresh();
 </script>
 </body>

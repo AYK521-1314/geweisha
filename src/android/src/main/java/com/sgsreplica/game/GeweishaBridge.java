@@ -142,6 +142,30 @@ public final class GeweishaBridge {
         launcher.extLaunchNoname();
     }
 
+    /** M29：扩展市场内容统计清单 URL（云端预分析产物，只读）。 */
+    @JavascriptInterface
+    public String marketManifestUrl() {
+        return launcher.marketManifestUrl();
+    }
+
+    /** M29：异步拉取后台预分析清单（原生网络线程，避开 file:// WebView CORS）。 */
+    @JavascriptInterface
+    public void marketFetch() {
+        launcher.marketFetch();
+    }
+
+    /** M29：下载到本机（调起系统下载器 / 浏览器打开上游 Release 直链，用户自行拉取）。 */
+    @JavascriptInterface
+    public void marketDownload(String url) {
+        launcher.marketDownload(url);
+    }
+
+    /** M29：仅复制仓库地址到系统剪贴板。 */
+    @JavascriptInterface
+    public String marketCopy(String text) {
+        return launcher.marketCopy(text);
+    }
+
     /** 安装勾选的扩展（逗号分隔的扩展名；进度/结果经 onExt 回调）。 */
     @JavascriptInterface
     public void extInstall(String namesCsv) {
