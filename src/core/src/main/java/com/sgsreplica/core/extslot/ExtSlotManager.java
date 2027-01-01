@@ -1,5 +1,6 @@
 package com.sgsreplica.core.extslot;
 
+import java.io.ByteArrayOutputStream;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -12,6 +13,7 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.util.ArrayList;
@@ -114,8 +116,12 @@ public final class ExtSlotManager {
     private final Path root;
     private final List<Entry> entries = new ArrayList<>();
     private String lastError = "";
+    /** M26：默认启用导入的 UI 扩展（运行时由 AndroidLauncher 打开；core 单测保持 V1 默认关）。 */
+    private boolean autoEnableUiExtensions = false;
+    private String lastPresetJson = "";
 
     public ExtSlotManager(Path extensionRoot) {
+        this.probeOnly = false;
         this.root = extensionRoot.toAbsolutePath().normalize();
         try {
             Files.createDirectories(root);
@@ -125,12 +131,49 @@ public final class ExtSlotManager {
         loadIndex();
     }
 
+    /** 只读探测专用实例：不创建目录、不写索引，保证「非扩展包零落盘」。 */
+    public static ExtSlotManager forProbeOnly() {
+        return new ExtSlotManager(Paths.get(""), true);
+    }
+
+    private ExtSlotManager(Path ignored, boolean probeOnly) {
+        this.root = Paths.get("/__m26_probe_only__");
+        this.probeOnly = probeOnly;
+    }
+
+    private final boolean probeOnly;
+
     public Path root() {
         return root;
     }
 
     public String lastError() {
         return lastError;
+    }
+
+    /** M26：打开后，导入的 UI 扩展默认启用并写入 lib.config.extensions。 */
+    public void setAutoEnableUiExtensions(boolean on) {
+        this.autoEnableUiExtensions = on;
+    }
+
+    public boolean isAutoEnableUiExtensions() {
+        return autoEnableUiExtensions;
+    }
+
+    /** 最近一次合入的设置预设摘要（供状态条/UI 显示）。 */
+    public String lastPresetJson() {
+        return lastPresetJson;
+    }
+
+    /** 判断扩展名是否为 UI / 皮肤 / 主题类（M26 自动启用目标）。 */
+    public static boolean isUiExtension(String name) {
+        if (name == null) {
+            return false;
+        }
+        String n = name.toLowerCase();
+        return n.contains("ui") || n.contains("手杀") || n.contains("十周年")
+                || n.contains("皮肤") || n.contains("主题") || n.contains("如真似幻")
+                || n.contains("decade") || n.contains("skin") || n.contains("theme");
     }
 
     // ================= 探测 =================
@@ -409,7 +452,7 @@ public final class ExtSlotManager {
                     }
                     long written;
                     try (InputStream in = new BufferedInputStream(zf.getInputStream(ze))) {
-                        written = copy(in, target);
+                        written = copy(in, target, cancel);
                     }
                     doneFiles++;
                     doneBytes += written;
@@ -487,7 +530,8 @@ public final class ExtSlotManager {
                 entry.bytes = item == null ? 0 : item.bytes;
                 entry.hasEntry = true;
                 entry.sha = sha;
-                entry.enabled = false; // 规格：安装后不自动启用
+                // V1 默认不自动启用；M26 运行时开启后，UI/皮肤/主题扩展默认启用
+                entry.enabled = autoEnableUiExtensions && isUiExtension(name);
                 normalizeOrder();
                 saveIndex();
                 report.installed.add(name);
@@ -496,6 +540,7 @@ public final class ExtSlotManager {
                 report.failed.add(name + "：" + ioe.getMessage());
             }
         }
+        writeEnabledList();
     }
 
     /**
@@ -593,7 +638,7 @@ public final class ExtSlotManager {
                     }
                     long written;
                     try (InputStream in = new BufferedInputStream(Files.newInputStream(f))) {
-                        written = copy(in, target);
+                        written = copy(in, target, cancel);
                     }
                     doneFiles++;
                     doneBytes += written;
@@ -626,34 +671,54 @@ public final class ExtSlotManager {
 
     // ================= APK 双层解析（懒人包：APK=ZIP，内嵌 assets/*.zip） =================
 
-    /** 中央目录条目：懒人包双层解析所需的最小字段集。 */
+    /** 中央目录条目：懒人包双层解析 / 29 GB ZIP64 探测所需的最小字段集。 */
     static final class CdEntry {
         final String name;
         final long compSize;
+        final long uncompSize;
         final int method; // 0=STORE, 8=DEFLATE
-        final long dataOffset; // 条目数据区在所属容器内的绝对偏移
+        final long localOffset; // 本地头在宿主文件中的绝对偏移
+        private long dataOffset = -1; // 懒解析：探测中央目录时不做 14 万次随机读
 
-        CdEntry(String name, long compSize, int method, long dataOffset) {
+        CdEntry(String name, long compSize, long uncompSize, int method, long localOffset) {
             this.name = name;
             this.compSize = compSize;
+            this.uncompSize = uncompSize;
             this.method = method;
-            this.dataOffset = dataOffset;
+            this.localOffset = localOffset;
+        }
+
+        long dataOffset(FileChannel ch) throws IOException {
+            if (dataOffset < 0) {
+                ByteBuffer lfh = ByteBuffer.allocate(30);
+                ch.position(localOffset);
+                readFully(ch, lfh);
+                byte[] l = lfh.array();
+                if (u32(l, 0) != LFH_SIG) {
+                    throw new IOException("本地头签名错误：" + name);
+                }
+                dataOffset = localOffset + 30L + u16(l, 26) + u16(l, 28);
+            }
+            return dataOffset;
         }
 
         @Override
         public String toString() {
-            return name + " comp=" + compSize + " method=" + method + " data@" + dataOffset;
+            return name + " comp=" + compSize + " method=" + method + " local@" + localOffset;
         }
     }
 
     private static final long EOCD_SIG = 0x06054b50L;
+    private static final long ZIP64_EOCD_SIG = 0x06064b50L;
+    private static final long ZIP64_LOC_SIG = 0x07064b50L;
     private static final long CDH_SIG = 0x02014b50L;
     private static final long LFH_SIG = 0x04034b50L;
 
     /**
      * 解析一份 ZIP 的中央目录（base=0 时为普通 ZIP；base>0 时为内嵌在 APK 里的资源包，
      * size 为内嵌包字节数，所有偏移都以 base 为基准换算成宿主文件绝对偏移）。
-     * 不处理 ZIP64（扩展包分卷场景单包 <4GB）。
+     * 支持 ZIP64（29 GB / 14 万条目懒人包必需）与 UTF-8 / GBK 文件名。
+     * 探测只读中央目录，不对每个条目做随机读。
      */
     private static List<CdEntry> parseCentralDir(FileChannel ch, long base, long size) throws IOException {
         int scanLen = (int) Math.min(size, 22L + 65535L);
@@ -663,7 +728,7 @@ public final class ExtSlotManager {
         byte[] b = tail.array();
         int eocd = -1;
         for (int i = b.length - 22; i >= 0; i--) {
-            if (b[i] == 0x50 && b[i + 1] == 0x4b && b[i + 2] == 0x05 && b[i + 3] == 0x06) {
+            if (u32(b, i) == EOCD_SIG) {
                 eocd = i;
                 break;
             }
@@ -671,44 +736,100 @@ public final class ExtSlotManager {
         if (eocd < 0) {
             throw new IOException("找不到 ZIP 中央目录（EOCD）");
         }
-        int total = u16(b, eocd + 10);
-        long cdOffset = u32(b, eocd + 16) + base;
-        int cdSize = (int) u32(b, eocd + 12);
-        ByteBuffer cd = ByteBuffer.allocate(cdSize);
-        ch.position(cdOffset);
+        long total = u16(b, eocd + 10);
+        long cdOffset = u32(b, eocd + 16);
+        long cdSize = u32(b, eocd + 12);
+        // ZIP64 EOCD Locator 紧邻 EOCD 前 20 字节
+        int loc = eocd - 20;
+        if (loc >= 0 && u32(b, loc) == ZIP64_LOC_SIG) {
+            long z64Eocd = u64(b, loc + 8);
+            ByteBuffer z64 = ByteBuffer.allocate(56);
+            ch.position(z64Eocd);
+            readFully(ch, z64);
+            byte[] z = z64.array();
+            if (u32(z, 0) == ZIP64_EOCD_SIG) {
+                total = u64(z, 32);
+                cdSize = u64(z, 40);
+                cdOffset = u64(z, 48);
+            }
+        }
+        if (cdSize < 0 || cdSize > 512L * 1024 * 1024) {
+            throw new IOException("中央目录尺寸异常：" + cdSize);
+        }
+        ByteBuffer cd = ByteBuffer.allocate((int) cdSize);
+        ch.position(base + cdOffset);
         readFully(ch, cd);
         byte[] c = cd.array();
-        List<CdEntry> out = new ArrayList<>(total);
+        List<CdEntry> out = new ArrayList<>((int) Math.min(total, 200_000L));
         int p = 0;
-        for (int i = 0; i < total && p + 46 <= c.length; i++) {
+        for (long i = 0; i < total && p + 46 <= c.length; i++) {
             if (u32(c, p) != CDH_SIG) {
                 break;
             }
+            int flags = u16(c, p + 8);
             int method = u16(c, p + 10);
             long compSize = u32(c, p + 20);
+            long uncompSize = u32(c, p + 24);
             int nameLen = u16(c, p + 28);
             int extraLen = u16(c, p + 30);
             int commentLen = u16(c, p + 32);
-            long localOffset = u32(c, p + 42) + base;
+            long localOffset = u32(c, p + 42);
             if (p + 46 + nameLen > c.length) {
                 break;
             }
-            String name = new String(c, p + 46, nameLen, StandardCharsets.UTF_8);
-            // 读本地头（30B 固定段 + 实际 name/extra 长度），换算数据区绝对偏移
-            ByteBuffer lfh = ByteBuffer.allocate(30);
-            ch.position(localOffset);
-            readFully(ch, lfh);
-            byte[] l = lfh.array();
-            if (u32(l, 0) != LFH_SIG) {
-                throw new IOException("本地头签名错误：" + name);
+            int extraStart = p + 46 + nameLen;
+            if (extraStart + extraLen > c.length) {
+                break;
             }
-            int lNameLen = u16(l, 26);
-            int lExtraLen = u16(l, 28);
-            long dataOffset = localOffset + 30 + lNameLen + lExtraLen;
-            out.add(new CdEntry(name, compSize, method, dataOffset));
+            if (compSize == 0xFFFFFFFFL || uncompSize == 0xFFFFFFFFL || localOffset == 0xFFFFFFFFL) {
+                int ep = extraStart;
+                while (ep + 4 <= extraStart + extraLen) {
+                    int hid = u16(c, ep);
+                    int hsz = u16(c, ep + 2);
+                    int vp = ep + 4;
+                    if (hid == 0x0001) {
+                        if (uncompSize == 0xFFFFFFFFL && vp + 8 <= ep + 4 + hsz) {
+                            uncompSize = u64(c, vp);
+                            vp += 8;
+                        }
+                        if (compSize == 0xFFFFFFFFL && vp + 8 <= ep + 4 + hsz) {
+                            compSize = u64(c, vp);
+                            vp += 8;
+                        }
+                        if (localOffset == 0xFFFFFFFFL && vp + 8 <= ep + 4 + hsz) {
+                            localOffset = u64(c, vp);
+                        }
+                        break;
+                    }
+                    ep += 4 + hsz;
+                }
+            }
+            String name = decodeZipName(c, p + 46, nameLen, flags);
+            out.add(new CdEntry(name, compSize, uncompSize, method, base + localOffset));
             p += 46 + nameLen + extraLen + commentLen;
         }
         return out;
+    }
+
+    private static String decodeZipName(byte[] b, int off, int len, int flags) {
+        byte[] raw = new byte[len];
+        System.arraycopy(b, off, raw, 0, len);
+        if ((flags & 0x800) != 0) {
+            return new String(raw, StandardCharsets.UTF_8);
+        }
+        try {
+            return java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                    .decode(java.nio.ByteBuffer.wrap(raw)).toString();
+        } catch (java.nio.charset.CharacterCodingException e) {
+            // 未设 UTF-8 标志且含中文的旧 ZIP 多为 GBK（夜雨懒人包常见）
+            try {
+                return new String(raw, "GBK");
+            } catch (java.io.UnsupportedEncodingException ignored) {
+                return new String(raw, StandardCharsets.UTF_8);
+            }
+        }
     }
 
     private static void readFully(FileChannel ch, ByteBuffer buf) throws IOException {
@@ -727,6 +848,10 @@ public final class ExtSlotManager {
     private static long u32(byte[] b, int off) {
         return (b[off] & 0xFFL) | ((b[off + 1] & 0xFFL) << 8) | ((b[off + 2] & 0xFFL) << 16)
                 | ((b[off + 3] & 0xFFL) << 24);
+    }
+
+    private static long u64(byte[] b, int off) {
+        return u32(b, off) | (u32(b, off + 4) << 32);
     }
 
     /** 在宿主文件的 [dataOffset, dataOffset+compSize) 区间上打开条目流；STORE 直取、DEFLATE 边读边解压。 */
@@ -792,9 +917,9 @@ public final class ExtSlotManager {
             List<CdEntry> outer = parseCentralDir(ch, 0, size);
             CdEntry inner = findInnerPack(outer);
             if (inner.method == 8) {
-                // DEFLATE 内嵌包回退：整体解到临时 zip 再按普通 ZIP 探测（调用方负责删除）
+                // DEFLATE 内嵌包回退：把外层条目解压还原成内嵌 zip 再按普通 ZIP 探测
                 Path tmpZip = java.nio.file.Files.createTempFile("ext_inner_", ".zip");
-                extractRange(ch, inner.dataOffset, inner.compSize, inner.method, tmpZip);
+                extractEntry(ch, inner, tmpZip);
                 try (ZipFile zf = new ZipFile(tmpZip.toFile())) {
                     List<String> names = new ArrayList<>();
                     Map<String, Long> sizes = new LinkedHashMap<>();
@@ -815,7 +940,7 @@ public final class ExtSlotManager {
                     java.nio.file.Files.deleteIfExists(tmpZip);
                 }
             }
-            List<CdEntry> innerCd = parseCentralDir(ch, inner.dataOffset, inner.compSize);
+            List<CdEntry> innerCd = parseCentralDir(ch, inner.dataOffset(ch), inner.compSize);
             List<String> names = new ArrayList<>();
             Map<String, Long> sizes = new LinkedHashMap<>();
             for (CdEntry e : innerCd) {
@@ -824,7 +949,7 @@ public final class ExtSlotManager {
                     continue;
                 }
                 names.add(n);
-                sizes.put(n, e.compSize);
+                sizes.put(n, e.uncompSize);
             }
             return aggregate(apkFile.getFileName().toString(), names, sizes);
         } catch (ExtSlotException e) {
@@ -860,8 +985,8 @@ public final class ExtSlotManager {
     }
 
     /** 把宿主文件中某条目的数据区（自动处理 STORE/DEFLATE）流式写到目标文件（DEFLATE 内嵌包回退用）。 */
-    private static void extractRange(FileChannel ch, long start, long len, int method, Path target) throws IOException {
-        try (InputStream in = entryStream(ch, start, len, method);
+    private static void extractEntry(FileChannel ch, CdEntry entry, Path target) throws IOException {
+        try (InputStream in = entryStream(ch, entry.dataOffset(ch), entry.compSize, entry.method);
              OutputStream out = new BufferedOutputStream(Files.newOutputStream(target))) {
             byte[] buf = new byte[128 * 1024];
             int n;
@@ -889,13 +1014,13 @@ public final class ExtSlotManager {
                 // DEFLATE 内嵌包回退：解到临时 zip 再按普通 ZIP 安装
                 Path tmpZip = Files.createTempFile("ext_inner_", ".zip");
                 try {
-                    extractRange(ch, inner.dataOffset, inner.compSize, inner.method, tmpZip);
+                    extractEntry(ch, inner, tmpZip);
                     return install(tmpZip, selected, listener, cancel);
                 } finally {
                     Files.deleteIfExists(tmpZip);
                 }
             }
-            List<CdEntry> innerCd = parseCentralDir(ch, inner.dataOffset, inner.compSize);
+            List<CdEntry> innerCd = parseCentralDir(ch, inner.dataOffset(ch), inner.compSize);
             List<String> names = new ArrayList<>();
             Map<String, Long> sizes = new LinkedHashMap<>();
             for (CdEntry e : innerCd) {
@@ -904,7 +1029,7 @@ public final class ExtSlotManager {
                     continue;
                 }
                 names.add(n);
-                sizes.put(n, e.compSize);
+                sizes.put(n, e.uncompSize);
             }
             ProbeResult pr = aggregate(apkFile.getFileName().toString(), names, sizes);
             Map<String, ProbeItem> wanted = new LinkedHashMap<>();
@@ -975,8 +1100,8 @@ public final class ExtSlotManager {
                         Files.createDirectories(parent);
                     }
                     long written;
-                    try (InputStream in = entryStream(ch, e.dataOffset, e.compSize, e.method)) {
-                        written = copy(in, target);
+                    try (InputStream in = entryStream(ch, e.dataOffset(ch), e.compSize, e.method)) {
+                        written = copy(in, target, null);
                     }
                     doneFiles++;
                     doneBytes += written;
@@ -1023,9 +1148,35 @@ public final class ExtSlotManager {
 
     /**
      * SAF 目录源的提交：调用方已把勾选扩展的文件直接写入 {@code root/.tmp_<名>/}（流式直写，
-     * 避免整目录双倍拷贝），本方法校验入口文件、重算 SHA256 并原子改名落盘。
+     * 避免整目录双倍拷贝），本方法仅校验入口文件并原子改名落盘。
+     *
+     * <p>M26/HarmonyOS 7：不做解压后全量二次校验（29 GB 重扫会长时间阻塞 UI）；
+     * 摘要由解压过程流式累计后经 {@link #commitStaged(Set, String, Map, String)} 传入。
      */
-    public InstallReport commitStaged(Set<String> names, String srcName, Map<String, ProbeItem> wanted) {        InstallReport report = new InstallReport();
+    public InstallReport commitStaged(Set<String> names, String srcName, Map<String, ProbeItem> wanted) {
+        MessageDigest digest = sha256();
+        for (String name : names) {
+            Path entryFile = root.resolve(".tmp_" + name).resolve("extension.js");
+            if (Files.isRegularFile(entryFile)) {
+                digest.update((name + "/extension.js\n").getBytes(StandardCharsets.UTF_8));
+                try (InputStream in = Files.newInputStream(entryFile)) {
+                    byte[] buf = new byte[32 * 1024];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        digest.update(buf, 0, n);
+                    }
+                } catch (IOException ignored) {
+                    // 入口校验交给 commitAll
+                }
+            }
+        }
+        return commitStaged(names, srcName, wanted, hex(digest.digest()));
+    }
+
+    /** 传入流式解压阶段累计的 SHA256 摘要，跳过任何落盘后二次全量扫描。 */
+    public InstallReport commitStaged(Set<String> names, String srcName, Map<String, ProbeItem> wanted,
+            String streamingSha) {
+        InstallReport report = new InstallReport();
         Map<String, Path> tmpDirs = new LinkedHashMap<>();
         for (String name : names) {
             Path tmp = root.resolve(".tmp_" + name);
@@ -1035,28 +1186,7 @@ public final class ExtSlotManager {
             }
             tmpDirs.put(name, tmp);
         }
-        MessageDigest digest = sha256();
-        for (Map.Entry<String, Path> e : tmpDirs.entrySet()) {
-            String name = e.getKey();
-            try {
-                List<Path> files = Files.walk(e.getValue()).filter(Files::isRegularFile)
-                        .sorted(Comparator.comparing(Path::toString)).collect(java.util.stream.Collectors.toList());
-                for (Path f : files) {
-                    String rel = e.getValue().relativize(f).toString().replace('\\', '/');
-                    digest.update((name + "/" + rel + "\n").getBytes(StandardCharsets.UTF_8));
-                    try (InputStream in = Files.newInputStream(f)) {
-                        byte[] buf = new byte[64 * 1024];
-                        int n;
-                        while ((n = in.read(buf)) > 0) {
-                            digest.update(buf, 0, n);
-                        }
-                    }
-                }
-            } catch (IOException ioe) {
-                report.failed.add(name + "：暂存内容读取失败 - " + ioe.getMessage());
-            }
-        }
-        commitAll(tmpDirs, wanted, srcName, report, hex(digest.digest()));
+        commitAll(tmpDirs, wanted, srcName, report, streamingSha);
         return report;
     }
 
@@ -1351,6 +1481,138 @@ public final class ExtSlotManager {
         }
     }
 
+    // ================= M26：键位/设置预设自动识别与合入 =================
+
+    /** 在 ZIP 中央目录里找「无名杀 - 数据 - ...」类设置预设条目，找不到返回空串。 */
+    public static String findPresetInZip(Path zipFile) {
+        try (RandomAccessFile raf = new RandomAccessFile(zipFile.toFile(), "r");
+             FileChannel ch = raf.getChannel()) {
+            for (CdEntry e : parseCentralDir(ch, 0, raf.length())) {
+                if (PresetConfig.isPresetName(e.name)) {
+                    return e.name;
+                }
+            }
+        } catch (Throwable ignored) {
+            // 由调用方走普通 ZIP 回退
+        }
+        return "";
+    }
+
+    /** 在懒人包 APK 的外层与内嵌包中央目录里找设置预设条目。 */
+    public static String findPresetInApk(Path apkFile) {
+        try (RandomAccessFile raf = new RandomAccessFile(apkFile.toFile(), "r");
+             FileChannel ch = raf.getChannel()) {
+            List<CdEntry> outer = parseCentralDir(ch, 0, raf.length());
+            for (CdEntry e : outer) {
+                if (PresetConfig.isPresetName(e.name)) {
+                    return e.name;
+                }
+            }
+            CdEntry inner = findInnerPack(outer);
+            if (inner.method == 8) {
+                Path tmpZip = Files.createTempFile("ext_preset_", ".zip");
+                try {
+                    extractEntry(ch, inner, tmpZip);
+                    return findPresetInZip(tmpZip);
+                } finally {
+                    Files.deleteIfExists(tmpZip);
+                }
+            }
+            for (CdEntry e : parseCentralDir(ch, inner.dataOffset(ch), inner.compSize)) {
+                if (PresetConfig.isPresetName(e.name)) {
+                    return e.name;
+                }
+            }
+        } catch (Throwable ignored) {
+            // 没有预设视为正常
+        }
+        return "";
+    }
+
+    /** 从 ZIP 读取设置预设字节（≤16 MB，流式上限保护）。 */
+    public static byte[] readPresetFromZip(Path zipFile, String entryName) throws ExtSlotException {
+        try (ZipFile zf = new ZipFile(zipFile.toFile())) {
+            ZipEntry ze = zf.getEntry(entryName);
+            if (ze == null) {
+                throw new ExtSlotException("预设条目不存在：" + entryName);
+            }
+            return readBounded(zf.getInputStream(ze), PresetConfig.MAX_PRESET_LIMIT);
+        } catch (IOException e) {
+            throw new ExtSlotException("读取设置预设失败：" + e.getMessage(), e);
+        }
+    }
+
+    /** 从懒人包 APK 读取内嵌包内的设置预设字节。 */
+    public static byte[] readPresetFromApk(Path apkFile, String entryName) throws ExtSlotException {
+        try (RandomAccessFile raf = new RandomAccessFile(apkFile.toFile(), "r");
+             FileChannel ch = raf.getChannel()) {
+            List<CdEntry> outer = parseCentralDir(ch, 0, raf.length());
+            for (CdEntry e : outer) {
+                if (e.name.equals(entryName)) {
+                    return readBounded(entryStream(ch, e.dataOffset(ch), e.compSize, e.method),
+                            PresetConfig.MAX_PRESET_LIMIT);
+                }
+            }
+            CdEntry inner = findInnerPack(outer);
+            if (inner.method == 8) {
+                Path tmpZip = Files.createTempFile("ext_preset_", ".zip");
+                try {
+                    extractEntry(ch, inner, tmpZip);
+                    return readPresetFromZip(tmpZip, entryName);
+                } finally {
+                    Files.deleteIfExists(tmpZip);
+                }
+            }
+            long base = inner.dataOffset(ch);
+            for (CdEntry e : parseCentralDir(ch, base, inner.compSize)) {
+                if (e.name.equals(entryName)) {
+                    return readBounded(entryStream(ch, e.dataOffset(ch), e.compSize, e.method),
+                            PresetConfig.MAX_PRESET_LIMIT);
+                }
+            }
+            throw new ExtSlotException("APK 内未找到预设条目：" + entryName);
+        } catch (IOException e) {
+            throw new ExtSlotException("读取设置预设失败：" + e.getMessage(), e);
+        }
+    }
+
+    private static byte[] readBounded(InputStream in, long max) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[64 * 1024];
+        long total = 0;
+        try (InputStream src = in) {
+            int n;
+            while ((n = src.read(buf)) > 0) {
+                total += n;
+                if (total > max) {
+                    throw new IOException("设置预设超过 " + (max / 1024 / 1024) + " MB 上限");
+                }
+                out.write(buf, 0, n);
+            }
+        }
+        return out.toByteArray();
+    }
+
+    /**
+     * M26 一键合入：解码 base64 JSON 设置预设，逐键合入 {@code <noname>/lib.config}，
+     * 键位绑定逐键落到原位置、启动设置/显示项一并生效，并同步扩展启用列表。
+     */
+    public PresetConfig.Decoded applyPresetBytes(byte[] raw, String sourceName) throws ExtSlotException {
+        PresetConfig.Decoded d = PresetConfig.decode(raw);
+        Path nonameDir = root.getParent() == null ? root : root.getParent();
+        List<String> active = new ArrayList<>(PresetConfig.readEnabledExtensions(nonameDir));
+        for (Entry e : installed()) {
+            if (e.enabled && !active.contains(e.name)) {
+                active.add(e.name);
+            }
+        }
+        int keys = PresetConfig.mergeInto(nonameDir, d, active);
+        lastPresetJson = "{\"source\":\"" + J.esc(sourceName == null ? "" : sourceName) + "\",\"keys\":" + keys
+                + ",\"keybindCount\":" + d.keybindKeys.size()
+                + ",\"extensions\":" + d.extensions.size() + "}";
+        return d;
+    }
+
     // ================= 工具 =================
 
     static String cleanName(String raw) {
@@ -1381,12 +1643,19 @@ public final class ExtSlotManager {
         return true;
     }
 
-    private static long copy(InputStream in, Path target) throws IOException {
+    /**
+     * 分块流式写入：>1 GB 单文件使用 1 MiB 块、不整文件读入内存、不借助共享目录交换；
+     * 每块检查取消标志，取消立即抛 {@link ExtSlotException} 让上层清理临时目录。
+     */
+    private static long copy(InputStream in, Path target, AtomicBoolean cancel) throws IOException {
         long total = 0;
-        try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(target))) {
-            byte[] buf = new byte[64 * 1024];
+        try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(target), 256 * 1024)) {
+            byte[] buf = new byte[256 * 1024];
             int n;
             while ((n = in.read(buf)) > 0) {
+                if (cancel != null && cancel.get()) {
+                    throw new ExtSlotException("已取消安装");
+                }
                 out.write(buf, 0, n);
                 total += n;
             }
@@ -1431,12 +1700,22 @@ public final class ExtSlotManager {
         return st;
     }
 
+    /** 供原生流式解压边写边累计摘要（避免解压后全量二次重扫阻塞 UI）。 */
+    public static MessageDigest newSha256() {
+        return sha256();
+    }
+
     private static MessageDigest sha256() {
         try {
             return MessageDigest.getInstance("SHA-256");
         } catch (Exception e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    /** 将流式累计的摘要对象转为十六进制，供原生提交时传入（跳过二次全量校验）。 */
+    public static String hexSha256(MessageDigest digest) {
+        return hex(digest.digest());
     }
 
     private static String hex(byte[] b) {

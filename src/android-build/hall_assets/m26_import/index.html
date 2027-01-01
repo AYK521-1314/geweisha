@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>戈帷杀 · 一键导入扩展（M26）</title>
+<style>
+  :root { --bg:#14100e; --panel:#1e1815; --line:#3b2d26; --gold:#c8a45c; --red:#8c2a22; --jade:#6e9b8e; --text:#efe4d2; --muted:#a69782; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif; padding:18px 24px; }
+  h1 { font-size:22px; color:var(--gold); margin:0 0 4px; letter-spacing:1px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; }
+  button { border:1px solid var(--line); background:var(--panel); color:var(--text); padding:10px 16px; border-radius:6px; font-size:14px; cursor:pointer; }
+  button.primary { border-color:var(--gold); background:var(--red); color:#fff; font-weight:600; }
+  button:disabled { opacity:.45; cursor:default; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .card h2 { font-size:15px; color:var(--gold); margin:0 0 8px; }
+  .stat { display:flex; gap:20px; flex-wrap:wrap; color:var(--muted); font-size:13px; }
+  .stat b { color:var(--text); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:12px; border:1px solid var(--jade); color:var(--jade); margin-left:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; }
+  .bar { height:8px; background:#2b211c; border-radius:4px; overflow:hidden; margin-top:8px; }
+  .bar>i { display:block; height:100%; background:var(--gold); width:0; transition:width .15s; }
+  .msg { color:var(--jade); font-size:13px; min-height:20px; }
+  .err { color:#e07b6d; }
+  .note { color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<h1>一键导入扩展 <span class="badge" id="modeBadge">M26 · 私有目录 · 鸿蒙 7 适配</span></h1>
+<div class="sub">ZIP / 懒人包 APK（双层解析）/ 文件夹三源自动识别；「无名杀 - 数据」设置预设自动解码合入键位。全程应用私有目录，不申请外部存储权限。</div>
+
+<div class="card">
+  <h2>状态</h2>
+  <div class="stat" id="stat">读取中…</div>
+  <div class="msg" id="presetInfo"></div>
+</div>
+
+<div class="card">
+  <h2>1 · 选择来源</h2>
+  <div class="row">
+    <button class="primary" id="pickZip">选择 ZIP / 懒人包 APK</button>
+    <button id="pickDir">从文件夹导入</button>
+    <button id="pickPreset">单独选择设置预设（含键位）</button>
+    <button id="reload">重载引擎</button>
+  </div>
+  <div class="note">夜雨懒人包 APK 3.9G / 29G 扩展 ZIP / 3.05G 更新包 / 0.75MB 数据文件均可直接选；不需要手工解压。</div>
+</div>
+
+<div class="card">
+  <h2>2 · 勾选扩展 <span id="probeMeta"></span></h2>
+  <div id="probeBox" class="note">尚未选择来源。</div>
+  <div class="row" id="probeActions" style="display:none">
+    <button id="all">全选</button>
+    <button id="none">清空</button>
+    <button class="primary" id="install">开始一键导入</button>
+    <button id="cancel" disabled>取消</button>
+  </div>
+  <div id="progressWrap" style="display:none">
+    <div class="stat" id="progressText"></div>
+    <div class="bar"><i id="progressBar"></i></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3 · 已安装扩展</h2>
+  <div id="installedBox" class="note">暂无。</div>
+</div>
+
+<div class="msg" id="toast"></div>
+
+<script>
+const B = window.GeweishaBridge;
+let lastProbe = null, busy = false;
+const $ = id => document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function fmt(b){b=Number(b)||0;if(b>=1073741824)return (b/1073741824).toFixed(2)+' GB';if(b>=1048576)return (b/1048576).toFixed(1)+' MB';if(b>=1024)return (b/1024).toFixed(1)+' KB';return b+' B';}
+function toast(msg, err){const t=$('toast');t.textContent=msg;t.className=err?'msg err':'msg';}
+
+function refresh(){
+  if(!B){$('stat').textContent='浏览器预览模式（无原生桥）';return;}
+  try{
+    const d=JSON.parse(B.extState());
+    const s=d.status||{}, list=d.list||[];
+    $('stat').innerHTML='已安装 <b>'+(s.installed||0)+'</b> · 已启用 <b>'+(s.enabled||0)+'</b> · 占用 <b>'+fmt(s.usedBytes)+'</b>';
+    if(d.preset){
+      $('presetInfo').textContent='设置预设已合入：'+d.preset.keys+' 键 / 键位 '+d.preset.keybindCount+' 项 / 扩展清单 '+d.preset.extensions+' 项';
+    }
+    if(!list.length){$('installedBox').textContent='暂无已安装扩展。';return;}
+    let h='<table><tr><th>扩展</th><th>体积</th><th>文件数</th><th>启用</th><th>操作</th></tr>';
+    for(const e of list){
+      h+='<tr><td>'+esc(e.name)+'</td><td>'+fmt(e.bytes)+'</td><td>'+e.files+'</td><td>'+(e.enabled?'已启用':'停用')+'</td><td>'
+        +'<button data-en="'+esc(e.name)+'" data-on="'+(e.enabled?'0':'1')+'">'+(e.enabled?'停用':'启用')+'</button> '
+        +'<button data-del="'+esc(e.name)+'">删除</button></td></tr>';
+    }
+    $('installedBox').innerHTML=h+'</table>';
+  }catch(e){$('stat').textContent='状态读取失败：'+e.message;}
+}
+
+function renderProbe(pr){
+  lastProbe=pr;
+  const items=pr.items||[];
+  $('probeMeta').textContent=items.length?'（识别 '+items.length+' 个 · 前缀 '+(pr.prefix||'无')+'）':'';
+  if(!pr.hasExtensionSection||!items.length){$('probeBox').textContent='未发现 extension/<名>/extension.js：不是无名杀扩展包，未写入任何文件。';$('probeActions').style.display='none';return;}
+  let h='<table><tr><th></th><th>扩展</th><th>体积</th><th>文件数</th><th>入口</th><th>状态</th></tr>';
+  for(const it of items){
+    h+='<tr><td><input type="checkbox" class="pick" value="'+esc(it.name)+'" '+(it.hasEntry?'checked':'disabled')+'></td>'
+      +'<td>'+esc(it.name)+'</td><td>'+fmt(it.bytes)+'</td><td>'+it.files+'</td>'
+      +'<td>'+(it.hasEntry?'✓':'✗')+'</td><td>'+(it.installed?'已安装·覆盖':'新安装')+'</td></tr>';
+  }
+  $('probeBox').innerHTML=h+'</table>';
+  $('probeActions').style.display='flex';
+}
+
+window.Geweisha = {
+  onExt(ev){
+    const t=ev.type||'', d=ev.data||{};
+    if(t==='probe'){renderProbe(d);toast('探测完成：'+(d.items||[]).length+' 个扩展');}
+    else if(t==='preset'){toast('设置预设已识别：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
+    else if(t==='progress'){
+      if(!busy){busy=true;$('cancel').disabled=false;$('progressWrap').style.display='block';$('install').disabled=true;}
+      const pct=d.total?Math.min(100,Math.round(d.done/d.total*100)):0;
+      $('progressText').textContent='正在安装：'+d.name+' '+pct+'%（'+fmt(d.done)+' / '+fmt(d.total)+'）';
+      $('progressBar').style.width=pct+'%';
+    }
+    else if(t==='done'){
+      busy=false;$('cancel').disabled=true;$('install').disabled=false;$('progressWrap').style.display='none';
+      const names=(d.installed||[]).join('、');
+      toast('导入完成：'+(names||'无')+'；UI 扩展已默认启用，正在重载引擎…');
+      refresh();
+    }
+    else if(t==='state'){refresh();}
+    else if(t==='reloaded'){toast('引擎已重载，夜雨形态与键位生效');}
+    else if(t==='error'){busy=false;$('install').disabled=false;$('progressWrap').style.display='none';toast(ev.message||'导入失败',true);}
+  },
+  onReturn(){refresh();}
+};
+
+$('pickZip').onclick=()=>B&&B.extPickZip();
+$('pickDir').onclick=()=>B&&B.extPickDir();
+$('pickPreset').onclick=()=>B&&B.extPickPreset();
+$('reload').onclick=()=>B&&B.extReload();
+$('all').onclick=()=>document.querySelectorAll('.pick:not(:disabled)').forEach(x=>x.checked=true);
+$('none').onclick=()=>document.querySelectorAll('.pick').forEach(x=>x.checked=false);
+$('install').onclick=()=>{
+  const names=[...document.querySelectorAll('.pick:checked')].map(x=>x.value);
+  if(!names.length){toast('请先勾选至少一个扩展',true);return;}
+  toast('开始流式解压：'+names.length+' 个扩展…');
+  B.extInstall(names.join(','));
+};
+$('cancel').onclick=()=>{B.extCancel();toast('正在取消并清理暂存…');};
+$('installedBox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.en)B.extSetEnabled(b.dataset.en,b.dataset.on==='1');
+  if(b.dataset.del&&confirm('确认删除扩展「'+b.dataset.del+'」？'))B.extUninstall(b.dataset.del);
+});
+refresh();
+</script>
+</body>
+</html>

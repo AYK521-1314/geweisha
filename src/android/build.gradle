@@ -11,6 +11,7 @@ configurations.all {
 
 // 手机端完整核心本体：解压随源码入库的授权基础资源分卷（默认大厅全套 UI、基础立绘/卡牌框/字体/音效/常用牌堆）
 // 与 88 仓署名，打进 APK assets/core/；其余 16 GiB 仍由 App 内分片续传下载器按需/一键拉取。
+def m26ThinShell = project.hasProperty('m26ThinShell')
 def coreAssetDir = rootProject.file('core_assets')
 tasks.register('unpackCoreAssets') {
     inputs.dir(coreAssetDir)
@@ -18,6 +19,12 @@ tasks.register('unpackCoreAssets') {
     doLast {
         def out = file("${buildDir}/generated/core_assets")
         out.mkdirs()
+        // M26：55 MB 薄壳 + 无名杀官方本体 1.25 GB 路线，薄壳内不预置核心素材分卷
+        if (m26ThinShell) {
+            delete out
+            out.mkdirs()
+            return
+        }
         fileTree(dir: coreAssetDir, include: 'geweisha-core-part-*.zip').files.sort().each { zf ->
             copy {
                 from zipTree(zf)
@@ -27,16 +34,32 @@ tasks.register('unpackCoreAssets') {
         }
     }
 }
+// M26：薄壳只带一键导入页与冻结前的大厅骨架，不携带 heroes/skins 大资源仓库
+def m26ShellDir = file("${buildDir}/generated/m26_shell_assets")
+tasks.register('prepareM26ShellAssets') {
+    doLast {
+        m26ShellDir.mkdirs()
+        ['shousha_lobby', 'm26_import'].each { name ->
+            def dst = new File(m26ShellDir, name)
+            delete dst
+            copy {
+                from new File(rootProject.file('hall_assets'), name)
+                into dst
+            }
+        }
+    }
+}
 // libGDX 1.14.2 原生库（Apache-2.0）随源码入库，CI 与本地字节级一致，
 // 不依赖 Gradle 缓存布局，避免运行时 UnsatisfiedLinkError 闪退。
 def nativeDir = rootProject.file('natives')
 tasks.matching {
-    it.name != 'unpackCoreAssets' && (
+    it.name != 'unpackCoreAssets' && it.name != 'prepareM26ShellAssets' && (
         it.name.startsWith('mergeRelease') || it.name.startsWith('generateRelease') ||
         it.name.startsWith('lint') || it.name.startsWith('packageRelease') || it.name == 'preBuild'
     )
 }.configureEach {
     dependsOn 'unpackCoreAssets'
+    if (m26ThinShell) dependsOn 'prepareM26ShellAssets'
 }
 
 android {
@@ -44,7 +67,11 @@ android {
         main {
             assets.srcDir("${buildDir}/generated/core_assets")
             assets.srcDir(rootProject.file('fonts')) // font/NotoSerifSC-GB2312.otf + font/charset.txt（OFL 思源宋体子集，界面中文全覆盖）
-            assets.srcDir(rootProject.file('hall_assets')) // M22：shousha_lobby/ 真实大厅（A 类非官方部分）+ 授权池英雄/皮肤
+            if (m26ThinShell) {
+                assets.srcDir(m26ShellDir) // M26：薄壳仅含 M26 一键导入页 + 冻结大厅骨架
+            } else {
+                assets.srcDir(rootProject.file('hall_assets')) // M22：shousha_lobby/ 真实大厅（A 类非官方部分）+ 授权池英雄/皮肤
+            }
             jniLibs.srcDir(nativeDir)
         }
     }

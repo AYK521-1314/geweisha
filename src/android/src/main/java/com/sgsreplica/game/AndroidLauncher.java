@@ -15,6 +15,7 @@ import android.widget.FrameLayout;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
 import com.sgsreplica.core.extslot.ExtSlotManager;
+import com.sgsreplica.core.extslot.PresetConfig;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -40,13 +41,17 @@ import java.util.zip.ZipFile;
 public final class AndroidLauncher extends AndroidApplication {
     private static final int REQ_EXT_ZIP = 8801;
     private static final int REQ_EXT_DIR = 8802;
-    private static final long EXT_COPY_LIMIT = 1536L * 1024 * 1024;
+    private static final int REQ_EXT_PRESET = 8803;
 
     private WebView hallWeb;
     private AndroidHallGame game;
 
-    // ================= V1 扩展插槽状态 =================
+    // ================= V1/M26 扩展插槽状态 =================
     private ExtSlotManager extMgr;
+    /** 本次探测到的设置预设（0.75 MB base64 JSON，含键位）；安装时合入 lib.config。 */
+    private String extPresetEntry = "";
+    private byte[] extPresetBytes;
+    private boolean extPresetApplied;
     private ExecutorService extExec;
     private File extZipFile;
     private android.os.ParcelFileDescriptor extPfd;
@@ -64,8 +69,11 @@ public final class AndroidLauncher extends AndroidApplication {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         try {
-            File base = new File(getExternalFilesDir(null) != null ? getExternalFilesDir(null) : getFilesDir(), "noname");
+            // M26 / HarmonyOS 7：全程应用私有内部目录，不申请外部存储权限，不走共享目录交换。
+            File base = new File(getFilesDir(), "noname");
             extMgr = new ExtSlotManager(new File(base, "extension").toPath());
+            // M26：导入的 UI / 皮肤 / 主题扩展默认启用，重载后直接呈现夜雨形态
+            extMgr.setAutoEnableUiExtensions(true);
             extExec = Executors.newSingleThreadExecutor();
         } catch (Throwable t) {
             android.util.Log.e("Geweisha", "扩展插槽初始化失败", t);
@@ -186,19 +194,67 @@ public final class AndroidLauncher extends AndroidApplication {
         if (extMgr == null) {
             return "{\"status\":{\"installed\":0,\"enabled\":0,\"usedBytes\":0,\"lastInstallAt\":0},\"list\":[]}";
         }
-        return "{\"status\":" + extMgr.statusJson() + ",\"list\":" + extMgr.listJson() + "}";
+        return "{\"status\":" + extMgr.statusJson() + ",\"list\":" + extMgr.listJson()
+                + ",\"preset\":" + (extMgr.lastPresetJson().isEmpty() ? "null" : extMgr.lastPresetJson()) + "}";
     }
 
+    /** M26：系统文件选择器（SAF 优先，鸿蒙 7 同样可用；只读取，不要求存储权限）。 */
     void extPickZip() {
         runOnUiThread(() -> {
             try {
-                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 i.setType("*/*");
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                startActivityForResult(Intent.createChooser(i, "选择扩展包（ZIP / 懒人包 APK）"), REQ_EXT_ZIP);
+                i.putExtra(android.content.Intent.EXTRA_ALLOW_MULTIPLE, false);
+                try {
+                    startActivityForResult(Intent.createChooser(i, "选择扩展包（ZIP / 懒人包 APK）"), REQ_EXT_ZIP);
+                } catch (Throwable openDocErr) {
+                    Intent get = new Intent(Intent.ACTION_GET_CONTENT);
+                    get.setType("*/*");
+                    get.addCategory(Intent.CATEGORY_OPENABLE);
+                    startActivityForResult(Intent.createChooser(get, "选择扩展包（ZIP / 懒人包 APK）"), REQ_EXT_ZIP);
+                }
             } catch (Throwable t) {
                 postExtError("无法打开文件选择器：" + t.getMessage());
             }
+        });
+    }
+
+    /** 单独选择「无名杀 - 数据」设置预设文件（0.75 MB base64 JSON，含键位）。 */
+    void extPickPreset() {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.setType("*/*");
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(i, "选择无名杀设置预设（含键位）"), REQ_EXT_PRESET);
+            } catch (Throwable t) {
+                postExtError("无法打开设置预设选择器：" + t.getMessage());
+            }
+        });
+    }
+
+    /** 打开 M26 一键导入页。 */
+    void extOpenPanel() {
+        if (hallWeb != null) {
+            hallWeb.loadUrl("file:///android_asset/m26_import/index.html");
+        }
+    }
+
+    /** 从导入页返回默认大厅。 */
+    void extReturn() {
+        if (hallWeb != null) {
+            hallWeb.loadUrl("file:///android_asset/shousha_lobby/index.html");
+        }
+    }
+
+    /** 重载引擎，使新导入扩展与设置预设（键位 / 启动显示项）立即生效。 */
+    void extReload() {
+        runOnUiThread(() -> {
+            if (hallWeb != null) {
+                hallWeb.evaluateJavascript("window.location.reload()", null);
+            }
+            postExt("reloaded", "{}");
         });
     }
 
@@ -217,6 +273,23 @@ public final class AndroidLauncher extends AndroidApplication {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_EXT_PRESET) {
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+                return;
+            }
+            final Uri uri = data.getData();
+            extExec.execute(() -> {
+                try {
+                    byte[] raw = readPresetUri(uri);
+                    extPresetBytes = raw;
+                    extPresetEntry = displayName(uri);
+                    applyCurrentPreset(extPresetEntry);
+                } catch (Throwable t) {
+                    postExtError("设置预设读取失败：" + t.getMessage());
+                }
+            });
+            return;
+        }
         if (requestCode == REQ_EXT_DIR) {
             if (resultCode != RESULT_OK || data == null || data.getData() == null) {
                 postExtError("已取消选择目录");
@@ -232,19 +305,36 @@ public final class AndroidLauncher extends AndroidApplication {
                     extSafMode = true;
                     extSafTree = tree;
                     extZipFile = null;
+                    extPresetBytes = null;
+                    extPresetApplied = false;
                     extSourceName = "文件夹导入";
                     List<String> names = new java.util.ArrayList<>();
                     java.util.Map<String, Long> sizes = new java.util.LinkedHashMap<>();
+                    final String[] presetRel = {null};
+                    final android.net.Uri[] presetDoc = {null};
                     walkTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree), "",
                             (rel, size, doc, isDir) -> {
-                                if (!isDir && rel.contains("extension/")) {
+                                if (isDir) {
+                                    return;
+                                }
+                                if (PresetConfig.isPresetName(rel) && size <= PresetConfig.MAX_PRESET_LIMIT
+                                        && presetDoc[0] == null) {
+                                    presetRel[0] = rel;
+                                    presetDoc[0] = doc;
+                                }
+                                if (rel.contains("extension/")) {
                                     names.add(rel);
                                     sizes.put(rel, size);
                                 }
                             });
+                    extPresetEntry = presetRel[0] == null ? "" : presetRel[0];
+                    extPresetBytes = presetDoc[0] == null ? null : readPresetUri(presetDoc[0]);
                     ExtSlotManager.ProbeResult pr = extMgr.probeFromManifest(displayName(tree), names, sizes);
                     extLastProbe = pr;
                     postExt("probe", ExtSlotManager.probeJson(pr));
+                    if (extPresetBytes != null) {
+                        applyCurrentPreset(extPresetEntry);
+                    }
                 } catch (Throwable t) {
                     extSafMode = false;
                     extSafTree = null;
@@ -273,10 +363,27 @@ public final class AndroidLauncher extends AndroidApplication {
                 extSourceName = displayName(uri);
                 extSafMode = false;
                 extSafTree = null;
+                extPresetBytes = null;
+                extPresetApplied = false;
                 ExtSlotManager.ProbeResult pr = extMgr.probeAny(src.toPath());
                 extZipFile = src;
                 extLastProbe = pr;
                 postExt("probe", ExtSlotManager.probeJson(pr));
+                // M26：探测同包内的「无名杀 - 数据」设置预设（键位与启动显示项）
+                String lower = extSourceName.toLowerCase();
+                String presetEntry = lower.endsWith(".apk")
+                        ? ExtSlotManager.findPresetInApk(src.toPath())
+                        : ExtSlotManager.findPresetInZip(src.toPath());
+                if (!presetEntry.isEmpty()) {
+                    extPresetEntry = presetEntry;
+                    extPresetBytes = lower.endsWith(".apk")
+                            ? ExtSlotManager.readPresetFromApk(src.toPath(), presetEntry)
+                            : ExtSlotManager.readPresetFromZip(src.toPath(), presetEntry);
+                    applyCurrentPreset(extPresetEntry);
+                } else {
+                    extPresetEntry = "";
+                    extPresetBytes = null;
+                }
             } catch (Throwable t) {
                 releaseZipHandle(false);
                 extLastProbe = null;
@@ -343,8 +450,9 @@ public final class AndroidLauncher extends AndroidApplication {
     }
 
     /**
-     * 把 SAF Uri 变成可读 File：file:// 直取；SAF 优先 /proc/self/fd/N（不复制大包）；
-     * 不行时回退复制到 cache（上限 1.5GB）。
+     * M26 / HarmonyOS 7：把 SAF Uri 变成可读 File。
+     * ① file:// 直取；② /proc/self/fd/N 零拷贝随机读（3.9G APK / 29G ZIP 不复制）；
+     * ③ 仅当前两者不可用时，分块流式复制到应用私有内部目录 getFilesDir()（绝不交换到共享目录）。
      */
     private File resolveZipFile(Uri uri) throws Exception {
         if ("file".equals(uri.getScheme()) && uri.getPath() != null) {
@@ -358,6 +466,15 @@ public final class AndroidLauncher extends AndroidApplication {
                     extPfd = pfd;
                     return fdFile;
                 } catch (Exception e) {
+                    // 部分 SAF Provider 不支持随机读，继续尝试原生 fd 通道
+                    try (java.io.FileInputStream fis = new java.io.FileInputStream(pfd.getFileDescriptor())) {
+                        if (fis.available() >= 0) {
+                            extPfd = pfd;
+                            return fdFile;
+                        }
+                    } catch (Exception ignored2) {
+                        // 走私有目录分块复制
+                    }
                     try {
                         pfd.close();
                     } catch (Exception ignored) {
@@ -366,27 +483,57 @@ public final class AndroidLauncher extends AndroidApplication {
                 }
             }
         } catch (Throwable ignored) {
-            // 走复制回退
+            // 走私有目录分块复制
         }
-        File cache = new File(getCacheDir(), "ext_import.zip");
-        long total = 0;
+        File cache = new File(getFilesDir(), "ext_import.zip");
         try (InputStream in = getContentResolver().openInputStream(uri);
              FileOutputStream out = new FileOutputStream(cache)) {
             if (in == null) {
                 throw new IllegalStateException("无法读取所选文件");
             }
-            byte[] buf = new byte[256 * 1024];
+            byte[] buf = new byte[1024 * 1024]; // >1 GB 单文件分块写
             int n;
             while ((n = in.read(buf)) > 0) {
-                total += n;
-                if (total > EXT_COPY_LIMIT) {
-                    throw new IllegalStateException("扩展包过大（超过 1.5GB），无法复制到缓存；请用系统文件管理器选择本地 ZIP");
+                if (extCancel.get()) {
+                    throw new IllegalStateException("已取消");
                 }
                 out.write(buf, 0, n);
             }
         }
         extTempCopy = cache;
         return cache;
+    }
+
+    /** 流式读取设置预设文件（≤16 MB，不整包缓存）。 */
+    private byte[] readPresetUri(Uri uri) throws Exception {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream(64 * 1024);
+        byte[] buf = new byte[64 * 1024];
+        long total = 0;
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) {
+                throw new IllegalStateException("无法读取设置预设");
+            }
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                total += n;
+                if (total > PresetConfig.MAX_PRESET_LIMIT) {
+                    throw new IllegalStateException("设置预设超过 16 MB 上限");
+                }
+                out.write(buf, 0, n);
+            }
+        }
+        return out.toByteArray();
+    }
+
+    /** 解码并合入当前设置预设，回传 UI 供显示与键位核对。 */
+    private void applyCurrentPreset(String sourceName) throws Exception {
+        if (extMgr == null || extPresetBytes == null) {
+            return;
+        }
+        PresetConfig.Decoded d = extMgr.applyPresetBytes(extPresetBytes, sourceName);
+        extPresetApplied = true;
+        postExt("preset", d.toJson());
+        postExtState();
     }
 
     private void releaseZipHandle(boolean clearZip) {
@@ -455,7 +602,13 @@ public final class AndroidLauncher extends AndroidApplication {
                                             + ",\"files\":" + df + ",\"totalFiles\":" + tf + "}"),
                             extCancel);
                 }
+                // 预设合入：若探测阶段尚未应用（如用户安装前才补选），此刻与启用列表一起落盘
+                if (extPresetBytes != null && !extPresetApplied) {
+                    applyCurrentPreset(extPresetEntry);
+                }
                 postExt("done", ExtSlotManager.reportJson(rep));
+                // M26：重载引擎，使默认启用的 UI 扩展与键位预设立即生效
+                extReload();
                 releaseZipHandle(true);
             } catch (Throwable t) {
                 postExtError("安装失败：" + t.getMessage());
@@ -493,6 +646,7 @@ public final class AndroidLauncher extends AndroidApplication {
         long[] doneBytes = {0};
         int[] doneFiles = {0};
         boolean[] cancelled = {false};
+        java.security.MessageDigest digest = ExtSlotManager.newSha256();
         java.nio.file.Path rootPath = extMgr.root();
         walkTree(extSafTree, android.provider.DocumentsContract.getTreeDocumentId(extSafTree), "",
                 (rel, size, doc, isDir) -> {
@@ -532,12 +686,21 @@ public final class AndroidLauncher extends AndroidApplication {
                         if (in == null) {
                             throw new IllegalStateException("无法读取：" + rel);
                         }
-                        byte[] buf = new byte[256 * 1024];
+                        digest.update((extName + "/" + rel2 + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                        byte[] buf = new byte[1024 * 1024]; // 单文件 >1 GB 分块写
                         int n;
                         while ((n = in.read(buf)) > 0) {
+                            if (extCancel.get()) {
+                                cancelled[0] = true;
+                                break;
+                            }
                             out.write(buf, 0, n);
+                            digest.update(buf, 0, n);
                             written += n;
                         }
+                    }
+                    if (cancelled[0]) {
+                        return;
                     }
                     doneFiles[0]++;
                     doneBytes[0] += written;
@@ -551,7 +714,7 @@ public final class AndroidLauncher extends AndroidApplication {
             rep.cancelled = true;
             return rep;
         }
-        return extMgr.commitStaged(wanted.keySet(), srcName, wanted);
+        return extMgr.commitStaged(wanted.keySet(), srcName, wanted, ExtSlotManager.hexSha256(digest));
     }
 
     void extCancel() {

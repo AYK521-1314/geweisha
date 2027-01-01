@@ -69,8 +69,33 @@ public final class GeweishaBridge {
     }
 
     /** 从文件夹导入（SAF 目录树，只取 extension/ 段）。 */
+    @JavascriptInterface
     public void extPickDir() {
         launcher.runOnUiThread(() -> launcher.extPickDir());
+    }
+
+    /** 单独选择「无名杀 - 数据」设置预设（0.75 MB base64 JSON，含键位）。 */
+    @JavascriptInterface
+    public void extPickPreset() {
+        launcher.runOnUiThread(() -> launcher.extPickPreset());
+    }
+
+    /** 重载引擎，使导入的 UI 扩展与键位预设立即生效。 */
+    @JavascriptInterface
+    public void extReload() {
+        launcher.extReload();
+    }
+
+    /** 打开 M26 一键导入页（设置 → 扩展管理）。 */
+    @JavascriptInterface
+    public void extOpenPanel() {
+        launcher.runOnUiThread(launcher::extOpenPanel);
+    }
+
+    /** 从导入页返回大厅。 */
+    @JavascriptInterface
+    public void extReturn() {
+        launcher.runOnUiThread(launcher::extReturn);
     }
 
     /** 安装勾选的扩展（逗号分隔的扩展名；进度/结果经 onExt 回调）。 */

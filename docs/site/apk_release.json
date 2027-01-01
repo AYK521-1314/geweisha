@@ -1,17 +1,22 @@
 {
   "tag": "m17-android-latest",
-  "file": "geweisha-android-v0.1.0.apk",
-  "bytes": 427552864,
-  "sha256": "3c31252a352eb160948f1304049cf1505af4ec0822688206df61fb93fc9974fa",
-  "url": "https://github.com/AYK521-1314/geweisha/releases/download/m17-android-latest/geweisha-android-v0.1.0.apk",
+  "file": "geweisha-M26-thinshell.apk",
+  "bytes": 60743027,
+  "sha256": "67aeb7499296bfd711dbffa89fa9c0cd1b3be7a58f9ded839fbe72ce854f38b7",
+  "url": "https://github.com/AYK521-1314/geweisha/releases/download/m17-android-latest/geweisha-M26-thinshell.apk",
   "release_url": "https://github.com/AYK521-1314/geweisha/releases/tag/m17-android-latest",
   "signing_mode": "repository-pinned-self-signed",
   "signer_cert_sha256": "43e82a3ac43e642b706025a203b24136537b611c43ba806827f15d56438c01d5",
   "gdx": "1.14.2",
+  "default_body_file": "noname.android.apk",
+  "default_body_bytes": 1330386712,
+  "default_body_sha256": "af19e3005ac213f857a52f1130254c1c8f4ba64018e53f0e73f7ff39e707fe93",
+  "default_body_url": "https://github.com/libnoname/noname/releases/download/v1.11.7/noname.android.apk",
+  "route": "M26 本体直出 + 一键导入（含鸿蒙 7 私有目录适配）",
   "target_range_mb": [
-    150,
-    300
+    50,
+    70
   ],
-  "assets_entries": 7605,
+  "assets_entries": 0,
   "includes_credits": true
 }

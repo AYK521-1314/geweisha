@@ -109,10 +109,39 @@ jobs:
           echo "- APK: \`$APK\` / $SZ B / SHA256 \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- 签名模式：${{ steps.signing.outputs.signing_mode }}（固定公开自签证书，不随构建轮换、可覆盖升级；正式安全签名请配置仓库 secrets）" >> "$GITHUB_STEP_SUMMARY"
           echo "- 真机 30 分钟 120fps 验收：未执行" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build M26 thin shell APK (one-click importer)
+        working-directory: src/android-build
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ env.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ env.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ env.ANDROID_KEY_PASSWORD }}
+        run: |
+          ../gradlew assembleRelease -Pm26ThinShell --no-daemon --console=plain > "$RUNNER_TEMP/m26-build.log" 2>&1 || RC=$?
+          if [ "${RC:-0}" -ne 0 ]; then
+            tail -30 "$RUNNER_TEMP/m26-build.log"
+            exit "${RC}"
+          fi
+          cp build/outputs/apk/release/android-release.apk ../../geweisha-M26-thinshell.apk
+      - name: Record M26 thin shell APK
+        id: m26apk
+        run: |
+          set -e
+          APK="geweisha-M26-thinshell.apk"
+          SZ="$(stat -c%s "$APK")"
+          SHA="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+          echo "size=$SZ" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
+          echo "### M26 薄壳一键导入 APK" >> "$GITHUB_STEP_SUMMARY"
+          echo "- \`$APK\` / $SZ B / SHA256 \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 默认包仍为无名杀 v1.11.7 原生本体 1,330,386,712 B / af19e300…" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: m17-android-apk
-          path: ${{ steps.apk.outputs.path }}
+          path: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.m26apk.outputs.path }}
       - name: Attach to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -122,9 +151,18 @@ jobs:
           APK="${{ steps.apk.outputs.path }}"
           SZ="${{ steps.apk.outputs.size }}"
           SHA="${{ steps.apk.outputs.sha256 }}"
+          M26="${{ steps.m26apk.outputs.path }}"
+          M26SZ="${{ steps.m26apk.outputs.size }}"
+          M26SHA="${{ steps.m26apk.outputs.sha256 }}"
           NOTES="$(mktemp)"
           cat > "$NOTES" <<EOF
-          ## 戈帷杀 Android APK（样张 v2 原创国风大厅＋真实身份局＋基础资源）
+          ## 戈帷杀 M26：默认无名杀 v1.11.7 原生本体 ＋ 薄壳一键导入器
+
+          - 默认包：上游 libnoname/noname v1.11.7 原生本体 \`noname.android.apk\` · 1,330,386,712 B · SHA256 \`af19e3005ac213f857a52f1130254c1c8f4ba64018e53f0e73f7ff39e707fe93\`
+          - M26 薄壳导入器：\`$M26\` · $M26SZ B · SHA256 \`$M26SHA\`（三源一键导入 / 0.75 MB 设置预设含键位合入 / 应用私有目录适配 HarmonyOS 7）
+          - 大厅自研 / 图生图重绘 / M25b 适配已冻结挂起；以下为冻结前 CI 大厅产物（仅留档，不再主推）：
+
+          ## 冻结前：戈帷杀 Android APK（样张 v2 原创国风大厅＋真实身份局＋基础资源）
 
           - 文件：\`$(basename "$APK")\` · $SZ B
           - SHA256：\`$SHA\`
@@ -138,10 +176,10 @@ jobs:
           - iOS IPA：尚未产出，本 Release 不挂直链
           EOF
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "戈帷杀 M17 Android APK (latest)" --notes-file "$NOTES"
-            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --title "戈帷杀 M26 原生本体＋一键导入 (latest)" --notes-file "$NOTES"
+            gh release upload "$TAG" "$APK" "$M26" --clobber
           else
-            gh release create "$TAG" --title "戈帷杀 M17 Android APK (latest)" --notes-file "$NOTES" "$APK"
+            gh release create "$TAG" --title "戈帷杀 M26 原生本体＋一键导入 (latest)" --notes-file "$NOTES" "$APK" "$M26"
           fi
       - name: Sync APK size and SHA256 back to site metadata
         env:
@@ -153,15 +191,21 @@ jobs:
           from pathlib import Path
           p = Path('docs/site/apk_release.json')
           d = json.loads(p.read_text(encoding='utf-8'))
-          d['bytes'] = int('${{ steps.apk.outputs.size }}')
-          d['sha256'] = '${{ steps.apk.outputs.sha256 }}'
+          d['file'] = 'geweisha-M26-thinshell.apk'
+          d['bytes'] = int('${{ steps.m26apk.outputs.size }}')
+          d['sha256'] = '${{ steps.m26apk.outputs.sha256 }}'
+          d['url'] = 'https://github.com/AYK521-1314/geweisha/releases/download/m17-android-latest/geweisha-M26-thinshell.apk'
+          d['default_body_file'] = 'noname.android.apk'
+          d['default_body_bytes'] = 1330386712
+          d['default_body_sha256'] = 'af19e3005ac213f857a52f1130254c1c8f4ba64018e53f0e73f7ff39e707fe93'
+          d['route'] = 'M26 本体直出 + 一键导入（含鸿蒙 7 私有目录适配）'
           p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
           PY
           git config user.name 'geweisha-ci'
           git config user.email 'geweisha@users.noreply.github.com'
           git add docs/site/apk_release.json
           if ! git diff --cached --quiet; then
-            git commit -m "CI: 同步最新 APK 体积与 SHA256"
+            git commit -m "CI: 同步 M26 薄壳导入器体积与 SHA256"
             git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/AYK521-1314/geweisha.git"
             git push origin HEAD:main
           fi
