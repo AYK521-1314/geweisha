@@ -1,0 +1,19 @@
+{
+  "PASS": true,
+  "passed": 8,
+  "total": 8,
+  "checks": {
+    "main_entry_launches_body_directly": true,
+    "credits_before_first_entry": true,
+    "console_is_optional_entry": true,
+    "settings_three_in_one": true,
+    "upstream_menu_patch": true,
+    "upstream_identity_patch": true,
+    "credits_license_and_credits_link": true,
+    "guide_distinguishes_done_and_untested": true
+  },
+  "unexecuted": [
+    "Android 原生桥接向 Capacitor 上游工程移植与 1.25 GB 一体包完整构建/签名",
+    "真机首启致谢弹窗与游戏设置内三合一面板全链路实测"
+  ]
+}

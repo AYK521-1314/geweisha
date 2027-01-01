@@ -39,7 +39,7 @@ import java.util.zip.ZipFile;
  * <p>V1 扩展插槽：设置 → 扩展管理可从用户设备导入无名杀格式扩展（ZIP 内 extension/&lt;名&gt;/extension.js），
  * 只落本机扩展目录，不内置任何官方素材、不自动启用、不连官方域名。
  */
-public final class AndroidLauncher extends AndroidApplication {
+public class AndroidLauncher extends AndroidApplication {
     private static final int REQ_EXT_ZIP = 8801;
     private static final int REQ_EXT_DIR = 8802;
     private static final int REQ_EXT_PRESET = 8803;
@@ -80,6 +80,40 @@ public final class AndroidLauncher extends AndroidApplication {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // M33：主入口已装上游 1.25 GB 原生本体即直接进游戏，不加载旧大厅、不要求先选扩展包；
+        // 扩展导入为可选增量，走桌面「戈帷杀 · 扩展中心」独立入口。
+        final boolean consoleOnly = getIntent() != null && (
+                getIntent().getBooleanExtra("geweisha_console", false)
+                        || this instanceof ExtConsoleLauncher);
+        if (!consoleOnly) {
+            Intent body = bodyLaunchIntent();
+            if (body != null) {
+                showCreditsThen(body);
+                return;
+            }
+            new android.app.AlertDialog.Builder(this)
+                .setTitle("尚未安装上游本体")
+                .setMessage("戈帷杀是薄壳容器，游戏本体为 libnoname/noname v1.11.7（1.25 GB）。装好后打开本图标会直接进入游戏；扩展导入只是可选增量，不导也能玩。")
+                .setPositiveButton("下载上游本体", (d, w) -> {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
+                            "https://github.com/libnoname/noname/releases/download/v1.11.7/noname.android.apk")));
+                    } catch (Throwable ignored) {
+                        // 无浏览器时保持对话框
+                    }
+                    finish();
+                })
+                .setNeutralButton("进入扩展中心", (d, w) -> {
+                    Intent ci = new Intent(this, ExtConsoleLauncher.class);
+                    ci.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(ci);
+                    finish();
+                })
+                .setNegativeButton("退出", (d, w) -> finish())
+                .setCancelable(false)
+                .show();
+            return;
+        }
         try {
             // M26 / HarmonyOS 7：全程应用私有内部目录，不申请外部存储权限，不走共享目录交换。
             File base = new File(getFilesDir(), "noname");
@@ -173,8 +207,10 @@ public final class AndroidLauncher extends AndroidApplication {
                 });
             }
         });
-        // M22：默认大厅直接使用 tangyeyu/shousha-ui-wumingsha 真实大厅（A 类非官方部分）
-        hallWeb.loadUrl("file:///android_asset/shousha_lobby/index.html");
+        // M33：扩展中心入口加载五页自有 UI；主入口已在上方直进本体，不再显示旧大厅
+        hallWeb.loadUrl(consoleOnly
+                ? "file:///android_asset/m26_import/index.html"
+                : "file:///android_asset/shousha_lobby/index.html");
 
         try {
             android.view.Window window = getWindow();
@@ -431,19 +467,62 @@ public final class AndroidLauncher extends AndroidApplication {
         }
     }
 
-    /** M27：拉起已安装的无名杀本体 v1.11.7（选将/对牌由本体引擎承载）。 */
+    /** 首次进入游戏前弹出致谢与 GPL-3.0 开源义务；确认后直接进入本体，之后不再拦截。 */
+    private void showCreditsThen(final Intent body) {
+        android.content.SharedPreferences p = getSharedPreferences("geweisha_prefs", MODE_PRIVATE);
+        if (p.getBoolean("credits_seen", false)) {
+            startActivity(body);
+            finish();
+            return;
+        }
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("致谢与开源义务")
+            .setMessage("戈帷杀是独立开源同人项目，以 libnoname/noname v1.11.7（GPL-3.0）为上游内核，"
+                + "不是上游官方客户端、不连官服、无充值入口。本派生版本与改动部分按 GPL-3.0 公开源码，"
+                + "完整保留上游版权、许可证与作者署名；对局画面、规则内核与联机协议沿用上游原生实现。"
+                + "扩展中心内容归各仓原作者所有并逐仓署名，免费非商业。")
+            .setPositiveButton("已知悉，进入游戏", (d, w) -> {
+                p.edit().putBoolean("credits_seen", true).apply();
+                startActivity(body);
+                finish();
+            })
+            .setNeutralButton("查看完整致谢名单", (d, w) -> {
+                p.edit().putBoolean("credits_seen", true).apply();
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
+                        "https://github.com/AYK521-1314/geweisha#credits")));
+                } catch (Throwable ignored) {
+                }
+                startActivity(body);
+                finish();
+            })
+            .setNegativeButton("退出", (d, w) -> finish())
+            .setCancelable(false)
+            .show();
+    }
+
+    /** 上游 1.25 GB 原生本体的启动 Intent；未安装返回 null。 */
+    private Intent bodyLaunchIntent() {
+        try {
+            return getPackageManager().getLaunchIntentForPackage("com.libnoname.noname");
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    /** M27/M33：拉起已安装的上游 v1.11.7 原生本体（选将/对牌由本体引擎承载）。 */
     void extLaunchNoname() {
         runOnUiThread(() -> {
             try {
-                Intent i = getPackageManager().getLaunchIntentForPackage("com.libnoname.noname");
+                Intent i = bodyLaunchIntent();
                 if (i == null) {
-                    postExtError("未安装无名杀本体 v1.11.7，请先安装本体 APK");
+                    postExtError("尚未安装上游原生本体 v1.11.7，请先安装 1.25 GB 本体 APK");
                     return;
                 }
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(i);
             } catch (Throwable t) {
-                postExtError("无法启动无名杀本体：" + t.getMessage());
+                postExtError("无法启动上游本体：" + t.getMessage());
             }
         });
     }

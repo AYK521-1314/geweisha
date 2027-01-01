@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>戈帷杀 · 一键导入扩展与好友联机（M26 / M27）</title>
+<style>
+/* 戈帷杀 · 自有 UI 视觉令牌（M32）
+   玄墨 #14100E / 朱砂 #8C2A22 / 鎏金 #C8A45C / 玉青 #6E9B8E；
+   仅作用于左侧功能栏与五个新增功能页，本体对局与原生设置一像素不动。 */
+:root{
+  --bg:#14100E; --layer:#1C1714; --card:#251E1A; --inset:#191411;
+  --cinnabar:#8C2A22; --cinnabar-hi:#B33B31;
+  --gold:#C8A45C; --gold-hi:#E8CA8C; --gold-dim:#8A7145;
+  --jade:#6E9B8E; --err:#D96957;
+  --text:#F2E9DA; --muted:#B8AC9B; --soft:#84786B;
+  --line:rgba(200,164,92,.20); --line2:rgba(200,164,92,.42);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-1:6px; --r-2:10px; --r-3:14px;
+  --dur-1:120ms; --dur-2:180ms; --dur-3:240ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow-1:0 2px 8px rgba(10,7,6,.32);
+  --shadow-2:0 10px 28px -10px rgba(10,7,6,.58);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;color:var(--text);background:var(--bg);
+  font:400 14px/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* 细噪点纹理：消除矢量塑料感，不随滚动重绘 */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 游戏「设置 → 戈帷杀扩展中心」内嵌形态：紧凑顶栏 + 同一行分段标签 */
+.shell{display:block;min-height:100dvh;position:relative;z-index:1}
+.settings-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;
+  padding:9px 24px;background:rgba(28,23,20,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.settings-brand{display:flex;align-items:center;gap:9px;flex:none}
+.settings-seal{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(179,59,49,.62);border-radius:var(--r-1);
+  background:var(--cinnabar);color:#F7E7D8;font:700 17px/1 var(--serif);box-shadow:0 2px 8px rgba(140,42,34,.30)}
+.settings-brand b{font:700 15px/1.25 var(--serif);color:var(--gold-hi);letter-spacing:.04em}
+.settings-brand small{display:block;font:400 9px/1.2 var(--mono);color:var(--soft);letter-spacing:.10em}
+.settings-tabs{display:flex;align-items:center;gap:4px;margin-left:6px;flex-wrap:wrap}
+.nav-item{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;
+  border:1px solid transparent;border-radius:var(--r-1);background:transparent;color:var(--muted);cursor:pointer;
+  transition:transform var(--dur-2) var(--ease),background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.nav-item svg{width:14px;height:14px;flex:none;opacity:.86}
+.nav-item span{font:400 12px/1.2 var(--sans);white-space:nowrap}
+.nav-item:hover{color:var(--gold-hi);background:rgba(200,164,92,.07);transform:translateY(-1px)}
+.nav-item:active{transform:scale(.97)}
+.nav-item.active{color:var(--gold-hi);background:var(--card);border-color:var(--line2);box-shadow:var(--shadow-1)}
+.nav-item.active::before{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:1px;background:var(--cinnabar-hi)}
+.settings-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.settings-path{font:400 10px/1 var(--mono);color:var(--soft);letter-spacing:.06em}
+button:focus-visible,input:focus-visible,a:focus-visible,.nav-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.stage{max-width:1180px;margin:0 auto;padding:20px 24px 56px}
+.page{display:none}
+.page.active{display:block;animation:pageIn var(--dur-3) var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.page-num{display:none}
+.page-head h2{font:700 17px/1.3 var(--serif);color:var(--gold-hi);margin:0;letter-spacing:.02em}
+.page-head .desc{font-size:12px;color:var(--muted);line-height:1.6}
+.status-dot{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:400 11px/1 var(--mono);color:var(--jade);
+  border:1px solid rgba(110,155,142,.36);background:rgba(110,155,142,.08);padding:6px 10px;border-radius:var(--r-1);white-space:nowrap}
+.status-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--jade);box-shadow:0 0 0 3px rgba(110,155,142,.16)}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:var(--r-1);font:400 11px/1 var(--mono);border:1px solid var(--line2);color:var(--gold-hi);background:rgba(200,164,92,.08);margin-left:8px;vertical-align:middle;white-space:nowrap}
+.sub{color:var(--muted);font-size:12px;line-height:1.7;margin:0;max-width:92ch}
+.chip{display:inline-flex;align-items:center;gap:6px;font:400 11px/1 var(--sans);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-1);padding:7px 12px;background:var(--inset);cursor:pointer;transition:all var(--dur-2) var(--ease)}
+.chip:hover{color:var(--gold-hi);border-color:var(--line2)}
+.chip.on{color:#F7E7D8;background:var(--cinnabar);border-color:var(--cinnabar-hi)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 卡片：三层结构（1px 描边 + 内高光 + 柔和阴影） */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-2);padding:16px 18px;margin:12px 0;box-shadow:var(--shadow-1),inset 0 1px 0 rgba(242,233,218,.04);transition:border-color var(--dur-2) var(--ease)}
+.card:hover{border-color:var(--line2)}
+.card h2{font:700 15px/1.35 var(--serif);color:var(--gold-hi);margin:0 0 10px;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.card h2::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--cinnabar-hi);flex:none}
+.card .sec-id{font:400 10px/1 var(--mono);color:var(--gold-dim);letter-spacing:.14em;margin-left:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+
+/* 控件：朱砂仅用于主操作，鎏金用于描边与聚焦 */
+button{
+  border:1px solid var(--line);background:var(--layer);color:var(--text);
+  min-height:40px;padding:0 14px;border-radius:var(--r-1);
+  font:500 13px/1 var(--sans);cursor:pointer;
+  transition:transform var(--dur-1) var(--ease),background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+button:hover{background:#2E2621;border-color:var(--line2);transform:translateY(-1px);box-shadow:var(--shadow-1)}
+button:active{transform:scale(.97)}
+button.primary{border-color:var(--cinnabar-hi);background:var(--cinnabar);color:#F7E7D8;font-weight:700;box-shadow:0 0 0 1px rgba(232,202,140,.24) inset,0 3px 10px rgba(140,42,34,.28)}
+button.primary:hover{background:var(--cinnabar-hi);border-color:var(--gold)}
+button:disabled{opacity:.42;cursor:default;pointer-events:none;transform:none;box-shadow:none}
+input{
+  border:1px solid var(--line);background:var(--inset);color:var(--text);
+  min-height:40px;padding:0 12px;border-radius:var(--r-1);font:400 13px/1 var(--sans);
+  transition:border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
+}
+input::placeholder{color:var(--soft)}
+input:hover{border-color:var(--line2)}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,92,.12);outline:none}
+input.wide{min-width:260px;flex:1}
+label{user-select:none}
+input[type="checkbox"]{accent-color:var(--gold);width:16px;height:16px;min-height:16px;padding:0;cursor:pointer}
+
+.stat{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font:400 12px/1.6 var(--sans)}
+.stat b{color:var(--gold-hi);font-weight:500}
+.msg{color:var(--jade);font-size:13px;min-height:22px;line-height:1.6}
+.err{color:var(--err)}
+.note{color:var(--muted);font-size:12px;line-height:1.7}
+/* toast：底部浮动但不拦截点击 */
+.msg#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,8px);z-index:60;max-width:min(92vw,680px);
+  padding:9px 16px;border:1px solid rgba(99,184,156,.38);border-radius:var(--r-1);
+  background:rgba(14,17,24,.96);color:var(--jade);box-shadow:var(--shadow-2);
+  opacity:0;pointer-events:none;transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}
+.msg#toast.show,.msg#toast:not(:empty){opacity:1;transform:translate(-50%,0)}
+.msg#toast.err{border-color:rgba(224,123,109,.45);color:var(--err)}
+
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--gold);font-weight:500;font:400 11px/1.4 var(--mono);letter-spacing:.06em;background:var(--layer)}
+tbody tr{transition:background var(--dur-1) var(--ease)}
+tbody tr:hover{background:rgba(216,180,118,.05)}
+.bar{height:6px;background:var(--inset);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold-hi));width:0;transition:width var(--dur-2) linear;border-radius:99px}
+.warnbox{margin-top:10px;padding:12px 14px;border:1px solid rgba(201,143,90,.42);border-left:2px solid var(--gold-dim);background:rgba(201,143,90,.08);border-radius:var(--r-1);color:var(--gold-hi);font-size:13px;white-space:pre-wrap;display:none}
+.okbox{margin-top:8px;padding:10px 12px;border:1px solid rgba(99,184,156,.36);background:rgba(99,184,156,.07);border-radius:var(--r-1);color:var(--jade);font-size:13px;display:none}
+
+/* M29：扩展市场一行卡 + 折叠详情 */
+.mk-item{border:1px solid var(--line);border-radius:var(--r-1);margin:7px 0;background:var(--inset);overflow:hidden;transition:border-color var(--dur-2) var(--ease),background var(--dur-2) var(--ease)}
+.mk-item:hover{border-color:var(--line);background:rgba(23,28,42,.7)}
+.mk-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 12px}
+.mk-name{color:var(--gold-hi);font-weight:700;font-size:14px}
+.mk-meta{color:var(--muted);font:400 11px/1.4 var(--mono);white-space:nowrap}
+.mk-sum{color:var(--text);font-size:12px;flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-toggle{min-height:30px;padding:0 10px;font-size:11px;color:var(--gold);border-color:var(--line)}
+.mk-detail{border-top:1px solid var(--line);padding:12px;display:none;background:rgba(18,22,34,.55)}
+.mk-detail.open{display:block;animation:rise var(--dur-3) var(--ease) both}
+.mk-sec{margin-bottom:10px}
+.mk-sec>h3{font:500 11px/1.4 var(--mono);color:var(--gold);margin:0 0 5px;letter-spacing:.08em}
+.mk-kv{font-size:12px;color:var(--muted);line-height:1.8}
+.mk-kv b{color:var(--text)}
+.mk-share{margin:3px 0;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.mk-share>i{display:inline-block;height:5px;background:var(--jade);border-radius:3px;min-width:2px}
+.mk-fact{font-size:11px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.mk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mk-actions button{min-height:32px;font-size:11px;padding:0 10px}
+.dir-dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--gold-dim);margin-right:6px;vertical-align:middle}
+.nd-pick+.mk-name{color:var(--text)}
+
+/* 入场动效：仅 transform / opacity，240ms，降级保留静态 */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{animation:rise var(--dur-3) var(--ease) both}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* 壹 · 一键导入：三张来源卡、解析链、三行键值表 */
+.src-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.src-card{position:relative;border:1px solid var(--line);border-radius:var(--r-2);background:var(--layer);padding:12px 14px;cursor:pointer;
+  transition:transform var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),background var(--dur-2) var(--ease)}
+.src-card:hover{transform:translateY(-2px);border-color:var(--line2)}
+.src-card.active{border-color:var(--cinnabar-hi);background:linear-gradient(160deg,rgba(140,42,34,.16),var(--card))}
+.src-card .seal-tag{position:absolute;top:-7px;right:8px;background:var(--cinnabar);color:#F7E7D8;border:1px solid var(--cinnabar-hi);
+  border-radius:3px;font:400 10px/1 var(--sans);padding:3px 7px}
+.src-card h4{font:700 14px/1.3 var(--serif);color:var(--gold-hi);margin:0 0 4px}
+.src-card p{margin:0;font-size:11px;color:var(--muted);line-height:1.6}
+.src-card .ico{width:22px;height:22px;color:var(--gold);margin-bottom:6px}
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border:1px solid var(--line);border-radius:var(--r-1);
+  background:var(--inset);padding:9px 12px;margin:10px 0;font:400 11px/1.4 var(--sans);color:var(--muted)}
+.chain i{font-style:normal;color:var(--gold);padding:0 2px}
+.chain b{color:var(--gold-hi);font-weight:500}
+.kv-table{width:100%;border-collapse:collapse;font-size:12px}
+.kv-table th{width:110px;color:var(--gold-dim);background:transparent;border-bottom:1px solid var(--line);padding:7px 10px}
+.kv-table td{color:var(--text);border-bottom:1px solid var(--line);padding:7px 10px;font-variant-numeric:tabular-nums}
+.kv-table tr:last-child th,.kv-table tr:last-child td{border-bottom:none}
+/* 叁 · 网盘授权横条与勾选汇总 */
+.auth-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border:1px solid rgba(110,155,142,.38);border-left:3px solid var(--jade);border-radius:var(--r-1);
+  background:rgba(110,155,142,.09);padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--text)}
+.auth-bar.off{border-color:var(--line);border-left-color:var(--gold-dim);background:var(--inset);color:var(--muted)}
+.pick-sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;
+  font-size:12px;color:var(--muted)}
+.pick-sum b{color:var(--gold-hi);font-variant-numeric:tabular-nums}
+/* 肆 · 联机聊天三态与一致性提示条 */
+.chat-log{height:138px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r-1);background:var(--inset);padding:10px 12px;margin-top:8px;
+  display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.6}
+.chat-row{padding:5px 9px;border-radius:var(--r-1);max-width:86%}
+.chat-row.sys{align-self:center;color:var(--muted);font-size:11px;background:rgba(200,164,92,.06)}
+.chat-row.peer{align-self:flex-start;background:var(--layer);border:1px solid var(--line);color:var(--text)}
+.chat-row.me{align-self:flex-end;background:rgba(140,42,34,.28);border:1px solid rgba(179,59,49,.42);color:#F7E7D8}
+.chat-row .who{color:var(--gold);font-size:11px;margin-right:6px}
+.consist-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid rgba(110,155,142,.36);
+  border-left:3px solid var(--jade);border-radius:var(--r-1);background:rgba(110,155,142,.08);
+  padding:9px 12px;margin-top:10px;font-size:11px;color:var(--muted)}
+.consist-bar b{color:var(--jade)}
+/* 伍 · 账号云存档 */
+.acct-bar{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-left:3px solid var(--cinnabar-hi);
+  border-radius:var(--r-2);background:var(--card);padding:12px 14px;margin-bottom:12px}
+.avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);border-radius:var(--r-1);
+  background:var(--cinnabar);color:#F7E7D8;font:700 20px/1 var(--serif)}
+.acct-bar .who{font-size:14px;color:var(--text);font-weight:500}
+.acct-bar .mail{font-size:11px;color:var(--muted)}
+.acct-bar .sync-tag{margin-left:auto;font:400 11px/1 var(--mono);color:var(--jade);border:1px solid rgba(110,155,142,.36);
+  padding:5px 9px;border-radius:var(--r-1);background:rgba(110,155,142,.08);white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.friend-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--text)}
+.friend-row:last-child{border-bottom:none}
+.friend-row .dot{width:7px;height:7px;border-radius:50%;background:var(--jade);flex:none}
+.friend-row .dot.off{background:var(--soft)}
+.friend-row button{margin-left:auto;min-height:28px;padding:0 9px;font-size:11px}
+.legal-line{margin-top:12px;padding:10px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--soft);line-height:1.75}
+.legal-line b{color:var(--jade)}
+@media(max-width:900px){
+  .settings-bar{padding:8px 12px;gap:8px}
+  .settings-path{display:none}
+  .nav-item{padding:0 9px}
+  .nav-item span{font-size:11px}
+  .stage{padding:14px 12px 48px}
+  .src-grid,.two-col{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="settings-bar" aria-label="游戏设置 · 戈帷杀扩展中心">
+  <div class="settings-brand">
+    <div class="settings-seal" aria-hidden="true">戈</div>
+    <div><b>戈帷杀扩展中心</b><small>SETTINGS · EXTENSION CONSOLE</small></div>
+  </div>
+  <nav class="settings-tabs">
+    <button class="nav-item active" data-go="import" aria-label="一键导入">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <span>一键导入</span>
+    </button>
+    <button class="nav-item" data-go="hub" aria-label="扩展市场">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>扩展市场</span>
+    </button>
+    <button class="nav-item" data-go="netdisk" aria-label="网盘连接器">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .4-7.98A6 6 0 0 0 5.6 9.4 3.8 3.8 0 0 0 7 18Z"/><path d="M12 12v5m0 0-2-2m2 2 2-2"/></svg>
+      <span>网盘连接器</span>
+    </button>
+    <button class="nav-item" data-go="rooms" aria-label="联机房间">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19a5 5 0 0 1 10 0M14 19a4 4 0 0 1 7 0"/></svg>
+      <span>联机房间</span>
+    </button>
+    <button class="nav-item" data-go="account" aria-label="账号云存">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/><path d="M17 4h3m-1.5-1.5v3"/></svg>
+      <span>账号云存</span>
+    </button>
+  </nav>
+  <div class="settings-right">
+    <span class="settings-path">设置 › 戈帷杀扩展中心</span>
+    <span class="status-dot">私有目录 · 零外部权限</span>
+  </div>
+</header>
+
+<main class="stage">
+
+<!-- 壹 · 一键导入 -->
+<section class="page active" data-page="import">
+  <div class="page-head">
+    <div class="page-num">壹</div>
+    <div><h2>一键导入 <span class="badge" id="modeBadge">M26 · 核心</span></h2>
+      <div class="desc">ZIP / 懒人包 APK / 文件夹三源自动识别，只抽 extension/ 段；「无名杀 - 数据」键位预设自动合入，全程私有目录。</div></div>
+    <span class="status-dot">零外部权限</span>
+  </div>
+
+  <div class="card" id="sec-status">
+    <h2>状态 <span class="sec-id">00 / STATUS</span></h2>
+  <div class="stat" id="stat">读取中…</div>
+  <div class="msg" id="presetInfo"></div>
+</div>
+
+<div class="card">
+  <h2>来源一览 <span class="sec-id">01 / SOURCE MAP</span></h2>
+  <div class="src-grid">
+    <div class="src-card active" data-src="apk">
+      <span class="seal-tag">推荐 · 夜雨包直导</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>
+      <h4>懒人包 APK</h4>
+      <p>双层 ZIP 解析 <code>assets/noname-decade.zip</code>，只抽 extension/ 段，导入即呈现夜雨完整形态。</p>
+    </div>
+    <div class="src-card" data-src="zip">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 13h8M8 17h5"/></svg>
+      <h4>扩展 ZIP</h4>
+      <p>ZIP 尾部 Range 读中央目录、大包只拉数 MB；流式解压 + .tmp 原子改名，零残留。</p>
+    </div>
+    <div class="src-card" data-src="dir">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <h4>文件夹</h4>
+      <p>直达 Download 等可授权子目录，记住授权后下次「直接进」；系统禁止授权手机根目录，也可直接勾选文件。</p>
+    </div>
+  </div>
+  <div class="chain"><b>解析链</b><span>选择文件</span><i>→</i><span>校验结构</span><i>→</i><span>抽取 extension/</span><i>→</i><span>合入键位预设</span><i>→</i><span>原子生效</span></div>
+  <table class="kv-table"><tbody>
+    <tr><th>已选来源</th><td id="srcPickName">尚未选择</td></tr>
+    <tr><th>键位预设</th><td id="srcPreset">随包自动识别「无名杀 - 数据」base64 JSON</td></tr>
+    <tr><th>导入目标</th><td id="srcTarget">应用私有目录 noname/extension/</td></tr>
+  </tbody></table>
+</div>
+
+<div class="card" id="sec-source">
+  <h2>选择导入来源 <span class="sec-id">02 / PICK FILE</span></h2>
+  <div class="row">
+    <button class="primary" id="pickZip">选择 ZIP / 懒人包 APK</button>
+    <button id="pickDir">从文件夹导入</button>
+    <button id="pickSavedDir" disabled>直接进（已记住文件夹）</button>
+    <button id="pickFiles">直接勾选扩展包文件</button>
+    <button id="pickPreset">单独选择设置预设（含键位）</button>
+    <button id="reload">重载引擎</button>
+  </div>
+  <div class="note" id="dirHint">夜雨懒人包 APK 3.9G / 29G 扩展 ZIP / 3.05G 更新包 / 0.75MB 数据文件均可直接选；不需要手工解压。文件夹路径请进入 <b>Download / 迁移2</b> 等具体子目录（系统隐私策略不允许授权手机根目录 SLY-AL00）；也可直接勾选一个或多个文件，免去目录授权。</div>
+</div>
+
+<div class="card">
+  <h2>2 · 勾选扩展 <span id="probeMeta"></span></h2>
+  <div id="probeBox" class="note">尚未选择来源。</div>
+  <div class="row" id="probeActions" style="display:none">
+    <button id="all">全选</button>
+    <button id="none">清空</button>
+    <button class="primary" id="install">开始一键导入</button>
+    <button id="cancel" disabled>取消</button>
+  </div>
+  <div id="progressWrap" style="display:none">
+    <div class="stat" id="progressText"></div>
+    <div class="bar"><i id="progressBar"></i></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3 · 已安装扩展</h2>
+  <div id="installedBox" class="note">暂无。</div>
+  <div class="note" style="margin-top:8px">本端联机清单：<span id="localRoster">读取中…</span></div>
+</div>
+
+</section>
+
+<!-- 贰 · 开源扩展中心 -->
+<section class="page" data-page="hub">
+  <div class="page-head">
+    <div class="page-num">贰</div>
+    <div><h2>开源扩展中心</h2>
+      <div class="desc">GitHub 搜索与直链下载，后台 Range 预分析武将 / 皮肤 / 语音 / 模式数量，折叠列表展开看详情。</div></div>
+    <span class="status-dot">逐仓署名 · 不连官服</span>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin:0 0 8px">
+      <input class="wide" id="marketSearch" placeholder="按扩展名 / 仓库 / 许可证筛选">
+      <button id="marketRefresh">刷新清单</button>
+    </div>
+    <div class="chips" id="mkCats">
+      <button class="chip on" data-cat="all">全部</button>
+      <button class="chip" data-cat="武将">武将</button>
+      <button class="chip" data-cat="皮肤">皮肤</button>
+      <button class="chip" data-cat="UI主题">UI主题</button>
+    </div>
+    <div class="stat" id="marketMeta" style="margin-top:10px">清单读取中…</div>
+    <div id="marketList" class="note">正在加载 market_manifest.json…</div>
+    <div class="mk-fact" style="margin-top:10px">后台仅用 HTTP Range 读取上游 Release 包尾部中央目录生成摘要，<b>只读分析、不解包分发任何素材</b>；下载由用户经系统下载器自行拉取上游 ZIP，完成后回「壹 · 一键导入」。清单缓存 30 分钟自动刷新。内容归各仓原作者所有，按原许可证使用并逐仓署名，非我们原创、非官方、不连官服。</div>
+  </div>
+</section>
+
+<!-- 叁 · 网盘连接器 -->
+<section class="page" data-page="netdisk">
+  <div class="page-head">
+    <div class="page-num">叁</div>
+    <div><h2>网盘连接器</h2>
+      <div class="desc">授权读取自己网盘的扩展包，用网盘官方下载通道拉到本机直连导入；不经我们的服务器。</div></div>
+    <span class="status-dot" id="m30Dot">官方 OAuth</span>
+  </div>
+
+  <div class="auth-bar off" id="m30AuthBar"><span id="m30AuthBarText">未授权 · 仅读取你授权范围内的文件，不代存、不转存、不上传</span><span class="mono" style="color:var(--gold)">basic,netdisk</span></div>
+
+  <div class="card">
+    <div class="sub" id="m30Notice">文件内容归其所有者，本功能仅为用户自用下载通道；仅读取你授权范围内的文件，不经过、不缓存、不上传到我们的任何服务器；我们不分发、不镜像任何网盘内容。只用官方开放平台 API 与用户主动 OAuth 授权，不收集账号密码、不存储 Cookie、不做任何破解。</div>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="m30ConnectBtn">连接百度网盘（官方设备码授权）</button>
+      <button id="m30CancelBtn" disabled>取消授权</button>
+      <button id="m30DisconnectBtn" disabled>断开并清除本机 token</button>
+      <span class="stat" id="m30Stat">未连接</span>
+    </div>
+    <div id="m30Providers" class="note" style="margin-top:8px">
+      <b>已接入：</b>百度网盘（官方开放平台 OAuth2.0 设备码、最小读取范围 basic,netdisk）<br>
+      <b>未接入（不显示连接按钮）：</b>夸克网盘（无面向个人第三方应用的开放平台 client_id / sign_key 授权资质，不使用私有接口或 Cookie 绕过）；阿里云盘（PDS 为企业级服务，非个人网盘 OAuth 开放接口）
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="m30AppKey" style="width:170px" placeholder="百度开放平台 AppKey" autocomplete="off">
+      <input id="m30Secret" style="width:190px" placeholder="SecretKey（仅本机加密保存）" autocomplete="off">
+      <button id="m30SaveCred">保存本机凭据</button>
+      <span class="note">在 pan.baidu.com/union 创建自己的应用后填入；仅 AES-GCM 加密存应用私有目录，不上传、不多人共享开发者账号。</span>
+    </div>
+    <div id="m30AuthBox" class="warnbox" style="display:none"></div>
+    <div class="row" style="margin-top:8px">
+      <input class="wide" id="m30Dir" value="/" placeholder="网盘目录路径，例如 /extensions">
+      <button id="m30Up">上一级</button>
+      <button class="primary" id="m30Browse">浏览目录</button>
+      <input id="m30Search" style="width:160px" placeholder="按文件名搜索">
+      <button id="m30Find">搜索</button>
+    </div>
+    <div class="stat" id="m30ListMeta" style="margin-top:6px">连接后可浏览自己网盘中的 .zip / .apk / .7z /「无名杀-数据」文件</div>
+    <div id="m30List" class="note" style="margin-top:6px"></div>
+    <div class="pick-sum">
+      <span>已勾选 <b id="m30PickedCount">0</b> 项 · 合计 <b id="m30PickedSize">0 B</b></span>
+      <button id="m30All">全选可导入项</button>
+      <button id="m30None">清空勾选</button>
+      <button class="primary" id="m30Download" disabled>直连导入</button>
+      <label class="note" style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="m30Clean"> 导入成功后清理本机下载缓存</label>
+      <button id="m30CleanNow">立即清理缓存</button>
+    </div>
+    <div id="m30ProgWrap" style="display:none;margin-top:8px">
+      <div class="stat" id="m30ProgText"></div>
+      <div class="bar"><i id="m30ProgBar"></i></div>
+    </div>
+    <div class="mk-fact" style="margin-top:8px">分片断点续传 + SHA256 校验，导入后自动合入键位预设；会员加速仅按官方开放能力，不做破解。网盘侧授权可随时在网盘 App / 开放平台撤销。</div>
+  </div>
+</section>
+
+<!-- 肆 · 联机房间 -->
+<section class="page" data-page="rooms">
+  <div class="page-head">
+    <div class="page-num">肆</div>
+    <div><h2>联机房间</h2>
+      <div class="desc">基于无名杀原生联机协议，腾讯云 CloudBase 国内直连（实测握手 132 ms），建房 / 邀请码 / 在线列表 / 房间聊天。</div></div>
+    <span class="status-dot">原生协议 · 60s 心跳</span>
+  </div>
+
+  <div class="card">
+    <h2>房间连接与创建 <span class="sec-id">01 / ROOM</span></h2>
+    <div class="row">
+      <input class="wide" id="onlineAddr" placeholder="wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/">
+      <input id="onlineNick" value="戈帷玩家" style="width:110px" placeholder="昵称">
+      <button class="primary" id="onlineConnect">连接 / 保存地址</button>
+      <button id="onlineDisconnect" disabled>断开</button>
+    </div>
+    <div class="row">
+      <button class="primary" id="onlineCreate" disabled>创建房间（得房号）</button>
+      <input id="joinCode" style="width:150px" placeholder="输入房号">
+      <button id="onlineJoin" disabled>加入房间</button>
+      <button id="onlineLaunch" disabled>打开无名杀本体进房</button>
+    </div>
+    <div class="stat" id="onlineStat" style="margin-top:6px">未连接 · 默认地址预置腾讯云 CloudBase 云托管（已部署，可改）</div>
+    <div class="note" style="margin-top:6px" id="roomInfo">房号与座位由服务端自动分配（单房最多 8 人）。建房/加入会发送本端扩展清单并比对；<b>选将与对牌由无名杀本体 v1.11.7 引擎承载</b>，请用同一地址进入同一房号。</div>
+    <div id="roomsBox" class="note" style="margin-top:8px"></div>
+    <div id="peerRoster" class="note" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card">
+    <h2>房间聊天 <span class="sec-id">02 / CHAT</span></h2>
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <div class="chat-row sys">系统：连接房间后可查看系统消息、他人消息与自己的消息。</div>
+    </div>
+    <div class="row">
+      <input class="wide" id="chatInput" placeholder="输入房间消息…">
+      <button class="primary" id="chatSend" disabled>发送</button>
+      <button id="chatRefresh" disabled>拉取消息</button>
+    </div>
+    <div class="consist-bar"><b>扩展一致性</b><span id="compatInline">武将 / 规则扩展不一致拦截开局；皮肤 / 语音差异不拦截 · 60 秒心跳断线重连</span></div>
+    <div id="compatWarn" class="warnbox"></div>
+    <div id="compatOk" class="okbox"></div>
+  </div>
+</section>
+
+<!-- 伍 · 账号云存档 -->
+<section class="page" data-page="account">
+  <div class="page-head">
+    <div class="page-num">伍</div>
+    <div><h2>账号与云存档</h2>
+      <div class="desc">腾讯云 CloudBase 六表 + 全表 RLS，仅本人可读写；设置、键位、启用扩展列表与战绩跨设备恢复。</div></div>
+    <span class="status-dot">RLS 仅本人可读写</span>
+  </div>
+
+  <div class="acct-bar" id="acctBar">
+    <div class="avatar">戈</div>
+    <div><div class="who" id="acctName">未登录</div><div class="mail" id="acctMail">登录后可跨设备恢复设置、键位与启用扩展列表</div></div>
+    <span class="sync-tag" id="acctTag">本地模式</span>
+  </div>
+
+  <div class="card" id="acctLoginCard">
+    <h2>登录 CloudBase <span class="sec-id">01 / SIGN IN</span></h2>
+    <div class="row">
+      <input id="acctUser" style="width:180px" placeholder="用户名 / 邮箱">
+      <input id="acctPass" style="width:190px" type="password" placeholder="密码">
+      <button class="primary" id="acctLogin">登录并读取云存档</button>
+      <button id="acctLogout" disabled>退出</button>
+    </div>
+    <div class="note">支持邮箱验证码注册 / 登录与找回密码邮件（发信实测成功）；国内默认 CloudBase，Supabase 仅留海外备用。Bearer token 仅内存，不落明文凭据。</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>云存档内容 <span class="sec-id">02 / CLOUD SAVE</span></h2>
+      <table class="kv-table"><tbody>
+        <tr><th>启用扩展列表</th><td id="saveExts">读取中…</td></tr>
+        <tr><th>键位设置</th><td id="saveKeys">读取中…</td></tr>
+        <tr><th>对局记录</th><td id="saveMatches">读取中…</td></tr>
+        <tr><th>最近同步</th><td id="saveSyncAt">—</td></tr>
+      </tbody></table>
+      <div class="row"><button class="primary" id="saveSyncNow" disabled>立即同步到云端</button></div>
+    </div>
+    <div class="card">
+      <h2>好友与社交 <span class="sec-id">03 / FRIENDS</span></h2>
+      <div id="friendList" class="note">登录后可查看好友在线状态并邀请同局。</div>
+      <div class="legal-line">六表 <code>profiles / saves / matches / rooms / room_messages / friends</code> 全部启用 RLS，越权读取实测 0 条。<b>永久免费非商业</b>：无充值入口、无真实支付、不接付费渠道、不连接官服。</div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="msg" id="toast"></div>
+
+<script>
+const B = window.GeweishaBridge;
+let lastProbe = null, busy = false;
+const $ = id => document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function fmt(b){b=Number(b)||0;if(b>=1073741824)return (b/1073741824).toFixed(2)+' GB';if(b>=1048576)return (b/1048576).toFixed(1)+' MB';if(b>=1024)return (b/1024).toFixed(1)+' KB';return b+' B';}
+function toast(msg, err){const t=$('toast');t.textContent=msg;t.className=err?'msg err':'msg';}
+
+function refresh(){
+  if(!B){$('stat').textContent='浏览器预览模式（无原生桥）';return;}
+  try{
+    const d=JSON.parse(B.extState());
+    const s=d.status||{}, list=d.list||[];
+    $('stat').innerHTML='已安装 <b>'+(s.installed||0)+'</b> · 已启用 <b>'+(s.enabled||0)+'</b> · 占用 <b>'+fmt(s.usedBytes)+'</b>';
+    if($('srcPreset'))$('srcPreset').textContent=d.preset?('已合入 '+d.preset.keys+' 键 / 键位 '+d.preset.keybindCount+' 项'):'随包自动识别「无名杀 - 数据」base64 JSON';
+    if($('srcTarget'))$('srcTarget').textContent='应用私有目录 noname/extension/ · 已安装 '+(s.installed||0)+' 项';
+    if($('pickSavedDir'))$('pickSavedDir').disabled=!d.savedTree;
+    if($('dirHint'))$('dirHint').innerHTML=d.savedTree
+      ?'已记住上次授权的文件夹：点「直接进」免选目录重新探测；也可「直接勾选扩展包文件」或重新选目录。'
+      :'夜雨懒人包 APK / 扩展 ZIP / 设置预设均可直接勾选；文件夹请进入 <b>Download / 迁移2</b> 等具体子目录（系统隐私策略禁止授权手机根目录 SLY-AL00）。';
+    if(d.preset){
+      $('presetInfo').textContent='设置预设已合入：'+d.preset.keys+' 键 / 键位 '+d.preset.keybindCount+' 项 / 扩展清单 '+d.preset.extensions+' 项';
+    }
+    if(!list.length){$('installedBox').textContent='暂无已安装扩展。';return;}
+    let h='<table><tr><th>扩展</th><th>体积</th><th>文件数</th><th>启用</th><th>操作</th></tr>';
+    for(const e of list){
+      h+='<tr><td>'+esc(e.name)+'</td><td>'+fmt(e.bytes)+'</td><td>'+e.files+'</td><td>'+(e.enabled?'已启用':'停用')+'</td><td>'
+        +'<button data-en="'+esc(e.name)+'" data-on="'+(e.enabled?'0':'1')+'">'+(e.enabled?'停用':'启用')+'</button> '
+        +'<button data-del="'+esc(e.name)+'">删除</button></td></tr>';
+    }
+    $('installedBox').innerHTML=h+'</table>';
+  }catch(e){$('stat').textContent='状态读取失败：'+e.message;}
+}
+
+function renderProbe(pr){
+  lastProbe=pr;
+  if($('srcPickName'))$('srcPickName').textContent='已选来源 · '+((pr.items||[]).length)+' 个扩展'+(pr.prefix?'（前缀 '+pr.prefix+'）':'');
+  const items=pr.items||[];
+  $('probeMeta').textContent=items.length?'（识别 '+items.length+' 个 · 前缀 '+(pr.prefix||'无')+'）':'';
+  if(!pr.hasExtensionSection||!items.length){$('probeBox').textContent='未发现 extension/<名>/extension.js：不是无名杀扩展包，未写入任何文件。';$('probeActions').style.display='none';return;}
+  let h='<table><tr><th></th><th>扩展</th><th>体积</th><th>文件数</th><th>入口</th><th>状态</th></tr>';
+  for(const it of items){
+    h+='<tr><td><input type="checkbox" class="pick" value="'+esc(it.name)+'" '+(it.hasEntry?'checked':'disabled')+'></td>'
+      +'<td>'+esc(it.name)+'</td><td>'+fmt(it.bytes)+'</td><td>'+it.files+'</td>'
+      +'<td>'+(it.hasEntry?'✓':'✗')+'</td><td>'+(it.installed?'已安装·覆盖':'新安装')+'</td></tr>';
+  }
+  $('probeBox').innerHTML=h+'</table>';
+  $('probeActions').style.display='flex';
+}
+
+window.Geweisha = {
+  onExt(ev){
+    const t=ev.type||'', d=ev.data||{};
+    if(t==='probe'){renderProbe(d);toast('探测完成：'+(d.items||[]).length+' 个扩展');}
+    else if(t==='preset'){toast('设置预设已识别：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
+    else if(t==='progress'){
+      if(!busy){busy=true;$('cancel').disabled=false;$('progressWrap').style.display='block';$('install').disabled=true;}
+      const pct=d.total?Math.min(100,Math.round(d.done/d.total*100)):0;
+      const phase=d.total&&d.done>=d.total?'导入完成':(d.files>0?'合入键位并原子写入':(d.done>0?'抽取 extension/':'读取中央目录'));
+      $('progressText').textContent=phase+' · '+d.name+' '+pct+'%（'+fmt(d.done)+' / '+fmt(d.total)+'）';
+      $('progressBar').style.width=pct+'%';
+    }
+    else if(t==='done'){
+      busy=false;$('cancel').disabled=true;$('install').disabled=false;$('progressWrap').style.display='none';
+      const names=(d.installed||[]).join('、');
+      toast('导入完成：'+(names||'无')+'；UI 扩展已默认启用，正在重载引擎…');
+      refresh();
+    }
+    else if(t==='state'){refresh();}
+    else if(t==='reloaded'){toast('引擎已重载，夜雨形态与键位生效');}
+    else if(t==='market'){try{marketAccept(typeof d==='string'?JSON.parse(d):d);}catch(e){toast('清单解析失败：'+e.message,true);}}
+    else if(t==='marketError'){toast('清单拉取失败，已显示本地缓存（若有）',true);}
+    else if(t==='m30Status'||t==='m30Connected'){m30StatusAccept(typeof d==='string'?JSON.parse(d):d);ndRefreshSum();}
+    else if(t==='m30Auth'){m30AuthShow(d);}
+    else if(t==='m30List'){m30ListAccept(d);}
+    else if(t==='m30Progress'){m30Progress(d);}
+    else if(t==='m30Downloaded'){ND.busy=false;refreshM30Buttons();$('m30ProgBar').style.width='100%';toast('网盘文件已下载到本机私有目录：'+(d||[]).length+' 个');}
+    else if(t==='m30Ready'){toast('已衔接 M26 导入器：'+d.name+'，请在上方「2 · 勾选扩展」点「开始一键导入」');}
+    else if(t==='m30Probe'){renderProbe(d);toast('网盘扩展包探测完成：'+(d.items||[]).length+' 个扩展');}
+    else if(t==='m30Preset'){toast('网盘设置预设已合入键位：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
+    else if(t==='m32Account'){renderAccount(typeof d==='string'?JSON.parse(d):d);}
+    else if(t==='m32AccountError'||t==='m32ChatError'){
+      const m=typeof d==='string'?JSON.parse(d):d;toast(typeof m==='string'?m:'云端操作失败',true);
+    }
+    else if(t==='m32Synced'){toast('云存档已同步到 CloudBase');}
+    else if(t==='m32Chat'){renderChat(typeof d==='string'?JSON.parse(d):d);}
+    else if(t==='m30Error'){
+      ND.busy=false;refreshM30Buttons();
+      let msg=d;try{msg=typeof d==='string'?JSON.parse(d):d;}catch(e){}
+      toast(typeof msg==='string'?msg:(msg&&msg.message||'网盘操作失败'),true);
+    }
+    else if(t==='error'){busy=false;$('install').disabled=false;$('progressWrap').style.display='none';toast(ev.message||'导入失败',true);}
+  },
+  onReturn(){refresh();}
+};
+
+$('pickZip').onclick=()=>B&&B.extPickZip();
+$('pickDir').onclick=()=>B&&B.extPickDir();
+$('pickSavedDir').onclick=()=>B&&B.extProbeSavedDir();
+$('pickFiles').onclick=()=>B&&B.extPickFiles();
+$('pickPreset').onclick=()=>B&&B.extPickPreset();
+$('reload').onclick=()=>B&&B.extReload();
+$('all').onclick=()=>document.querySelectorAll('.pick:not(:disabled)').forEach(x=>x.checked=true);
+$('none').onclick=()=>document.querySelectorAll('.pick').forEach(x=>x.checked=false);
+$('install').onclick=()=>{
+  const names=[...document.querySelectorAll('.pick:checked')].map(x=>x.value);
+  if(!names.length){toast('请先勾选至少一个扩展',true);return;}
+  toast('开始流式解压：'+names.length+' 个扩展…');
+  B.extInstall(names.join(','));
+};
+$('cancel').onclick=()=>{B.extCancel();toast('正在取消并清理暂存…');};
+$('installedBox').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.en)B.extSetEnabled(b.dataset.en,b.dataset.on==='1');
+  if(b.dataset.del&&confirm('确认删除扩展「'+b.dataset.del+'」？'))B.extUninstall(b.dataset.del);
+});
+
+/* ================= M27 好友同局联机（官方 WebSocket 协议） ================= */
+const ON = {
+  ws:null, wsid:'', key:'', roomKey:'', seat:'', roster:[], peers:new Map(), hb:null, server:'',
+};
+const DEFAULT_ADDR = 'wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/';
+function wsUrl(input){
+  let s=String(input||'').normalize('NFKC').replace(/\s+/g,'');
+  if(!s)return null;
+  let href;
+  const m=/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\//.exec(s);
+  if(m){
+    const p=m[1].toLowerCase(), rest=s.slice(m[0].length);
+    if(p==='http')href='ws://'+rest;
+    else if(p==='https')href='wss://'+rest;
+    else if(p==='ws'||p==='wss')href=p+'://'+rest;
+    else return null;
+  }else href='wss://'+s;
+  try{const u=new URL(href);if(u.protocol!=='ws:'&&u.protocol!=='wss:')return null;return u.href;}
+  catch{return null;}
+}
+function onlineSend(arr){
+  if(ON.ws&&ON.ws.readyState===1){ON.ws.send(JSON.stringify(arr));return true;}
+  return false;
+}
+function refreshRoster(){
+  ON.roster = (B&&B.extRoster)?JSON.parse(B.extRoster()||'[]'):[];
+  const txt=ON.roster.length?ON.roster.map(x=>x.name+'@'+x.version+(x.kind==='cosmetic'?'（外观）':'')).join('、'):'（未导入扩展，纯本体武将）';
+  $('localRoster').textContent=txt;
+  return ON.roster;
+}
+function cosmeticName(n){
+  const s=String(n||'').toLowerCase();
+  return /皮肤|语音|音效|立绘|背景|主题|外观|skin|voice|audio|bgm|sound|theme|ui/.test(s);
+}
+function jsDiff(local,remote){
+  const lm=new Map((local||[]).map(x=>[x.name,x])), rm=new Map((remote||[]).map(x=>[x.name,x]));
+  const onlyLocal=[],onlyRemote=[],ver=[],ignored=[];let warn=false;
+  for(const [n,l] of lm){
+    const r=rm.get(n);
+    if(!r){ if(cosmeticName(n))ignored.push(n); else {onlyLocal.push(n+'@'+l.version);warn=true;} }
+    else if(!cosmeticName(n)){ if(l.version!==r.version){ver.push(n+'（本地 '+l.version+' / 对方 '+r.version+'）');warn=true;} }
+    else ignored.push(n);
+  }
+  for(const [n,r] of rm)if(!lm.has(n)){if(cosmeticName(n))ignored.push(n);else{onlyRemote.push(n+'@'+r.version);warn=true;}}
+  let message='';
+  if(warn){
+    message='双方扩展不同，武将可能无法互选';
+    if(onlyLocal.length)message+='\n仅本端有：'+onlyLocal.join('、');
+    if(onlyRemote.length)message+='\n仅对方有：'+onlyRemote.join('、');
+    if(ver.length)message+='\n版本不同：'+ver.join('、');
+  }
+  return {warn,message,onlyLocal,onlyRemote,versionMismatch:ver,ignoredCosmetic:ignored};
+}
+function renderCompat(diff,peerRoster){
+  const w=$('compatWarn'), ok=$('compatOk');
+  if(diff&&diff.warn){
+    w.style.display='block';w.textContent='⚠ '+diff.message;ok.style.display='none';
+  }else{
+    w.style.display='none';
+    ok.style.display='block';
+    ok.textContent='✓ 双方武将/规则扩展一致'+(diff&&diff.ignoredCosmetic&&diff.ignoredCosmetic.length?'（已忽略皮肤/语音差异：'+diff.ignoredCosmetic.map(x=>typeof x==='string'?x:x.name).join('、')+'）':'');
+  }
+  if(peerRoster)$('peerRoster').textContent='对端清单：'+peerRoster.map(x=>x.name+'@'+x.version+(cosmeticName(x.name)?'（外观）':'')).join('、')||'对端清单：（无扩展）';
+}
+function renderRooms(list){
+  const box=$('roomsBox');
+  if(!list||!list.length){box.textContent='当前无房间。';return;}
+  let h='房间列表（点房号加入）：<br>';
+  for(const r of list){
+    if(r==='server'||!Array.isArray(r))continue;
+    const [nick,avatar,cfg,count,key]=r;
+    h+='<button data-room="'+esc(key)+'" style="margin:3px 4px 0 0;padding:5px 10px;font-size:12px">'+esc(key)+' · '+esc(nick)+' · '+count+'/'+(cfg&&cfg.number?cfg.number:8)+' 座</button>';
+  }
+  box.innerHTML=h;
+}
+$('roomsBox').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-room]');if(!b)return;
+  $('joinCode').value=b.dataset.room;
+  if(ON.ws&&ON.ws.readyState===1)doJoin();
+});
+function publishRoster(roomKey){
+  if(!roomKey||!onlineSend(['server','extRoster',roomKey,refreshRoster()]))return;
+}
+function onSocketMessage(ev){
+  const raw=ev.data;
+  if(raw==='heartbeat'){if(ON.ws)ON.ws.send('heartbeat');return;}
+  let m;try{m=JSON.parse(raw);}catch{return;}
+  if(!Array.isArray(m))return;
+  const t=m[0];
+  if(t==='roomlist'){
+    ON.wsid=m[4];
+    renderRooms(m[1]||[]);
+    onlineSend(['server','key',[ON.key,'1.11.7']]);
+    onlineSend(['server','changeAvatar',$('onlineNick').value.trim()||'戈帷玩家','caocao']);
+    if(ON.roomKey)publishRoster(ON.roomKey);
+    $('onlineStat').innerHTML='已连接 <b>'+esc(ON.server)+'</b> · 服务端 ID '+esc(ON.wsid);
+  }else if(t==='updaterooms'){
+    renderRooms(m[1]||[]);
+  }else if(t==='createroom'){
+    ON.roomKey=m[1];ON.seat='房主';
+    onlineSend(['server','config',{mode:'identity',number:8,gameStarted:false}]);
+    publishRoster(ON.roomKey);
+    $('roomInfo').innerHTML='<b>房号：'+esc(ON.roomKey)+'</b> · 座位：房主（最多 8 人）· 把房号发给好友，双方用同一服务端地址进入。';
+    if(typeof renderAccount==='function')renderAccount(ACCT);
+    toast('建房成功，房号 '+ON.roomKey);
+  }else if(t==='onconnection'){
+    ON.seat='房间成员';
+    publishRoster(ON.roomKey);
+    toast('好友已加入房间，正在比对扩展…');
+  }else if(t==='extRoster'){
+    const peerRoster=m[3]||[];
+    let diff;
+    if(B&&B.extOnlineDiff)diff=JSON.parse(B.extOnlineDiff(JSON.stringify(peerRoster)));
+    else diff=jsDiff(ON.roster,peerRoster);
+    renderCompat(diff,peerRoster);
+    if(diff.warn)toast('⚠ '+diff.message,true);
+  }else if(t==='denied'){
+    toast('服务端拒绝：'+String(m[1]||''),true);
+  }else if(t==='enterroomfailed'){
+    toast('加入失败：房号不存在或已开局',true);
+  }else if(t==='selfclose'){
+    toast('房主断开，房间已关闭',true);
+  }
+}
+function doConnect(){
+  const url=wsUrl($('onlineAddr').value||DEFAULT_ADDR);
+  if(!url){toast('联机地址无效，请输入 wss:// 或 ws:// 地址',true);return;}
+  ON.server=url;
+  if(B&&B.extOnlineSetServer)B.extOnlineSetServer(url);
+  try{
+    if(ON.ws){ON.ws._manual=true;ON.ws.close();}
+    const ws=new WebSocket(url);
+    ON.ws=ws;
+    ws.onopen=()=>{
+      clearInterval(ON.hb);
+      ON.hb=setInterval(()=>{if(ws.readyState===1)ws.send('heartbeat');},55000);
+      $('onlineConnect').disabled=true;$('onlineDisconnect').disabled=false;
+      $('onlineCreate').disabled=false;$('onlineJoin').disabled=false;
+      toast('已连接 '+url);
+    };
+    ws.onmessage=onSocketMessage;
+    ws.onerror=()=>toast('连接失败：请确认 CloudBase 云托管服务正常且地址正确',true);
+    ws.onclose=()=>{
+      clearInterval(ON.hb);
+      ON.ws=null;ON.roomKey='';
+      $('onlineConnect').disabled=false;$('onlineDisconnect').disabled=true;
+      $('onlineCreate').disabled=true;$('onlineJoin').disabled=true;
+      if(!ws._manual)toast('联机连接已断开');
+    };
+  }catch(e){toast('无法创建 WebSocket：'+e.message,true);}
+}
+function doCreate(){
+  if(!onlineSend(['server','create',ON.key,$('onlineNick').value.trim()||'戈帷玩家','caocao'])){
+    toast('请先连接服务端',true);return;
+  }
+}
+function doJoin(){
+  const code=$('joinCode').value.trim();
+  if(!code){toast('请输入房号',true);return;}
+  if(!onlineSend(['server','enter',code,$('onlineNick').value.trim()||'戈帷玩家','caocao'])){
+    toast('请先连接服务端',true);return;
+  }
+  ON.roomKey=code;ON.seat='房间成员';
+  publishRoster(code);
+  $('roomInfo').innerHTML='<b>房号：'+esc(code)+'</b> · 座位：房间成员 · 等待房主开局…';
+  if(typeof renderAccount==='function')renderAccount(ACCT);
+}
+$('onlineConnect').onclick=doConnect;
+$('onlineDisconnect').onclick=()=>{if(ON.ws){ON.ws._manual=true;ON.ws.close();}};
+$('onlineCreate').onclick=doCreate;
+$('onlineJoin').onclick=doJoin;
+$('onlineLaunch').onclick=()=>B&&B.extLaunchNoname&&B.extLaunchNoname();
+
+(function initOnline(){
+  let info={};
+  try{info=B&&B.extOnlineInfo?JSON.parse(B.extOnlineInfo()):{};}catch{}
+  ON.key=info.onlineKey||('gw'+Math.random().toString(36).slice(2,14));
+  ON.server=info.server||DEFAULT_ADDR;
+  $('onlineAddr').value=ON.server;
+  $('onlineLaunch').disabled=!(info.bodyInstalled);
+  if(!info.bodyInstalled)$('roomInfo').innerHTML+='<br><span style="color:#e07b6d">未检测到无名杀本体 v1.11.7，选将对牌需先安装本体。</span>';
+  refreshRoster();
+})();
+/* ================= M29 扩展市场：后台预分析 + 折叠详情 ================= */
+const MK = {
+  cacheKey:'geweisha_market_manifest_v1', ttl:30*60*1000,
+  data:null, open:new Set(), category:'all',
+  fallback:'https://af87faa5b813cc9b7.app.workbuddy.host/market_manifest.json?sharecode=ZHPO33QJMH'
+};
+function marketCacheRead(){
+  try{
+    const s=localStorage.getItem(MK.cacheKey);if(!s)return null;
+    const o=JSON.parse(s);
+    return (o&&o.data&&Date.now()-o.ts<MK.ttl)?o:null;
+  }catch{return null;}
+}
+function marketCacheWrite(data){
+  try{localStorage.setItem(MK.cacheKey,JSON.stringify({ts:Date.now(),version:data.manifestVersion,data}));}catch{}
+}
+function marketLoad(force){
+  if(!force){const c=marketCacheRead();if(c&&c.data){marketAccept(c.data,true);return;}}
+  if(B&&B.marketFetch){B.marketFetch();return;}
+  const primary=(B&&B.marketManifestUrl)?B.marketManifestUrl():'https://raw.githubusercontent.com/AYK521-1314/geweisha/main/m15_site/market_manifest.json';
+  fetch(primary).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+    .then(d=>marketAccept(d,false))
+    .catch(()=>fetch(MK.fallback).then(r=>r.json()).then(d=>marketAccept(d,false)))
+    .catch(e=>toast('扩展市场清单读取失败：'+e.message,true));
+}
+function marketAccept(data,fromCache){
+  if(!data||!Array.isArray(data.items))return;
+  const oldVer=MK.data&&MK.data.manifestVersion;
+  MK.data=data;
+  if(!fromCache)marketCacheWrite(data);
+  const dates=[...new Set(data.items.map(x=>x.scanDate).filter(Boolean))].sort();
+  $('marketMeta').innerHTML='清单版本 <b>'+esc(data.manifestVersion||'—')+'</b> · 生成 <b>'+esc(data.generatedAt||'—')+'</b> · 统计日期 <b>'+esc(dates.slice(-1)[0]||'—')+'</b> · 条目 <b>'+data.items.length+'</b> · 缓存 <b>'+(data.cacheTtlMinutes||30)+'</b> 分钟'+(fromCache?'（本地缓存）':(oldVer&&oldVer!==data.manifestVersion?'（已更新）':''));
+  marketRender();
+  if(!fromCache&&oldVer&&oldVer!==data.manifestVersion)toast('扩展市场清单已更新至 '+data.manifestVersion);
+}
+function shareBar(c){
+  const pct=Math.max(0,Math.min(100,Number(c.percent)||0));
+  return '<div class="mk-share"><span style="min-width:64px">'+esc(c.name)+'</span><i style="width:'+(pct*2.4)+'px"></i><span>'+pct+'% · '+fmt(c.bytes)+'</span></div>';
+}
+function marketDetailHtml(it){
+  const st=it.stats||{};
+  let h='<div class="mk-detail'+(MK.open.has(it.id)?' open':'')+'" data-detail="'+esc(it.id)+'">';
+  h+='<div class="mk-sec"><h3>内容统计</h3>';
+  if(it.hasStats&&st.files!=null){
+    h+='<div class="mk-kv">武将 <b>'+st.characters+'</b> 名 · 皮肤/立绘 <b>'+st.skins+'</b> 款 · 语音 <b>'+st.voices+'</b> 条'
+      +' · 骨骼动画 <b>'+(st.skeletonAnimations?st.skeletonAnimations.pairedSets:0)+'</b> 套'
+      +' · 字体 <b>'+st.fonts+'</b> 套<br>扩展名 <b>'+esc(st.extensionName||it.name)+'</b> · 解压体积 <b>'+fmt(st.bytes)+'</b> · 文件 <b>'+st.files+'</b> 个'
+      +(st.nonameVersion&&st.nonameVersion!=='包元数据未声明'?' · 适配版本 <b>'+esc(st.nonameVersion)+'</b>':'')+'</div>';
+    if(st.voiceFormats&&Object.keys(st.voiceFormats).length)h+='<div class="mk-kv">语音格式：'+esc(Object.entries(st.voiceFormats).map(([k,v])=>k+' '+v).join('、'))+'</div>';
+    if(st.categoryShare&&st.categoryShare.length)h+='<div style="margin-top:6px">'+st.categoryShare.map(shareBar).join('')+'</div>';
+  }else{
+    h+='<div class="mk-kv"><b>暂无内容统计</b> · '+esc(it.statsStatus||'未提供打包内容统计')+'</div>';
+    h+='<div class="mk-kv">README 摘要：'+esc(it.summary||'未提供 README 摘要')+'</div>';
+  }
+  if(it.factLine)h+='<div class="mk-fact">'+esc(it.factLine)+'</div>';
+  h+='</div>';
+  h+='<div class="mk-sec"><h3>来源</h3><div class="mk-kv">'
+    +'仓库：<b>'+esc(it.repoUrl)+'</b><br>作者：<b>'+esc(it.author||'—')+'</b> · 许可证：<b>'+esc(it.license||'未标注')+'</b>'
+    +' · 最近更新：<b>'+esc(it.updatedAt||'—')+'</b> · 统计日期：<b>'+esc(it.scanDate||'—')+'</b>'
+    +' · 清单版本：<b>'+esc((MK.data&&MK.data.manifestVersion)||'—')+'</b>'
+    +(it.releaseTag?'<br>Release：<b>'+esc(it.releaseTag)+'</b>'+(it.releaseBytes?' · 包体 '+fmt(it.releaseBytes):''):'')
+    +'</div></div>';
+  h+='<div class="mk-sec"><h3>提示</h3><div class="mk-kv">'
+    +(it.hints&&it.hints.length?it.hints.map(x=>'· '+esc(x)).join('<br>'):'· 无可验证的额外提示')
+    +'</div></div>';
+  h+='<div class="mk-actions">'
+    +'<button class="primary" data-mk-dl="'+esc(it.downloadUrl||it.repoUrl+'/releases')+'">下载到本机</button>'
+    +'<button data-mk-copy="'+esc(it.repoUrl)+'">仅复制仓库地址</button>'
+    +'</div></div>';
+  return h;
+}
+function marketRender(){
+  const q=($('marketSearch').value||'').trim().toLowerCase();
+  const items=(MK.data&&MK.data.items)||[];
+  const cat=MK.category||'all';
+  const list=items.filter(it=>{
+    if(cat!=='all'&&!String([it.name,it.summary,it.category,it.tags].join(' ')).includes(cat))return false;
+    return !q||[it.name,it.id,it.license,it.summary,it.category].some(x=>String(x||'').toLowerCase().includes(q));
+  });
+  if(!list.length){$('marketList').innerHTML='<div class="note">无匹配条目。</div>';return;}
+  let h='';
+  for(const it of list){
+    const st=it.stats||{};
+    const meta=[st.bytes!=null?fmt(st.bytes):(it.releaseBytes?fmt(it.releaseBytes):'—'),
+      '★'+(it.stars==null?'—':it.stars),esc(it.license||'未标注')].join(' · ');
+    h+='<div class="mk-item"><div class="mk-head">'
+      +'<span class="mk-name">'+esc(it.name)+'</span>'
+      +'<span class="mk-meta">'+meta+'</span>'
+      +'<span class="mk-sum">'+esc(it.summary||'')+'</span>'
+      +'<button class="mk-toggle" data-mk-id="'+esc(it.id)+'">'+(MK.open.has(it.id)?'收起详情 ▴':'展开详情 ▾')+'</button>'
+      +'</div>'+marketDetailHtml(it)+'</div>';
+  }
+  $('marketList').innerHTML=h;
+}
+$('marketList').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.mkId){
+    const id=t.dataset.mkId;
+    if(MK.open.has(id))MK.open.delete(id);else MK.open.add(id);
+    marketRender();
+  }else if(t.dataset.mkDl){
+    if(B&&B.marketDownload)B.marketDownload(t.dataset.mkDl);
+    else window.open(t.dataset.mkDl,'_blank');
+    toast('已调起系统下载器；下载完成后回到上方「选择 ZIP / 懒人包 APK」一键导入');
+  }else if(t.dataset.mkCopy){
+    const ok=(B&&B.marketCopy)?B.marketCopy(t.dataset.mkCopy)==='ok':false;
+    toast(ok?'已复制仓库地址：'+t.dataset.mkCopy:'复制失败：'+t.dataset.mkCopy,!ok);
+  }
+});
+$('marketSearch').addEventListener('input',marketRender);
+$('marketRefresh').onclick=()=>{toast('正在刷新扩展市场清单…');marketLoad(true);};
+
+/* ================= M30 网盘连接器（官方开放平台 OAuth，直连官方 API） ================= */
+const ND={connected:false,authorizing:false,configured:false,busy:false,dir:'/',items:[]};
+function ndCall(fn){return !!(B&&typeof B[fn]==='function');}
+function refreshM30Buttons(){
+  $('m30ConnectBtn').disabled=ND.busy||ND.connected||ND.authorizing||!ND.configured;
+  $('m30CancelBtn').disabled=!ND.authorizing;
+  $('m30DisconnectBtn').disabled=!ND.connected&&!ND.configured;
+  $('m30Browse').disabled=ND.busy||!ND.connected;
+  $('m30Up').disabled=ND.busy||!ND.connected;
+  $('m30Find').disabled=ND.busy||!ND.connected;
+  $('m30Download').disabled=ND.busy||!ND.connected||!document.querySelectorAll('.nd-pick:checked:not(:disabled)').length;
+}
+function m30StatusAccept(d){
+  ND.connected=!!d.connected;ND.authorizing=!!d.authorizing;ND.configured=!!d.credentialsConfigured;
+  if(d.notice)$('m30Notice').textContent=d.notice;
+  $('m30Stat').textContent=ND.connected?'已连接 · 百度网盘（本机加密 token）':(ND.authorizing?'等待用户扫码授权…':(ND.configured?'凭据已存本机，未授权连接':'未连接 · 待填本机应用凭据'));
+  if(d.scopes)$('m30Providers').innerHTML='<b>已接入：</b>百度网盘（官方开放平台 OAuth2.0 设备码，最小读取范围 '+esc(d.scopes)+'）<br><b>未接入（不显示连接按钮）：</b>夸克网盘（无面向个人第三方应用的开放平台 client_id / sign_key 授权资质，不使用私有接口或 Cookie 绕过）；阿里云盘（PDS 为企业级服务，非个人网盘 OAuth 开放接口）';
+  if(!ND.connected){$('m30AuthBox').style.display='none';}
+  refreshM30Buttons();
+}
+function m30AuthShow(d){
+  const qr=d.qrcodeUrl?'<img src="'+esc(d.qrcodeUrl)+'" alt="授权二维码" style="max-width:140px;border-radius:8px;margin:6px 0">':'';
+  $('m30AuthBox').style.display='block';
+  $('m30AuthBox').innerHTML='<b>请用百度 App 扫码或打开授权页，输入用户码完成授权：</b><div style="font-size:22px;font-weight:700;letter-spacing:3px;margin:6px 0">'+esc(d.userCode||'')+'</div>'
+    +qr+'<div class="row"><button id="m30OpenAuth">打开官方授权页</button><span class="note">授权链接：'+esc(d.verificationUrl||'')+'</span></div>';
+  const btn=$('m30OpenAuth');
+  if(btn)btn.onclick=()=>{if(d.verificationUrl)window.open(d.verificationUrl,'_blank');};
+  refreshM30Buttons();
+}
+function m30ListAccept(d){
+  ND.dir=d.dir||'/';ND.items=d.entries||[];$('m30Dir').value=ND.dir;
+  $('m30ListMeta').textContent='目录 '+esc(ND.dir)+' · '+ND.items.length+' 项'+(d.hasMore?'（可继续浏览/搜索）':'');
+  let h='';
+  for(const it of ND.items){
+    const data=esc(JSON.stringify({id:it.id,name:it.name,size:it.size,path:it.path}));
+    const badge=it.dir?'目录':(it.kind==='preset'?'设置预设':(it.kind==='7z'?'7z（需解压）':(it.importable?it.kind.toUpperCase():'非扩展包')));
+    const canPick=!it.dir&&(it.kind==='zip'||it.kind==='apk'||it.kind==='preset');
+    h+='<div class="mk-item" style="padding:6px 8px"><div class="mk-head">'
+      +(it.dir?'<button data-nd-dir="'+esc(it.path||it.name)+'">进入</button>':'<input type="checkbox" class="nd-pick" data-nd="'+data+'"'+(canPick?'':' disabled')+'>')
+      +'<span class="mk-name">'+(it.dir?'<i class="dir-dot"></i>':'')+esc(it.name)+'</span>'
+      +'<span class="mk-meta">'+esc(badge)+' · '+(it.size!=null?fmt(it.size):'—')+'</span>'
+      +'</div></div>';
+  }
+  $('m30List').innerHTML=h||'<div class="note">该目录为空。</div>';
+  refreshM30Buttons();
+}
+function m30Progress(d){
+  ND.busy=true;refreshM30Buttons();
+  const phase=d.phase||'',name=d.name||'';
+  let tip='';
+  if(phase==='7z-need-unpack')tip='已跳过 '+name+'：7z 需先解压为 ZIP 或用「从文件夹导入」';
+  else if(phase==='unsupported')tip='已跳过非扩展包：'+name;
+  else {
+    const pct=d.total?Math.min(100,Math.round(d.done/d.total*100)):0;
+    const all=d.totalAll?Math.min(100,Math.round(d.doneAll/d.totalAll*100)):pct;
+    tip='网盘下载 '+name+' '+pct+'%（'+fmt(d.done)+' / '+fmt(d.total)+'）· 总进度 '+all+'%'
+      +(phase==='downloading'?' · 支持断点续传':'');
+    $('m30ProgBar').style.width=all+'%';
+    $('m30ProgWrap').style.display='block';
+  }
+  $('m30ProgText').textContent=tip;
+}
+function m30Init(){
+  if(!ndCall('m30Status')){
+    $('m30Stat').textContent='浏览器预览模式 · 网盘连接器需在应用内使用';
+    $('m30ConnectBtn').disabled=true;$('m30Browse').disabled=true;$('m30Download').disabled=true;
+    return;
+  }
+  try{m30StatusAccept(JSON.parse(B.m30Status()));}catch(e){}
+}
+$('m30SaveCred').onclick=()=>{
+  const k=$('m30AppKey').value.trim(),s=$('m30Secret').value.trim();
+  if(!k||!s){toast('请填写百度网盘开放平台的 AppKey 与 SecretKey',true);return;}
+  $('m30Secret').value='';
+  B.m30SetCredentials(k,s);toast('应用凭据已 AES-GCM 加密保存到本机私有目录');
+};
+$('m30ConnectBtn').onclick=()=>{ND.busy=true;refreshM30Buttons();B.m30Connect();toast('正在申请官方设备码…');};
+$('m30CancelBtn').onclick=()=>{B.m30CancelAuth();toast('已取消授权轮询');};
+$('m30DisconnectBtn').onclick=()=>{
+  if(!confirm('断开并清除本机加密 token？网盘侧授权需在网盘 App / 开放平台另行撤销。'))return;
+  B.m30Disconnect();$('m30AuthBox').style.display='none';$('m30List').innerHTML='';toast('已清除本机 token');
+};
+$('m30Browse').onclick=()=>{ND.busy=true;refreshM30Buttons();B.m30Browse($('m30Dir').value.trim()||'/','',0);};
+$('m30Up').onclick=()=>{
+  const p=(ND.dir||'/').replace(/\/+$/,'');if(p===''||p==='/'){toast('已在根目录');return;}
+  const up=p.substring(0,p.lastIndexOf('/'))||'/';B.m30Browse(up,'',0);
+};
+$('m30Find').onclick=()=>{
+  const q=$('m30Search').value.trim();if(!q){toast('请输入文件名关键词',true);return;}
+  ND.busy=true;refreshM30Buttons();B.m30Browse($('m30Dir').value.trim()||'/',q,0);
+};
+$('m30List').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-nd-dir]');
+  if(btn){const d=btn.dataset.ndDir;ND.busy=true;refreshM30Buttons();B.m30Browse(d,'',0);return;}
+  const cb=e.target.closest('input.nd-pick');
+  if(cb&&!cb.disabled)refreshM30Buttons();
+});
+$('m30Download').onclick=()=>{
+  const items=[...document.querySelectorAll('.nd-pick:checked:not(:disabled)')].map(x=>JSON.parse(x.dataset.nd));
+  if(!items.length){toast('请先勾选至少一个可导入文件',true);return;}
+  ND.busy=true;$('m30ProgWrap').style.display='block';$('m30ProgBar').style.width='0%';
+  $('m30ProgText').textContent='正在获取官方下载通道…';refreshM30Buttons();
+  B.m30Download(JSON.stringify(items),!!$('m30Clean').checked);
+};
+$('m30CleanNow').onclick=()=>{if(ndCall('m30CleanCache')){B.m30CleanCache();toast('本机网盘下载缓存已清理');}};
+$('m30All').onclick=()=>{document.querySelectorAll('.nd-pick:not(:disabled)').forEach(x=>x.checked=true);refreshM30Buttons();};
+$('m30None').onclick=()=>{document.querySelectorAll('.nd-pick').forEach(x=>x.checked=false);refreshM30Buttons();};
+
+/* ================= M32 自有 UI：五页切页 + 账号云存档 + 房间聊天 ================= */
+let ACCT={loggedIn:false};
+function switchPage(key){
+  if(typeof document.querySelectorAll!=='function')return;
+  document.querySelectorAll('.nav-item[data-go]').forEach(b=>{b.className='nav-item'+(b.dataset.go===key?' active':'');});
+  document.querySelectorAll('.page[data-page]').forEach(p=>{p.className='page'+(p.dataset.page===key?' active':'');});
+  if(key==='hub'&&MK.data)marketRender();
+  if(key==='rooms')refreshRoster();
+  if(key==='netdisk')ndRefreshSum();
+}
+function ndRefreshSum(){
+  if(typeof document.querySelectorAll!=='function')return;
+  const picks=[...document.querySelectorAll('.nd-pick:checked:not(:disabled)')];
+  let bytes=0;picks.forEach(x=>{try{bytes+=Number(JSON.parse(x.dataset.nd).size)||0;}catch(e){}});
+  $('m30PickedCount').textContent=String(picks.length);
+  $('m30PickedSize').textContent=fmt(bytes);
+  if(ND.connected){
+    $('m30AuthBar').className='auth-bar';
+    $('m30AuthBarText').textContent='已授权 · 百度网盘官方 OAuth 只读（仅读取你授权范围内的文件，不代存、不转存、不上传）';
+    $('m30Dot').textContent='已授权 · 本机加密 token';
+  }else{
+    $('m30AuthBar').className='auth-bar off';
+    $('m30AuthBarText').textContent='未授权 · 仅读取你授权范围内的文件，不代存、不转存、不上传';
+    $('m30Dot').textContent='官方 OAuth';
+  }
+}
+function renderAccount(d){
+  ACCT=d||{loggedIn:false};
+  const on=!!ACCT.loggedIn;
+  if(!on){
+    $('acctName').textContent='未登录';
+    $('acctMail').textContent='登录后可跨设备恢复设置、键位与启用扩展列表';
+    $('acctTag').textContent='本地模式';
+    $('saveExts').textContent='—';$('saveKeys').textContent='—';$('saveMatches').textContent='—';$('saveSyncAt').textContent='—';
+    $('friendList').textContent='登录后可查看好友在线状态并邀请同局。';
+    $('saveSyncNow').disabled=true;$('acctLogout').disabled=true;$('acctLogin').disabled=false;
+    return;
+  }
+  const prof=(ACCT.profiles||[])[0]||{}, save=(ACCT.saves||[])[0]||{};
+  const data=save.data||{};
+  $('acctName').textContent=prof.nickname||prof.username||'CloudBase 用户';
+  $('acctMail').textContent=prof.email||('UID '+ACCT.uid);
+  $('acctTag').textContent='云同步已开启';
+  $('saveExts').textContent=(data.enabledExtensions&&data.enabledExtensions.length)?data.enabledExtensions.join('、'):'（尚无云端列表）';
+  $('saveKeys').textContent=data.keybinds?('已保存 '+String(data.keybinds).length+' 字符'):'（尚无云端键位）';
+  $('saveMatches').textContent=(ACCT.matches||[]).length+' 条对局记录';
+  $('saveSyncAt').textContent=prof.last_sync?new Date(Number(prof.last_sync)).toLocaleString('zh-CN'):'尚未同步';
+  const fr=ACCT.friends||[];
+  $('friendList').innerHTML=fr.length?fr.map(f=>'<div class="friend-row"><i class="dot'+((f.online||f.status==='online')?'':' off')+'"></i>'
+    +esc(f.nickname||f.friend_id||'好友')+'<button data-invite="'+esc(f.friend_id||'')+'">邀请同局</button></div>').join(''):'暂无好友记录（可在联机房间邀请同局）';
+  $('saveSyncNow').disabled=false;$('acctLogout').disabled=false;$('acctLogin').disabled=true;
+  const canChat=!!(typeof ON!=='undefined'&&ON.roomKey);
+  $('chatSend').disabled=!canChat;$('chatRefresh').disabled=!canChat;
+}
+function renderChat(rows){
+  const box=$('chatLog');
+  if(!Array.isArray(rows)||!rows.length){box.innerHTML='<div class="chat-row sys">系统：暂无房间消息。</div>';return;}
+  box.innerHTML=rows.slice(-50).map(r=>{
+    const cls=!r.sender_id?'sys':(ACCT.loggedIn&&String(r.sender_id)===String(ACCT.uid)?'me':'peer');
+    const who=cls==='peer'?'<span class="who">'+esc(r.sender_name||'玩家')+'</span>':'';
+    return '<div class="chat-row '+cls+'">'+who+esc(r.content||'')+'</div>';
+  }).join('');
+  box.scrollTop=box.scrollHeight;
+}
+function initShell(){
+  if(typeof document.querySelectorAll!=='function')return;
+  document.querySelectorAll('.nav-item[data-go]').forEach(b=>b.onclick=()=>switchPage(b.dataset.go));
+  document.querySelectorAll('.src-card[data-src]').forEach(c=>c.onclick=()=>{
+    document.querySelectorAll('.src-card').forEach(x=>x.className='src-card'+(x===c?' active':''));
+    const k=c.dataset.src;
+    $('srcPickName').textContent=k==='apk'?'懒人包 APK（推荐 · 夜雨包直导）':(k==='zip'?'扩展 ZIP':'文件夹（直达可授权子目录）');
+    if(ndCall('extPickZip')&&(k==='apk'||k==='zip'))B.extPickZip();
+    else if(ndCall('extPickDir')){
+      const saved=$('pickSavedDir')&&!$('pickSavedDir').disabled;
+      if(saved&&ndCall('extProbeSavedDir'))B.extProbeSavedDir();
+      else B.extPickDir();
+    }
+  });
+  document.querySelectorAll('#mkCats .chip').forEach(c=>c.onclick=()=>{
+    document.querySelectorAll('#mkCats .chip').forEach(x=>x.className='chip'+(x===c?' on':''));
+    MK.category=c.dataset.cat;marketRender();
+  });
+  $('chatSend').onclick=()=>{
+    const t=($('chatInput').value||'').trim();if(!t){toast('请输入消息内容',true);return;}
+    if(!ndCall('m32ChatSend')){toast('房间聊天需在应用内登录后使用',true);return;}
+    $('chatInput').value='';B.m32ChatSend(ON.roomKey||'',t);
+  };
+  $('chatRefresh').onclick=()=>{if(ndCall('m32ChatFetch'))B.m32ChatFetch(ON.roomKey||'');};
+  $('acctLogin').onclick=()=>{
+    const u=($('acctUser').value||'').trim(),p=$('acctPass').value||'';
+    if(!u||!p){toast('请输入用户名 / 邮箱与密码',true);return;}
+    $('acctPass').value='';
+    if(ndCall('m32SignIn'))B.m32SignIn(u,p);else toast('账号云存档需在应用内使用',true);
+  };
+  $('acctLogout').onclick=()=>{if(ndCall('m32SignOut'))B.m32SignOut();};
+  $('saveSyncNow').onclick=()=>{if(ndCall('m32SaveSync'))B.m32SaveSync();};
+}
+initShell();
+marketLoad(false);
+refresh();
+m30Init();
+ndRefreshSum();
+try{renderAccount(JSON.parse(B.m32AccountStatus()));}catch(e){}
+</script>
+</body>
+</html>

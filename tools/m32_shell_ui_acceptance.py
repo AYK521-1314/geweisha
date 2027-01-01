@@ -29,10 +29,12 @@ ck("no_high_saturation_gradient",
    not re.search(r"linear-gradient\([^)]*(#[0-9a-fA-F]{3,6}[^)]*){3,}", css)
    and 'radial-gradient' not in css)
 
-# 2. 左侧固定功能栏 + 五页 + 大字序号
-ck("left_rail_five_entries",
-   'class="rail"' in html and 'class="rail-seal"' in html
-   and all(f'data-go="{k}"' in html for k in ("import", "hub", "netdisk", "rooms", "account")))
+# 2. 游戏设置内顶部导航 + 三合一模块同处（一键导入 / 扩展市场 / 网盘连接器）
+ck("settings_bar_five_entries",
+   'class="settings-bar"' in html and 'class="settings-seal"' in html
+   and '设置 › 戈帷杀扩展中心' in html
+   and all(f'data-go="{k}"' in html for k in ("import", "hub", "netdisk", "rooms", "account"))
+   and all(f'aria-label="{n}"' in html for n in ("一键导入", "扩展市场", "网盘连接器")))
 ck("five_pages_with_numerals",
    all(f'<div class="page-num">{n}</div>' in html for n in ("壹", "贰", "叁", "肆", "伍"))
    and all(f'data-page="{k}"' in html for k in ("import", "hub", "netdisk", "rooms", "account")))
