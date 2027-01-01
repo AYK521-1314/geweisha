@@ -69,7 +69,10 @@ html, body { margin: 0; padding: 0; height: 100%; background: #14100E; overflow:
     renderCredits();
   });
   window.Geweisha = {
-    onReturn: function(){},
+    onReturn: function(){
+      // 原生对局结束返回大厅：复位大厅状态（允许再次开局、重算适配、恢复音乐）
+      try { window.dispatchEvent(new Event('geweisha-return')); } catch(e) {}
+    },
     openThanks: showThanks,
     toast: function(m){ console.log('[geweisha]',m); }
   };

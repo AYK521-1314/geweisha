@@ -547,10 +547,9 @@ const LOBBY_CSS = `
 }
 .sl-root {
 	position: fixed;
-	left: 0;
-	top: 0;
-	width: var(--sl-vis-w, 100%);
-	height: var(--sl-vis-h, 100%);
+	inset: 0;
+	width: 100%;
+	height: 100%;
 	overflow: hidden;
 	background: #1a120a;
 }
@@ -595,14 +594,15 @@ const LOBBY_CSS = `
 	inset: 0;
 	pointer-events: none;
 }
+/* 官方 1103×514 整体等比缩放：舞台恒定居中，所有 UI 保持原始相对坐标，绝不拆层平移 */
 .sl-stage {
 	position: absolute;
-	left: 50%;
-	top: 50%;
+	inset: 0;
+	margin: auto;
 	width: ${STAGE_W}px;
 	height: ${STAGE_H}px;
 	transform-origin: center center;
-	transform: translate(-50%, -50%) scale(var(--sl-scale, 1));
+	transform: scale(var(--sl-scale, 1));
 	pointer-events: auto;
 }
 .sl-layer {
@@ -616,21 +616,17 @@ const LOBBY_CSS = `
 .sl-layer-top {
 	animation: sl-in-top 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-/* 不同屏幕宽高比：四边 UI 按溢出量贴边补偿，中间模式卡始终居中，背景 cover 铺满 */
 .sl-layer-left {
 	top: 36.24px;
-	transform: translateX(calc(-1 * var(--sl-ex-x, 0px)));
 	animation: sl-in-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .sl-layer-right {
 	left: 992.7px;
 	top: 36.24px;
-	transform: translateX(var(--sl-ex-x, 0px));
 	animation: sl-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .sl-layer-under {
 	top: 467.74px;
-	transform: translateY(var(--sl-ex-y, 0px));
 	animation: sl-in-bottom 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .sl-layer-center {
@@ -645,16 +641,16 @@ const LOBBY_CSS = `
 	to { transform: translateY(0); opacity: 1; }
 }
 @keyframes sl-in-bottom {
-	from { transform: translateY(calc(90px + var(--sl-ex-y, 0px))); opacity: 0; }
-	to { transform: translateY(var(--sl-ex-y, 0px)); opacity: 1; }
+	from { transform: translateY(90px); opacity: 0; }
+	to { transform: translateY(0); opacity: 1; }
 }
 @keyframes sl-in-left {
-	from { transform: translateX(calc(-120px - var(--sl-ex-x, 0px))); opacity: 0; }
-	to { transform: translateX(calc(-1 * var(--sl-ex-x, 0px))); opacity: 1; }
+	from { transform: translateX(-120px); opacity: 0; }
+	to { transform: translateX(0); opacity: 1; }
 }
 @keyframes sl-in-right {
-	from { transform: translateX(calc(120px + var(--sl-ex-x, 0px))); opacity: 0; }
-	to { transform: translateX(var(--sl-ex-x, 0px)); opacity: 1; }
+	from { transform: translateX(120px); opacity: 0; }
+	to { transform: translateX(0); opacity: 1; }
 }
 @keyframes sl-fly-mode {
 	from { transform: translate(calc(-50% + 260px), -50%) scale(0.95); opacity: 0; }
@@ -1284,35 +1280,26 @@ class ShoushaLobbySplash {
 
 		this.updateScale = () => {
 			if (!this.stageEl || !this.root) return;
-			// 以真实屏幕/可见视口为准，自动适配任意手机横屏宽高比（不写死分辨率）：
-			// 真机优先取原生屏幕尺寸（免疫 WebView 布局视口虚宽/偏移）；
-			// 浏览器回退 visualViewport × scale 真实可见 CSS 像素。
-			let hw = null;
-			try {
-				const raw = window.GeweishaBridge && window.GeweishaBridge.screenMetrics
-					? window.GeweishaBridge.screenMetrics() : '';
-				if (raw) {
-					const parsed = JSON.parse(raw);
-					if (parsed.w > 0 && parsed.h > 0) hw = parsed;
-				}
-			} catch {}
-			const vv = window.visualViewport;
-			const rawW = this.root.clientWidth || document.body.clientWidth || window.innerWidth || 1;
-			const rawH = this.root.clientHeight || document.body.clientHeight || window.innerHeight || 1;
-			const visW = Math.max(1, hw ? hw.w : (vv && vv.width > 0 ? vv.width * (vv.scale || 1) : rawW));
-			const visH = Math.max(1, hw ? hw.h : (vv && vv.height > 0 ? vv.height * (vv.scale || 1) : rawH));
-			const scale = Math.min(visW / STAGE_W, visH / STAGE_H);
-			// 等比缩放保证内容不裁切、不变形；多余宽高由背景 cover 铺满，四边 UI 贴边补偿
-			const exX = Math.max(0, (visW / scale - STAGE_W) / 2);
-			const exY = Math.max(0, (visH / scale - STAGE_H) / 2);
-			this.root.style.setProperty('--sl-vis-w', `${visW}px`);
-			this.root.style.setProperty('--sl-vis-h', `${visH}px`);
+			// 官方等比缩放：只以大厅根节点实际可见 CSS 视口为准（.sl-root 恒 fixed inset:0 铺满 WebView），
+			// scale = min(视口宽/基准宽, 视口高/基准高)，整张 1103×514 舞台一起缩放并恒定居中，
+			// 所有 UI 元素的相对坐标 100% 保持官方原版；背景由 .sl-bg cover 铺满任意宽高比。
+			// 绝不使用原生物理像素或拆分四边平移——那会导致坐标偏移、比例错乱与点击错位。
+			const vw = Math.max(1, this.root.clientWidth || document.documentElement.clientWidth || window.innerWidth || 1);
+			const vh = Math.max(1, this.root.clientHeight || document.documentElement.clientHeight || window.innerHeight || 1);
+			const scale = Math.min(vw / STAGE_W, vh / STAGE_H);
 			this.root.style.setProperty('--sl-scale', `${scale}`);
-			this.root.style.setProperty('--sl-ex-x', `${exX}px`);
-			this.root.style.setProperty('--sl-ex-y', `${exY}px`);
 		};
 		this.updateScale();
 		this.onResize = () => this.updateScale();
+		// 原生对局返回大厅时复位：允许再次点模式开局、恢复大厅音乐、重算等比缩放
+		this.onReturn = () => {
+			this.exiting = false;
+			this.closeOverlay();
+			this.closeSubView();
+			this.updateScale();
+			this.initAudio();
+		};
+		window.addEventListener('geweisha-return', this.onReturn);
 		window.addEventListener('resize', this.onResize);
 		if (window.visualViewport) {
 			window.visualViewport.addEventListener('resize', this.onResize);
@@ -3096,6 +3083,14 @@ class ShoushaLobbySplash {
 
 	// ---------- 音频控制 ----------
 	initAudio() {
+		if (this.unsubAudio) {
+			this.unsubAudio();
+			this.unsubAudio = null;
+		}
+		if (this.bgmAudio) {
+			try { this.bgmAudio.pause(); } catch {}
+			this.bgmAudio = null;
+		}
 		const enabled = lib.config?.[MUSIC_CFG_KEY] !== false;
 		const base = getLobbyBase();
 		const audio = new Audio(`${base}audio/outgame.mp3`);
@@ -3253,6 +3248,7 @@ class ShoushaLobbySplash {
 
 	async dispose(node) {
 		this.closeOverlay();
+		if (this.onReturn) window.removeEventListener('geweisha-return', this.onReturn);
 		if (this.onResize) {
 			window.removeEventListener('resize', this.onResize);
 			if (window.visualViewport) {
