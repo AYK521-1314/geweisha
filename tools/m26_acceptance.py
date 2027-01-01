@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--data")
     ap.add_argument("--out", default=str(TMP / "m26_report.json"))
     ap.add_argument("--work", default=str(TMP / "workspace"))
+    ap.add_argument("--smoke-zip", help="可选：真实多 GB ZIP64 包，额外做中央目录探测与单 UI 扩展流式安装冒烟")
     args = ap.parse_args()
 
     if not CORE_CLASSES.is_dir():
@@ -186,6 +187,21 @@ def main():
     (src_dir / "extension/手杀ui/extension.js").write_text("game.import('extension',()=>{})", encoding="utf-8")
     (src_dir / "无名杀 - 数据 - by夜雨触花开").write_bytes(src["data"].read_bytes())
     report["checks"]["probe_dir"] = cli("probe", src_dir)["probe"]["items"]
+
+    if args.smoke_zip and Path(args.smoke_zip).is_file():
+        smoke_root = work / "smoke_zip64"
+        pr = cli("probe", args.smoke_zip)
+        small = [x for x in pr["probe"]["items"] if x["hasEntry"] and x["bytes"] < 50 * 1024 * 1024]
+        smoke = {"path": args.smoke_zip, "bytes": Path(args.smoke_zip).stat().st_size,
+                 "probe_elapsed_s": pr["_elapsed_s"], "extensions": len(pr["probe"]["items"])}
+        if small:
+            pick = small[0]["name"]
+            ins3 = cli("install", args.smoke_zip, pick, "--root", smoke_root / "extension", "--ui-auto")
+            smoke["install_name"] = pick
+            smoke["install_elapsed_s"] = ins3["_elapsed_s"]
+            smoke["installed"] = ins3["report"]["installed"]
+            smoke["post"] = check_install(smoke_root, pick)
+        report["checks"]["real_bundle_smoke"] = smoke
 
     ok = all([
         report["checks"]["preset_decode"]["keybindCount"] > 0,
