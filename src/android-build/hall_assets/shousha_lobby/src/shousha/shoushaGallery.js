@@ -494,8 +494,31 @@ function getAssetBase() {
 
 function loadSkinsIndex() {
 	if (!skinsIndexPromise) {
-		skinsIndexPromise = fetch(`${getExtBase()}assets/skins-index.json`)
+		// file:// 域下 fetch() 被 WebView CORS 拦截，失败时回落 XHR（真机路径）
+		const url = `${getExtBase()}assets/skins-index.json`;
+		skinsIndexPromise = fetch(url)
 			.then(res => (res.ok ? res.json() : {}))
+			.catch(err => {
+				if (!(err instanceof TypeError)) return {};
+				return new Promise(resolve => {
+					const xhr = new XMLHttpRequest();
+					xhr.open('GET', url, true);
+					xhr.onload = () => {
+						if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
+							try {
+								resolve(JSON.parse(xhr.responseText));
+							} catch {
+								resolve({});
+							}
+						} else {
+							resolve({});
+						}
+					};
+					xhr.onerror = () => resolve({});
+					xhr.send(null);
+				});
+			})
+			.then(res => (res && typeof res === 'object' ? res : {}))
 			.catch(() => ({}));
 	}
 	return skinsIndexPromise;

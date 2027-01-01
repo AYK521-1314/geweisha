@@ -166,12 +166,42 @@ function loadImage(url) {
 	});
 }
 
+// file:// 域下 Android WebView 的 fetch() 一律被 CORS 拦截（setAllowFileAccessFromFileURLs
+// 只放行 XHR），fetch 直接 reject；因此先用 fetch（http 部署），失败回落 XHR（file:// 真机）。
+function fetchJSON(url) {
+	return fetch(url)
+		.then(res => {
+			if (!res.ok) throw new Error(`图集描述加载失败: ${url} (${res.status})`);
+			return res.json();
+		})
+		.catch(err => {
+			// 仅网络类失败（file:// 被 CORS 拦截等 TypeError）回落 XHR；HTTP 状态错误直接上抛
+			if (!(err instanceof TypeError)) throw err;
+			return new Promise((resolve, reject) => {
+				const xhr = new XMLHttpRequest();
+				xhr.open('GET', url, true);
+				xhr.onload = () => {
+					// file:// 协议成功时 status 为 0
+					if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
+						try {
+							resolve(JSON.parse(xhr.responseText));
+						} catch (err2) {
+							reject(new Error(`图集描述 JSON 解析失败: ${url}`));
+						}
+					} else {
+						reject(new Error(`图集描述加载失败: ${url} (${xhr.status})`));
+					}
+				};
+				xhr.onerror = () => reject(new Error(`图集描述加载失败: ${url}`));
+				xhr.send(null);
+			});
+		});
+}
+
 async function loadAtlas(key, pngUrl, jsonUrl) {
 	if (atlasCache.has(key)) return atlasCache.get(key);
 	const promise = (async () => {
-		const [img, res] = await Promise.all([loadImage(pngUrl), fetch(jsonUrl)]);
-		if (!res.ok) throw new Error(`图集描述加载失败: ${jsonUrl} (${res.status})`);
-		const data = await res.json();
+		const [img, data] = await Promise.all([loadImage(pngUrl), fetchJSON(jsonUrl)]);
 		return {
 			img,
 			frames: data.frames || {},
