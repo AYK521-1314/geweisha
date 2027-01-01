@@ -15,6 +15,24 @@ SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
 )
 OUT = Path("src/android-build/hall_assets/orig_guofeng/index.html")
 
+# ---- M22 致谢数据：licenses/INDEX.tsv 注入为 window.__GW_CREDITS（与官网致谢区同源）----
+def _load_credits():
+    idx = Path("licenses/INDEX.tsv")
+    rows = []
+    if idx.exists():
+        lines = idx.read_text(encoding="utf-8").splitlines()
+        for l in lines[1:]:
+            parts = l.split("\t")
+            if len(parts) >= 2 and parts[0].strip():
+                rows.append({
+                    "repo": parts[0].strip(),
+                    "lic": parts[1].strip(),
+                    "note": (parts[4].strip() if len(parts) >= 5 else ""),
+                })
+    return rows
+
+CREDITS_JSON = __import__("json").dumps(_load_credits(), ensure_ascii=False)
+
 text = SRC.read_text(encoding="utf-8")
 
 css_start = text.index("<style")
@@ -303,13 +321,32 @@ EXTRA_HTML = """
   </div>
   <div class="gw-foot"><span>扩展属用户自备内容：只落本机、不上传、不分发、不连官服</span><span>v0.1.0 · V1 扩展插槽</span></div>
 </div>
+<div class="gw-overlay" id="stageThanks" style="display:none">
+  <header class="gw-head"><h2>开源致谢</h2><span class="gw-sub">基于开源社区逐仓贡献构建</span>
+    <button class="gw-back" id="thanksClose">关闭</button></header>
+  <div class="gw-body">
+    <div class="fn-card"><h3>致谢</h3>
+      <p>本项目基于无名杀（<a href="https://github.com/libnoname/noname" rel="noopener" target="_blank">libnoname/noname</a>，GPL-3.0）
+        与开源社区大厅（<a href="https://github.com/tangyeyu/shousha-ui-wumingsha" rel="noopener" target="_blank">shousha-ui-wumingsha</a>，GPL-3.0）构建，
+        武将、皮肤、扩展内容来自开源社区<b>逐仓贡献</b>。</p>
+      <p style="color:#a49376">本弹窗仅在首次启动与版本大更新后出现一次；可随时在 功能 → 「关于 · 致谢」 再次查看完整名单。</p>
+      <div class="fn-btns">
+        <button class="gw-btn" id="thanksStart">知道了 · 开始游戏</button>
+        <button class="gw-btn ghost" id="thanksList">完整致谢名单（88 仓）</button>
+      </div>
+    </div>
+    <div class="fn-card" id="thanksListBox" style="display:none"><h3>完整致谢名单（与官网致谢区、licenses/INDEX.tsv 同源）</h3>
+      <div id="thanksListBody" style="max-height:52vh;overflow:auto"></div></div>
+  </div>
+  <div class="gw-foot"><span>免费非商业 · 开源对应源码全公开</span><span>v0.1.0 · M22 致谢弹窗</span></div>
+</div>
 <div class="gw-toast" id="gwToast"></div>
 """
 
 JS = r"""
 (function(){
   var BR = window.GeweishaBridge;
-  var ids = ['stage1','stage2','stage3','stageCodex','stageSkins','stageFn','stageExt'];
+  var ids = ['stage1','stage2','stage3','stageCodex','stageSkins','stageFn','stageExt','stageThanks'];
   var cur = 'stage1';
   var toastTimer = null;
 
@@ -612,7 +649,7 @@ JS = r"""
     ['累计馈赠','gift'],['觅贤','recruit'],['活动','activity'],['帷幄礼','weiwo'],['将令','ling'],
     ['月俸','salary'],['信件','mail'],['商城','shop'],['官阶','rank'],['将灵','spirit'],
     ['招募','recruit'],['公会','guild'],['包裹','package'],['成长','growth'],['新途','growth'],
-    ['聊天','chat'],['开房间','room']
+    ['聊天','chat'],['开房间','room'],['关于','about'],['设置','about']
   ];
   function fnKeyOf(txt){
     var s=clean(txt);
@@ -644,7 +681,8 @@ JS = r"""
     ling:['将令','将令等级与奖励'],
     chat:['世界频道','离线同人无联网频道'],
     room:['开房间','本地 AI 对局'],
-    codex:['将星录','查看全部武将']
+    codex:['将星录','查看全部武将'],
+    about:['关于 · 致谢','开源致谢与 88 仓逐仓署名']
   };
 
   function card(title, body, btns){
@@ -792,6 +830,11 @@ JS = r"""
       html += '<div class="fn-hero">'+
         card('开房间','<p>离线版本不提供房间码联机，可直接开本地 AI 对局。</p>', btn('startRoom','开始本地 5 人局'))+
         '</div>';
+    } else if(key==='about'){
+      html += '<div class="fn-hero">'+
+        card('开源致谢','<p>本项目基于无名杀（libnoname/noname，GPL-3.0）与开源社区大厅（tangyeyu/shousha-ui-wumingsha，GPL-3.0）构建，武将、皮肤、扩展内容来自开源社区逐仓贡献。</p><p>完整名单与官网致谢区、licenses/INDEX.tsv 同源。</p>',
+             btn('openThanks','查看完整致谢名单（88 仓）'))+
+        '</div>';
     } else {
       html += '<div class="fn-card"><h3>'+t[0]+'</h3><p>离线同人版本暂未提供该模块。</p></div>';
     }
@@ -886,6 +929,7 @@ JS = r"""
     else if(act==='goArena'){ openFn('arena'); return; }
     else if(act==='goCodex'){ showCodex(); return; }
     else if(act==='goSkins'){ showSkins(); return; }
+    else if(act==='openThanks'){ openThanks(); return; }
     save(); syncTop();
     if(msg){
       if(act.indexOf('recruit')===0){ S.lastRecruit=msg; save(); }
@@ -1225,6 +1269,46 @@ JS = r"""
   };
   show('stage1');
   syncTop();
+
+  // ================= M22 开源致谢弹窗 =================
+  function renderCredits(){
+    var box=document.getElementById('thanksListBody'); if(!box) return;
+    var data=window.__GW_CREDITS||[];
+    if(!data.length){ box.innerHTML='<div class="fn-empty">致谢名单数据缺失。</div>'; return; }
+    var h='<table style="width:100%;border-collapse:collapse;font-size:15px;color:#e6dcc4">';
+    h+='<tr style="color:#C8A45C"><th style="text-align:left;padding:6px 8px">#</th>'+
+       '<th style="text-align:left;padding:6px 8px">仓库</th><th style="text-align:left;padding:6px 8px">许可证</th>'+
+       '<th style="text-align:left;padding:6px 8px">说明</th></tr>';
+    data.forEach(function(c,i){
+      h+='<tr><td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2)">'+(i+1)+'</td>'+
+         '<td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2)">'+c.repo+'</td>'+
+         '<td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2)">'+c.lic+'</td>'+
+         '<td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2);color:#a99778">'+(c.note||'')+'</td></tr>';
+    });
+    box.innerHTML=h+'</table>';
+  }
+  function openThanks(){
+    renderCredits();
+    show('stageThanks');
+  }
+  function closeThanks(){ show('stage1'); syncTop(); }
+  // 首次启动弹一次、大版本更新后再弹一次（localStorage 记录按版本号区分）
+  function maybeShowThanks(){
+    try{
+      var key='geweisha_thanks_seen_v0_1_0';
+      if(!localStorage.getItem(key)){
+        localStorage.setItem(key, String(Date.now()));
+        setTimeout(openThanks, 500);
+      }
+    }catch(e){}
+  }
+  document.getElementById('thanksClose').addEventListener('click', closeThanks);
+  document.getElementById('thanksStart').addEventListener('click', closeThanks);
+  document.getElementById('thanksList').addEventListener('click', function(){
+    var b=document.getElementById('thanksListBox');
+    b.style.display = (b.style.display==='none' || !b.style.display) ? 'block' : 'none';
+  });
+  maybeShowThanks();
 })();
 """
 
@@ -1238,7 +1322,9 @@ html = (
     + svg_sym
     + "\n<div class=\"viewport\"><div class=\"stage-wrap\" id=\"stageWrap\">\n"
     + stage1 + "\n" + stage2 + "\n" + stage3 + "\n" + EXTRA_HTML
-    + "\n</div></div>\n<script src=\"../heroes/index.js\"></script>\n<script>\n" + JS + "\n</script>\n</body>\n</html>\n"
+    + "\n</div></div>\n<script src=\"../heroes/index.js\"></script>\n"
+    + "<script>window.__GW_CREDITS=" + CREDITS_JSON + ";</script>\n"
+    + "<script>\n" + JS + "\n</script>\n</body>\n</html>\n"
 )
 
 OUT.parent.mkdir(parents=True, exist_ok=True)

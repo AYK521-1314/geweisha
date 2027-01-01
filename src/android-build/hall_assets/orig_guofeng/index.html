@@ -870,15 +870,35 @@ html.compact .ext-item{padding:10px 14px}
   </div>
   <div class="gw-foot"><span>扩展属用户自备内容：只落本机、不上传、不分发、不连官服</span><span>v0.1.0 · V1 扩展插槽</span></div>
 </div>
+<div class="gw-overlay" id="stageThanks" style="display:none">
+  <header class="gw-head"><h2>开源致谢</h2><span class="gw-sub">基于开源社区逐仓贡献构建</span>
+    <button class="gw-back" id="thanksClose">关闭</button></header>
+  <div class="gw-body">
+    <div class="fn-card"><h3>致谢</h3>
+      <p>本项目基于无名杀（<a href="https://github.com/libnoname/noname" rel="noopener" target="_blank">libnoname/noname</a>，GPL-3.0）
+        与开源社区大厅（<a href="https://github.com/tangyeyu/shousha-ui-wumingsha" rel="noopener" target="_blank">shousha-ui-wumingsha</a>，GPL-3.0）构建，
+        武将、皮肤、扩展内容来自开源社区<b>逐仓贡献</b>。</p>
+      <p style="color:#a49376">本弹窗仅在首次启动与版本大更新后出现一次；可随时在 功能 → 「关于 · 致谢」 再次查看完整名单。</p>
+      <div class="fn-btns">
+        <button class="gw-btn" id="thanksStart">知道了 · 开始游戏</button>
+        <button class="gw-btn ghost" id="thanksList">完整致谢名单（88 仓）</button>
+      </div>
+    </div>
+    <div class="fn-card" id="thanksListBox" style="display:none"><h3>完整致谢名单（与官网致谢区、licenses/INDEX.tsv 同源）</h3>
+      <div id="thanksListBody" style="max-height:52vh;overflow:auto"></div></div>
+  </div>
+  <div class="gw-foot"><span>免费非商业 · 开源对应源码全公开</span><span>v0.1.0 · M22 致谢弹窗</span></div>
+</div>
 <div class="gw-toast" id="gwToast"></div>
 
 </div></div>
 <script src="../heroes/index.js"></script>
+<script>window.__GW_CREDITS=[{"repo": "libnoname/noname", "lic": "GPL-3.0", "note": ""}, {"repo": "lieren2023/noname-for-dummies", "lic": "GPL-3.0", "note": ""}, {"repo": "wumouren114/reconstruct-sgs-noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Tipx-L/decade-ui", "lic": "GPL-3.0", "note": ""}, {"repo": "nonameMaodie/PS-character", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "1429825668/qianhuan", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "yx-lingmeng/Dream-of-Stars", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "shibaiderman096/noname-extension-hufenghuanyu", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "buwansgs/noname-extension", "lic": "MIT", "note": ""}, {"repo": "PZ157/noname_daluandou", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "juanowen/cc3-spine-clothes", "lic": "CC0-1.0", "note": ""}, {"repo": "Helasisy1984/Noname-Liuli-Modified", "lic": "GPL-3.0", "note": ""}, {"repo": "noname-jilue/jilue", "lic": "LGPL-2.1", "note": ""}, {"repo": "pryusnut/jiangling", "lic": "AGPL-3.0", "note": ""}, {"repo": "Ykinya/noname", "lic": "GPL-3.0-or-later", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "tangyeyu/shousha-ui-wumingsha", "lic": "GPL-3.0", "note": "多功能大厅骨架（GPL-3.0）：M22 逐文件分流 A 类 267 文件进包（代码+MIT eruda），官方素材 4991 文件 0 进包，见 docs/shousha_audit/"}, {"repo": "zziyoo/decadeUI", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Viridian8520/decadeUI--mx", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "ankhspirit/10thjl", "lic": "AGPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "ZhuYing-official/diy_noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Ethereal1679/DIY-NoName-Genuine", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "dark789g-ux/noname_agent", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "xincheng213618/sanguosha-dotnet", "lic": "MIT", "note": ""}, {"repo": "fossifer/noname-sgs", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "yusanshi/noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "zhuhongd/sanguosha", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "TypeThe0ry/NoName-Plus", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "YiZiyang321/noname-guozhan", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "WuXiaTux/noname-for-dummies", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "RancherJie/noname_xingbei_extension", "lic": "GPL-3.0", "note": ""}, {"repo": "yaozongchao/colin-sanguosha", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "karimvern/YongYe-kar", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Ysky114/yzs_Extension", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "steveeyre/SGSOffline", "lic": "GPL-3.0", "note": ""}, {"repo": "lwtmusou/touhoukill", "lic": "GPL-3.0-or-later", "note": ""}, {"repo": "feisuzhu/thbattle", "lic": "GPL-3.0", "note": ""}, {"repo": "a11034/genshinEnhanced", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Antarctics/GirlsBand-Noname-Expansion", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Mushi1212/ShuiPoNiangShan", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "RIsiSky/noname-yys", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "i-m-ytmz/noname_Galextension", "lic": "MIT", "note": ""}, {"repo": "NihilismOracle/noname-Nihilism-Oracle", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "CircleCly/STS2-SanguoshaCardVoices", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "iceburgy/noname-tractor", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Loihan/noname-damengqianqiu", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Newaser/newaser-general-pack", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "yinyanfr/xxtp", "lic": "GPL-3.0", "note": ""}, {"repo": "Mogara/QSanguosha", "lic": "GPL-3.0(代码)/CC BY-NC-ND 4.0(素材)", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "02berry/sanguosha-assistant-legacy", "lic": "MIT(代码)/第三方素材", "note": ""}, {"repo": "DuYu1305/noname-YiJiangChengMing", "lic": "GPL-3.0", "note": ""}, {"repo": "c12c24/w-w-w", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "jinyan438/HHyouhua", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Buzzshock/dceadeUIX", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "zziyoo/decadeUi-Stars", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Nineeeeeee/noname-custom-builds", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "mingge123-s/noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "xiaochunjie3212/noname-shuangjiang", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "magisk317/noname-pwa", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "muxinyu1/noname-webfix", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Shu-Ying/noname-shuying", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "polarbear037/personal-decadeUI", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "RancherJie/noname_xingbei", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "a1544676809/QSanguosha-v2", "lic": "GPL-3.0", "note": ""}, {"repo": "nonameShijian/noname-shijian-android", "lic": "GPL-3.0", "note": ""}, {"repo": "orochiwhf123/Qsanguosha-v1-orochiwhf", "lic": "GPL-3.0", "note": ""}, {"repo": "yooruh/BTS_for_noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "iceburgy/noname-tractor-old", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "libccy/noname-app", "lic": "MIT", "note": ""}, {"repo": "nineMangos/PS-character", "lic": "AGPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "KoWming/Noname-PSVita", "lic": "GPL-3.0", "note": ""}, {"repo": "nonameShijian/noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Buzzshock/decadeUI", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Antarctics/XEcho-Noname-Extension", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Mogara/QSanguosha-v2", "lic": "MIT", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Mogara/QSanguosha-For-Hegemony", "lic": "MIT", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "xiaojuqs/noname", "lic": "GPL-3.0", "note": ""}, {"repo": "he2009/QianhuanLingyin", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "hongmoxian/sanguo-kill2", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "PaoZero0/noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "diandian157/decadeUI", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "3371152010/noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "chen079/noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "Gloduck/noname", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "leil30/nonamek", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "VoltageFeedback/noname-customized", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "weeeek/SNH48Kill", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "donle/sgs", "lic": "GPL-3.0", "note": ""}, {"repo": "baisebaoma/jianyu", "lic": "GPL-3.0", "note": "无独立 LICENSE 全文（按作者声明/上游共享授权）"}, {"repo": "GDevelop/Jade Dynasty UI", "lic": "CC0-1.0", "note": "M18 默认大厅 9-slice 控件底座"}, {"repo": "Noto Sans CJK SC (OFL subset)", "lic": "OFL-1.1", "note": "M18 大厅中文字体子集"}, {"repo": "原创国风主视觉(Agnes 免费模型)", "lic": "Original / CC0-1.0 dedication", "note": "13 张原创国风主视觉"}];</script>
 <script>
 
 (function(){
   var BR = window.GeweishaBridge;
-  var ids = ['stage1','stage2','stage3','stageCodex','stageSkins','stageFn','stageExt'];
+  var ids = ['stage1','stage2','stage3','stageCodex','stageSkins','stageFn','stageExt','stageThanks'];
   var cur = 'stage1';
   var toastTimer = null;
 
@@ -1181,7 +1201,7 @@ html.compact .ext-item{padding:10px 14px}
     ['累计馈赠','gift'],['觅贤','recruit'],['活动','activity'],['帷幄礼','weiwo'],['将令','ling'],
     ['月俸','salary'],['信件','mail'],['商城','shop'],['官阶','rank'],['将灵','spirit'],
     ['招募','recruit'],['公会','guild'],['包裹','package'],['成长','growth'],['新途','growth'],
-    ['聊天','chat'],['开房间','room']
+    ['聊天','chat'],['开房间','room'],['关于','about'],['设置','about']
   ];
   function fnKeyOf(txt){
     var s=clean(txt);
@@ -1213,7 +1233,8 @@ html.compact .ext-item{padding:10px 14px}
     ling:['将令','将令等级与奖励'],
     chat:['世界频道','离线同人无联网频道'],
     room:['开房间','本地 AI 对局'],
-    codex:['将星录','查看全部武将']
+    codex:['将星录','查看全部武将'],
+    about:['关于 · 致谢','开源致谢与 88 仓逐仓署名']
   };
 
   function card(title, body, btns){
@@ -1361,6 +1382,11 @@ html.compact .ext-item{padding:10px 14px}
       html += '<div class="fn-hero">'+
         card('开房间','<p>离线版本不提供房间码联机，可直接开本地 AI 对局。</p>', btn('startRoom','开始本地 5 人局'))+
         '</div>';
+    } else if(key==='about'){
+      html += '<div class="fn-hero">'+
+        card('开源致谢','<p>本项目基于无名杀（libnoname/noname，GPL-3.0）与开源社区大厅（tangyeyu/shousha-ui-wumingsha，GPL-3.0）构建，武将、皮肤、扩展内容来自开源社区逐仓贡献。</p><p>完整名单与官网致谢区、licenses/INDEX.tsv 同源。</p>',
+             btn('openThanks','查看完整致谢名单（88 仓）'))+
+        '</div>';
     } else {
       html += '<div class="fn-card"><h3>'+t[0]+'</h3><p>离线同人版本暂未提供该模块。</p></div>';
     }
@@ -1455,6 +1481,7 @@ html.compact .ext-item{padding:10px 14px}
     else if(act==='goArena'){ openFn('arena'); return; }
     else if(act==='goCodex'){ showCodex(); return; }
     else if(act==='goSkins'){ showSkins(); return; }
+    else if(act==='openThanks'){ openThanks(); return; }
     save(); syncTop();
     if(msg){
       if(act.indexOf('recruit')===0){ S.lastRecruit=msg; save(); }
@@ -1794,6 +1821,46 @@ html.compact .ext-item{padding:10px 14px}
   };
   show('stage1');
   syncTop();
+
+  // ================= M22 开源致谢弹窗 =================
+  function renderCredits(){
+    var box=document.getElementById('thanksListBody'); if(!box) return;
+    var data=window.__GW_CREDITS||[];
+    if(!data.length){ box.innerHTML='<div class="fn-empty">致谢名单数据缺失。</div>'; return; }
+    var h='<table style="width:100%;border-collapse:collapse;font-size:15px;color:#e6dcc4">';
+    h+='<tr style="color:#C8A45C"><th style="text-align:left;padding:6px 8px">#</th>'+
+       '<th style="text-align:left;padding:6px 8px">仓库</th><th style="text-align:left;padding:6px 8px">许可证</th>'+
+       '<th style="text-align:left;padding:6px 8px">说明</th></tr>';
+    data.forEach(function(c,i){
+      h+='<tr><td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2)">'+(i+1)+'</td>'+
+         '<td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2)">'+c.repo+'</td>'+
+         '<td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2)">'+c.lic+'</td>'+
+         '<td style="padding:5px 8px;border-top:1px solid rgba(200,164,92,.2);color:#a99778">'+(c.note||'')+'</td></tr>';
+    });
+    box.innerHTML=h+'</table>';
+  }
+  function openThanks(){
+    renderCredits();
+    show('stageThanks');
+  }
+  function closeThanks(){ show('stage1'); syncTop(); }
+  // 首次启动弹一次、大版本更新后再弹一次（localStorage 记录按版本号区分）
+  function maybeShowThanks(){
+    try{
+      var key='geweisha_thanks_seen_v0_1_0';
+      if(!localStorage.getItem(key)){
+        localStorage.setItem(key, String(Date.now()));
+        setTimeout(openThanks, 500);
+      }
+    }catch(e){}
+  }
+  document.getElementById('thanksClose').addEventListener('click', closeThanks);
+  document.getElementById('thanksStart').addEventListener('click', closeThanks);
+  document.getElementById('thanksList').addEventListener('click', function(){
+    var b=document.getElementById('thanksListBox');
+    b.style.display = (b.style.display==='none' || !b.style.display) ? 'block' : 'none';
+  });
+  maybeShowThanks();
 })();
 
 </script>
