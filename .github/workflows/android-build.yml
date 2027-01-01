@@ -35,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: M24 compliance gate (no official B-class assets in public repo)
+        run: python3 tools/check_banned_assets.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

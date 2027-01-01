@@ -21,7 +21,8 @@ import com.badlogic.gdx.utils.viewport.Viewport;
  * 对局由 core 的 MatchSession 驱动（后台线程 60Hz 固定步长），UI 只投递操作意图并读取不可变快照。
  */
 public final class AndroidHallGame implements ApplicationListener {
-    public static final String DEFAULT_THEME = "orig_guofeng";
+    /** M22：默认大厅直接使用 tangyeyu/shousha-ui-wumingsha 真实大厅，自研 orig_guofeng 已删除 */
+    public static final String DEFAULT_THEME = "shousha_lobby";
     /** KEEP：原有 7 套开源 UI 主题，仅切换视觉与主题名，不删除、不改名。 */
     public static final String[] STYLES = {
         "palm_hall", "classic_table", "hero_codex", "online_table",
@@ -171,11 +172,10 @@ public final class AndroidHallGame implements ApplicationListener {
     void runResourceCheck() {
         int art = 0;
         String[] arts = {
-            "hall_orig/art/hall_main.png", "hall_orig/art/hall_curtain.png", "hall_orig/art/hall_halberd.png",
-            "hall_orig/art/bg_ink_mountain.png", "hall_orig/art/panel_battle.png", "hall_orig/art/panel_codex.png",
-            "hall_orig/art/panel_download.png", "hall_orig/art/ops_recruit.png", "hall_orig/art/ops_event.png",
-            "hall_orig/art/ops_rank.png", "hall_orig/art/ops_gift.png", "hall_orig/art/hall_bamboo.png",
-            "hall_orig/art/ornament_cloud.png"
+            "shousha_lobby/assets/lobby/themes/经典主题/bg.jpg",
+            "shousha_lobby/assets/lobby/themes/至臻黑金/bg.jpg",
+            "shousha_lobby/assets/lobby/themes/龙腾万里/bg.jpg",
+            "shousha_lobby/assets/lobby/themes/花朝月夕/bg.jpg"
         };
         for (String a : arts) if (Gdx.files.internal(a).exists()) art++;
         int heroes = codex.availableHeroPortraits();

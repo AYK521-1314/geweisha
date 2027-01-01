@@ -44,7 +44,7 @@ android {
         main {
             assets.srcDir("${buildDir}/generated/core_assets")
             assets.srcDir(rootProject.file('fonts')) // font/NotoSerifSC-GB2312.otf + font/charset.txt（OFL 思源宋体子集，界面中文全覆盖）
-            assets.srcDir(rootProject.file('hall_assets')) // hall_orig/ M18 原创国风默认大厅 + CC0 9-slice skin
+            assets.srcDir(rootProject.file('hall_assets')) // M22：shousha_lobby/ 真实大厅（A 类非官方部分）+ 授权池英雄/皮肤
             jniLibs.srcDir(nativeDir)
         }
     }

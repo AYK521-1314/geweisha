@@ -1,0 +1,344 @@
+{
+  "schema": "geweisha-m24-redraw-v1",
+  "note": "A' 类替换图台账：同名同坐标替换，字节与官方原生不同；来源标注「AI重绘/原创占位，非官方素材」",
+  "items": {
+    "assets/lobby/audio/Enter.mp3": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/audio/Enter.mp3",
+      "sha256": "a9201f171af8b31decd96a91cc2f4e473ee812c6def40667370fd0365d528d33",
+      "bytes": 4433,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z"
+    },
+    "assets/lobby/audio/Menu.mp3": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/audio/Menu.mp3",
+      "sha256": "a9201f171af8b31decd96a91cc2f4e473ee812c6def40667370fd0365d528d33",
+      "bytes": 4433,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z"
+    },
+    "assets/lobby/audio/MidButton.mp3": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/audio/MidButton.mp3",
+      "sha256": "a9201f171af8b31decd96a91cc2f4e473ee812c6def40667370fd0365d528d33",
+      "bytes": 4433,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z"
+    },
+    "assets/lobby/audio/PopUp.mp3": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/audio/PopUp.mp3",
+      "sha256": "a9201f171af8b31decd96a91cc2f4e473ee812c6def40667370fd0365d528d33",
+      "bytes": 4433,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z"
+    },
+    "assets/lobby/audio/QuickStart.mp3": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/audio/QuickStart.mp3",
+      "sha256": "a9201f171af8b31decd96a91cc2f4e473ee812c6def40667370fd0365d528d33",
+      "bytes": 4433,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z"
+    },
+    "assets/lobby/audio/TinyButton.mp3": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/audio/TinyButton.mp3",
+      "sha256": "a9201f171af8b31decd96a91cc2f4e473ee812c6def40667370fd0365d528d33",
+      "bytes": 4433,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z"
+    },
+    "assets/lobby/audio/outgame.mp3": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/audio/outgame.mp3",
+      "sha256": "a9201f171af8b31decd96a91cc2f4e473ee812c6def40667370fd0365d528d33",
+      "bytes": 4433,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z"
+    },
+    "assets/lobby/modeb/doudizhu.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/doudizhu.webp",
+      "sha256": "b9d285b4cb239cd4437ca8de16198fc03cf33d55268ddf7082d32baa9c1b1347",
+      "bytes": 3306,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1070,
+      "height": 660
+    },
+    "assets/lobby/modeb/identity.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/identity.webp",
+      "sha256": "123d488e23ed8e019e58fa7ad3cf2b4841a60a066fde39dc72550b7200af5b86",
+      "bytes": 2944,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 950,
+      "height": 555
+    },
+    "assets/lobby/modeb/shilian.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/shilian.webp",
+      "sha256": "44217ee1ea5e577742deb602b162f5a647a47368f88b4eaa3846e36fb2c971ca",
+      "bytes": 1712,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 869,
+      "height": 321
+    },
+    "assets/lobby/modeb/versus.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/modeb/versus.webp",
+      "sha256": "123d488e23ed8e019e58fa7ad3cf2b4841a60a066fde39dc72550b7200af5b86",
+      "bytes": 2944,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 950,
+      "height": 555
+    },
+    "assets/lobby/sprites/avatar.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/avatar.webp",
+      "sha256": "09137c42a2c581cc3b5684c004e86c45ebc354d548a0a7117484d845a5d73101",
+      "bytes": 516,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 88,
+      "height": 88
+    },
+    "assets/lobby/sprites/btn.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/btn.webp",
+      "sha256": "0a4af20f09d16bb057bd13336bafcd28dd2ae5c58be2f607fe2f5c32173a0c9d",
+      "bytes": 65022,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1202,
+      "height": 1024
+    },
+    "assets/lobby/sprites/jj.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/jj.webp",
+      "sha256": "44192d1afb85e776466e93160944787e7ea1296dce712dbe476bdd402c95eaa6",
+      "bytes": 29020,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 2015,
+      "height": 1253
+    },
+    "assets/lobby/sprites/kaizhan.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/kaizhan.webp",
+      "sha256": "4f8b641287f4bcec7bbd47c858108843f16487188ec933cb9eb033073ca07ab6",
+      "bytes": 5606,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1043,
+      "height": 1043
+    },
+    "assets/lobby/sprites/light.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/light.webp",
+      "sha256": "84bd34a124a0169fa0ef00e12b2fb3ec736ac1d5a9b9db46cbda04127af52874",
+      "bytes": 163618,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 2007,
+      "height": 1708
+    },
+    "assets/lobby/sprites/menu.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/menu.webp",
+      "sha256": "baaf8910222382867be0b4d24674ecdcfddbf1e6401c2b3fe0772152b54e191c",
+      "bytes": 12374,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1247,
+      "height": 508
+    },
+    "assets/lobby/sprites/mode.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/mode.webp",
+      "sha256": "92cfb72a78decffbd4180ad66c3848c81f4bf982497239ab4f08313c79dca74d",
+      "bytes": 11010,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 887,
+      "height": 1371
+    },
+    "assets/lobby/sprites/taixu.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/taixu.webp",
+      "sha256": "491b80bb92194c3ab50fac8d56d9e0e9d181617bf61ff44663dcc6bf2aa83022",
+      "bytes": 712,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 124,
+      "height": 286
+    },
+    "assets/lobby/sprites/vip.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/sprites/vip.webp",
+      "sha256": "5369a34a5dec6ba6f0bac4fa45499c65c93f13c2c80de242f868cb02d48adfbc",
+      "bytes": 9502,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 249,
+      "height": 612
+    },
+    "assets/lobby/themes/经典主题/bg.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/bg.jpg",
+      "sha256": "2517ada5b367da6aa8da570842bd7b77bde0e39fe20f512f15797ffcfebb2703",
+      "bytes": 53118,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/经典主题/bgs.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/bgs.jpg",
+      "sha256": "3736880d03ae4548189b422557c856dcd463e527338aba832a2ce75658232faa",
+      "bytes": 72108,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/经典主题/ui.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/经典主题/ui.webp",
+      "sha256": "38636d8649f182980e1c85e6b50301189e15be9581fedc520ec37a142cb10a86",
+      "bytes": 18458,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1294,
+      "height": 948
+    },
+    "assets/lobby/themes/至臻黑金/bg.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/bg.jpg",
+      "sha256": "e8f818b853df8880dda4fa1a0a6bc944cf381706149547458b2b3c4e2c2e541c",
+      "bytes": 93956,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/至臻黑金/bgs.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/bgs.jpg",
+      "sha256": "46208c91ee48e3a245f4642e1735f11ac52992494049b3be3a46a153530b921e",
+      "bytes": 75488,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/至臻黑金/ui.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/至臻黑金/ui.webp",
+      "sha256": "5a2a44bcf0049f723751eead6ef610028316d814b42b087fa9578d4154f9fe34",
+      "bytes": 18106,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1022,
+      "height": 1267
+    },
+    "assets/lobby/themes/花朝月夕/bg.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/bg.jpg",
+      "sha256": "f6511df468a15eb9a6b7a3ca882de86c2e443916740edbfa58d48f72fd9871fe",
+      "bytes": 114559,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/花朝月夕/bgs.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/bgs.jpg",
+      "sha256": "f305058eec5e201f8270951a1922a14a51420b7ec68bf96e3c5c08d98889b2c6",
+      "bytes": 111113,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/花朝月夕/ui.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/花朝月夕/ui.webp",
+      "sha256": "933504edc8502282f4fcb0d8cd8f11b9379e310fe5d73aa7b9421b3cde352348",
+      "bytes": 19046,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1013,
+      "height": 1310
+    },
+    "assets/lobby/themes/龙腾万里/bg.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/bg.jpg",
+      "sha256": "ccf0c79508490923d751762924f036052ce75fd7983279ee1b67c2f91286158e",
+      "bytes": 61184,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/龙腾万里/bgs.jpg": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/bgs.jpg",
+      "sha256": "6b2dd2cea631c2028bcb9822a0b2f821c521b31da509d751866472e73047d584",
+      "bytes": 25258,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 1334,
+      "height": 750
+    },
+    "assets/lobby/themes/龙腾万里/ui.webp": {
+      "file": "src/android-build/hall_assets/shousha_lobby/assets/lobby/themes/龙腾万里/ui.webp",
+      "sha256": "cc5c4fb34ef2e73d1df18c5b2c41810c3497308b74b09894dcd92822482a6ac5",
+      "bytes": 19610,
+      "category": "A'-placeholder",
+      "source": "原创占位图/静音音频，非官方素材",
+      "model": "",
+      "registered_at": "2027-01-01T02:07:02Z",
+      "width": 923,
+      "height": 1368
+    }
+  }
+}

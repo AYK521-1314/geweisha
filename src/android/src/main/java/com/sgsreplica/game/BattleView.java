@@ -89,7 +89,7 @@ final class BattleView {
     // ================= 绘制 =================
 
     void draw() {
-        if (!ui.drawCover("hall_orig/art/panel_battle.png", ui.offX, 0, ui.worldW, 1080)) {
+        if (!ui.drawCover("shousha_lobby/assets/lobby/themes/经典主题/bg.jpg", ui.offX, 0, ui.worldW, 1080)) {
             ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
         }
         ui.rect(ui.offX, 0, ui.worldW, 1080, new Color(0.02f, 0.015f, 0.01f, 0.62f));

@@ -76,3 +76,11 @@ src/config/m2_font_cache/
 __pycache__/
 docs/m20c_zip_layout.json
 .cloudstudio
+
+.backup-*
+
+# M24：大厅资产按路径精确放行——该路径下只允许「占位图 / AI 重绘图 / 坐标 JSON / CC0 音效」，
+# 官方原生素材（webp/jpg/mp3/woff2 真图真音真字体）不得入库，由 tools/check_banned_assets.py + CI 门禁双重拦截。
+# 完整真实大厅仅存产区目录（work/ 之下，gitignored，内测线专用）。
+!src/android-build/hall_assets/shousha_lobby/assets/
+!src/android-build/hall_assets/shousha_lobby/assets/**

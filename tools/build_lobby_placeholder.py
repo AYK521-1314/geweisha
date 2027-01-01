@@ -18,13 +18,14 @@ build_lobby_placeholder.py — 「原创图集占位版」多功能大厅 demo �
 import json
 import shutil
 import subprocess
+import sys
 import colorsys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 SRC = Path('/workspace/work/shousha-skeleton')
-OUT = Path('/workspace/work/geweisha-lobby-demo')
+OUT = Path(sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else '/workspace/work/geweisha-lobby-demo')
 LOBBY = SRC / 'assets/lobby'
 
 # GPL-3.0 代码模块（复用改造）——逐仓署名 tangyeyu

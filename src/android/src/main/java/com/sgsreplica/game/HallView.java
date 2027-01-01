@@ -89,7 +89,13 @@ final class HallView {
             ui.vignetteBottom(360, 0.85f);
             return;
         }
-        String[] art = {"hall_orig/art/hall_main.png", "hall_orig/art/hall_curtain.png", "hall_orig/art/hall_halberd.png"};
+        // M22：自研 hall_orig 已删除，改用默认真实大厅的 4 套主题背景（横屏 1334×750）
+        String[] art = {
+            "shousha_lobby/assets/lobby/themes/经典主题/bg.jpg",
+            "shousha_lobby/assets/lobby/themes/至臻黑金/bg.jpg",
+            "shousha_lobby/assets/lobby/themes/龙腾万里/bg.jpg",
+            "shousha_lobby/assets/lobby/themes/花朝月夕/bg.jpg"
+        };
         if (!ui.drawCover(art[carouselIndex], ui.offX, 0, ui.worldW, 1080)) {
             ui.rect(ui.offX, 0, ui.worldW, 1080, UiKit.INK);
         }
@@ -324,7 +330,7 @@ final class HallView {
             }
             // 预览图
             if (i == 0) {
-                ui.drawCover("hall_orig/art/hall_main.png", x + 14, 1080 - (dy + 14) - 160, w - 28, 160);
+                ui.drawCover("shousha_lobby/assets/lobby/themes/经典主题/bg.jpg", x + 14, 1080 - (dy + 14) - 160, w - 28, 160);
             } else {
                 ui.rectTop(x + 14, dy + 14, w - 28, 160, new Color(0.09f, 0.07f, 0.05f, 0.92f));
                 float cx = x + w / 2, cy = 1080 - (dy + 94);

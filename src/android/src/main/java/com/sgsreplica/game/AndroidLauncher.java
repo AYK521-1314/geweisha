@@ -139,7 +139,8 @@ public final class AndroidLauncher extends AndroidApplication {
                 });
             }
         });
-        hallWeb.loadUrl("file:///android_asset/orig_guofeng/index.html");
+        // M22：默认大厅直接使用 tangyeyu/shousha-ui-wumingsha 真实大厅（A 类非官方部分）
+        hallWeb.loadUrl("file:///android_asset/shousha_lobby/index.html");
 
         try {
             android.view.Window window = getWindow();
