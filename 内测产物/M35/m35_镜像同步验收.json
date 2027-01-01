@@ -16,7 +16,10 @@
     "old_packages_demoted_from_primary_download": "PASS",
     "site_primary_button_points_to_mirror_apk": "PASS",
     "enter_v3_old_apk_link_replaced": "PASS",
-    "visual_screenshot_checked": "PASS"
+    "visual_screenshot_checked": "PASS",
+    "allinone_boot_no_import_gate": "PASS（解压一体包前端资产本地实跑：首屏为致谢与开源义务弹窗，按钮「已知悉，进入游戏」，包内无导入门禁）",
+    "dual_icon_root_cause_identified": "PASS（aapt 实测：一体包 com.libnoname.noname / 图标「戈帷杀」；旧薄壳 com.geweisha.game / 图标「戈帷杀」，二者可并存，点旧图标即进导入页）",
+    "self_check_added_to_mirror_and_site": "PASS"
   },
   "notes": [
     "公网网关对 1.33 GB APK 返回 HTTP 200 完整直链（忽略 Range 头），页面文案已如实标注；整包 geweisha_full.bin 仍保留 Range 206 能力。",
