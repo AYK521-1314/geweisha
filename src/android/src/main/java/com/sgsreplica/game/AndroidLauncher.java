@@ -97,6 +97,9 @@ public final class AndroidLauncher extends AndroidApplication {
         ws.setAllowFileAccess(true);
         ws.setAllowFileAccessFromFileURLs(true);
         ws.setAllowUniversalAccessFromFileURLs(false);
+        ws.setSupportZoom(false);
+        ws.setBuiltInZoomControls(false);
+        ws.setTextZoom(100);
         ws.setDomStorageEnabled(true);
         ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
         hallWeb.setWebViewClient(new WebViewClient() {

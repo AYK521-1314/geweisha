@@ -39,6 +39,17 @@ public final class GeweishaBridge {
         return sync(() -> game.codex == null ? "[]" : game.codex.heroesJson());
     }
 
+    /** 真实屏幕可见尺寸（CSS px，横屏），供大厅自适应铺满，免疫 WebView 布局视口虚宽/偏移。 */
+    @JavascriptInterface
+    public String screenMetrics() {
+        return sync(() -> {
+            android.util.DisplayMetrics dm = new android.util.DisplayMetrics();
+            launcher.getWindowManager().getDefaultDisplay().getRealMetrics(dm);
+            float d = dm.density > 0 ? dm.density : 1f;
+            return "{\"w\":" + (dm.widthPixels / d) + ",\"h\":" + (dm.heightPixels / d) + "}";
+        });
+    }
+
     // ================= V1 扩展插槽（设置 → 扩展管理） =================
 
     /** 已安装扩展清单 + 状态条（JSON 字符串）。 */
