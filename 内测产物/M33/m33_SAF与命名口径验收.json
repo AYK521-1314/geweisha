@@ -1,0 +1,40 @@
+{
+  "PASS": true,
+  "passed": 10,
+  "total": 10,
+  "checks": {
+    "tree_initial_uri_download": {
+      "pass": true
+    },
+    "tree_persistable_permission": {
+      "pass": true
+    },
+    "direct_probe_saved_dir": {
+      "pass": true
+    },
+    "multi_file_fallback": {
+      "pass": true
+    },
+    "root_reject_guidance": {
+      "pass": true
+    },
+    "bridge_exposed": {
+      "pass": true
+    },
+    "ui_direct_entry": {
+      "pass": true
+    },
+    "site_independent_brand": {
+      "pass": true
+    },
+    "site_based_on_upstream": {
+      "pass": true
+    },
+    "site_three_lines_and_free": {
+      "pass": true
+    }
+  },
+  "unexecuted": [
+    "HarmonyOS 7 / Android 真机点选 Download 子目录与「直接进」实测（需真机）"
+  ]
+}
