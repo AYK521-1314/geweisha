@@ -1,0 +1,14 @@
+{
+  "note": "M32：CloudBase 文档数据库集合权限映射（与 m32_schema.sql / Supabase 表一一对应）；仅登录用户可读写本人存档，房间聊天仅房间成员可读，所有写操作经云函数并做限流",
+  "collections": [
+    { "name": "profiles", "permission": "READONLY_OWNER", "indexes": ["uid", "username"] },
+    { "name": "saves", "permission": "PRIVATE", "indexes": ["uid", "uid+key"] },
+    { "name": "activity_calendar", "permission": "READONLY", "indexes": ["id", "start_epoch_ms"] },
+    { "name": "season_schedule", "permission": "READONLY", "indexes": ["season_id+stage"] },
+    { "name": "rooms", "permission": "READONLY", "indexes": ["code", "owner_uid"] },
+    { "name": "room_members", "permission": "READONLY", "indexes": ["room_id+uid", "uid"] },
+    { "name": "room_chats", "permission": "PRIVATE", "indexes": ["room_id+created_at"] },
+    { "name": "match_logs", "permission": "PRIVATE", "indexes": ["room_code+seq"] }
+  ],
+  "realtime": ["rooms", "room_members", "room_chats"]
+}

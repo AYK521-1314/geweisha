@@ -1,0 +1,11 @@
+{
+  "name": "geweisha-backend-adapter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "M32: CloudBase 主后端 / Supabase 海外备用 的统一适配器与探测回落策略",
+  "license": "GPL-3.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

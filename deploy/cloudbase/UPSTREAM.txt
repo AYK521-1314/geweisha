@@ -1,0 +1,18 @@
+M32 上游与署名（服务端代码与配置全部开源入库，不存储任何官方素材）
+
+1. Tencent CloudBase（腾讯云云开发，国内主后端：内置登录 / 数据库 / 实时推送 / 云函数 / 云托管）
+   官方文档：https://docs.cloudbase.net/
+   CloudBase MCP（官方开源，对话式建库/部署/配域名）：https://github.com/TencentCloudBase/CloudBase-MCP
+   国内站 MCP：https://tcb-api.cloud.tencent.com/mcp/v1
+   许可：云服务按腾讯云服务条款；MCP 仓库按其自身许可证
+
+2. Supabase（海外备用源，保留不删除，默认不启用）
+   官方文档：https://supabase.com/docs
+   许可：Apache-2.0 / MIT（按组件）
+
+3. libnoname/noname v1.11.7（联机服务端协议原样采用，CloudBase 云托管承载）
+   https://github.com/libnoname/noname
+   许可：GPL-3.0（服务端协议移植部分保留上游 ISC + GPL-3.0 双口径，见 deploy/noname-server/UPSTREAM.txt）
+
+4. 本仓库新增代码（BackendAdapter、CloudBase 云函数、部署脚本、schema）
+   许可：GPL-3.0（见仓库根 LICENSE）

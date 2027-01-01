@@ -1,0 +1,88 @@
+{
+  "PASS": true,
+  "checks": {
+    "adapter": {
+      "pass": true,
+      "passed": 6,
+      "failed": 0,
+      "error": ""
+    },
+    "schema_mapping": {
+      "pass": true,
+      "supabase_tables": [
+        "activity_calendar",
+        "match_logs",
+        "room_chats",
+        "room_members",
+        "rooms",
+        "season_schedule"
+      ],
+      "cloudbase_tables": [
+        "activity_calendar",
+        "match_logs",
+        "profiles",
+        "room_chats",
+        "room_members",
+        "rooms",
+        "saves",
+        "season_schedule"
+      ],
+      "missing": [],
+      "realtime": [
+        "rooms",
+        "room_members",
+        "room_chats"
+      ]
+    },
+    "deploy_scripts": {
+      "pass": true,
+      "functions": [
+        {
+          "file": "deploy/cloudbase/functions/room-chat/index.js",
+          "ok": true,
+          "err": ""
+        },
+        {
+          "file": "deploy/cloudbase/functions/quota-guard/index.js",
+          "ok": true,
+          "err": ""
+        },
+        {
+          "file": "deploy/cloudbase/functions/save-sync/index.js",
+          "ok": true,
+          "err": ""
+        },
+        {
+          "file": "deploy/cloudbase/functions/auth-login/index.js",
+          "ok": true,
+          "err": ""
+        }
+      ],
+      "bash_ok": true,
+      "server_ok": true,
+      "dockerfile": true,
+      "no_secret_in_repo": true,
+      "errors": [
+        "",
+        ""
+      ]
+    },
+    "config_and_docs": {
+      "pass": true,
+      "render_marked_backup": true,
+      "upstream_signed": true,
+      "unexecuted_declared": true,
+      "credentials_ignored": true
+    },
+    "compliance": {
+      "pass": true,
+      "tail": "PASS：0 命中（B 类官方原生素材未进公开仓库/大厅资产）"
+    }
+  },
+  "unexecuted": [
+    "CloudBase 环境开通与 MCP 实连",
+    "国内/鸿蒙真机登录 ≤2s 与云存档 E2E",
+    "双设备 CloudBase 云托管联机全链路",
+    "Supabase 备用源云端回落实测"
+  ]
+}
