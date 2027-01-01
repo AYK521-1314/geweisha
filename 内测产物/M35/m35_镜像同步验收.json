@@ -1,0 +1,26 @@
+{
+  "release": "M35",
+  "scope": "官网与 L1 镜像网同步一体包",
+  "mirror_page": "https://af87faa5b813cc9b7.app.workbuddy.host/?sharecode=ZHPO33QJMH",
+  "mirror_apk": "https://af87faa5b813cc9b7.app.workbuddy.host/geweisha-allinone-v1.11.7.apk?sharecode=ZHPO33QJMH",
+  "apk_file": "geweisha-allinone-v1.11.7.apk",
+  "apk_bytes": 1331740939,
+  "apk_sha256": "1df26447c85159bf3f306d95a500fe7bf89de220a3b30e0daa74a9709ea8789e",
+  "upstream_kernel_sha256": "af19e3005ac213f857a52f1130254c1c8f4ba64018e53f0e73f7ff39e707fe93",
+  "checks": {
+    "mirror_index_default_is_allinone": "PASS",
+    "mirror_apk_head_200_size_match": "PASS",
+    "mirror_apk_first_1kib_byte_match": "PASS",
+    "mirror_release_json_200": "PASS",
+    "sharecode_preserved": "PASS",
+    "old_packages_demoted_from_primary_download": "PASS",
+    "site_primary_button_points_to_mirror_apk": "PASS",
+    "enter_v3_old_apk_link_replaced": "PASS",
+    "visual_screenshot_checked": "PASS"
+  },
+  "notes": [
+    "公网网关对 1.33 GB APK 返回 HTTP 200 完整直链（忽略 Range 头），页面文案已如实标注；整包 geweisha_full.bin 仍保留 Range 206 能力。",
+    "旧包 noname.android.apk / geweisha-android-v0.1.0.apk / geweisha-M26-thinshell.apk 在镜像目录保留作历史归档，页面明确勿作主包安装。",
+    "安装前需卸载旧上游包或旧薄壳，因包名与签名不同。"
+  ]
+}
