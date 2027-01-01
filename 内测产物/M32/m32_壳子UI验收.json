@@ -1,0 +1,94 @@
+{
+  "milestone": "M32 专项壳子自有 UI 与官网 03+ 板块",
+  "PASS": true,
+  "passed": 21,
+  "total": 21,
+  "checks": {
+    "visual_tokens_exact": {
+      "pass": true,
+      "missing": []
+    },
+    "serif_sans_mono_and_noise": {
+      "pass": true
+    },
+    "no_high_saturation_gradient": {
+      "pass": true
+    },
+    "left_rail_five_entries": {
+      "pass": true
+    },
+    "five_pages_with_numerals": {
+      "pass": true
+    },
+    "status_dots_each_page": {
+      "pass": true
+    },
+    "import_page_elements": {
+      "pass": true
+    },
+    "hub_page_elements": {
+      "pass": true
+    },
+    "netdisk_page_elements": {
+      "pass": true
+    },
+    "rooms_page_elements": {
+      "pass": true
+    },
+    "account_page_elements": {
+      "pass": true
+    },
+    "transform_opacity_only": {
+      "pass": true
+    },
+    "reduced_motion_fallback": {
+      "pass": true
+    },
+    "no_body_game_selector_overrides": {
+      "pass": true
+    },
+    "no_emoji_icons": {
+      "pass": true
+    },
+    "no_payment_entry": {
+      "pass": true
+    },
+    "inline_js_syntax": {
+      "pass": true,
+      "stderr": ""
+    },
+    "switch_page_behavior": {
+      "pass": true,
+      "detail": {
+        "activePage": "account",
+        "navActive": 1,
+        "chatHtml": "<div class=\"chat-row peer\"><span class=\"who\">甲</span>你好</div><div class=\"chat-row me\">我好</div>",
+        "accountName": "联机测试号",
+        "saveExts": "手杀ui",
+        "syncEnabled": true,
+        "authBar": "已授权 · 百度网盘官方 OAuth 只读（仅读取你授权范围内的文件，不代存、不转存、不上传）",
+        "pickedCount": "0",
+        "loggedOut": "未登录"
+      }
+    },
+    "chat_three_states": {
+      "pass": true
+    },
+    "account_render_and_logout": {
+      "pass": true
+    },
+    "netdisk_auth_summary": {
+      "pass": true
+    }
+  },
+  "executed": [
+    "玄墨/朱砂/鎏金/玉青精确令牌 + 细噪点 + 朱砂印章角标",
+    "左侧固定功能栏 + 壹/贰/叁/肆/伍五页切页与交互 VM 行为",
+    "core 1688 项单测、Android 编译、M26/M27/M29/M30/M32 全套验收与合规门禁"
+  ],
+  "unexecuted": [
+    "Android / HarmonyOS 真机横屏逐页流畅度与 60fps 实测（无真机）",
+    "本体对局画面与官方原版逐像素对比截图（无真机截图）",
+    "真机网盘授权导入 / 房间聊天与云存档同步全链路（需真机与用户账号）"
+  ]
+}

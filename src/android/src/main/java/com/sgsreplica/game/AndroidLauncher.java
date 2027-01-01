@@ -67,6 +67,9 @@ public final class AndroidLauncher extends AndroidApplication {
     /** M30：百度网盘官方开放平台连接器（本机私有目录加密 token，直连官方 API）。 */
     private NetdiskAndroid m30;
     private volatile boolean m30CleanAfterImport;
+    /** M32：CloudBase Bearer 仅内存，不落盘、不回传 WebView。 */
+    private volatile com.sgsreplica.core.extslot.CloudBaseAccount.Session m32Session;
+    private volatile String m32AccountJson = "{\"loggedIn\":false}";
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -923,6 +926,168 @@ public final class AndroidLauncher extends AndroidApplication {
             postExtState();
         } else {
             postExtError(extMgr.lastError());
+        }
+    }
+
+    // ================= M32 账号 / 云存档 / 房间聊天桥接实现 =================
+    private static final class CbTransport implements com.sgsreplica.core.extslot.CloudBaseAccount.Transport {
+        @Override
+        public String request(String method, String url, Map<String, String> headers, byte[] body) throws java.io.IOException {
+            java.net.URL u = new java.net.URL(url);
+            if (!com.sgsreplica.core.extslot.CloudBaseAccount.isAllowedHost(u.getHost())) {
+                throw new java.io.IOException("拒绝访问非 CloudBase 官方域名：" + u.getHost());
+            }
+            java.net.HttpURLConnection c = (java.net.HttpURLConnection) u.openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(12000);
+            c.setReadTimeout(15000);
+            c.setRequestMethod(method);
+            if (headers != null) {
+                for (Map.Entry<String, String> e : headers.entrySet()) c.setRequestProperty(e.getKey(), e.getValue());
+            }
+            if (body != null) {
+                c.setDoOutput(true);
+                try (java.io.OutputStream out = c.getOutputStream()) { out.write(body); }
+            }
+            int status = c.getResponseCode();
+            java.io.InputStream in = status >= 400 ? c.getErrorStream() : c.getInputStream();
+            String text = "";
+            if (in != null) {
+                try (java.io.InputStream si = in; java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream()) {
+                    byte[] b = new byte[8192];
+                    int n;
+                    while ((n = si.read(b)) > 0) bos.write(b, 0, n);
+                    text = new String(bos.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+                }
+            }
+            c.disconnect();
+            if (status < 200 || status >= 300) throw new java.io.IOException("HTTP " + status + ": " + text);
+            return text;
+        }
+    }
+
+    private final com.sgsreplica.core.extslot.CloudBaseAccount.Transport cbTransport = new CbTransport();
+
+    String m32AccountStatus() {
+        return m32AccountJson;
+    }
+
+    void m32SignIn(String user, String pass) {
+        if (extExec == null) { postExtError("后台线程不可用"); return; }
+        final String u = user, p = pass;
+        extExec.execute(() -> {
+            try {
+                m32Session = com.sgsreplica.core.extslot.CloudBaseAccount.signIn(cbTransport, u, p);
+                refreshM32Account();
+                postExt("m32Account", m32AccountJson);
+            } catch (Throwable t) {
+                postExt("m32AccountError", "\"" + esc(t.getMessage()) + "\"");
+            }
+        });
+    }
+
+    void m32SignOut() {
+        m32Session = null;
+        m32AccountJson = "{\"loggedIn\":false}";
+        postExt("m32Account", m32AccountJson);
+    }
+
+    void m32SaveSync() {
+        if (m32Session == null) { postExtError("请先登录 CloudBase"); return; }
+        if (extExec == null) return;
+        extExec.execute(() -> {
+            try {
+                String uid = m32Session.uid;
+                java.util.Map<String, Object> data = new java.util.LinkedHashMap<>();
+                java.io.File base = new java.io.File(getFilesDir(), "noname");
+                data.put("enabledExtensions", com.sgsreplica.core.extslot.PresetConfig.readEnabledExtensions(base.toPath()));
+                String keybinds = com.sgsreplica.core.extslot.PresetConfig.readConfigValue(base.toPath(), "noname_0.9_key");
+                data.put("keybinds", keybinds == null ? "" : keybinds);
+                long now = System.currentTimeMillis();
+                java.util.Map<String, Object> save = new java.util.LinkedHashMap<>();
+                save.put("user_id", uid);
+                save.put("data", data);
+                save.put("updated_at", now);
+                com.sgsreplica.core.extslot.CloudBaseAccount.upsert(cbTransport, m32Session, "saves",
+                    com.sgsreplica.core.extslot.NetdiskConnector.Json.stringify(save),
+                    "resolution=merge-duplicates,return=representation");
+                java.util.Map<String, Object> prof = new java.util.LinkedHashMap<>();
+                prof.put("user_id", uid);
+                prof.put("last_sync", now);
+                com.sgsreplica.core.extslot.CloudBaseAccount.upsert(cbTransport, m32Session, "profiles",
+                    com.sgsreplica.core.extslot.NetdiskConnector.Json.stringify(prof),
+                    "resolution=merge-duplicates,return=representation");
+                refreshM32Account();
+                postExt("m32Account", m32AccountJson);
+                postExt("m32Synced", "{\"at\":" + now + "}");
+            } catch (Throwable t) {
+                postExt("m32AccountError", "\"" + esc(t.getMessage()) + "\"");
+            }
+        });
+    }
+
+    void m32ChatFetch(String roomKey) {
+        if (m32Session == null) { postExtError("请先登录 CloudBase 后拉取聊天"); return; }
+        if (extExec == null) return;
+        final String rk = roomKey == null ? "" : roomKey.trim();
+        extExec.execute(() -> {
+            try {
+                String q = rk.isEmpty() ? "select=*&order=created_at.asc&limit=50"
+                    : "select=*&room_id=eq." + com.sgsreplica.core.extslot.NetdiskConnector.Json.stringify(rk)
+                        + "&order=created_at.asc&limit=50";
+                String raw = com.sgsreplica.core.extslot.CloudBaseAccount.get(cbTransport, m32Session, "room_messages", q);
+                postExt("m32Chat", raw);
+            } catch (Throwable t) {
+                postExt("m32ChatError", "\"" + esc(t.getMessage()) + "\"");
+            }
+        });
+    }
+
+    void m32ChatSend(String roomKey, String text) {
+        if (m32Session == null) { postExtError("请先登录 CloudBase 后发送聊天"); return; }
+        final String rk = roomKey == null ? "" : roomKey.trim();
+        final String msg = text == null ? "" : text.trim();
+        if (rk.isEmpty() || msg.isEmpty()) { postExtError("请输入房号与消息内容"); return; }
+        if (extExec == null) return;
+        extExec.execute(() -> {
+            try {
+                java.util.Map<String, Object> row = new java.util.LinkedHashMap<>();
+                row.put("room_id", rk);
+                row.put("sender_id", m32Session.uid);
+                row.put("sender_name", "戈帷玩家");
+                row.put("content", msg);
+                com.sgsreplica.core.extslot.CloudBaseAccount.upsert(cbTransport, m32Session, "room_messages",
+                    com.sgsreplica.core.extslot.NetdiskConnector.Json.stringify(row),
+                    "return=representation");
+                m32ChatFetch(rk);
+            } catch (Throwable t) {
+                postExt("m32ChatError", "\"" + esc(t.getMessage()) + "\"");
+            }
+        });
+    }
+
+    private void refreshM32Account() {
+        try {
+            com.sgsreplica.core.extslot.CloudBaseAccount.Session s = m32Session;
+            if (s == null) return;
+            String profiles = com.sgsreplica.core.extslot.CloudBaseAccount.get(cbTransport, s, "profiles", "select=*&limit=1");
+            String saves = com.sgsreplica.core.extslot.CloudBaseAccount.get(cbTransport, s, "saves", "select=*&limit=1");
+            String matches = com.sgsreplica.core.extslot.CloudBaseAccount.get(cbTransport, s, "matches", "select=*&limit=20");
+            String friends = com.sgsreplica.core.extslot.CloudBaseAccount.get(cbTransport, s, "friends", "select=*&limit=20");
+            java.util.Map<String, Object> out = new java.util.LinkedHashMap<>();
+            out.put("loggedIn", true);
+            out.put("uid", s.uid);
+            out.put("profiles", com.sgsreplica.core.extslot.NetdiskConnector.Json.raw(profiles));
+            out.put("saves", com.sgsreplica.core.extslot.NetdiskConnector.Json.raw(saves));
+            out.put("matches", com.sgsreplica.core.extslot.NetdiskConnector.Json.raw(matches));
+            out.put("friends", com.sgsreplica.core.extslot.NetdiskConnector.Json.raw(friends));
+            m32AccountJson = com.sgsreplica.core.extslot.NetdiskConnector.Json.stringify(out);
+        } catch (Throwable t) {
+            java.util.Map<String, Object> out = new java.util.LinkedHashMap<>();
+            out.put("loggedIn", true);
+            out.put("uid", m32Session.uid);
+            out.put("error", t.getMessage());
+            m32AccountJson = com.sgsreplica.core.extslot.NetdiskConnector.Json.stringify(out);
         }
     }
 

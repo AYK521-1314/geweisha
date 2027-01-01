@@ -297,6 +297,36 @@ footer p{margin:5px 0}
   nav a{font-size:12px;padding:6px 8px}
   .btn{padding:11px 18px;font-size:13px}
 }
+/* 03+ 专项壳子 · 新增功能与改造边界（玄墨 / 朱砂 / 鎏金 / 玉青） */
+#features{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shell-intro{border:1px solid var(--line);border-left:2px solid var(--red);border-radius:10px;background:var(--panel);padding:20px 24px;margin-bottom:24px}
+.shell-intro p{margin:0;color:var(--fg);font-size:15px;line-height:1.85}
+.shell-intro p+p{margin-top:10px;color:var(--muted);font-size:13px}
+.shell-cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.shell-col{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:22px}
+.shell-col h3{font:700 18px/1.35 var(--serif);color:var(--gold-hi);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.shell-col h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--jade);flex:none}
+.shell-col.add h3::before{background:var(--red)}
+.shell-col ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.shell-col li{font-size:13px;color:var(--muted);line-height:1.75;padding-left:16px;position:relative}
+.shell-col li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:1px;background:var(--gold-dim)}
+.shell-col li b{color:var(--fg)}
+.shell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shell-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:20px;position:relative;transition:border-color 180ms cubic-bezier(.22,1,.36,1),transform 180ms cubic-bezier(.22,1,.36,1)}
+.shell-card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.shell-card .seal-idx{position:absolute;top:16px;right:18px;width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(182,69,51,.5);border-radius:4px;color:#efd8c8;font:700 14px/1 var(--serif);background:var(--red)}
+.shell-card .sec-id{display:block;font:400 10px/1 var(--mono);letter-spacing:.16em;color:var(--gold-dim);margin-bottom:10px}
+.shell-card h3{font:700 17px/1.35 var(--serif);color:var(--gold-hi);margin:0 0 10px;padding-right:34px}
+.shell-card p{margin:0 0 10px;font-size:13px;color:var(--fg);line-height:1.75}
+.shell-card ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.shell-card li{font-size:12px;color:var(--muted);line-height:1.7;padding-left:12px;position:relative}
+.shell-card li::before{content:"·";position:absolute;left:2px;top:0;color:var(--gold)}
+.shell-card li b{color:var(--fg)}
+.shell-foot{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:rgba(140,42,34,.08);padding:18px 22px}
+.shell-foot h4{font:700 15px/1.4 var(--serif);color:var(--gold-hi);margin:0 0 8px}
+.shell-foot p{margin:0;font-size:12px;color:var(--muted);line-height:1.85}
+.shell-foot b{color:var(--jade)}
+@media(max-width:960px){.shell-cmp,.shell-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -305,6 +335,7 @@ footer p{margin:5px 0}
     <a class="brand" href="#top"><span class="seal">戈</span><span><b>戈帷杀</b><small>GEWEISHA · OPEN SOURCE</small></span></a>
     <nav>
       <a class="on" href="#trinity">释义</a>
+      <a href="#features">壳子新增功能</a>
       <a href="#android">Android 下载</a>
       <a href="#download">电脑端资源包</a>
       <a href="#hall">大厅风格</a>
@@ -323,15 +354,17 @@ footer p{margin:5px 0}
     <div class="eyebrow">兵戈帷幄 · 开源同人卡牌</div>
     <h1>戈帷杀</h1>
     <p class="motto">兵戈为骨 · 帷幄为谋 · 杀牌为局</p>
-    <p class="lead">M26 路线收敛：默认包即无名杀 v1.11.7 原生本体（1.25 GB，装完即玩），核心竞争力是<b>一键无脑导入扩展</b>——三源自动识别、0.75 MB 设置预设含键位一起合入、鸿蒙 7 全程私有目录。88 个授权仓逐仓署名，免费非商业、0 官方 B 类素材。</p>
+    <p class="lead">M26 路线收敛：默认包即无名杀 v1.11.7 原生本体（1.25 GB，装完即玩），本体原样承载游戏，专项薄壳只补五件实事——<b>三源一键导入 + 键位预设、好友同局联机、扩展市场预分析、网盘官方 OAuth 直连、腾讯云 CloudBase 稳定后端</b>。全程私有目录与 SAF，88 个授权仓逐仓署名，免费非商业、0 官方 B 类素材。</p>
     <div class="pills">
       <span class="pill">默认包 <b>无名杀 v1.11.7 原生本体</b></span>
-      <span class="pill">核心 <b>三源一键导入 + 键位预设</b></span>
+      <span class="pill">核心 <b>M26 导入 + M27 联机 + M29 市场</b></span>
+      <span class="pill">新增 <b>M30 网盘连接器 · M32 CloudBase</b></span>
       <span class="pill">授权 <b>88 个纳入仓</b></span>
       <span class="pill">许可 <b>GPL-3.0 源码全公开</b></span>
     </div>
     <div class="cta">
       <a class="btn primary" href="#android">下载 Android APK ↓</a>
+      <a class="btn ghost" href="#features">壳子新增功能 ↓</a>
       <a class="btn ghost" href="#download">电脑端全量资源</a>
       <a class="btn ghost" href="#credits">88 仓致谢名单</a>
     </div>
@@ -397,7 +430,7 @@ footer p{margin:5px 0}
       </div>
       <code class="sha" title="点击复制 SHA256"><b>SHA256</b>af19e3005ac213f857a52f1130254c1c8f4ba64018e53f0e73f7ff39e707fe93</code>
       <p class="dl-desc"><b>M26 核心竞争力只有一个：设置 → 扩展管理 → 一键导入。</b>用户手机上下载夜雨懒人包 APK / 29 GB 扩展 ZIP / 更新包后，选择一个文件即可自动识别并只解压 <code>extension/</code> 段；同包或同目录的 <code>无名杀 - 数据 - by夜雨触花开</code>（0.75 MB base64 JSON 设置预设）自动解码、逐键合入 <code>lib.config</code>，键位绑定与启动/显示项逐项生效；UI / 皮肤 / 主题扩展默认启用并重载引擎，直接呈现手杀大厅、十周年 UI 与皮肤语音表现。<b>导入全程只写应用私有目录 + 系统文件选择器，不申请外部存储权限、不经过夜雨原流程在 HarmonyOS 7 被拦的皮肤读取步骤。</b></p>
-      <div class="dl-note">配套 <b>M26 薄壳一键导入 APK</b>（≈ 58 MB）：与本页 88 仓署名及零残留门禁同源，提供三源导入器与设置预设合入能力；由 CI 随发布产出（<a href="https://github.com/AYK521-1314/geweisha/releases" rel="noopener" target="_blank">Releases ↗</a>）。导入动作只发生在用户手机本地，我们<b>不托管、不分发、不引导下载</b>任何夜雨素材，官方 B 类素材零残留检查照跑。</div>
+      <div class="dl-note">配套 <b>M26 薄壳一键导入 APK</b>（≈ 58 MB）：与本页 88 仓署名及零残留门禁同源，提供三源导入器与设置预设合入能力；由 CI 随发布产出（<a href="https://github.com/AYK521-1314/geweisha/releases" rel="noopener" target="_blank">Releases ↗</a>）。导入动作只发生在用户手机本地，我们<b>不托管、不分发、不引导下载</b>任何夜雨素材，官方 B 类素材零残留检查照跑。<br><a href="#features" style="display:inline-block;margin-top:10px;color:var(--gold-hi);border-bottom:1px solid var(--line2)">本客户端专项壳子的新增功能与相对官方的改造边界 → 见下方「03+ / SHELL FEATURES」板块</a></div>
     </div>
     <div class="card reveal" style="margin-bottom:18px; opacity:.62">
       <div class="dl-top">
@@ -438,6 +471,113 @@ footer p{margin:5px 0}
         </div>
         <span class="btn" style="pointer-events:none; opacity:.55; cursor:not-allowed">整合中</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="main"><span class="sec-num">03+ / SHELL FEATURES</span><h2>专项壳子 · 新增功能与改造边界</h2></div><span class="sec-note">线① v0.2 · 内核 libnoname/noname v1.11.7（GPL-3.0）· 只做薄容器，不重写规则、不替换界面</span></div>
+
+    <div class="shell-intro reveal">
+      <p><b>线① v0.2 以 libnoname/noname v1.11.7（GPL-3.0）为内核，不是重写规则、不是替换界面，只做薄容器：</b>完整保留原生对局画面、武将、技能、结算与操作手感，仅把「设置 → 扩展管理」入口挂接一键导入，并新增五个壳层功能页。</p>
+      <p>官网当前三线仍为<strong>三个独立客户端并存、互不替换</strong>：线①无名杀原生本体 + 专项薄壳（本板块）、线②电脑端离线全量包、线③已冻结的 shousha 大厅版「整合中」。本板块只说明线①专项壳子的新增内容与边界。</p>
+    </div>
+
+    <div class="shell-cmp">
+      <div class="shell-col keep reveal">
+        <h3>零改动 · 原样保留</h3>
+        <ul>
+          <li><b>对局界面：</b>牌桌、手牌、武将框、技能按钮、动画与音效一像素不改，直接由官方本体渲染。</li>
+          <li><b>规则内核：</b>出牌顺序、判定与结算时机、联机协议原样沿用上游，不另造协议、不改数值。</li>
+          <li><b>扩展插槽：</b><code>extension/&lt;名&gt;/extension.js</code> 与无名杀 1:1 兼容，不执行扩展 JS、不篡改扩展内素材版权信息。</li>
+          <li><b>原生设置：</b>除「扩展管理」加挂一键导入入口外，其余设置项全部保持原生。</li>
+        </ul>
+      </div>
+      <div class="shell-col add reveal">
+        <h3>我们新增与调整</h3>
+        <ul>
+          <li><b>扩展管理改造：</b>三源一键导入 + 「无名杀 - 数据」键位预设自动合入；全程应用私有目录与系统文件选择器。</li>
+          <li><b>五个壳层页：</b>一键导入器 / 开源扩展中心 / 网盘连接器 / 联机房间 / 账号云存档，只覆盖新增页与横向功能栏。</li>
+          <li><b>自有 UI 体系：</b>玄墨 / 朱砂 / 鎏金 / 玉青四色，只作用于新增页，<b>本体对局与原生设置一像素不套用</b>。</li>
+          <li><b>国内后端：</b>腾讯云 CloudBase 六张 PostgreSQL 表 + RLS + WebSocket 联机服务（已部署实测），Supabase 仅留海外备用。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shell-grid">
+      <article class="shell-card reveal">
+        <span class="seal-idx">壹</span><span class="sec-id">01 / IMPORTER</span>
+        <h3>一键导入 · 核心</h3>
+        <p>设置 → 扩展管理 → 一键导入，选一个文件即可完成识别、抽取与生效。</p>
+        <ul>
+          <li>懒人包 APK 双层 ZIP 解析 <code>assets/noname-decade.zip</code>，只抽 <code>extension/</code> 段；导入夜雨懒人包即呈现夜雨完整形态。</li>
+          <li>ZIP 尾部 HTTP Range 读中央目录、大包只拉数 MB；流式解压 + <code>.tmp</code> 原子改名，零残留；ZIP64 大包可探测安装。</li>
+          <li>文件夹走系统文件选择器（SAF 零拷贝）；自动识别合入「无名杀 - 数据」base64 JSON 键位 / 设置预设。</li>
+          <li>全程应用私有目录，规避鸿蒙 7 最后一步皮肤权限卡点。</li>
+        </ul>
+      </article>
+
+      <article class="shell-card reveal">
+        <span class="seal-idx">贰</span><span class="sec-id">02 / EXTENSION HUB</span>
+        <h3>开源扩展中心</h3>
+        <p>GitHub 搜索与上游 Release 直链下载，按仓库展示作者、许可证、体积与星标。</p>
+        <ul>
+          <li>后台 HTTP Range 预分析武将 / 皮肤 / 语音 / 模式数量，一行卡折叠列表，展开看详情。</li>
+          <li>统计只读中央目录与少量文本，不解包分发素材；下载由用户自行拉取上游 ZIP，完成后自动衔接导入器。</li>
+          <li>内容归各仓原作者所有、按原许可证使用并逐仓署名；非我们原创、非官方、不连接官服。</li>
+        </ul>
+      </article>
+
+      <article class="shell-card reveal">
+        <span class="seal-idx">叁</span><span class="sec-id">03 / NETDISK</span>
+        <h3>网盘连接器</h3>
+        <p>授权连接用户自己的网盘，勾选扩展包后用网盘官方下载通道直连本机并自动导入。</p>
+        <ul>
+          <li>当前接入百度网盘官方开放平台 OAuth2.0 只读授权（最小范围 <code>basic,netdisk</code>）；夸克等无个人开放平台授权资质的网盘一律不接入，不走私有接口或 Cookie。</li>
+          <li>目录层级浏览与文件名搜索，识别 ZIP / APK /「无名杀 - 数据」预设；分片断点续传 + SHA256 校验，导入后自动合入键位。</li>
+          <li>不代存、不转存、不上传，用户文件不经过我们的任何服务器；token 加密保存于应用私有目录，可随时断开。</li>
+        </ul>
+      </article>
+
+      <article class="shell-card reveal">
+        <span class="seal-idx">肆</span><span class="sec-id">04 / MULTIPLAYER</span>
+        <h3>联机房间</h3>
+        <p>基于无名杀本体自带联机协议，后端腾讯云 CloudBase 国内直连，实测握手 132 ms。</p>
+        <ul>
+          <li>创建房间 / 邀请码加入 / 在线房间列表 / 断线重连 / 房间聊天；WS 直连 <code>wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/</code>，房间与聊天记录落 PostgreSQL 六表。</li>
+          <li>双方扩展一致性提示：武将 / 规则扩展不一致拦截开局，皮肤 / 语音等外观差异不影响。</li>
+          <li>60 秒心跳保活，服务端限流防刷；协议与消息格式与上游 1:1。</li>
+        </ul>
+      </article>
+
+      <article class="shell-card reveal">
+        <span class="seal-idx">伍</span><span class="sec-id">05 / ACCOUNT</span>
+        <h3>账号与云存档</h3>
+        <p>邮箱验证码登录（发信实测成功）+ 用户名密码 + 找回密码邮件，跨设备恢复自己的设置。</p>
+        <ul>
+          <li>六表 <code>profiles / saves / matches / rooms / room_messages / friends</code>，全部启用 RLS，仅本人可读写（越权读取实测 0 条）。</li>
+          <li>设置、键位、启用扩展列表与战绩云端同步；Bearer token 仅内存，本机不落明文凭据。</li>
+          <li>国内默认 CloudBase，Supabase 仅作海外备用且默认不回落。</li>
+        </ul>
+      </article>
+
+      <article class="shell-card reveal">
+        <span class="seal-idx">陆</span><span class="sec-id">06 / VISUAL SYSTEM</span>
+        <h3>自有 UI 视觉规范</h3>
+        <p>玄墨 / 朱砂 / 鎏金 / 玉青四色体系，只作用于新增功能页与横向功能栏。</p>
+        <ul>
+          <li>玄墨 <code>#14100E</code> 底与 <code>#1C1714</code> / <code>#251E1A</code> 分层；朱砂 <code>#8C2A22</code> 仅用于主按钮、印章与选中态。</li>
+          <li>鎏金 <code>#C8A45C</code> 用于细线描边、标题与数字；玉青 <code>#6E9B8E</code> 表示在线 / 成功 / 已授权。</li>
+          <li>标题宋体 / 思源宋体，正文系统无衬线，数字等宽；细噪点纹理与朱砂印章角标，禁止高饱和渐变与大块灰白底。</li>
+          <li><b>只给新增功能做视觉升级，本体对局界面、武将框、牌桌、技能栏与原生设置一像素不动。</b></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="shell-foot reveal">
+      <h4>免费与合规声明</h4>
+      <p>以上五项功能<strong>永久免费、非商业</strong>：无充值入口、无真实支付、不接入任何付费渠道、不连接官服；源码与工具链按 GPL-3.0 等原许可证公开，88 个纳入仓逐仓署名。<b>三线仍为三个独立客户端并存、互不替换</b>，本板块不构成对线②电脑端资源包或线③冻结大厅的覆盖与替代。合规门禁对公开库与分发件持续执行 0 官方 B 类素材检查。</p>
     </div>
   </div>
 </section>

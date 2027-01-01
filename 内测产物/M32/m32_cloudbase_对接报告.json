@@ -23,7 +23,7 @@
       "pass": true,
       "ok": true,
       "backend": "cloudbase",
-      "latencyMs": 98,
+      "latencyMs": 159,
       "region": "ap-shanghai",
       "wssUrl": "wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/",
       "verified": "roomlist"

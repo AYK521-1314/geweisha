@@ -166,6 +166,42 @@ public final class GeweishaBridge {
         return launcher.marketCopy(text);
     }
 
+    /** M32：本机内存中的 CloudBase 登录与云存档摘要（不含 Bearer token）。 */
+    @JavascriptInterface
+    public String m32AccountStatus() {
+        return launcher.m32AccountStatus();
+    }
+
+    /** M32：用户名/邮箱 + 密码登录 CloudBase（Bearer 仅内存）。 */
+    @JavascriptInterface
+    public void m32SignIn(String user, String pass) {
+        launcher.m32SignIn(user, pass);
+    }
+
+    /** M32：退出登录并清空内存 token。 */
+    @JavascriptInterface
+    public void m32SignOut() {
+        launcher.m32SignOut();
+    }
+
+    /** M32：把当前启用扩展与键位写入 saves 并更新 last_sync。 */
+    @JavascriptInterface
+    public void m32SaveSync() {
+        launcher.m32SaveSync();
+    }
+
+    /** M32：拉取房间聊天记录（room_messages 表）。 */
+    @JavascriptInterface
+    public void m32ChatFetch(String roomKey) {
+        launcher.m32ChatFetch(roomKey);
+    }
+
+    /** M32：发送房间聊天消息并回读。 */
+    @JavascriptInterface
+    public void m32ChatSend(String roomKey, String text) {
+        launcher.m32ChatSend(roomKey, text);
+    }
+
     /** M30：本机加密保存用户自己申请的百度网盘开放平台 AppKey / SecretKey（仅存私有目录）。 */
     @JavascriptInterface
     public void m30SetCredentials(String appKey, String secretKey) {
