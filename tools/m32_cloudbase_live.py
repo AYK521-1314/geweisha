@@ -39,6 +39,10 @@ def check_config(dest):
     no_secret = not re.search(r'AKID[A-Za-z0-9]{10,}|"(?:SecretKey|secret_key|access_token)"\s*:\s*"[^"]+"', env_text)
     ok = (
         cfg["envId"] == "relative-catshark-d8d9pidcf8c875"
+        and cfg["rls"]["enabled"] is True
+        and cfg["rls"]["migration"] == "20270101171000"
+        and set(cfg["rls"]["policies"]) == set(cfg["tables"])
+        and cfg["gameServerMaxNum"] == 5
         and rc["envId"] == cfg["envId"]
         and rc["cloudrun"][0]["wssUrl"] == wss
         and cfg["tables"] == ["profiles", "saves", "matches", "rooms", "room_messages", "friends"]
@@ -108,10 +112,9 @@ def main():
         "PASS": all(v.get("pass") for v in dest.values()),
         "checks": dest,
         "unexecuted": [
-            "控制台启用邮箱/用户名密码登录并获取真实用户 AccessToken（文档列为待办）",
-            "真实账号 profiles / saves JSONB 读写与换设备云存档恢复 E2E",
-            "双设备 Android / HarmonyOS 真机 CloudBase WSS 联机全链路",
-            "CloudRun 保底实例 MinNum 由 0 调为 1 后的冷启动对比",
+            "管理员清理早期 E2E 写测残留的 2 条 room_messages（id=1,2；RLS 无 DELETE 策略）",
+            "双设备 Android / HarmonyOS 真机 CloudBase WSS 联机全链路与换设备云存档恢复",
+            "邮箱验证码注册/登录全链路（发信已实测通过，未在 App 内接 OTP UI）",
         ],
     }
     p = ROOT / "内测产物" / "M32" / "m32_cloudbase_对接报告.json"

@@ -62,5 +62,28 @@
       "usage": "好友关系"
     }
   },
-  "untouchedTablesNote": "环境内另有 player/gacha/gm_admin 等先前存在的表，非本次创建，暂不改动。"
+  "untouchedTablesNote": "2027-01-01 已清理模板残留（21 张表 + 3 个旧 demo 用户中的 2 个），现库仅上述六张表。",
+  "rls": {
+    "enabled": true,
+    "migration": "20270101171000",
+    "role": "authenticated",
+    "authUidType": "text",
+    "anonWrite": "denied（anon 无任何策略，禁止用匿名登录写用户数据）",
+    "policies": {
+      "profiles": "仅本人 ALL（id = auth.uid()）",
+      "saves": "仅本人 ALL（user_id = auth.uid()）",
+      "friends": "仅本人 ALL（user_id = auth.uid()）",
+      "matches": "仅本人 SELECT/INSERT",
+      "rooms": "所有人可读；房主可 UPDATE/DELETE",
+      "room_messages": "所有人可读；仅本人可发（sender_id = auth.uid()；无 DELETE 策略）"
+    }
+  },
+  "auth": {
+    "usernamePassword": "enabled（实测登录通过，sub = uid）",
+    "emailOtp": "enabled（SMTP 发件人 2803900257@qq.com，smtp.qq.com:465 SSL，授权码在平台侧）",
+    "signUpFlow": "Web 端 signUp 发验证码 -> data.verifyOtp({ token }) 完成注册；勿独立调用 auth.verifyOtp",
+    "serverSideDbApi": "PG 环境云函数侧用 app.rdb().from(table)，不要用 app.database()"
+  },
+  "gameServerMinNum": 0,
+  "gameServerMaxNum": 5
 }

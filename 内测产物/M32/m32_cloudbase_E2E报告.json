@@ -1,0 +1,67 @@
+{
+  "PASS": true,
+  "envId": "relative-catshark-d8d9pidcf8c875",
+  "uid": "2138926701387784193",
+  "checks": {
+    "credentials_from_env": {
+      "pass": true,
+      "note": "凭据仅从环境变量读取，不入库"
+    },
+    "wss_probe": {
+      "pass": true,
+      "latencyMs": 77,
+      "verified": "roomlist",
+      "wssUrl": "wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/"
+    },
+    "login": {
+      "pass": true,
+      "uid": "2138926701387784193",
+      "expectedUid": "2138926701387784193",
+      "loginProvider": "cloudbase",
+      "expiresIn": 7200
+    },
+    "profiles": {
+      "pass": true,
+      "found": true,
+      "nickname": "联机测试号"
+    },
+    "save_put_get": {
+      "pass": true,
+      "originalKeys": [
+        "lv",
+        "hero"
+      ],
+      "readbackMarker": "m32_e2e"
+    },
+    "save_restored": {
+      "pass": true,
+      "remainingKeys": [
+        "lv",
+        "hero"
+      ]
+    },
+    "room_state": {
+      "pass": true,
+      "roomExists": false,
+      "messageCount": 2
+    },
+    "chat_write_policy": {
+      "pass": true,
+      "note": "RLS 未授予测试账号 DELETE；默认只读避免污染 room_messages，写测需管理员清理"
+    },
+    "rls_isolation": {
+      "pass": true,
+      "otherUserRows": 0
+    },
+    "dual_wss_handshake": {
+      "pass": true,
+      "a": true,
+      "b": true,
+      "keySent": true,
+      "heartbeatEcho": false,
+      "denied": false,
+      "note": "heartbeatEcho 为 60s 周期观察项，不作为短时验收条件"
+    }
+  },
+  "secretsStored": false
+}

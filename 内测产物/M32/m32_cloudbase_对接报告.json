@@ -23,7 +23,7 @@
       "pass": true,
       "ok": true,
       "backend": "cloudbase",
-      "latencyMs": 151,
+      "latencyMs": 98,
       "region": "ap-shanghai",
       "wssUrl": "wss://noname-server-377465-6-1564448086.sh.run.tcloudbase.com/",
       "verified": "roomlist"
@@ -46,9 +46,8 @@
     }
   },
   "unexecuted": [
-    "控制台启用邮箱/用户名密码登录并获取真实用户 AccessToken（文档列为待办）",
-    "真实账号 profiles / saves JSONB 读写与换设备云存档恢复 E2E",
-    "双设备 Android / HarmonyOS 真机 CloudBase WSS 联机全链路",
-    "CloudRun 保底实例 MinNum 由 0 调为 1 后的冷启动对比"
+    "管理员清理早期 E2E 写测残留的 2 条 room_messages（id=1,2；RLS 无 DELETE 策略）",
+    "双设备 Android / HarmonyOS 真机 CloudBase WSS 联机全链路与换设备云存档恢复",
+    "邮箱验证码注册/登录全链路（发信已实测通过，未在 App 内接 OTP UI）"
   ]
 }

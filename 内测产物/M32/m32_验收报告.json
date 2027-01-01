@@ -76,7 +76,8 @@
       "upstream_signed": true,
       "deployed_env_declared": true,
       "credentials_ignored": true,
-      "live_report_pass": true
+      "live_report_pass": true,
+      "e2e_report_pass": true
     },
     "compliance": {
       "pass": true,
@@ -84,9 +85,9 @@
     }
   },
   "unexecuted": [
-    "控制台启用邮箱/用户名密码登录与真实 AccessToken 获取",
-    "真实账号 profiles/saves JSONB 读写与换设备恢复 E2E",
-    "双设备 Android/HarmonyOS 真机 CloudBase WSS 联机全链路",
+    "管理员清理早期 E2E 写测残留的 2 条 room_messages（id=1,2）",
+    "双设备 Android/HarmonyOS 真机 CloudBase WSS 联机全链路与换设备恢复",
+    "邮箱验证码注册/登录全链路（发信已实测通过，App 未接 OTP UI）",
     "Supabase 备用源云端回落实测（默认不部署）"
   ]
 }

@@ -78,14 +78,17 @@ def check_config_and_docs():
     sel = (ADAPTER / "src" / "selector.mjs").read_text(encoding="utf-8")
     live = ROOT / "内测产物" / "M32" / "m32_cloudbase_对接报告.json"
     live_pass = live.is_file() and json.loads(live.read_text(encoding="utf-8")).get("PASS") is True
+    e2e = ROOT / "内测产物" / "M32" / "m32_cloudbase_E2E报告.json"
+    e2e_pass = e2e.is_file() and json.loads(e2e.read_text(encoding="utf-8")).get("PASS") is True
     return {"pass": ("海外备用源" in render and "CloudBase-MCP" in upstream
                      and "已部署环境" in guide and "未实测" in guide
-                     and ".mcp.json" in ignore and "GEWEISHA_BACKEND_FALLBACK" in sel and live_pass),
+                     and ".mcp.json" in ignore and "GEWEISHA_BACKEND_FALLBACK" in sel
+                     and live_pass and e2e_pass),
             "render_marked_backup": "海外备用源" in render,
             "upstream_signed": "CloudBase-MCP" in upstream,
             "deployed_env_declared": "已部署环境" in guide,
             "credentials_ignored": ".mcp.json" in ignore and "cloudbaserc.json" in ignore,
-            "live_report_pass": live_pass}
+            "live_report_pass": live_pass, "e2e_report_pass": e2e_pass}
 
 
 def main():
@@ -98,9 +101,9 @@ def main():
     rc, out, err = run(["python3", "tools/check_banned_assets.py"])
     checks["compliance"] = {"pass": rc == 0, "tail": (out.strip().splitlines() or [err.strip()])[-1]}
     report = {"PASS": all(v.get("pass") for v in checks.values()), "checks": checks,
-              "unexecuted": ["控制台启用邮箱/用户名密码登录与真实 AccessToken 获取",
-                             "真实账号 profiles/saves JSONB 读写与换设备恢复 E2E",
-                             "双设备 Android/HarmonyOS 真机 CloudBase WSS 联机全链路",
+              "unexecuted": ["管理员清理早期 E2E 写测残留的 2 条 room_messages（id=1,2）",
+                             "双设备 Android/HarmonyOS 真机 CloudBase WSS 联机全链路与换设备恢复",
+                             "邮箱验证码注册/登录全链路（发信已实测通过，App 未接 OTP UI）",
                              "Supabase 备用源云端回落实测（默认不部署）"]}
     p = ROOT / "内测产物" / "M32" / "m32_验收报告.json"
     p.parent.mkdir(parents=True, exist_ok=True)

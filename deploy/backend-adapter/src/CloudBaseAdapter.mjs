@@ -20,7 +20,8 @@ export class CloudBaseAdapter extends BackendAdapter {
     this.accessToken = opts.accessToken || "";
     this.refreshToken = opts.refreshToken || "";
     this.uid = opts.uid || "";
-    this.transport = opts.transport; // (url, init) => Promise<Response-like>
+    // 默认使用运行时全局 fetch（Android WebView / Node 22 均可用）；离线单测可注入 transport
+    this.transport = opts.transport || ((url, init) => globalThis.fetch(url, init));
     this.wsFactory = opts.wsFactory; // 仅用于离线单测注入
     this.probeOverride = opts.probe; // 仅用于离线单测注入
     this.rate = new RateLimiter(this.limits);
@@ -40,6 +41,7 @@ export class CloudBaseAdapter extends BackendAdapter {
       throw new Error(`CloudBase ${path} HTTP ${res ? res.status : "no-response"}`);
     }
     this.failures = 0;
+    if (res.status === 204) return {};
     return res.json ? await res.json() : {};
   }
 
