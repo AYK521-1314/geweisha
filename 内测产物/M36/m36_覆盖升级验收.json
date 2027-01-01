@@ -1,0 +1,34 @@
+{
+  "release": "M36",
+  "scope": "根治同名双包与导入页：一体包对齐旧薄壳包名与签名，安装直接覆盖升级",
+  "root_cause": "M35 一体包沿用上游包名 com.libnoname.noname + 新自签证书，与旧薄壳 com.geweisha.game（固定公开自签证书 43e82a3a…）可同时安装且桌面图标都叫「戈帷杀」；用户从镜像网下载安装新包后，桌面仍可能被旧薄壳占据或新包无法覆盖旧包，从而依旧进入导入页。",
+  "fix": "AndroidManifest.xml 二进制 UTF-16LE 字符串池等长替换 package / 权限 / FileProvider / androidx-startup 前缀为 com.geweisha.game，保留 com.libnoname.noname.MainActivity 全限定类名不动（dex 零改动）；使用仓库公开固定自签证书签名，与旧薄壳同包名同证书，覆盖安装。",
+  "apk_file": "geweisha-allinone-com.geweisha.game.apk",
+  "alias_file": "geweisha-allinone-v1.11.7.apk",
+  "apk_bytes": 1331740939,
+  "apk_sha256": "67468fee0699df21001c060a0f471acd7f8d8aa5d6b000fc92df447b24a5995e",
+  "package": "com.geweisha.game",
+  "launchable_activity": "com.libnoname.noname.MainActivity",
+  "label": "戈帷杀",
+  "signer_cert_sha256": "43e82a3ac43e642b706025a203b24136537b611c43ba806827f15d56438c01d5",
+  "mirror_page": "https://af87faa5b813cc9b7.app.workbuddy.host/?sharecode=ZHPO33QJMH",
+  "mirror_apk": "https://af87faa5b813cc9b7.app.workbuddy.host/geweisha-allinone-com.geweisha.game.apk?sharecode=ZHPO33QJMH",
+  "checks": {
+    "aapt_package_com.geweisha.game": "PASS",
+    "aapt_label_geweisha": "PASS",
+    "signer_cert_matches_old_thinshell": "PASS",
+    "apksigner_v1_v2_v3_verify": "PASS",
+    "manifest_xmltree_valid": "PASS",
+    "upstream_16455_entries_byte_identical": "PASS",
+    "boot_chain_no_import_gate": "PASS（本地实跑：首屏致谢与开源义务 → 已知悉进入游戏 → 上游 GPLv3 确认与选模式；包内所有「导入」仅存在于设置菜单）",
+    "mirror_new_and_alias_links_head_200_size_match": "PASS",
+    "mirror_remote_first_1kib_matches_local": "PASS",
+    "sharecode_preserved": "PASS",
+    "site_and_enter_v3_updated": "PASS"
+  },
+  "notes": [
+    "仅改动 AndroidManifest.xml、resources.arsc、assets/public/index.html、exetensionMenu.js 四个文件，新增 geweisha_settings.html 与 credits.js，其余上游 16455 条目逐字节一致。",
+    "如手机仍装有上游原包 noname.android.apk（com.libnoname.noname），桌面会另有一个「无名杀」图标，卸载即可；它不会影响 com.geweisha.game 的覆盖升级。",
+    "仍未执行 Android 真机覆盖安装与首启实测，需用户安装后确认实际画面。"
+  ]
+}
