@@ -1,0 +1,36 @@
+{
+  "PASS": true,
+  "passed": 23,
+  "total": 23,
+  "apkBytes": 1331740939,
+  "apkSha256": "1df26447c85159bf3f306d95a500fe7bf89de220a3b30e0daa74a9709ea8789e",
+  "checks": {
+    "allinone_apk_exists_signed": true,
+    "allinone_signature_valid": true,
+    "allinone_entry_count": true,
+    "upstream_16456_entries_byte_identical": true,
+    "app_display_name_geweisha": true,
+    "title_and_credits_injected": true,
+    "game_entry_script_untouched": true,
+    "settings_menu_entry_injected": true,
+    "settings_html_and_credits_bundled": true,
+    "no_import_gate_before_game": true,
+    "aaa_visual_tokens": true,
+    "fullscreen_console_not_admin": true,
+    "three_in_one_primary_tabs": true,
+    "workshop_quick_view": true,
+    "hero_and_core_cards": true,
+    "bridge_dom_ids_preserved": true,
+    "native_bridges_preserved": true,
+    "inline_js_syntax_valid": true,
+    "android_copy_in_sync": true,
+    "shell_no_import_bypass": true,
+    "single_launcher_icon": true,
+    "site_one_package_direct_play": true,
+    "patch_script_aligned": true
+  },
+  "unexecuted": [
+    "Android 真机安装一体包并实测首启致谢 / 直接进入选将对局 / 设置内扩展中心",
+    "真机百度网盘 OAuth 设备码授权、双设备联机与云存档恢复"
+  ]
+}

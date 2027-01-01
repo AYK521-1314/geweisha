@@ -55,14 +55,14 @@ const INJECT = [
   BEGIN,
   "\t(function () {",
   '\t\tvar gwNode = ui.create.div(".menubutton.large", "戈帷杀 · 扩展中心", start.firstChild, clickMode);',
-  '\t\tgwNode.mode = "geweisha";',
+  '\t\tgwNode.mode = "geweisha_console";',
   "\t\tgwNode._initLink = function () {",
   '\t\t\tvar pane = ui.create.div(".geweisha-console");',
-  '\t\t\tpane.style.cssText = "position:relative;width:100%;height:100%;min-height:560px;background:#14100E";',
+  '\t\t\tpane.style.cssText = "position:relative;width:100%;height:100%;min-height:560px;background:#0B0E16";',
   '\t\t\tvar frame = document.createElement("iframe");',
   '\t\t\tframe.src = "./geweisha_settings.html";',
   '\t\t\tframe.title = "戈帷杀扩展中心";',
-  '\t\t\tframe.style.cssText = "display:block;width:100%;height:100%;min-height:560px;border:0;background:#14100E";',
+  '\t\t\tframe.style.cssText = "display:block;width:100%;height:100%;min-height:560px;border:0;background:#0B0E16";',
   "\t\t\tpane.appendChild(frame);",
   "\t\t\tthis.link = pane;",
   "\t\t};",
@@ -73,7 +73,7 @@ edit(EXT_MENU, (s) => {
   if (s.includes(BEGIN)) return s;
   const skipAnchor = '\t\t\tvar node = start.firstChild.childNodes[i];\n\t\t\tif (node.mode == "get") {';
   if (s.includes(skipAnchor)) {
-    s = s.replace(skipAnchor, skipAnchor.replace('\n\t\t\tif (node.mode == "get") {', '\n\t\t\tif (node.mode === "geweisha") continue;\n\t\t\tif (node.mode == "get") {'));
+    s = s.replace(skipAnchor, skipAnchor.replace('\n\t\t\tif (node.mode == "get") {', '\n\t\t\tif (node.mode === "geweisha_console") continue;\n\t\t\tif (node.mode == "get") {'));
   }
   const tailAnchor = "\trightPane.appendChild(active.link);\n\tupdateNodes();\n};";
   if (!s.includes(tailAnchor)) throw new Error("上游扩展菜单尾部锚点未匹配，请核对 v1.11.7 源码");

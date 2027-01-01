@@ -3,9 +3,8 @@ package com.sgsreplica.game;
 /**
  * 戈帷杀「扩展中心」桌面独立入口（可选功能）。
  *
- * <p>主入口「戈帷杀」在检测到上游 libnoname/noname v1.11.7 原生本体时直接拉起本体进游戏，
- * 不加载旧大厅、不要求先导入扩展包；需要一键导入 / 联机房间 / 网盘连接 / 云存档时，
- * 从本入口进入五个壳层功能页。
+ * <p>M35：扩展中心已并入游戏内「设置 → 扩展管理」，不再是桌面独立入口。
+ * 本 Activity 仅保留为应用内显式调用的兼容壳，不声明 LAUNCHER，避免用户点错进入导入页。
  */
 public final class ExtConsoleLauncher extends AndroidLauncher {
 }

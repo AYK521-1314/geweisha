@@ -19,16 +19,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- M35：扩展中心不再是桌面独立图标；一体包内通过「设置 → 扩展管理 → 戈帷杀扩展中心」进入 -->
         <activity
             android:name=".ExtConsoleLauncher"
-            android:exported="true"
+            android:exported="false"
             android:label="戈帷杀 · 扩展中心"
             android:screenOrientation="landscape"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|uiMode" />
     </application>
 </manifest>

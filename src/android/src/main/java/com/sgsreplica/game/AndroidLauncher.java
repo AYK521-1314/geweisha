@@ -91,22 +91,18 @@ public class AndroidLauncher extends AndroidApplication {
                 showCreditsThen(body);
                 return;
             }
+            // M35：不再把用户引向「先导入扩展」的死路。薄壳单独安装时缺少 1.3 GB 游戏本体，
+            // 唯一正确路径是安装「戈帷杀一体包」（内含完整上游本体，启动即进游戏）。
             new android.app.AlertDialog.Builder(this)
-                .setTitle("尚未安装上游本体")
-                .setMessage("戈帷杀是薄壳容器，游戏本体为 libnoname/noname v1.11.7（1.25 GB）。装好后打开本图标会直接进入游戏；扩展导入只是可选增量，不导也能玩。")
-                .setPositiveButton("下载上游本体", (d, w) -> {
+                .setTitle("请安装戈帷杀一体包")
+                .setMessage("当前安装的是不含游戏本体的薄壳，无法进入对局。请安装 1.3 GB 的「戈帷杀一体包」：内含 libnoname/noname v1.11.7 完整本体，打开即直接进游戏，扩展导入只是游戏内「设置 → 扩展管理」里的可选增量。")
+                .setPositiveButton("获取一体包", (d, w) -> {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
-                            "https://github.com/libnoname/noname/releases/download/v1.11.7/noname.android.apk")));
+                            "https://github.com/AYK521-1314/geweisha/releases")));
                     } catch (Throwable ignored) {
                         // 无浏览器时保持对话框
                     }
-                    finish();
-                })
-                .setNeutralButton("进入扩展中心", (d, w) -> {
-                    Intent ci = new Intent(this, ExtConsoleLauncher.class);
-                    ci.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(ci);
                     finish();
                 })
                 .setNegativeButton("退出", (d, w) -> finish())

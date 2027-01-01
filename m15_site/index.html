@@ -354,7 +354,7 @@ footer p{margin:5px 0}
     <div class="eyebrow">兵戈帷幄 · 开源同人卡牌</div>
     <h1>戈帷杀</h1>
     <p class="motto">兵戈为骨 · 帷幄为谋 · 杀牌为局</p>
-    <p class="lead">戈帷杀是<strong>独立开源项目</strong>，以 libnoname/noname v1.11.7（GPL-3.0）为上游内核，只做薄壳容器：游戏本体原样沿用上游官方发布包（1.25 GB，装完即玩），专项壳子只补五件实事——<b>三源一键导入 + 键位预设、好友同局联机、扩展市场预分析、网盘官方 OAuth 直连、腾讯云 CloudBase 稳定后端</b>。非上游官方客户端、不连官服；全程私有目录与 SAF，88 个授权仓逐仓署名，免费非商业、0 官方 B 类素材。</p>
+    <p class="lead">戈帷杀是<strong>独立开源项目</strong>，以 libnoname/noname v1.11.7（GPL-3.0）为上游内核制作 <b>1.3 GB 一体包</b>：<b>打开即直接进入游戏本体，不需要先导入任何扩展包</b>。仅在上游「设置 → 扩展管理」挂接一套自有大型游戏级「戈帷杀扩展中心」，把<b>三源一键导入 + 键位预设、扩展市场预分析、网盘官方 OAuth 直连、好友同局联机、腾讯云 CloudBase 云存档</b>收拢在同一界面。非上游官方客户端、不连官服；全程私有目录与 SAF，88 个授权仓逐仓署名，免费非商业、0 官方 B 类素材。</p>
     <div class="pills">
       <span class="pill">上游内核 <b>libnoname/noname v1.11.7</b></span>
       <span class="pill">核心 <b>M26 导入 + M27 联机 + M29 市场</b></span>
@@ -418,19 +418,19 @@ footer p{margin:5px 0}
 
 <section class="android-sec" id="android">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="main"><span class="sec-num">03 / ANDROID CLIENT</span><h2>Android 客户端下载</h2></div><span class="sec-note">M26 路线收敛 · 上游内核 libnoname/noname v1.11.7（GPL-3.0）· 戈帷杀薄壳只做导入/联机/账号增量 · 大厅自研 / 图生图 / 适配全部冻结</span></div>
+    <div class="sec-head reveal"><div class="main"><span class="sec-num">03 / ANDROID CLIENT</span><h2>Android 客户端下载</h2></div><span class="sec-note">M35 一体包 · 上游内核 libnoname/noname v1.11.7（GPL-3.0）· 启动即进游戏 · 扩展中心全部收在游戏设置内</span></div>
     <div class="card dl-hero reveal">
       <div class="dl-top">
         <div>
-          <span class="tag mob">当前唯一默认包</span> <span class="tag">线① · V1 本体直出 · 原生界面</span>
-          <div class="dl-name serif">上游内核 libnoname/noname v1.11.7 原生本体</div>
-          <div class="meta">1,330,386,712 B（1.24 GiB / 1.25 GB） · GPL-3.0 上游官方发布 · 装完即玩上游原生界面与全部内置武将/模式；戈帷杀专项薄壳在其上挂接一键导入与五个功能页</div>
+          <span class="tag mob">当前唯一默认包</span> <span class="tag">线① · 一体包 · 装完即玩</span>
+          <div class="dl-name serif">戈帷杀一体包（内置 libnoname/noname v1.11.7 完整本体）</div>
+          <div class="meta">≈ 1.3 GB · GPL-3.0 上游内核原样内置 · 打开图标直接进入选将对局，不需要先导入扩展；「设置 → 扩展管理 → 戈帷杀扩展中心」集中提供一键导入 / 扩展市场 / 网盘连接器 / 联机 / 云存档</div>
         </div>
-        <a class="btn primary" href="https://github.com/libnoname/noname/releases/download/v1.11.7/noname.android.apk" rel="noopener" target="_blank">下载原生本体 ↓（1.25 GB）</a>
+        <a class="btn primary" href="https://github.com/AYK521-1314/geweisha/releases" rel="noopener" target="_blank">下载戈帷杀一体包 ↓（1.3 GB）</a>
       </div>
-      <code class="sha" title="点击复制 SHA256"><b>SHA256</b>af19e3005ac213f857a52f1130254c1c8f4ba64018e53f0e73f7ff39e707fe93</code>
+      <code class="sha" title="点击复制上游内核原包 SHA256"><b>UPSTREAM SHA256</b>af19e3005ac213f857a52f1130254c1c8f4ba64018e53f0e73f7ff39e707fe93</code>
       <p class="dl-desc"><b>M26 核心竞争力只有一个：设置 → 扩展管理 → 一键导入。</b>用户手机上下载夜雨懒人包 APK / 29 GB 扩展 ZIP / 更新包后，选择一个文件即可自动识别并只解压 <code>extension/</code> 段；同包或同目录的 <code>无名杀 - 数据 - by夜雨触花开</code>（0.75 MB base64 JSON 设置预设）自动解码、逐键合入 <code>lib.config</code>，键位绑定与启动/显示项逐项生效；UI / 皮肤 / 主题扩展默认启用并重载引擎，直接呈现手杀大厅、十周年 UI 与皮肤语音表现。<b>导入全程只写应用私有目录 + 系统文件选择器，不申请外部存储权限、不经过夜雨原流程在 HarmonyOS 7 被拦的皮肤读取步骤。</b></p>
-      <div class="dl-note">配套 <b>M26 薄壳一键导入 APK</b>（≈ 58 MB）：与本页 88 仓署名及零残留门禁同源，提供三源导入器与设置预设合入能力；由 CI 随发布产出（<a href="https://github.com/AYK521-1314/geweisha/releases" rel="noopener" target="_blank">Releases ↗</a>）。导入动作只发生在用户手机本地，我们<b>不托管、不分发、不引导下载</b>任何夜雨素材，官方 B 类素材零残留检查照跑。<br><a href="#features" style="display:inline-block;margin-top:10px;color:var(--gold-hi);border-bottom:1px solid var(--line2)">本客户端专项壳子的新增功能与相对官方的改造边界 → 见下方「03+ / SHELL FEATURES」板块</a></div>
+      <div class="dl-note"><b>不再需要额外安装薄壳或先导入扩展包。</b>一键导入、扩展市场与网盘连接器已内置在同一套游戏内「戈帷杀扩展中心」，属于可选增量；导入动作只发生在用户手机本地，我们<b>不托管、不分发、不引导下载</b>任何夜雨素材，官方 B 类素材零残留检查照跑。<br><a href="#features" style="display:inline-block;margin-top:10px;color:var(--gold-hi);border-bottom:1px solid var(--line2)">本客户端新增功能与相对上游的改造边界 → 见下方「03+ / SHELL FEATURES」板块</a></div>
     </div>
     <div class="card reveal" style="margin-bottom:18px; opacity:.62">
       <div class="dl-top">
@@ -477,11 +477,11 @@ footer p{margin:5px 0}
 
 <section id="features">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="main"><span class="sec-num">03+ / SHELL FEATURES</span><h2>专项壳子 · 新增功能与改造边界</h2></div><span class="sec-note">线① v0.2 · 内核 libnoname/noname v1.11.7（GPL-3.0）· 只做薄容器，不重写规则、不替换界面</span></div>
+    <div class="sec-head reveal"><div class="main"><span class="sec-num">03+ / SHELL FEATURES</span><h2>戈帷杀扩展中心 · 新增功能与改造边界</h2></div><span class="sec-note">M35 一体包 · 内核 libnoname/noname v1.11.7（GPL-3.0）· 启动直接进游戏，不重写规则、不替换界面</span></div>
 
     <div class="shell-intro reveal">
-      <p><b>「戈帷杀」是本项目独立名称，并非上游官方客户端；线① v0.2 以 libnoname/noname v1.11.7（GPL-3.0）为上游内核，不是重写规则、不是替换界面，只做薄壳容器：</b>完整保留上游原生对局画面、武将、技能、结算与操作手感，仅把「设置 → 扩展管理」入口挂接一键导入，并新增五个壳层功能页。文中出现的「无名杀」仅指上游项目 libnoname/noname 及其官方数据文件名，按 GPL-3.0 原样保留署名与兼容性说明。</p>
-      <p>官网当前三线仍为<strong>三个独立客户端并存、互不替换</strong>：线① 上游原生本体 + 戈帷杀专项薄壳（本板块）、线②电脑端离线全量包、线③已冻结的 shousha 大厅版「整合中」。本板块只说明线①专项壳子的新增内容与边界。</p>
+      <p><b>「戈帷杀」是本项目独立名称，并非上游官方客户端；以 libnoname/noname v1.11.7（GPL-3.0）为上游内核制作一体包：</b>完整保留上游原生对局画面、武将、技能、结算与操作手感，启动即进游戏本体；只在「设置 → 扩展管理」加挂一套自有大型游戏级全屏「戈帷杀扩展中心」，集中承载一键导入、扩展市场、网盘连接器、联机房间与云存档。文中出现的「无名杀」仅指上游项目 libnoname/noname 及其官方数据文件名，按 GPL-3.0 原样保留署名与兼容性说明。</p>
+      <p>官网当前三线仍为<strong>三个独立客户端并存、互不替换</strong>：线① 戈帷杀一体包（本板块）、线②电脑端离线全量包、线③已冻结的 shousha 大厅版「整合中」。本板块只说明线①的新增内容与边界。</p>
     </div>
 
     <div class="shell-cmp">
@@ -498,8 +498,8 @@ footer p{margin:5px 0}
         <h3>我们新增与调整</h3>
         <ul>
           <li><b>扩展管理改造：</b>三源一键导入 + 「无名杀 - 数据」键位预设自动合入；全程应用私有目录与系统文件选择器。</li>
-          <li><b>五个壳层页：</b>一键导入器 / 开源扩展中心 / 网盘连接器 / 联机房间 / 账号云存档，只覆盖新增页与横向功能栏。</li>
-          <li><b>自有 UI 体系：</b>玄墨 / 朱砂 / 鎏金 / 玉青四色，只作用于新增页，<b>本体对局与原生设置一像素不套用</b>。</li>
+          <li><b>设置内三合一：</b>一键导入 / 扩展市场 / 网盘连接器同属一套游戏内全屏系统面板，联机房间与云存档并列次要页；不再有外部独立后台或第二个桌面图标。</li>
+          <li><b>大型游戏自有 UI：</b>深空星轨底 + 极细鎏金轨道线 + 切角藏品卡 + 单一中等字重分级，朱砂主行动、玉青就绪语义色；首屏发现横幅、市场藏品网格与快速查看浮层；只作用于扩展中心，<b>本体对局与原生设置一像素不套用</b>。</li>
           <li><b>国内后端：</b>腾讯云 CloudBase 六张 PostgreSQL 表 + RLS + WebSocket 联机服务（已部署实测），Supabase 仅留海外备用。</li>
         </ul>
       </div>
@@ -806,7 +806,7 @@ footer p{margin:5px 0}
 
 <footer>
   <div class="wrap">
-    <p><b style="color:var(--gold)">戈帷杀</b> · slug <code>geweisha</code> · 包名 <code>com.geweisha.game</code> · 副标题「兵戈帷幄 · 开源同人卡牌」</p>
+    <p><b style="color:var(--gold)">戈帷杀</b> · slug <code>geweisha</code> · 应用显示名「戈帷杀」（一体包内部包名沿用上游以兼容 Capacitor 插件）· 副标题「兵戈帷幄 · 开源同人卡牌」</p>
     <p>正式名称以公开近似查重定稿；官方商标近似库未核验，风险留档，不以本页作商标确权声明，最终以国家知识产权局商标局审查结论为准。</p>
     <p>公开仓 <a href="https://github.com/AYK521-1314/geweisha" rel="noopener" target="_blank">AYK521-1314/geweisha</a> · 由 GitHub Actions 从 <code>main</code> 的 <code>m15_site/</code> 目录发布 · <a href="https://geweisha.online">geweisha.online</a></p>
     <p>免费非商业、无真实充值、不接入官方服务、0 官方素材。开放源码与署名遵循上表各许可证义务。</p>
