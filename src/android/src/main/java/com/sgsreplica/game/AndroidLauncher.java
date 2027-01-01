@@ -43,6 +43,9 @@ public final class AndroidLauncher extends AndroidApplication {
     private static final int REQ_EXT_ZIP = 8801;
     private static final int REQ_EXT_DIR = 8802;
     private static final int REQ_EXT_PRESET = 8803;
+    private static final int REQ_EXT_FILES = 8804;
+    private static final String PREF_SAF = "geweisha_saf";
+    private static final String KEY_SAF_TREE = "last_tree_uri";
 
     private WebView hallWeb;
     private AndroidHallGame game;
@@ -63,6 +66,8 @@ public final class AndroidLauncher extends AndroidApplication {
     private String extSourceName = "";
     private boolean extSafMode;
     private android.net.Uri extSafTree;
+    /** M26b：持久化已授权的 SAF 目录，下次免选文件夹直接探测。 */
+    private android.net.Uri savedSafTree;
     private ExtSlotManager.ProbeResult extLastProbe;
     /** M30：百度网盘官方开放平台连接器（本机私有目录加密 token，直连官方 API）。 */
     private NetdiskAndroid m30;
@@ -84,6 +89,7 @@ public final class AndroidLauncher extends AndroidApplication {
             // M32：预填腾讯云 CloudBase 云托管联机地址到 lib.config（本体联机入口直接读取，用户可改）
             PresetConfig.ensureOnlineDefaults(base.toPath());
             extExec = Executors.newSingleThreadExecutor();
+            savedSafTree = loadSavedTree();
             m30 = new NetdiskAndroid(this, extMgr, this::onM30Event);
         } catch (Throwable t) {
             android.util.Log.e("Geweisha", "扩展插槽初始化失败", t);
@@ -201,11 +207,110 @@ public final class AndroidLauncher extends AndroidApplication {
 
     /** 扩展管理页首屏数据：状态条 + 已安装清单。 */
     String extStateJson() {
+        boolean hasTree = savedTreeUsable();
+        boolean bodyInstalled = bodyInstalled();
         if (extMgr == null) {
-            return "{\"status\":{\"installed\":0,\"enabled\":0,\"usedBytes\":0,\"lastInstallAt\":0},\"list\":[]}";
+            return "{\"status\":{\"installed\":0,\"enabled\":0,\"usedBytes\":0,\"lastInstallAt\":0},"
+                + "\"list\":[],\"savedTree\":" + hasTree + ",\"bodyInstalled\":" + bodyInstalled + "}";
         }
         return "{\"status\":" + extMgr.statusJson() + ",\"list\":" + extMgr.listJson()
-                + ",\"preset\":" + (extMgr.lastPresetJson().isEmpty() ? "null" : extMgr.lastPresetJson()) + "}";
+                + ",\"preset\":" + (extMgr.lastPresetJson().isEmpty() ? "null" : extMgr.lastPresetJson())
+                + ",\"savedTree\":" + hasTree + ",\"bodyInstalled\":" + bodyInstalled + "}";
+    }
+
+    private boolean bodyInstalled() {
+        try {
+            getPackageManager().getPackageInfo("com.libnoname.noname", 0);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private android.net.Uri loadSavedTree() {
+        try {
+            android.content.SharedPreferences p = getSharedPreferences(PREF_SAF, MODE_PRIVATE);
+            String raw = p.getString(KEY_SAF_TREE, "");
+            if (raw == null || raw.isEmpty()) return null;
+            android.net.Uri u = android.net.Uri.parse(raw);
+            for (android.content.UriPermission perm : getContentResolver().getPersistedUriPermissions()) {
+                if (perm.getUri().equals(u) && perm.isReadPermission()) {
+                    return u;
+                }
+            }
+            return null;
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private boolean savedTreeUsable() {
+        if (savedSafTree == null) {
+            savedSafTree = loadSavedTree();
+        }
+        if (savedSafTree == null) return false;
+        try {
+            for (android.content.UriPermission perm : getContentResolver().getPersistedUriPermissions()) {
+                if (perm.getUri().equals(savedSafTree) && perm.isReadPermission()) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+            // 授权已失效
+        }
+        return false;
+    }
+
+    private void rememberTree(android.net.Uri tree) {
+        try {
+            getContentResolver().takePersistableUriPermission(
+                    tree, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            savedSafTree = tree;
+            getSharedPreferences(PREF_SAF, MODE_PRIVATE).edit()
+                    .putString(KEY_SAF_TREE, tree.toString()).apply();
+        } catch (Throwable ignored) {
+            // 部分系统不允许持久化授权，仅本次会话可用
+        }
+    }
+
+    /** 目录树初始位置指向可授权子目录（Download），避开系统禁止授权的手机根目录。 */
+    private android.net.Uri initialTreeUri() {
+        if (savedTreeUsable()) return savedSafTree;
+        try {
+            return android.provider.DocumentsContract.buildDocumentUri(
+                    "com.android.externalstorage.documents", "primary:Download");
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    /** M26b：免选文件夹，直接用上次已授权目录重新探测（"直接进"）。 */
+    void extProbeSavedDir() {
+        if (!savedTreeUsable()) {
+            postExtError("尚无已记住的文件夹授权，请先选一次 Download 等具体子目录");
+            return;
+        }
+        probeTree(savedSafTree);
+    }
+
+    /** M26b：目录树被系统限制时的兜底——直接多选扩展包/预设文件，不触发根目录树授权。 */
+    void extPickFiles() {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.setType("*/*");
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    i.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, initialTreeUri());
+                }
+                startActivityForResult(Intent.createChooser(i, "直接勾选扩展包（ZIP / 懒人包 APK / 设置预设）"),
+                        REQ_EXT_FILES);
+            } catch (Throwable t) {
+                postExtError("无法打开文件选择器：" + t.getMessage());
+            }
+        });
     }
 
     /** M26：系统文件选择器（SAF 优先，鸿蒙 7 同样可用；只读取，不要求存储权限）。 */
@@ -216,6 +321,10 @@ public final class AndroidLauncher extends AndroidApplication {
                 i.setType("*/*");
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.putExtra(android.content.Intent.EXTRA_ALLOW_MULTIPLE, false);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    i.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, initialTreeUri());
+                }
                 try {
                     startActivityForResult(Intent.createChooser(i, "选择扩展包（ZIP / 懒人包 APK）"), REQ_EXT_ZIP);
                 } catch (Throwable openDocErr) {
@@ -237,6 +346,10 @@ public final class AndroidLauncher extends AndroidApplication {
                 Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 i.setType("*/*");
                 i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    i.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, initialTreeUri());
+                }
                 startActivityForResult(Intent.createChooser(i, "选择无名杀设置预设（含键位）"), REQ_EXT_PRESET);
             } catch (Throwable t) {
                 postExtError("无法打开设置预设选择器：" + t.getMessage());
@@ -419,14 +532,19 @@ public final class AndroidLauncher extends AndroidApplication {
         });
     }
 
-    /** 从文件夹导入：SAF 目录树，遍历元数据定位 extension/ 段，只复制勾选扩展（流式直写，不双倍占空间）。 */
+    /** 从文件夹导入：直达可授权子目录，避开系统禁止授权的存储根目录（如 SLY-AL00）。 */
     void extPickDir() {
         runOnUiThread(() -> {
             try {
                 Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    i.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, initialTreeUri());
+                }
                 startActivityForResult(i, REQ_EXT_DIR);
             } catch (Throwable t) {
-                postExtError("无法打开目录选择器：" + t.getMessage());
+                extPickFiles();
             }
         });
     }
@@ -453,7 +571,7 @@ public final class AndroidLauncher extends AndroidApplication {
         }
         if (requestCode == REQ_EXT_DIR) {
             if (resultCode != RESULT_OK || data == null || data.getData() == null) {
-                postExtError("已取消选择目录");
+                postExtError("未获得目录授权：系统不允许授权手机根目录（如 SLY-AL00），请进入 Download / 迁移2 等具体子目录，或直接点「直接勾选扩展包文件」");
                 return;
             }
             if (extMgr == null) {
@@ -461,48 +579,47 @@ public final class AndroidLauncher extends AndroidApplication {
                 return;
             }
             final android.net.Uri tree = data.getData();
-            extExec.execute(() -> {
-                try {
-                    extSafMode = true;
-                    extSafTree = tree;
-                    extZipFile = null;
-                    extPresetBytes = null;
-                    extPresetApplied = false;
-                    extSourceName = "文件夹导入";
-                    List<String> names = new java.util.ArrayList<>();
-                    java.util.Map<String, Long> sizes = new java.util.LinkedHashMap<>();
-                    final String[] presetRel = {null};
-                    final android.net.Uri[] presetDoc = {null};
-                    walkTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree), "",
-                            (rel, size, doc, isDir) -> {
-                                if (isDir) {
-                                    return;
-                                }
-                                if (PresetConfig.isPresetName(rel) && size <= PresetConfig.MAX_PRESET_LIMIT
-                                        && presetDoc[0] == null) {
-                                    presetRel[0] = rel;
-                                    presetDoc[0] = doc;
-                                }
-                                if (rel.contains("extension/")) {
-                                    names.add(rel);
-                                    sizes.put(rel, size);
-                                }
-                            });
-                    extPresetEntry = presetRel[0] == null ? "" : presetRel[0];
-                    extPresetBytes = presetDoc[0] == null ? null : readPresetUri(presetDoc[0]);
-                    ExtSlotManager.ProbeResult pr = extMgr.probeFromManifest(displayName(tree), names, sizes);
-                    extLastProbe = pr;
-                    postExt("probe", ExtSlotManager.probeJson(pr));
-                    if (extPresetBytes != null) {
-                        applyCurrentPreset(extPresetEntry);
-                    }
-                } catch (Throwable t) {
-                    extSafMode = false;
-                    extSafTree = null;
-                    extLastProbe = null;
-                    postExtError("目录探测失败：" + t.getMessage());
+            rememberTree(tree);
+            postExt("state", "{}");
+            probeTree(tree);
+            return;
+        }
+        if (requestCode == REQ_EXT_FILES) {
+            if (resultCode != RESULT_OK || data == null) {
+                return;
+            }
+            java.util.List<Uri> uris = new java.util.ArrayList<>();
+            if (data.getClipData() != null) {
+                for (int i = 0; i < data.getClipData().getItemCount(); i++) {
+                    uris.add(data.getClipData().getItemAt(i).getUri());
                 }
-            });
+            } else if (data.getData() != null) {
+                uris.add(data.getData());
+            }
+            Uri preset = null;
+            Uri pack = null;
+            for (Uri u : uris) {
+                String n = displayName(u).toLowerCase();
+                if (PresetConfig.isPresetName(n) && preset == null) preset = u;
+                else if ((n.endsWith(".zip") || n.endsWith(".apk")) && pack == null) pack = u;
+            }
+            if (preset != null) {
+                final Uri pu = preset;
+                extExec.execute(() -> {
+                    try {
+                        extPresetBytes = readPresetUri(pu);
+                        extPresetEntry = displayName(pu);
+                        applyCurrentPreset(extPresetEntry);
+                    } catch (Throwable t) {
+                        postExtError("设置预设读取失败：" + t.getMessage());
+                    }
+                });
+            }
+            if (pack != null) {
+                probeSingleFile(pack);
+            } else if (preset == null) {
+                postExtError("所选文件未识别为 ZIP / 懒人包 APK / 设置预设");
+            }
             return;
         }
         if (requestCode != REQ_EXT_ZIP) {
@@ -512,7 +629,61 @@ public final class AndroidLauncher extends AndroidApplication {
             postExtError("已取消选择扩展包");
             return;
         }
-        final Uri uri = data.getData();
+        probeSingleFile(data.getData());
+    }
+
+    /** SAF 目录树探测：遍历元数据定位 extension/ 段，只复制勾选扩展（流式直写，不双倍占空间）。 */
+    private void probeTree(final android.net.Uri tree) {
+        if (extMgr == null) {
+            postExtError("扩展插槽不可用");
+            return;
+        }
+        extExec.execute(() -> {
+            try {
+                extSafMode = true;
+                extSafTree = tree;
+                extZipFile = null;
+                extPresetBytes = null;
+                extPresetApplied = false;
+                extSourceName = "文件夹导入";
+                List<String> names = new java.util.ArrayList<>();
+                java.util.Map<String, Long> sizes = new java.util.LinkedHashMap<>();
+                final String[] presetRel = {null};
+                final android.net.Uri[] presetDoc = {null};
+                walkTree(tree, android.provider.DocumentsContract.getTreeDocumentId(tree), "",
+                        (rel, size, doc, isDir) -> {
+                            if (isDir) {
+                                return;
+                            }
+                            if (PresetConfig.isPresetName(rel) && size <= PresetConfig.MAX_PRESET_LIMIT
+                                    && presetDoc[0] == null) {
+                                presetRel[0] = rel;
+                                presetDoc[0] = doc;
+                            }
+                            if (rel.contains("extension/")) {
+                                names.add(rel);
+                                sizes.put(rel, size);
+                            }
+                        });
+                extPresetEntry = presetRel[0] == null ? "" : presetRel[0];
+                extPresetBytes = presetDoc[0] == null ? null : readPresetUri(presetDoc[0]);
+                ExtSlotManager.ProbeResult pr = extMgr.probeFromManifest(displayName(tree), names, sizes);
+                extLastProbe = pr;
+                postExt("probe", ExtSlotManager.probeJson(pr));
+                if (extPresetBytes != null) {
+                    applyCurrentPreset(extPresetEntry);
+                }
+            } catch (Throwable t) {
+                extSafMode = false;
+                extSafTree = null;
+                extLastProbe = null;
+                postExtError("目录探测失败：" + t.getMessage());
+            }
+        });
+    }
+
+    /** 单个 ZIP / 懒人包 APK 探测 + 同包键位预设识别。 */
+    private void probeSingleFile(final Uri uri) {
         if (extMgr == null) {
             postExtError("扩展插槽不可用");
             return;

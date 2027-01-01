@@ -68,10 +68,22 @@ public final class GeweishaBridge {
         launcher.runOnUiThread(() -> launcher.extPickZip());
     }
 
-    /** 从文件夹导入（SAF 目录树，只取 extension/ 段）。 */
+    /** 从文件夹导入（SAF 目录树，直达可授权子目录，只取 extension/ 段）。 */
     @JavascriptInterface
     public void extPickDir() {
         launcher.runOnUiThread(() -> launcher.extPickDir());
+    }
+
+    /** M26b：免选文件夹，直接用已记住的授权目录重新探测。 */
+    @JavascriptInterface
+    public void extProbeSavedDir() {
+        launcher.extProbeSavedDir();
+    }
+
+    /** M26b：目录树被系统根目录隐私策略挡住时，直接多选扩展包/预设文件。 */
+    @JavascriptInterface
+    public void extPickFiles() {
+        launcher.runOnUiThread(() -> launcher.extPickFiles());
     }
 
     /** 单独选择「无名杀 - 数据」设置预设（0.75 MB base64 JSON，含键位）。 */

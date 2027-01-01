@@ -285,7 +285,7 @@ tbody tr:hover{background:rgba(216,180,118,.05)}
     <div class="src-card" data-src="dir">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       <h4>文件夹</h4>
-      <p>系统文件选择器 SAF 零拷贝直读，递归定位 extension/ 段，不申请外部存储权限。</p>
+      <p>直达 Download 等可授权子目录，记住授权后下次「直接进」；系统禁止授权手机根目录，也可直接勾选文件。</p>
     </div>
   </div>
   <div class="chain"><b>解析链</b><span>选择文件</span><i>→</i><span>校验结构</span><i>→</i><span>抽取 extension/</span><i>→</i><span>合入键位预设</span><i>→</i><span>原子生效</span></div>
@@ -301,10 +301,12 @@ tbody tr:hover{background:rgba(216,180,118,.05)}
   <div class="row">
     <button class="primary" id="pickZip">选择 ZIP / 懒人包 APK</button>
     <button id="pickDir">从文件夹导入</button>
+    <button id="pickSavedDir" disabled>直接进（已记住文件夹）</button>
+    <button id="pickFiles">直接勾选扩展包文件</button>
     <button id="pickPreset">单独选择设置预设（含键位）</button>
     <button id="reload">重载引擎</button>
   </div>
-  <div class="note">夜雨懒人包 APK 3.9G / 29G 扩展 ZIP / 3.05G 更新包 / 0.75MB 数据文件均可直接选；不需要手工解压。</div>
+  <div class="note" id="dirHint">夜雨懒人包 APK 3.9G / 29G 扩展 ZIP / 3.05G 更新包 / 0.75MB 数据文件均可直接选；不需要手工解压。文件夹路径请进入 <b>Download / 迁移2</b> 等具体子目录（系统隐私策略不允许授权手机根目录 SLY-AL00）；也可直接勾选一个或多个文件，免去目录授权。</div>
 </div>
 
 <div class="card">
@@ -522,6 +524,10 @@ function refresh(){
     $('stat').innerHTML='已安装 <b>'+(s.installed||0)+'</b> · 已启用 <b>'+(s.enabled||0)+'</b> · 占用 <b>'+fmt(s.usedBytes)+'</b>';
     if($('srcPreset'))$('srcPreset').textContent=d.preset?('已合入 '+d.preset.keys+' 键 / 键位 '+d.preset.keybindCount+' 项'):'随包自动识别「无名杀 - 数据」base64 JSON';
     if($('srcTarget'))$('srcTarget').textContent='应用私有目录 noname/extension/ · 已安装 '+(s.installed||0)+' 项';
+    if($('pickSavedDir'))$('pickSavedDir').disabled=!d.savedTree;
+    if($('dirHint'))$('dirHint').innerHTML=d.savedTree
+      ?'已记住上次授权的文件夹：点「直接进」免选目录重新探测；也可「直接勾选扩展包文件」或重新选目录。'
+      :'夜雨懒人包 APK / 扩展 ZIP / 设置预设均可直接勾选；文件夹请进入 <b>Download / 迁移2</b> 等具体子目录（系统隐私策略禁止授权手机根目录 SLY-AL00）。';
     if(d.preset){
       $('presetInfo').textContent='设置预设已合入：'+d.preset.keys+' 键 / 键位 '+d.preset.keybindCount+' 项 / 扩展清单 '+d.preset.extensions+' 项';
     }
@@ -600,6 +606,8 @@ window.Geweisha = {
 
 $('pickZip').onclick=()=>B&&B.extPickZip();
 $('pickDir').onclick=()=>B&&B.extPickDir();
+$('pickSavedDir').onclick=()=>B&&B.extProbeSavedDir();
+$('pickFiles').onclick=()=>B&&B.extPickFiles();
 $('pickPreset').onclick=()=>B&&B.extPickPreset();
 $('reload').onclick=()=>B&&B.extReload();
 $('all').onclick=()=>document.querySelectorAll('.pick:not(:disabled)').forEach(x=>x.checked=true);
@@ -1090,9 +1098,13 @@ function initShell(){
   document.querySelectorAll('.src-card[data-src]').forEach(c=>c.onclick=()=>{
     document.querySelectorAll('.src-card').forEach(x=>x.className='src-card'+(x===c?' active':''));
     const k=c.dataset.src;
-    $('srcPickName').textContent=k==='apk'?'懒人包 APK（推荐 · 夜雨包直导）':(k==='zip'?'扩展 ZIP':'文件夹（SAF 目录树）');
+    $('srcPickName').textContent=k==='apk'?'懒人包 APK（推荐 · 夜雨包直导）':(k==='zip'?'扩展 ZIP':'文件夹（直达可授权子目录）');
     if(ndCall('extPickZip')&&(k==='apk'||k==='zip'))B.extPickZip();
-    else if(ndCall('extPickDir'))B.extPickDir();
+    else if(ndCall('extPickDir')){
+      const saved=$('pickSavedDir')&&!$('pickSavedDir').disabled;
+      if(saved&&ndCall('extProbeSavedDir'))B.extProbeSavedDir();
+      else B.extPickDir();
+    }
   });
   document.querySelectorAll('#mkCats .chip').forEach(c=>c.onclick=()=>{
     document.querySelectorAll('#mkCats .chip').forEach(x=>x.className='chip'+(x===c?' on':''));
