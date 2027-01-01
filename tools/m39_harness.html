@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>M39 宿主模拟（Capacitor Filesystem + Http + 引擎对象）</title>
+<style>html,body{margin:0;height:100%}iframe{display:block;width:100%;height:100vh;border:0}</style>
+</head>
+<body>
+<script>
+/* M39 测试宿主：模拟一体包 WebView 环境
+   - window.Capacitor.Plugins.Filesystem：Capacitor 官方插件的接口形状（DOCUMENTS = 应用私有目录）
+   - window.Capacitor.Plugins.CapacitorHttp：Capacitor 内核原生 HTTP 插件（request）
+   - window.lib / window.game：无名杀引擎全局对象（只模拟扩展中心用到的部分） */
+(function () {
+  var tree = { type: 'dir', children: {} };
+  window.__fsTree = tree;
+
+  function split(p) { return String(p || '').replace(/\\/g, '/').split('/').filter(function (s) { return s && s !== '.' && s !== '..'; }); }
+  function parentOf(segs, create) {
+    var cur = tree;
+    for (var i = 0; i < segs.length; i++) {
+      var nm = segs[i];
+      if (!cur.children[nm]) {
+        if (!create) return null;
+        cur.children[nm] = { type: 'dir', children: {} };
+      }
+      cur = cur.children[nm];
+      if (cur.type !== 'dir') { if (!create) return null; cur.type = 'dir'; cur.children = {}; }
+    }
+    return cur;
+  }
+  function getNode(path) {
+    var segs = split(path);
+    var cur = tree;
+    for (var i = 0; i < segs.length; i++) {
+      if (!cur.children || !cur.children[segs[i]]) return null;
+      cur = cur.children[segs[i]];
+    }
+    return cur;
+  }
+  function b64dec(s) { var b = atob(s); var u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64enc(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function joinB64(a, b) { var ua = b64dec(a), ub = b64dec(b); var out = new Uint8Array(ua.length + ub.length); out.set(ua, 0); out.set(ub, ua.length); return b64enc(out); }
+
+  var Filesystem = {
+    readdir: async function (o) {
+      var node = getNode(o.path);
+      if (!node) { var e = new Error('Directory does not exist'); e.code = 'NOT_EXIST'; throw e; }
+      if (node.type !== 'dir') throw new Error('Not a directory');
+      var files = [];
+      Object.keys(node.children).forEach(function (nm) {
+        var c = node.children[nm];
+        if (c.type === 'dir') files.push({ name: nm, type: 'directory', size: 0, mtime: 0, uri: '' });
+        else files.push({ name: nm, type: 'file', size: b64dec(c.data).length, mtime: 0, uri: '' });
+      });
+      return { files: files };
+    },
+    stat: async function (o) {
+      var node = getNode(o.path);
+      if (!node) throw new Error('File does not exist');
+      if (node.type === 'dir') return { type: 'directory', size: 0, mtime: 0, uri: '' };
+      return { type: 'file', size: b64dec(node.data).length, mtime: 0, uri: '' };
+    },
+    mkdir: async function (o) {
+      var segs = split(o.path);
+      if (!segs.length) return;
+      if (!o.recursive) { var par = parentOf(segs.slice(0, -1), true); if (!par.children[segs[segs.length - 1]]) par.children[segs[segs.length - 1]] = { type: 'dir', children: {} }; return; }
+      parentOf(segs, true);
+    },
+    writeFile: async function (o) {
+      var segs = split(o.path);
+      var nm = segs.pop();
+      if (!nm) throw new Error('Invalid path');
+      var par = o.recursive ? parentOf(segs, true) : parentOf(segs, false);
+      if (!par) throw new Error('Parent does not exist');
+      par.children[nm] = { type: 'file', data: String(o.data).replace(/^data:[^,]*,/, '') };
+    },
+    appendFile: async function (o) {
+      var node = getNode(o.path);
+      if (!node || node.type !== 'file') throw new Error('File does not exist');
+      node.data = joinB64(node.data, String(o.data));
+    },
+    rmdir: async function (o) {
+      var segs = split(o.path);
+      if (o.recursive) {
+        var par = parentOf(segs.slice(0, -1), false);
+        if (par) delete par.children[segs[segs.length - 1]];
+        return;
+      }
+      var par2 = parentOf(segs.slice(0, -1), false);
+      if (par2) delete par2.children[segs[segs.length - 1]];
+    },
+    deleteFile: async function (o) {
+      var segs = split(o.path);
+      var par = parentOf(segs.slice(0, -1), false);
+      if (par) delete par.children[segs[segs.length - 1]];
+    }
+  };
+
+  function responseToB64(buf) {
+    var u = new Uint8Array(buf), s = '';
+    var CH = 0x8000;
+    for (var i = 0; i < u.length; i += CH) s += String.fromCharCode.apply(null, u.subarray(i, i + CH));
+    return btoa(s);
+  }
+  var CapacitorHttp = {
+    request: async function (o) {
+      var url = o.url, init = { method: (o.method || 'GET').toUpperCase(), headers: o.headers || {} };
+      if (o.data != null) {
+        if (typeof o.data === 'string') { init.body = o.data; }
+        else { init.body = JSON.stringify(o.data); if (!init.headers['Content-Type'] && !init.headers['content-type']) init.headers['Content-Type'] = 'application/json'; }
+      }
+      var r = await fetch(url, init);
+      var rt = String(o.responseType || 'JSON').toLowerCase();
+      var data;
+      if (rt === 'arraybuffer' || rt === 'blob') data = responseToB64(await r.arrayBuffer());
+      else data = await r.text();
+      var headers = {};
+      r.headers.forEach(function (v, k) { headers[k] = v; });
+      return { status: r.status, headers: headers, data: data, url: url };
+    }
+  };
+
+  window.Capacitor = {
+    Plugins: { Filesystem: Filesystem, CapacitorHttp: CapacitorHttp },
+    getPlatform: function () { return 'android'; }
+  };
+
+  window.__saved = {};
+  window.__reloadCount = 0;
+  window.__removed = [];
+  window.lib = { config: { extensions: [] }, extensionPack: {} };
+  window.game = {
+    saveConfig: function (k, v) { window.lib.config[k] = v; window.__saved[k] = v; },
+    reload: function () { window.__reloadCount++; window.__reloaded = true; },
+    removeExtension: async function (name, keep) {
+      window.__removed.push(name);
+      var a = window.lib.config.extensions;
+      var i = a.indexOf(name);
+      if (i >= 0) a.splice(i, 1);
+      this.saveConfig('extensions', a);
+      await Filesystem.rmdir({ path: 'extension/' + name, directory: 'DOCUMENTS', recursive: true });
+    }
+  };
+  window.__fsNode = getNode;
+  window.__fsB64 = function (p) { var n = getNode(p); return n && n.type === 'file' ? n.data : null; };
+  window.__fsText = function (p) { var n = getNode(p); return n && n.type === 'file' ? new TextDecoder().decode(b64dec(n.data)) : null; };
+  window.__fsList = function (prefix) {
+    var acc = [];
+    (function walk(node, pre) {
+      if (!node) return;
+      if (node.type === 'file') { acc.push(pre); return; }
+      Object.keys(node.children).forEach(function (nm) { walk(node.children[nm], pre ? pre + '/' + nm : nm); });
+    })(prefix ? getNode(prefix) : tree, prefix || '');
+    return acc;
+  };
+})();
+</script>
+<iframe id="gw" src="./geweisha_settings.html"></iframe>
+</body>
+</html>

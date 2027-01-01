@@ -1,0 +1,157 @@
+{
+  "steps": [
+    {
+      "name": "首屏状态接入 JS 桥",
+      "ok": true,
+      "detail": "已安装 0 · 已启用 0 · 占用 0 B"
+    },
+    {
+      "name": "ZIP 探测识别扩展入口",
+      "ok": true,
+      "detail": "测试扩展入口有效4.0 MB · 4 FILES · 新安装"
+    },
+    {
+      "name": "ZIP 解包写入 Documents/extension",
+      "ok": true,
+      "detail": "4 files"
+    },
+    {
+      "name": "大文件分块写入（>3MB appendFile）完整无损",
+      "ok": true,
+      "detail": "4194427 B"
+    },
+    {
+      "name": "启用列表写入且过滤未安装扩展",
+      "ok": true,
+      "detail": "[\"测试扩展\"]"
+    },
+    {
+      "name": "随包设置预设合入引擎配置",
+      "ok": true,
+      "detail": "keys=3"
+    },
+    {
+      "name": "导入完成后自动重载引擎",
+      "ok": true,
+      "detail": "reloadCount=1"
+    },
+    {
+      "name": "已装统计刷新",
+      "ok": true,
+      "detail": "已安装 1 · 已启用 1 · 占用 4.0 MB"
+    },
+    {
+      "name": "停用写回引擎配置",
+      "ok": true,
+      "detail": "extensions=[]"
+    },
+    {
+      "name": "重新启用写回引擎配置",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除扩展清理私有目录",
+      "ok": true,
+      "detail": "removed"
+    },
+    {
+      "name": "懒人包 APK 内嵌资源包双层解析导入",
+      "ok": true,
+      "detail": "2 files"
+    },
+    {
+      "name": "ZIP64 条目解包正确",
+      "ok": true,
+      "detail": "bytes=100000"
+    },
+    {
+      "name": "扩展市场清单拉取与卡片渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "快速查看面板打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "市场下载并自动安装扩展",
+      "ok": true,
+      "detail": "extension/Market扩展 OK"
+    },
+    {
+      "name": "网盘凭据保存后连接按钮解锁",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "设备码授权面板展示 user_code",
+      "ok": true,
+      "detail": "ABCD-EFGH"
+    },
+    {
+      "name": "设备码轮询换到 token，状态已连接",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "网盘目录浏览与类型识别",
+      "ok": true,
+      "detail": "进入子目录目录0 B杂项.txt非扩展包10 B网盘扩展包.zipZIP123 B"
+    },
+    {
+      "name": "网盘下载并探测扩展包",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "网盘扩展衔接一键导入落盘",
+      "ok": true,
+      "detail": "extension/网盘扩展 OK"
+    },
+    {
+      "name": "云账号登录与好友列表渲染",
+      "ok": true,
+      "detail": "测试玩家"
+    },
+    {
+      "name": "云存档同步到 CloudBase（saves + profiles 双表 upsert）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "房间聊天拉取并渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CloudBase REST 实际调用记录",
+      "ok": true,
+      "detail": "POST=3：signin, saves, profiles"
+    },
+    {
+      "name": "纯 JS inflate 兜底算法与 zlib 输出逐字节一致",
+      "ok": true,
+      "detail": "5 cases"
+    },
+    {
+      "name": "无 DecompressionStream 时探测仍可用",
+      "ok": true,
+      "detail": "inflateRawJS 兜底"
+    },
+    {
+      "name": "桌面浏览器无宿主时保持「无原生桥」提示",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pass": 29,
+  "fail": 0,
+  "errors": [],
+  "summary": {
+    "pass": 29,
+    "fail": 0,
+    "total": 29
+  }
+}

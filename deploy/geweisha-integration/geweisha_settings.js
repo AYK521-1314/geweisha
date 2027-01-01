@@ -76,7 +76,7 @@ window.Geweisha = {
     else if(t==='m30Progress'){m30Progress(d);}
     else if(t==='m30Downloaded'){ND.busy=false;refreshM30Buttons();$('m30ProgBar').style.width='100%';toast('网盘文件已下载到本机私有目录：'+(d||[]).length+' 个');}
     else if(t==='m30Ready'){toast('已衔接 M26 导入器：'+d.name+'，请在上方「2 · 勾选扩展」点「开始一键导入」');}
-    else if(t==='m30Probe'){renderProbe(d);toast('网盘扩展包探测完成：'+(d.items||[]).length+' 个扩展');}
+    else if(t==='m30Probe'){ND.busy=false;refreshM30Buttons();renderProbe(d);toast('网盘扩展包探测完成：'+(d.items||[]).length+' 个扩展');}
     else if(t==='m30Preset'){toast('网盘设置预设已合入键位：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
     else if(t==='m32Account'){renderAccount(typeof d==='string'?JSON.parse(d):d);}
     else if(t==='m32AccountError'||t==='m32ChatError'){
@@ -423,7 +423,7 @@ function refreshM30Buttons(){
   $('m30Download').disabled=ND.busy||!ND.connected||!document.querySelectorAll('.nd-pick:checked:not(:disabled)').length;
 }
 function m30StatusAccept(d){
-  ND.connected=!!d.connected;ND.authorizing=!!d.authorizing;ND.configured=!!d.credentialsConfigured;
+  ND.connected=!!d.connected;ND.authorizing=!!d.authorizing;ND.configured=!!d.credentialsConfigured;if(!d.authorizing)ND.busy=false;
   if(d.notice)$('m30Notice').textContent=d.notice;
   $('m30Stat').textContent=ND.connected?'已连接 · 百度网盘（本机加密 token）':(ND.authorizing?'等待用户扫码授权…':(ND.configured?'凭据已存本机，未授权连接':'未连接 · 待填本机应用凭据'));
   if(d.scopes)$('m30Providers').innerHTML='<b>已接入：</b>百度网盘（官方开放平台 OAuth2.0 设备码，最小读取范围 '+esc(d.scopes)+'）<br><b>未接入（不显示连接按钮）：</b>夸克网盘（无面向个人第三方应用的开放平台 client_id / sign_key 授权资质，不使用私有接口或 Cookie 绕过）；阿里云盘（PDS 为企业级服务，非个人网盘 OAuth 开放接口）';
@@ -440,7 +440,7 @@ function m30AuthShow(d){
   refreshM30Buttons();
 }
 function m30ListAccept(d){
-  ND.dir=d.dir||'/';ND.items=d.entries||[];$('m30Dir').value=ND.dir;
+  ND.busy=false;ND.dir=d.dir||'/';ND.items=d.entries||[];$('m30Dir').value=ND.dir;
   $('m30ListMeta').textContent='目录 '+esc(ND.dir)+' · '+ND.items.length+' 项'+(d.hasMore?'（可继续浏览/搜索）':'');
   let h='';
   for(const it of ND.items){

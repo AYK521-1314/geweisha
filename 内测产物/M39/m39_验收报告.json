@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "name": "包名 com.geweisha.game / versionCode=2（可覆盖旧薄壳）",
+      "ok": true,
+      "detail": "{'package': 'com.geweisha.game', 'versionCode': 2, 'minSdk': '26', 'targetSdk': '34'}"
+    },
+    {
+      "name": "minSdk=26 / targetSdk=34（鸿蒙兼容）",
+      "ok": true,
+      "detail": "('26', '34')"
+    },
+    {
+      "name": "v2/v3 签名与旧薄壳公开证书一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "APK 条目完整性",
+      "ok": true,
+      "detail": "16466 entries"
+    },
+    {
+      "name": "设置页在原生桥脚本之前引入 geweisha_bridge.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JS 桥已随包发布（Capacitor Filesystem + Http 内核）",
+      "ok": true,
+      "detail": "65270 chars"
+    },
+    {
+      "name": "M38 零 SAF 启动补丁仍在（启动不弹授权门禁）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "扩展管理菜单入口指向扩展中心 iframe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无遗留占位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "从 APK 解出的页面跑通浏览器端到端（29 项）",
+      "ok": true,
+      "detail": "{'pass': 29, 'fail': 0, 'total': 29} | SUMMARY {'pass': 29, 'fail': 0, 'total': 29}"
+    }
+  ],
+  "pass": 10,
+  "fail": 0,
+  "apk": {
+    "path": "/workspace/内测产物/M39/geweisha-allinone-com.geweisha.game.apk",
+    "bytes": 1331835311,
+    "sha256": "9c764386d10c9b239b2f2ae165ee60874cbbf3eb088f97351d00c3ba6a8ad322"
+  },
+  "manifest": {
+    "package": "com.geweisha.game",
+    "versionCode": 2,
+    "minSdk": "26",
+    "targetSdk": "34"
+  },
+  "e2e": {
+    "pass": 29,
+    "fail": 0,
+    "total": 29
+  },
+  "summary": {
+    "pass": 10,
+    "fail": 0,
+    "total": 10
+  }
+}

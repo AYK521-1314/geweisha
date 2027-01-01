@@ -157,6 +157,7 @@ ENHANCE_JS = r"""
 
   /* 网盘文件浏览：卡槽行，保留 .nd-pick 与 data-nd 契约 */
   window.m30ListAccept = function (d) {
+    ND.busy = false;
     ND.dir = d.dir || '/'; ND.items = d.entries || []; $('m30Dir').value = ND.dir;
     $('m30ListMeta').textContent = '目录 ' + ND.dir + ' · ' + ND.items.length + ' 项' + (d.hasMore ? '（可继续浏览/搜索）' : '');
     let h = '';
