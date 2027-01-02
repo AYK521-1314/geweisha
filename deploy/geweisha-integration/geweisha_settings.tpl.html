@@ -230,6 +230,55 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold);width:16px;heigh
 .src-card b{display:block;font:500 14px/1.4 var(--serif);color:var(--gold-hi)}
 .src-card small{display:block;margin-top:4px;font-size:11px;color:var(--soft);line-height:1.55}
 
+
+/* ---------- M40 多源批量导入清单 ---------- */
+#page-import{--ink:#14100E;--cinnabar:#8C2A22;--cinnabar2:#A83A30;--gold:#C8A45C;--jade:#6E9B8E}
+.chain{display:flex;align-items:center;gap:0;margin:0 0 16px;border:1px solid var(--gold-line);background:#14100E}
+.chain .ch{flex:1;padding:10px 10px;text-align:center;font:500 10px/1.35 var(--mono);color:var(--soft);letter-spacing:.04em;position:relative}
+.chain .ch+.ch::before{content:"";position:absolute;left:0;top:50%;width:1px;height:16px;background:var(--gold-line)}
+.chain .ch b{display:block;color:var(--gold-dim);font-size:9px;letter-spacing:.16em;margin-bottom:3px}
+.chain .ch.on{color:#F0E5D2;background:rgba(200,164,92,.09)}
+.chain .ch.on b{color:var(--gold)}
+.batch-list{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.batch-empty{padding:24px;text-align:center;border:1px dashed var(--gold-line);color:var(--soft);font-size:12px;line-height:1.8}
+.bsrc{position:relative;border:1px solid var(--gold-line);background:#14100E;transition:border-color var(--t2) var(--ease),background var(--t2) var(--ease),transform var(--t2) var(--ease)}
+.bsrc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cinnabar);transition:width var(--t2) var(--ease)}
+.bsrc.selected{border-color:var(--gold);border-color:rgba(200,164,92,.58);background:rgba(200,164,92,.055)}
+.bsrc.selected::before{width:3px}
+.bsrc.invalid,.bsrc.error{opacity:.72}
+.bsrc-head{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 15px;flex-wrap:wrap}
+.bsrc-seq{width:24px;height:24px;flex:none;display:grid;place-items:center;border:1px solid var(--gold-line2);color:var(--gold);font:500 11px/1 var(--mono)}
+.bsrc-name{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#F0E5D2;font:500 13px/1.4 var(--serif)}
+.bsrc-meta{font:500 10px/1 var(--mono);color:var(--soft);letter-spacing:.04em}
+.bsrc-acts{display:flex;gap:5px;flex:none}
+.bsrc-acts button{padding:4px 7px;font-size:10px;min-height:24px}
+.bsrc-body{padding:0 12px 12px 15px;max-height:0;opacity:0;overflow:hidden;transform:translateY(-4px);
+  transition:max-height var(--t3) var(--ease),opacity var(--t2) var(--ease),transform var(--t2) var(--ease)}
+.bsrc.open .bsrc-body{max-height:2600px;opacity:1;transform:translateY(0)}
+.bsrc-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tag.jade{color:var(--jade);border-color:rgba(110,155,142,.45);background:rgba(110,155,142,.10)}
+.tag.cinnabar{color:#F0C7BF;border-color:rgba(140,42,34,.65);background:rgba(140,42,34,.28)}
+.bitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px}
+.bitem{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(200,164,92,.18);background:#19130F}
+.bitem.on{border-color:rgba(200,164,92,.45)}
+.bitem.covered{opacity:.55}
+.bitem .bi-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 12px/1.4 var(--serif);color:var(--gold)}
+.bitem .bi-meta{font:500 9px/1.4 var(--mono);color:var(--soft)}
+.bitem .tag{padding:2px 5px;font-size:9px}
+.bcover{font-size:11px;color:#F0C7BF;margin:7px 0 0;padding-left:10px;border-left:2px solid var(--cinnabar)}
+.bwarn{padding:8px 10px;margin:6px 0;font-size:11px;color:var(--jade);background:rgba(110,155,142,.09);border-left:2px solid var(--jade)}
+.bsummary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0;
+  padding:12px 14px;background:#14100E;border:1px solid var(--gold-line)}
+.bk{font:500 9px/1.4 var(--mono);letter-spacing:.14em;color:var(--gold-dim)}
+.bv{font:500 15px/1.6 var(--mono);color:var(--gold);margin-top:3px}
+.bv.jade{color:var(--jade)} .v.danger,.bv.danger{color:var(--danger)}
+.batch-adv{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--soft);margin-right:auto}
+.batch-adv input{accent-color:var(--cinnabar)}
+.primary{background:linear-gradient(145deg,var(--cinnabar2),var(--cinnabar));border-color:rgba(232,202,140,.5);color:#FFF3E4}
+.primary:hover:not(:disabled){background:linear-gradient(145deg,#BE4539,#9C3027)}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.bsrc.dragging{opacity:.5;transform:scale(.995)}
+
 /* ---------- 表格与列表（克制、无后台感） ---------- */
 table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 11px;border-bottom:1px solid rgba(200,164,92,.13)}
@@ -427,50 +476,65 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
   </div>
 </section>
 
-<!-- ============ 01 一键导入 ============ -->
+<!-- ============ 01 一键导入（M40 多源勾选批量导入） ============ -->
 <section class="page" data-page="import">
   <div class="page-head">
-    <div><div class="page-eyebrow">01 / LOCAL IMPORT</div><h2>一键导入</h2></div>
-    <div class="desc">只读取你选择的来源；探测到 extension/&lt;名&gt;/extension.js 才写入本机扩展目录，不覆盖本体。</div>
+    <div><div class="page-eyebrow">01 / BATCH IMPORT</div><h2>一键导入</h2></div>
+    <div class="desc">多源混选排队、批量勾选导入；只接收 extension/&lt;名&gt;/ 段，本体段根本不进清单也不落盘，绝不覆盖官网 1.3G 本体。</div>
   </div>
 
-  <div class="steps">
-    <div class="step on"><span class="sn">01</span><span>选择来源</span></div>
-    <div class="step"><span class="sn">02</span><span>探测与勾选</span></div>
-    <div class="step"><span class="sn">03</span><span>原子写入与生效</span></div>
+  <div class="chain" id="batchChain">
+    <div class="ch on"><b>01</b>选择多源</div>
+    <div class="ch"><b>02</b>逐包校验结构</div>
+    <div class="ch"><b>03</b>剔除本体段</div>
+    <div class="ch"><b>04</b>合并去重排序</div>
+    <div class="ch"><b>05</b>合入键位预设</div>
+    <div class="ch"><b>06</b>原子生效</div>
   </div>
 
   <div class="panel">
-    <h3 class="panel-title"><span class="num">STEP 01</span>选择导入来源<span class="tail" id="srcPickName">未选择</span></h3>
-    <div class="src-grid">
-      <div class="src-card active" data-src="apk"><b>懒人包 / 扩展 ZIP</b><small>直达 Download 目录，支持 3.9 GB APK 与 ZIP64 双层解析</small></div>
-      <div class="src-card" data-src="zip"><b>指定扩展压缩包</b><small>仅读取 ZIP 内 extension/ 段与设置预设，零拷贝 fd 通道</small></div>
-      <div class="src-card" data-src="dir"><b>已授权文件夹</b><small>记住 SAF 目录授权，免重复选择；可兜底多选文件</small></div>
-    </div>
+    <h3 class="panel-title"><span class="num">STEP 01</span>添加来源<span class="tail">一次多选，或多次添加 · 三源混选</span></h3>
     <div class="row">
-      <button class="primary" id="pickZip">选择 ZIP / 懒人包 APK</button>
-      <button id="pickDir">选择文件夹</button>
-      <button id="pickSavedDir" disabled>直接进（已记住文件夹）</button>
-      <button id="pickFiles">直接勾选扩展包文件</button>
-      <button id="pickPreset">单独选设置预设</button>
+      <button class="primary" id="pickZip">添加 懒人包 APK / ZIP</button>
+      <button id="pickDir">添加 文件夹</button>
+      <button id="pickFiles">勾选多个包</button>
+      <button id="pickPreset">添加 键位预设</button>
+      <button class="secondary" id="batchPresetBtn">夜雨整包预设</button>
+      <button id="batchClearBtn">清空清单</button>
+      <button id="pickSavedDir" style="display:none">直接进</button>
     </div>
-    <p class="note" id="dirHint">夜雨懒人包 APK / 扩展 ZIP / 设置预设均可直接勾选；文件夹请进入 Download 等具体子目录。</p>
-    <div class="row"><span class="tag">目标 <span id="srcTarget">应用私有目录 noname/extension/</span></span><span class="tag jade" id="srcPreset">随包自动识别设置预设</span></div>
+    <p class="note" id="dirHint">可一次勾选 3.9G 懒人包 APK、29G 全量资源包、3.05G 更新包与「无名杀-数据」键位预设；全程走系统文件选择器与应用私有目录，规避鸿蒙 7 目录授权。</p>
+    <div class="row"><span class="tag jade" id="srcPreset">随包自动识别「无名杀 - 数据」base64 JSON</span><span class="tag" id="srcTarget">应用私有目录 noname/extension/</span></div>
   </div>
 
   <div class="panel">
-    <h3 class="panel-title"><span class="num">STEP 02</span>探测结果与勾选<span class="tail" id="probeMeta"></span></h3>
-    <div id="probeBox" class="note">请选择导入来源；探测完成后在此列出可安装的扩展。</div>
-    <div class="row" id="probeActions" style="display:none">
-      <button class="secondary" id="all">全选</button>
-      <button id="none">清空</button>
-      <button class="primary" id="install">开始一键导入</button>
+    <h3 class="panel-title"><span class="num">STEP 02</span>待导入清单 · 勾选与排序<span class="tail" id="srcPickName">未添加来源</span></h3>
+    <div id="batchList" class="batch-list"><div class="batch-empty">尚未添加来源。点上方「添加来源」，或一键「夜雨整包预设」。</div></div>
+    <div id="probeBox" style="display:none"></div>
+    <div id="probeMeta" style="display:none"></div>
+    <div id="probeActions" style="display:none"></div>
+
+    <div class="bsummary" id="batchSummary">
+      <div><div class="bk">已选来源</div><div class="bv" id="bsSources">0</div></div>
+      <div><div class="bk">已选扩展</div><div class="bv" id="bsExts">0</div></div>
+      <div><div class="bk">预计落盘增量</div><div class="bv" id="bsDelta">0 B</div></div>
+      <div><div class="bk">私有目录剩余空间</div><div class="bv jade" id="bsFree">检测中…</div></div>
+      <div><div class="bk">预设冲突处理</div><div class="bv" id="bsPresetMode">合入（保留本地）</div></div>
+    </div>
+    <div class="row" id="batchActions">
+      <label class="batch-adv"><input type="checkbox" id="batchAdvanced" disabled checked> 高级：同时覆盖主体（批量导入仅安装扩展，不替换本体，已禁用）</label>
+      <button id="all">全选</button>
+      <button id="none">清空勾选</button>
+      <button class="primary" id="install" disabled>开始批量导入</button>
       <button class="danger" id="cancel" disabled>取消</button>
+      <button id="batchRetry" style="display:none">重试失败项</button>
+      <button id="batchPresetModeBtn">预设冲突：合入</button>
     </div>
     <div id="progressWrap" style="display:none;margin-top:12px">
       <div class="note" id="progressText">准备中…</div>
       <div class="bar jade"><i id="progressBar"></i></div>
     </div>
+    <div id="batchResults" style="margin-top:10px"></div>
   </div>
 
   <div class="panel">

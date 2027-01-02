@@ -1,0 +1,41 @@
+{
+  "release": "M40",
+  "apk": "/workspace/内测产物/M40/geweisha-allinone-com.geweisha.game.apk",
+  "size": 1331847599,
+  "sha256": "d5813adfbe61bd3cb1b8258c48cfbe155208df7e2cc62e50ba096f55cb62e467",
+  "static": 39,
+  "pass": 40,
+  "fail": 0,
+  "quark_reference": {
+    "url": "https://pan.quark.cn/s/d5970ba2e515",
+    "path": "夜雨触花开 / 无名杀 / 懒人包 / 安卓懒人包 / 手杀样式",
+    "four_pieces": [
+      {
+        "order": 0,
+        "priority": "基础扩展包",
+        "name": "夜雨手杀懒人包26.12.29.apk",
+        "bytes": 3913360908
+      },
+      {
+        "order": 1,
+        "priority": "全量资源包",
+        "name": "30G手杀懒人包（带皮肤语音）.zip",
+        "bytes": 29092477200
+      },
+      {
+        "order": 2,
+        "priority": "增量更新包",
+        "name": "夜雨手杀懒人包更新包26.12.29.zip",
+        "bytes": 3049800006
+      },
+      {
+        "order": 3,
+        "priority": "键位与设置预设",
+        "name": "无名杀 - 数据 - by夜雨触花开",
+        "bytes": 768108
+      }
+    ],
+    "note": "仅在线查看目录与文件名，未保存任何网盘文件"
+  },
+  "acceptance": "静态 2 + APK 资产浏览器端到端 38 = 40 PASS / 0 FAIL"
+}

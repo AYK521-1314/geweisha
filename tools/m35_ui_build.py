@@ -39,9 +39,7 @@ ENHANCE_JS = r"""
         : '随包自动识别设置预设';
       if ($('srcTarget')) $('srcTarget').textContent = '应用私有目录 noname/extension/ · 已安装 ' + (s.installed || 0) + ' 项';
       if ($('pickSavedDir')) $('pickSavedDir').disabled = !d.savedTree;
-      if ($('dirHint')) $('dirHint').innerHTML = d.savedTree
-        ? '已记住上次授权的文件夹：点「直接进」免选目录重新探测；也可「直接勾选扩展包文件」或重新选目录。'
-        : '懒人包 APK / 扩展 ZIP / 设置预设均可直接勾选；文件夹请进入 <b>Download / 迁移2</b> 等具体子目录（系统隐私策略禁止授权手机根目录）。';
+      if ($('dirHint')) $('dirHint').innerHTML = '可一次勾选 3.9G 懒人包 APK、29G 全量资源包、3.05G 更新包与「无名杀-数据」键位预设；<b>仅安装 extension/ 段</b>，本体段不进清单不落盘，全程应用私有目录。';
       if ($('presetInfo') && d.preset) {
         $('presetInfo').textContent = '设置预设已合入：' + d.preset.keys + ' 键 / 键位 ' + d.preset.keybindCount + ' 项 / 扩展清单 ' + d.preset.extensions + ' 项';
       }
@@ -61,31 +59,7 @@ ENHANCE_JS = r"""
     } catch (e) { put('stat', '状态读取失败：' + esc(e.message)); }
   };
 
-  /* 探测结果：勾选卡，保留 .pick checkbox 与原安装按钮逻辑 */
-  window.renderProbe = function (pr) {
-    lastProbe = pr;
-    if ($('srcPickName')) $('srcPickName').textContent = '已选来源 · ' + ((pr.items || []).length) + ' 个扩展' + (pr.prefix ? '（前缀 ' + pr.prefix + '）' : '');
-    const items = pr.items || [];
-    put('probeMeta', items.length ? ('识别 ' + items.length + ' 个 · 前缀 ' + (pr.prefix || '无')) : '');
-    if (!pr.hasExtensionSection || !items.length) {
-      put('probeBox', '<div class="warnbox">未发现 extension/&lt;名&gt;/extension.js：不是可导入的扩展包，未写入任何文件。</div>');
-      put('probeActions', '');
-      if ($('probeActions')) $('probeActions').style.display = 'none';
-      return;
-    }
-    let h = '<div class="ext-grid">';
-    for (const it of items) {
-      h += '<label class="ext-tile" style="display:block;cursor:pointer">'
-        + '<div class="et-head"><input type="checkbox" class="pick" value="' + esc(it.name) + '" ' + (it.hasEntry ? 'checked' : 'disabled') + '>'
-        + '<span class="et-name" title="' + esc(it.name) + '">' + esc(it.name) + '</span>'
-        + '<span class="tag' + (it.hasEntry ? ' jade' : ' danger') + '">' + (it.hasEntry ? '入口有效' : '无入口') + '</span></div>'
-        + '<div class="et-meta">' + fmt(it.bytes) + ' · ' + it.files + ' FILES · ' + (it.installed ? '已安装 · 覆盖' : '新安装') + '</div>'
-        + '</label>';
-    }
-    put('probeBox', h + '</div>');
-    if ($('probeActions')) $('probeActions').style.display = 'flex';
-  };
-
+  /* M40：批量清单由 geodes_settings.js 的 renderBatch 独占渲染，不覆写 */
   /* 扩展市场：Steam 工坊式藏品网格卡 + 快速查看 */
   MK.qvIndex = -1;
   function qvIds() {

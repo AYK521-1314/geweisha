@@ -617,7 +617,11 @@
   }
 
   /* ======================= 引擎桥（同源父窗口 lib / game） ======================= */
-  function engine() { return { game: P && P.game, lib: P && P.lib }; }
+  function engine() {
+    var h = P;
+    try { if (h.parent && h.parent !== h && h.parent.lib) h = h.parent; } catch (e) {}
+    return { game: h && h.game, lib: h && h.lib };
+  }
   function enabledList() {
     try {
       var l = P && P.lib;
@@ -775,7 +779,7 @@
     return low.indexOf('keybind') >= 0 || low.indexOf('keymap') >= 0 || low.indexOf('hotkey') >= 0
       || low.indexOf('keyboard') >= 0 || /_key$/.test(low) || low.indexOf('键位') >= 0 || low.indexOf('快捷键') >= 0;
   }
-  async function applyPresetText(text) {
+  async function applyPresetText(text, mode) {
     if (!text) throw new Error('设置预设为空');
     if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
     text = text.trim();
@@ -807,6 +811,12 @@
     var installedSet = {};
     installedNamesFromCache().forEach(function (n) { installedSet[n] = true; });
     var countKey = function (ck) { keys++; if (isKeybindKey(ck)) keybinds++; };
+    var curCfg = (en.lib && en.lib.config) || {};
+    var shouldWrite = function (ck) {
+      if (mode !== 'merge') return true;
+      var v = curCfg[ck];
+      return v === undefined || v === null || v === '' || v === false;
+    };
     Object.keys(flat).forEach(function (k) {
       if (k === 'noname_0.9_config' || k === 'config') {
         var cfg = parseMaybe(flat[k]);
@@ -821,6 +831,7 @@
               return;
             }
             if (ck === 'key' || ck === 'noname_inited') return;
+            if (!shouldWrite(ck)) return;
             try { en.game.saveConfig(ck, cfg[ck]); countKey(ck); } catch (e) {}
           });
         }
@@ -829,6 +840,7 @@
       if (k.indexOf('noname_0.9_') === 0) {
         var ck2 = k.slice('noname_0.9_'.length);
         if (ck2 === 'key' || ck2 === 'noname_inited') return;
+        if (!shouldWrite(ck2)) return;
         try { en.game.saveConfig(ck2, parseMaybe(flat[k])); countKey(ck2); } catch (e) {}
       }
     });
@@ -840,10 +852,10 @@
     var text = await blob.text();
     await applyPresetText(text);
   }
-  async function applyPresetFromEntry(zip, entry) {
+  async function applyPresetFromEntry(zip, entry, mode) {
     if (entry.usize > 16 * 1024 * 1024) throw new Error('设置预设超过 16 MB 上限');
     var bytes = await zip.read(entry);
-    await applyPresetText(utf8dec(bytes));
+    await applyPresetText(utf8dec(bytes), mode);
   }
 
   /* ======================= 安装 ======================= */
@@ -952,10 +964,717 @@
 
   function reloadEngine() {
     try {
+      var h = P;
+      if (h.parent && h.parent !== h && h.parent.game) h = h.parent;
+      if (h && h.game && typeof h.game.reload === 'function') { h.game.reload(); return; }
+    } catch (e) {}
+    try {
       if (P && P.game && typeof P.game.reload === 'function') { P.game.reload(); return; }
     } catch (e) {}
     try { if (P && P.location && typeof P.location.reload === 'function') { P.location.reload(); return; } } catch (e) {}
     try { if (window.location && typeof window.location.reload === 'function') window.location.reload(); } catch (e) {}
+  }
+
+  /* ======================= M40 · 多源批量导入（含本体段筛选） =======================
+     核心纪律：
+       1) 只列、只写 extension/<名>/ 段；game/ character/ mode/ src/ audio/ config /
+          image/character/ noname.js index.html 等本体段既不进清单也不落盘；
+       2) 按「基础 → 全量 → 更新 → 键位」排序，同名扩展后者覆盖前者，冲突先备份；
+       3) 按最终落盘增量预检空间；逐包流式写入 .tmp_<名>/ 后原子改名，失败零残留；
+       4) 全程应用私有目录，规避鸿蒙 7 SAF 目录授权。 */
+  var BODY_TOP_DIRS = ['game', 'character', 'mode', 'src', 'audio', 'config', 'noname', 'lib', 'editor', 'context', 'test', 'node_modules', 'assets', 'androidmanifest.xml', 'classes.dex', 'resources.arsc'];
+  var BODY_TOP_FILES = ['noname.js', 'index.html', 'config.js', 'config.json', 'game.js', 'main.js', 'package.json', 'manifest.json'];
+  var BODY_SUB_DIRS = ['image/character/', 'image/card/', 'audio/'];
+
+  function isBodyRel(rel) {
+    var r = String(rel || '').replace(/\\/g, '/').replace(/^\/+/, '');
+    var parts = r.split('/').filter(Boolean);
+    if (!parts.length) return true;
+    var top = parts[0].toLowerCase();
+    if (!top || top.charAt(0) === '.') return true;
+    if (BODY_TOP_DIRS.indexOf(top) >= 0) return true;
+    if (parts.length === 1 && BODY_TOP_FILES.indexOf(top) >= 0) return true;
+    if (parts.length >= 2 && BODY_SUB_DIRS.indexOf(parts.slice(0, 2).join('/').toLowerCase() + '/') >= 0) return true;
+    return false;
+  }
+
+  function stripPrefix(name, prefix) {
+    var p = String(prefix || '');
+    var n = String(name || '').replace(/\\/g, '/');
+    if (p && n.indexOf(p) === 0) return n.slice(p.length);
+    return n;
+  }
+
+  /* 扫描某 ZIP 的 extension/ 段；item 的 files/bytes 只统计过滤后的实际落盘文件 */
+  function scanExtensionFiltered(zip, prefix) {
+    var groups = new Map(), bodySegs = {};
+    var pre = String(prefix || '');
+    for (var i = 0; i < zip.entries.length; i++) {
+      var e = zip.entries[i];
+      if (e.isDir) continue;
+      var rel = stripPrefix(e.name, pre);
+      var m = /^extension\/([^\/]+)\/(.+)$/.exec(rel);
+      if (m) {
+        var nm = m[1];
+        if (!nm || nm.charAt(0) === '.') continue;
+        var inner = m[2];
+        var it = groups.get(nm);
+        if (!it) { it = { name: nm, bytes: 0, files: 0, skipped: 0, skippedBytes: 0, hasEntry: false, entries: [] }; groups.set(nm, it); }
+        if (inner === 'extension.js') it.hasEntry = true;
+        if (isBodyRel(inner)) {
+          it.skipped++; it.skippedBytes += (e.usize || 0);
+          bodySegs['extension/' + nm + '/' + inner.split('/')[0]] = true;
+        } else {
+          var sr = safeRel(inner);
+          if (sr) {
+            it.bytes += (e.usize || 0);
+            it.files++;
+            it.entries.push({ entry: e, rel: sr });
+          }
+        }
+        continue;
+      }
+      var top = rel.split('/')[0].toLowerCase();
+      if (top && isBodyRel(rel)) bodySegs[top] = true;
+    }
+    var out = [];
+    groups.forEach(function (it) {
+      it.entries.sort(function (a, b) { return a.entry.localOff - b.entry.localOff; });
+      out.push(it);
+    });
+    out.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return { items: out, bodySegments: Object.keys(bodySegs).sort(), hasExtension: out.length > 0 };
+  }
+
+  function sourcePriority(name, kind, nestedDecade) {
+    var n = String(name || '').toLowerCase();
+    if (kind === 'preset' || /无名杀\s*[-－—_ ]\s*数据|noname\s*[-－—_ ]\s*数据|\.noname_data$|\.noname-preset$/.test(n)) return 3;
+    if (/更新包|增量|patch|update|3\.05/.test(n)) return 2;
+    if (/30g|带皮肤语音|全量|资源|29g|29\.0|完整包|皮肤包|最后导入/.test(n)) return 1;
+    if (/\.apk$/i.test(n) || nestedDecade || /懒人包|decade/.test(n)) return 0;
+    return 1;
+  }
+  function priorityLabel(p) {
+    return ['基础扩展包', '全量资源包', '增量更新包', '键位与设置预设'][p] || '扩展来源';
+  }
+
+  var batch = {
+    sources: [], nextId: 1, busy: false, cancel: false,
+    results: [], indexEntries: {}, freeBytes: null, freeKnown: false,
+    presetMode: 'merge', presetConflictKeys: 0
+  };
+
+  function sourceById(id) {
+    for (var i = 0; i < batch.sources.length; i++) if (batch.sources[i].id === id) return batch.sources[i];
+    return null;
+  }
+  function orderedSources() {
+    return batch.sources.slice().sort(function (a, b) {
+      if (a.priority !== b.priority) return a.priority - b.priority;
+      return a.order - b.order;
+    });
+  }
+
+  async function fsFreeSpace() {
+    try {
+      if (fs() && typeof fs().getFreeSpace === 'function') {
+        var r = await fs().getFreeSpace({ directory: DIRECTORY });
+        var v = Number(r && (r.free != null ? r.free : r.bytes));
+        if (isFinite(v) && v >= 0) { batch.freeBytes = v; batch.freeKnown = true; return v; }
+      }
+    } catch (e) {}
+    try {
+      if (navigator.storage && navigator.storage.estimate) {
+        var est = await navigator.storage.estimate();
+        if (est && est.quota) {
+          var v2 = Math.max(0, Number(est.quota) - Number(est.usage || 0));
+          batch.freeBytes = v2; batch.freeKnown = true; return v2;
+        }
+      }
+    } catch (e) {}
+    batch.freeBytes = null; batch.freeKnown = false; return null;
+  }
+  async function fsRename(from, to) {
+    await fs().rename({ from: normPath(from), to: normPath(to), directory: DIRECTORY });
+  }
+  async function readIndexJson() {
+    try {
+      var r = await fs().readFile({ path: 'extension/.index.json', directory: DIRECTORY });
+      var o = JSON.parse(utf8dec(toBytes(r && r.data ? r.data : '')));
+      return o && typeof o === 'object' ? o : {};
+    } catch (e) { return {}; }
+  }
+  async function writeIndexJson() {
+    var idx = await readIndexJson();
+    Object.keys(batch.indexEntries).forEach(function (k) { idx[k] = batch.indexEntries[k]; });
+    await fsWrite('extension/.index.json', utf8enc(JSON.stringify(idx, null, 2)));
+  }
+  async function extDigestStep(prev, rel, bytes) {
+    var acc = new Uint8Array(prev.length + rel.length + 1 + bytes.length);
+    acc.set(prev, 0);
+    for (var i = 0; i < rel.length; i++) acc[prev.length + i] = rel.charCodeAt(i) & 0xff;
+    acc[prev.length + rel.length] = 0;
+    acc.set(bytes, prev.length + rel.length + 1);
+    if (P && P.crypto && P.crypto.subtle && P.crypto.subtle.digest) {
+      var buf = await P.crypto.subtle.digest('SHA-256', acc);
+      return new Uint8Array(buf);
+    }
+    var h = 2166136261;
+    for (var j = 0; j < acc.length; j++) { h ^= acc[j]; h = Math.imul(h, 16777619) >>> 0; }
+    var out = new Uint8Array(32);
+    for (var k = 0; k < 8; k++) out[k] = (h >>> (k * 4)) & 0xff;
+    return out;
+  }
+  function hexOf(u8) {
+    var s = '';
+    for (var i = 0; i < u8.length; i++) s += ('0' + u8[i].toString(16)).slice(-2);
+    return s;
+  }
+
+  function parsePresetObject(text) {
+    if (!text) throw new Error('设置预设为空');
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    text = text.trim();
+    var obj;
+    if (text.charAt(0) === '{') obj = JSON.parse(text);
+    else {
+      var clean = text.replace(/\s+/g, '');
+      var bin = atob(clean);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      obj = JSON.parse(utf8dec(bytes).trim());
+    }
+    if (!obj || typeof obj !== 'object') throw new Error('设置预设根节点不是对象');
+    var flat = {};
+    if (obj.config && typeof obj.config === 'object' && obj.data && typeof obj.data === 'object') {
+      Object.keys(obj.config).forEach(function (k) {
+        var key = k.indexOf('noname_0.9_') === 0 ? k : 'noname_0.9_' + k;
+        flat[key] = typeof obj.config[k] === 'string' ? obj.config[k] : JSON.stringify(obj.config[k]);
+      });
+    } else {
+      Object.keys(obj).forEach(function (k) {
+        flat[k] = typeof obj[k] === 'string' ? obj[k] : JSON.stringify(obj[k]);
+      });
+    }
+    var keys = 0, keybinds = 0, conflicts = 0;
+    var cfg = P && P.lib && P.lib.config ? P.lib.config : {};
+    Object.keys(flat).forEach(function (k) {
+      var ck = k.indexOf('noname_0.9_') === 0 ? k.slice('noname_0.9_'.length) : k;
+      if (ck === 'key' || ck === 'noname_inited') return;
+      var targets = ck === 'config' || ck === 'noname_0.9_config'
+        ? (function () { try { var o = parseMaybe(flat[k]); return o && typeof o === 'object' ? Object.keys(o) : []; } catch (e) { return []; } })()
+        : [ck];
+      targets.forEach(function (t) {
+        if (t === 'key' || t === 'noname_inited' || t === 'extensions') return;
+        keys++;
+        if (isKeybindKey(t)) keybinds++;
+        if (cfg[t] !== undefined && cfg[t] !== null && cfg[t] !== '' && cfg[t] !== false) conflicts++;
+      });
+    });
+    return { flat: flat, keys: keys, keybinds: keybinds, conflicts: conflicts };
+  }
+
+  async function registerBatchSource(file, kind) {
+    var id = 'S' + (batch.nextId++);
+    var rec = {
+      id: id, name: file.name || '未命名来源', kind: kind,
+      size: Number(file.size) || 0, order: batch.sources.length,
+      status: 'parsing', items: [], bodySegments: [], bodySkipped: false,
+      hasExtension: false, preset: null, error: '', zip: null, prefix: '',
+      nestedDecade: false, coverage: [], skippedReasons: []
+    };
+    batch.sources.push(rec);
+    emit('batchChange', batchSummary());
+    try {
+      if (kind === 'preset' || isPresetName(rec.name)) {
+        if (file.size > 16 * 1024 * 1024) throw new Error('设置预设超过 16 MB 上限');
+        var txt = await file.text();
+        var parsed = parsePresetObject(txt);
+        rec.kind = 'preset';
+        rec.preset = { text: txt, keys: parsed.keys, keybinds: parsed.keybinds, conflicts: parsed.conflicts };
+        rec.items = [{ key: 'preset', name: '键位与设置预设', files: 1, bytes: txt.length, hasEntry: true, checked: true, autoMerge: true, coveredBy: '' }];
+        rec.hasExtension = true;
+        rec.status = 'ready';
+        batch.presetConflictKeys = Math.max(batch.presetConflictKeys, parsed.conflicts);
+      } else {
+        var src = { name: rec.name, source: blobSource(file) };
+        var pkg = await openPackage(src);
+        rec.nestedDecade = !!(pkg.nestedEntry && /noname-decade\.zip$/i.test(pkg.nestedEntry.name));
+        var zips = [pkg.nested, pkg.outer].filter(Boolean);
+        var scanZip = pkg.nested || pkg.outer;
+        var pre = scanExtensionFiltered(scanZip, '');
+        if (!pre.hasExtension && scanZip !== pkg.outer) pre = scanExtensionFiltered(pkg.outer, '');
+        var inst = installedNamesFromCache();
+        rec.zip = scanZip;
+        rec.prefix = '';
+        rec.bodySegments = pre.bodySegments;
+        rec.bodySkipped = pre.bodySegments.length > 0;
+        rec.hasExtension = pre.hasExtension;
+        rec.items = pre.items.map(function (it) {
+          return {
+            key: 'ext:' + it.name, name: it.name, files: it.files, bytes: it.bytes,
+            skipped: it.skipped, skippedBytes: it.skippedBytes,
+            hasEntry: !!it.hasEntry, checked: true, autoMerge: false,
+            installed: inst.indexOf(it.name) >= 0, coveredBy: '', entries: it.entries
+          };
+        });
+        if (!rec.hasExtension) {
+          var pr = findPresetInZips(zips);
+          if (pr) {
+            var pb = await pr.zip.read(pr.entry);
+            var pp = parsePresetObject(utf8dec(pb));
+            rec.preset = { zip: pr.zip, entry: pr.entry, text: utf8dec(pb), keys: pp.keys, keybinds: pp.keybinds, conflicts: pp.conflicts };
+            rec.items = [{ key: 'preset', name: '键位与设置预设（随包）', files: 1, bytes: pb.length, hasEntry: true, checked: true, autoMerge: true, coveredBy: '' }];
+            rec.hasExtension = true;
+          }
+        }
+        rec.priority = sourcePriority(rec.name, kind, rec.nestedDecade);
+        if (!rec.hasExtension) {
+          rec.status = 'invalid';
+          rec.error = '不是无名杀扩展包（未发现 extension/<名>/extension.js）';
+        } else {
+          rec.status = 'ready';
+          if (rec.bodySkipped) rec.skippedReasons.push('本体段已跳过，不覆盖官网本体');
+        }
+      }
+      if (rec.priority === undefined) rec.priority = sourcePriority(rec.name, kind, rec.nestedDecade);
+    } catch (e) {
+      rec.status = 'error'; rec.error = errMsg(e);
+    }
+    recomputeBatchPlan();
+    emit('batchChange', batchSummary());
+    return rec;
+  }
+
+  function pickDirFiles() {
+    return new Promise(function (resolve) {
+      var inp = document.createElement('input');
+      inp.type = 'file';
+      inp.multiple = true;
+      inp.webkitdirectory = true;
+      inp.directory = true;
+      inp.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(inp);
+      var done = false;
+      function finish(files) { if (done) return; done = true; try { inp.remove(); } catch (e) {} resolve(files); }
+      inp.addEventListener('change', function () { finish(Array.prototype.slice.call(inp.files || [])); });
+      inp.addEventListener('cancel', function () { finish([]); });
+      inp.click();
+    });
+  }
+
+  async function batchAdd(kind) {
+    if (batch.busy) { fail('正在批量导入中，请先等待完成或取消'); return; }
+    var accept = kind === 'preset'
+      ? '.json,.noname_data,.noname-preset,application/json'
+      : '.zip,.apk,.obb,.json,.noname_data,.noname-preset,application/zip,application/vnd.android.package-archive';
+    var files = kind === 'dir' ? await pickDirFiles() : await pickFiles(accept);
+    if (!files.length) return;
+    /* 文件夹选择：按 webkitRelativePath 归组 extension/<名>/ */
+    if (kind === 'dir') {
+      var groups = new Map(), presetFiles = [];
+      files.forEach(function (f) {
+        var rp = String(f.webkitRelativePath || f.name || '').replace(/\\/g, '/');
+        var m = /(^|\/)extension\/([^\/]+)\/(.+)$/.exec(rp);
+        if (m) {
+          var nm = m[2];
+          if (!groups.has(nm)) groups.set(nm, { name: nm, files: [] });
+          groups.get(nm).files.push({ entry: { name: m[2] + '/' + m[3], usize: f.size, localOff: 0, method: 0 }, rel: m[3], file: f });
+        } else if (isPresetName(f.name) || /\.json$/i.test(f.name)) presetFiles.push(f);
+      });
+      var dirRec = {
+        id: 'S' + (batch.nextId++), name: (files[0].webkitRelativePath || '文件夹').split('/')[0] || '文件夹',
+        kind: 'dir', size: files.reduce(function (a, f) { return a + (f.size || 0); }, 0),
+        order: batch.sources.length, status: 'parsing', items: [], bodySegments: [],
+        bodySkipped: false, hasExtension: false, preset: null, error: '', dirGroups: groups, priority: 1
+      };
+      batch.sources.push(dirRec);
+      var inst = installedNamesFromCache();
+      groups.forEach(function (g, nm) {
+        var valid = [], skipped = 0, bytes = 0, hasEntry = false;
+        g.files.forEach(function (x) {
+          if (x.rel === 'extension.js') hasEntry = true;
+          if (isBodyRel(x.rel)) { skipped++; return; }
+          var sr = safeRel(x.rel);
+          if (sr) { valid.push(x); bytes += (x.entry.usize || 0); }
+        });
+        if (valid.length || hasEntry) {
+          dirRec.items.push({ key: 'ext:' + nm, name: nm, files: valid.length, bytes: bytes,
+            skipped: skipped, skippedBytes: 0, hasEntry: hasEntry, checked: hasEntry,
+            autoMerge: false, installed: inst.indexOf(nm) >= 0, coveredBy: '', entries: valid });
+        }
+      });
+      dirRec.hasExtension = dirRec.items.length > 0;
+      dirRec.status = dirRec.hasExtension ? 'ready' : 'invalid';
+      dirRec.error = dirRec.hasExtension ? '' : '不是无名杀扩展包（文件夹下未发现 extension/<名>/extension.js）';
+      dirRec.bodySkipped = dirRec.items.some(function (x) { return x.skipped > 0; });
+      if (dirRec.bodySkipped) dirRec.bodySegments = ['本体段（文件夹内）'];
+      for (var pi = 0; pi < presetFiles.length; pi++) {
+        var pf = presetFiles[pi];
+        try {
+          var ptext = await pf.text();
+          var pp = parsePresetObject(ptext);
+          batch.sources.push({
+            id: 'S' + (batch.nextId++), name: pf.name, kind: 'preset', size: pf.size || 0,
+            order: batch.sources.length, status: 'ready', items: [{ key: 'preset', name: '键位与设置预设', files: 1,
+              bytes: ptext.length, hasEntry: true, checked: true, autoMerge: true, coveredBy: '' }],
+            bodySegments: [], bodySkipped: false, hasExtension: true,
+            preset: { text: ptext, keys: pp.keys, keybinds: pp.keybinds, conflicts: pp.conflicts }, error: '', priority: 3
+          });
+        } catch (e) { fail('预设读取失败：' + errMsg(e)); }
+      }
+      recomputeBatchPlan();
+      emit('batchChange', batchSummary());
+      return;
+    }
+    for (var i = 0; i < files.length; i++) {
+      await registerBatchSource(files[i], kind === 'preset' ? 'preset' : (/\.apk$/i.test(files[i].name) ? 'apk' : 'zip'));
+    }
+  }
+
+  function recomputeBatchPlan() {
+    var ordered = orderedSources();
+    var fileWinners = new Map();
+    var emitPlan = {}, bakBytes = 0, seenBytes = new Map();
+    var extWinners = {};
+    ordered.forEach(function (s) {
+      s.coverage = [];
+      s.bakBytes = 0;
+      (s.items || []).forEach(function (it) { it.coveredBy = ''; });
+      if (s.status !== 'ready') return;
+      (s.items || []).forEach(function (it) {
+        if (!it.checked || it.key === 'preset') return;
+        var prevExt = extWinners[it.name];
+        if (prevExt) {
+          prevExt.item.coveredBy = s.name;
+          s.coverage.push({ name: it.name, overwrites: prevExt.source.name });
+        }
+        extWinners[it.name] = { source: s, item: it };
+        (it.entries || []).forEach(function (rec) {
+          var usize = rec.entry ? (rec.entry.usize || 0) : (rec.file ? (rec.file.size || 0) : 0);
+          var wk = it.name + '/' + rec.rel;
+          /* 同名文件在前序包已落盘：后者覆盖前需备份，计入备份增量 */
+          if (seenBytes.has(wk)) { bakBytes += seenBytes.get(wk); s.bakBytes += seenBytes.get(wk); }
+          seenBytes.set(wk, usize);
+          fileWinners.set(wk, { source: s, item: it, name: it.name, rel: rec.rel, rec: rec, usize: usize });
+          if (!emitPlan[s.id]) emitPlan[s.id] = [];
+          emitPlan[s.id].push({ source: s, item: it, name: it.name, rel: rec.rel, rec: rec, usize: usize });
+        });
+      });
+    });
+    var keepBySource = {}, delta = 0;
+    fileWinners.forEach(function (v) {
+      delta += v.usize;
+      if (!keepBySource[v.source.id]) keepBySource[v.source.id] = 0;
+      keepBySource[v.source.id] += v.usize;
+    });
+    Object.keys(emitPlan).forEach(function (k) {
+      emitPlan[k].sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    });
+    batch.plan = extWinners;
+    batch.filePlan = fileWinners;
+    batch.emitPlan = emitPlan;
+    batch.keepBySource = keepBySource;
+    batch.bakBytes = bakBytes;
+    batch.deltaBytes = delta + bakBytes;
+  }
+
+  function batchSummary() {
+    recomputeBatchPlan();
+    var ordered = orderedSources();
+    var selSources = 0, selItems = 0, presets = 0;
+    ordered.forEach(function (s) {
+      var n = (s.items || []).filter(function (it) { return it.checked; }).length;
+      if (n) selSources++;
+      selItems += n;
+      if (s.kind === 'preset' || (s.preset && s.items.some(function (it) { return it.checked && it.key === 'preset'; }))) presets++;
+    });
+    return {
+      sources: ordered.map(function (s, idx) {
+        return {
+          id: s.id, name: s.name, kind: s.kind, size: s.size, order: s.order,
+          seq: idx + 1, priority: s.priority === undefined ? sourcePriority(s.name, s.kind, s.nestedDecade) : s.priority,
+          priorityLabel: priorityLabel(s.priority === undefined ? sourcePriority(s.name, s.kind, s.nestedDecade) : s.priority),
+          status: s.status, error: s.error, bodySkipped: s.bodySkipped,
+          bodySegments: s.bodySegments, hasExtension: s.hasExtension,
+          coverage: s.coverage || [],
+          deltaBytes: (batch.keepBySource && batch.keepBySource[s.id] || 0) + (s.bakBytes || 0),
+          items: (s.items || []).map(function (it) {
+            return {
+              key: it.key, name: it.name, files: it.files, bytes: it.bytes,
+              skipped: it.skipped || 0, skippedBytes: it.skippedBytes || 0,
+              hasEntry: it.hasEntry, checked: it.checked, autoMerge: it.autoMerge,
+              installed: it.installed, coveredBy: it.coveredBy
+            };
+          })
+        };
+      }),
+      selectedSources: selSources,
+      selectedExts: Object.keys(batch.plan).length,
+      selectedPresets: presets,
+      deltaBytes: batch.deltaBytes,
+      freeBytes: batch.freeBytes,
+      freeKnown: batch.freeKnown,
+      lackBytes: batch.freeKnown && batch.freeBytes != null ? Math.max(0, batch.deltaBytes - batch.freeBytes) : 0,
+      presetConflictKeys: batch.presetConflictKeys,
+      presetMode: batch.presetMode,
+      busy: batch.busy,
+      results: batch.results.slice()
+    };
+  }
+
+  /* 夜雨整包预设：把已添加的来源按四件套顺序排好并全选；若尚未加齐则唤起多选一次选齐 */
+  async function batchPreset() {
+    if (batch.busy) { fail('正在批量导入中'); return; }
+    var kinds = { 0: false, 1: false, 2: false, 3: false };
+    batch.sources.forEach(function (s) {
+      var p = s.priority === undefined ? sourcePriority(s.name, s.kind, s.nestedDecade) : s.priority;
+      if (p >= 0 && p <= 3) kinds[p] = true;
+    });
+    if (!kinds[0] || !kinds[1] || !kinds[2] || !kinds[3]) {
+      emit('batchHint', { message: '请在系统文件选择器中一次勾选夜雨四件套（夜雨手杀懒人包26.12.29.apk / 30G手杀懒人包（带皮肤语音）.zip / 夜雨手杀懒人包更新包26.12.29.zip / 无名杀 - 数据 - by夜雨触花开），添加后将自动按「基础 → 全量 → 更新 → 键位」排好' });
+      await batchAdd('all');
+    }
+    batch.sources.sort(function (a, b) {
+      var pa = a.priority === undefined ? sourcePriority(a.name, a.kind, a.nestedDecade) : a.priority;
+      var pb = b.priority === undefined ? sourcePriority(b.name, b.kind, b.nestedDecade) : b.priority;
+      if (pa !== pb) return pa - pb;
+      return a.order - b.order;
+    });
+    batch.sources.forEach(function (s, i) {
+      s.order = i;
+      (s.items || []).forEach(function (it) { it.checked = true; });
+    });
+    recomputeBatchPlan();
+    emit('batchChange', batchSummary());
+    emit('batchHint', { message: '夜雨整包预设已按「基础 → 全量 → 更新 → 键位」排好并全选，可自由增删勾选' });
+  }
+
+  function batchToggle(sourceId, key, on) {
+    var s = sourceById(sourceId);
+    if (!s) return;
+    var hit = null;
+    for (var i = 0; i < (s.items || []).length; i++) if (s.items[i].key === key) { hit = s.items[i]; break; }
+    if (hit) hit.checked = !!on;
+    recomputeBatchPlan();
+    emit('batchChange', batchSummary());
+  }
+  function batchToggleSource(sourceId, on) {
+    var s = sourceById(sourceId);
+    if (!s) return;
+    (s.items || []).forEach(function (it) { if (it.hasEntry) it.checked = !!on; });
+    recomputeBatchPlan();
+    emit('batchChange', batchSummary());
+  }
+  function batchRemove(sourceId) {
+    batch.sources = batch.sources.filter(function (s) { return s.id !== sourceId; });
+    batch.sources.forEach(function (s, i) { s.order = i; });
+    recomputeBatchPlan();
+    emit('batchChange', batchSummary());
+  }
+  function batchMove(sourceId, delta) {
+    var arr = orderedSources();
+    var idx = -1;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === sourceId) { idx = i; break; }
+    if (idx < 0) return;
+    var to = Math.max(0, Math.min(arr.length - 1, idx + delta));
+    if (to === idx) return;
+    var moved = arr.splice(idx, 1)[0];
+    arr.splice(to, 0, moved);
+    arr.forEach(function (s, i) { s.order = i; });
+    recomputeBatchPlan();
+    emit('batchChange', batchSummary());
+  }
+  function batchReorder(sourceId, targetId) {
+    if (sourceId === targetId) return;
+    var arr = orderedSources();
+    var fi = -1, ti = -1;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i].id === sourceId) fi = i;
+      if (arr[i].id === targetId) ti = i;
+    }
+    if (fi < 0 || ti < 0) return;
+    var moved = arr.splice(fi, 1)[0];
+    arr.splice(ti, 0, moved);
+    arr.forEach(function (s, i) { s.order = i; });
+    recomputeBatchPlan();
+    emit('batchChange', batchSummary());
+  }
+
+  async function collectRelFiles(root) {
+    var out = [];
+    async function walk(pre) {
+      var es = await fsReaddir(root + (pre ? '/' + pre : ''));
+      for (var i = 0; i < es.length; i++) {
+        var rel = pre ? pre + '/' + es[i].name : es[i].name;
+        if (es[i].type === 'directory') await walk(rel);
+        else if (es[i].name.charAt(0) !== '.') out.push(rel);
+      }
+    }
+    await walk('');
+    return out;
+  }
+  /* 文件级冲突合并：前者包独有文件保留，同名文件覆盖前备份到 .bak_<名>/（保留首次覆盖前版本） */
+  async function commitExtension(name, tmpDir) {
+    var dest = 'extension/' + name, bak = 'extension/.bak_' + name;
+    var files = await collectRelFiles(tmpDir);
+    if (!(await fsStat(dest))) { await fsRename(tmpDir, dest); return; }
+    for (var i = 0; i < files.length; i++) {
+      var rel = files[i], dp = dest + '/' + rel, bp = bak + '/' + rel;
+      if ((await fsStat(dp)) && !(await fsStat(bp))) {
+        var old = await fs().readFile({ path: normPath(dp), directory: DIRECTORY });
+        await fsWrite(bp, toBytes(old && old.data ? old.data : ''));
+      }
+      var neu = await fs().readFile({ path: normPath(tmpDir + '/' + rel), directory: DIRECTORY });
+      await fsWrite(dp, toBytes(neu && neu.data ? neu.data : ''));
+    }
+    await fsRemove(tmpDir);
+  }
+
+  async function extractOneSource(s) {
+    var todos = (batch.emitPlan && batch.emitPlan[s.id]) || [];
+    var st = { id: s.id, name: s.name, status: 'done', installed: [], bytes: 0, error: '', skipped: 0 };
+    emit('batchProgress', { phase: '读取中央目录', source: s.name, id: s.id, done: 0, total: todos.length || 1 });
+    if (!todos.length) {
+      st.status = 'skipped';
+      st.error = '所选扩展的最终版本已由后续包提供，无需重复落盘';
+      return st;
+    }
+    emit('batchProgress', { phase: '剔除本体段', source: s.name, id: s.id, done: 0, total: todos.length, bodySegments: s.bodySegments });
+    var groups = new Map();
+    todos.forEach(function (v) {
+      if (!groups.has(v.name)) groups.set(v.name, []);
+      groups.get(v.name).push(v);
+    });
+    var names = Array.from(groups.keys()), gi = 0;
+    for (var ni = 0; ni < names.length; ni++) {
+      if (batch.cancel) throw new Error('用户已取消导入');
+      gi++;
+      var nm = names[ni], items = groups.get(nm);
+      var tmp = 'extension/.tmp_' + nm;
+      await fsRemove(tmp);
+      await fsMkdir(tmp);
+      var digest = new Uint8Array(32), wrote = 0, skippedHere = 0;
+      try {
+        for (var j = 0; j < items.length; j++) {
+          if (batch.cancel) throw new Error('用户已取消导入');
+          var v = items[j];
+          if (isBodyRel(v.rel)) { skippedHere++; st.skipped++; continue; }
+          var bytes = v.rec.file
+            ? new Uint8Array(await v.rec.file.arrayBuffer())
+            : await s.zip.read(v.rec.entry);
+          await fsWrite(tmp + '/' + v.rel, bytes);
+          digest = await extDigestStep(digest, v.rel, toBytes(bytes));
+          wrote += bytes.length;
+          emit('batchProgress', { phase: '抽取 extension/', source: s.name, id: s.id, name: nm,
+            done: (gi - 1) + (j + 1) / Math.max(1, items.length), total: names.length, bytes: wrote });
+        }
+        emit('batchProgress', { phase: '冲突合并', source: s.name, id: s.id, name: nm, done: gi, total: names.length });
+        emit('batchProgress', { phase: '原子生效', source: s.name, id: s.id, name: nm, done: gi, total: names.length });
+        await commitExtension(nm, tmp);
+        var finalFiles = await collectRelFiles('extension/' + nm);
+        batch.indexEntries[nm] = {
+          name: nm, source: s.name, installedAt: Date.now(),
+          files: finalFiles.length, bytes: wrote, sha256: hexOf(digest), enabled: true
+        };
+        registerExtension(nm);
+        st.installed.push(nm);
+        st.bytes += wrote;
+      } catch (e) {
+        await fsRemove(tmp);
+        throw e;
+      }
+    }
+    return st;
+  }
+
+  async function batchStart(onlyIds) {
+    if (batch.busy) { fail('正在批量导入中，请稍候'); return; }
+    recomputeBatchPlan();
+    var todo = orderedSources().filter(function (s) {
+      if (onlyIds && onlyIds.indexOf(s.id) < 0) return false;
+      return s.status === 'ready' && (s.items || []).some(function (it) { return it.checked; });
+    });
+    if (!todo.length) { fail('请先勾选至少一个来源中的扩展或预设'); return; }
+    if (!onlyIds) {
+      await fsFreeSpace();
+      emit('batchChange', batchSummary());
+      if (batch.freeKnown && batch.freeBytes != null && batch.deltaBytes > batch.freeBytes) {
+        emit('batchSpaceError', { need: batch.deltaBytes, free: batch.freeBytes, lack: batch.deltaBytes - batch.freeBytes });
+        return;
+      }
+    }
+    batch.busy = true; batch.cancel = false;
+    if (!onlyIds) batch.results = [];
+    var finishAll = false;
+    try {
+      for (var i = 0; i < todo.length; i++) {
+        if (batch.cancel) throw new Error('用户已取消导入');
+        var s = todo[i];
+        emit('batchRun', { id: s.id, name: s.name, index: i + 1, total: todo.length });
+        try {
+          var st = await extractOneSource(s);
+          batch.results.push(st);
+          emit('batchResult', st);
+        } catch (e) {
+          var fs2 = { id: s.id, name: s.name, status: 'failed', installed: [], bytes: 0, error: errMsg(e) };
+          batch.results.push(fs2);
+          emit('batchResult', fs2);
+        }
+      }
+      /* 键位与设置预设最后合入；冲突默认合入，可切换覆盖 */
+      var presets = orderedSources().filter(function (s) {
+        return s.status === 'ready' && (s.items || []).some(function (it) { return it.key === 'preset' && it.checked; })
+          && (onlyIds ? onlyIds.indexOf(s.id) >= 0 : true);
+      });
+      var presetInfo = null;
+      for (var pi = 0; pi < presets.length; pi++) {
+        if (batch.cancel) throw new Error('用户已取消导入');
+        var ps = presets[pi];
+        if (!ps.preset) continue;
+        emit('batchProgress', { phase: '合入键位预设', source: ps.name, id: ps.id, done: pi, total: presets.length });
+        try {
+          if (ps.preset.text) await applyPresetText(ps.preset.text, batch.presetMode);
+          else if (ps.preset.zip && ps.preset.entry) await applyPresetFromEntry(ps.preset.zip, ps.preset.entry, batch.presetMode);
+          presetInfo = cache.preset;
+        } catch (e) {
+          batch.results.push({ id: ps.id, name: ps.name, status: 'failed', installed: [], bytes: 0, error: '预设合入失败：' + errMsg(e) });
+          emit('batchResult', batch.results[batch.results.length - 1]);
+        }
+      }
+      await writeIndexJson();
+      finishAll = true;
+      emit('batchDone', {
+        results: batch.results.slice(),
+        installed: batch.results.reduce(function (a, r) { return a.concat(r.installed || []); }, []),
+        failed: batch.results.filter(function (r) { return r.status === 'failed'; }),
+        deltaBytes: batch.deltaBytes, preset: presetInfo, canceled: false
+      });
+    } catch (e) {
+      emit('batchDone', { results: batch.results.slice(), installed: [], failed: [], canceled: true, error: errMsg(e) });
+    } finally {
+      batch.busy = false;
+      await fsFreeSpace();
+      emit('batchChange', batchSummary());
+      if (finishAll) {
+        await refreshState();
+        setTimeout(function () { reloadEngine(); }, 1400);
+      }
+    }
+  }
+
+  async function extRollbackName(name) {
+    var bak = 'extension/.bak_' + name, cur = 'extension/' + name;
+    var files = await collectRelFiles(bak);
+    if (!files.length) throw new Error('未找到「' + name + '」的覆盖前备份，无法回退');
+    for (var i = 0; i < files.length; i++) {
+      var old = await fs().readFile({ path: normPath(bak + '/' + files[i]), directory: DIRECTORY });
+      await fsWrite(cur + '/' + files[i], toBytes(old && old.data ? old.data : ''));
+    }
+    var arr = enabledList();
+    if (arr.indexOf(String(name)) < 0) { arr.push(String(name)); saveExtensions(arr); }
+    await refreshState();
+    emit('batchRollback', { name: String(name) });
   }
 
   /* ======================= 扩展市场 ======================= */
@@ -1430,7 +2149,28 @@
         emit('state', cache);
       } catch (e) { fail(e); }
     },
-    extRollback: function () {},
+    extRollback: function (name) { extRollbackName(name); },
+    extBatchAdd: function (kind) { batchAdd(kind); },
+    extBatchPreset: function () { batchPreset(); },
+    extBatchSummary: function () { return JSON.stringify(batchSummary()); },
+    extBatchToggle: function (id, key, on) { batchToggle(id, key, !!on); },
+    extBatchToggleSource: function (id, on) { batchToggleSource(id, !!on); },
+    extBatchRemove: function (id) { batchRemove(id); },
+    extBatchMove: function (id, delta) { batchMove(id, Number(delta) || 0); },
+    extBatchReorder: function (id, targetId) { batchReorder(id, targetId); },
+    extBatchStart: function (idsJson) {
+      var ids = null;
+      try { var a = idsJson ? JSON.parse(idsJson) : null; if (Array.isArray(a) && a.length) ids = a; } catch (e) {}
+      batchStart(ids);
+    },
+    extBatchRetryFailed: function () {
+      var ids = batch.results.filter(function (r) { return r.status === 'failed'; }).map(function (r) { return r.id; });
+      if (!ids.length) { fail('没有失败项可重试'); return; }
+      batchStart(ids);
+    },
+    extBatchCancel: function () { batch.cancel = true; ndCancel(); },
+    extBatchPresetMode: function (mode) { batch.presetMode = mode === 'overwrite' ? 'overwrite' : 'merge'; emit('batchChange', batchSummary()); },
+    extBatchFreeSpace: function () { return fsFreeSpace().then(function (v) { return v == null ? '' : String(v); }); },
     extReload: function () { reloadEngine(); },
     extOpenPanel: function () {},
     extReturn: function () {},

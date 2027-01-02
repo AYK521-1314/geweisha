@@ -32,6 +32,109 @@ function refresh(){
   }catch(e){$('stat').textContent='状态读取失败：'+e.message;}
 }
 
+/* ==================== M40 多源勾选批量导入 UI ==================== */
+let lastBatch = null, batchBusy = false; const openSids = new Set(); let batchRows = [];
+const KIND_LABEL = { apk: '懒人包 APK', zip: 'ZIP 包', dir: '文件夹', preset: '键位预设' };
+
+function renderBatch(d) {
+  lastBatch = d;
+  const srcs = d.sources || [];
+  $('srcPickName').textContent = srcs.length
+    ? '待导入清单 · ' + srcs.length + ' 个来源' + (d.busy ? ' · 导入中' : '')
+    : '未添加来源';
+  $('bsSources').textContent = (d.selectedSources || 0) + ' / ' + srcs.length;
+  $('bsExts').textContent = String(d.selectedExts || 0);
+  $('bsDelta').textContent = fmt(d.deltaBytes || 0);
+  if (d.freeKnown) {
+    $('bsFree').textContent = fmt(d.freeBytes || 0) + (d.lackBytes > 0 ? '（缺 ' + fmt(d.lackBytes) + '）' : '');
+    $('bsFree').className = 'bv ' + (d.lackBytes > 0 ? 'danger' : 'jade');
+  } else {
+    $('bsFree').textContent = '宿主未提供查询';
+    $('bsFree').className = 'bv';
+  }
+  $('bsPresetMode').textContent = d.presetMode === 'overwrite' ? '覆盖（以预设为准）'
+    : ('合入（保留本地' + (d.presetConflictKeys ? ' · ' + d.presetConflictKeys + ' 项冲突' : '') + '）');
+  $('batchPresetModeBtn').textContent = '预设冲突：' + (d.presetMode === 'overwrite' ? '覆盖' : '合入');
+  $('install').disabled = !!(d.busy || !d.selectedExts || d.lackBytes > 0);
+  $('cancel').disabled = !d.busy;
+  $('install').textContent = d.lackBytes > 0 ? ('空间不足，缺 ' + fmt(d.lackBytes)) : '开始批量导入';
+
+  if (!srcs.length) {
+    $('batchList').innerHTML = '<div class="batch-empty">尚未添加来源。点上方「添加来源」，或一键「夜雨整包预设」。</div>';
+    return;
+  }
+  let h = '';
+  for (const s of srcs) {
+    const checked = (s.items || []).some(it => it.checked);
+    const stTag = s.status === 'ready'
+      ? '<span class="tag jade">解析完成</span>'
+      : (s.status === 'parsing' ? '<span class="tag">解析中…</span>'
+        : '<span class="tag danger">' + esc(s.error || '解析失败') + '</span>');
+    const prio = '<span class="tag">' + esc(s.priorityLabel || '') + '</span>';
+    const bodyTag = s.bodySkipped ? '<span class="tag jade">本体段已跳过，不覆盖官网本体</span>' : '';
+    const kindTag = '<span class="tag">' + (KIND_LABEL[s.kind] || esc(s.kind)) + '</span>';
+    h += '<div class="bsrc' + (checked ? ' selected' : '') + (s.status === 'ready' ? ' ready' : '') + (s.status === 'invalid' || s.status === 'error' ? ' invalid error' : '') + '" data-sid="' + esc(s.id) + '" draggable="true">'
+      + '<div class="bsrc-head">'
+      + '<input type="checkbox" class="bsrc-check" data-sid="' + esc(s.id) + '" ' + (checked ? 'checked' : '') + ' ' + (s.status === 'ready' ? '' : 'disabled') + '>'
+      + '<span class="bsrc-seq">' + String(s.seq).padStart(2, '0') + '</span>'
+      + '<span class="bsrc-name" title="' + esc(s.name) + '">' + esc(s.name) + '</span>'
+      + kindTag + prio
+      + '<span class="bsrc-meta">' + fmt(s.size) + ' · 落盘 +' + fmt(s.deltaBytes || 0) + '</span>'
+      + stTag
+      + '<div class="bsrc-acts">'
+      + '<button class="sm" data-bup="' + esc(s.id) + '" title="上移执行顺序">↑</button>'
+      + '<button class="sm" data-bdown="' + esc(s.id) + '" title="下移执行顺序">↓</button>'
+      + '<button class="sm" data-btoggle="' + esc(s.id) + '">' + (s._open ? '收起' : '展开') + '</button>'
+      + '<button class="sm danger" data-bdel="' + esc(s.id) + '">移除</button>'
+      + '</div></div>'
+      + '<div class="bsrc-body' + (s._open ? ' open' : '') + '">'
+      + '<div class="bsrc-status">' + bodyTag
+      + (s.bodySegments && s.bodySegments.length ? '<span class="bsrc-meta">剔除段：' + esc(s.bodySegments.slice(0, 6).join(' / ')) + '</span>' : '')
+      + (s.items.length > 4 ? '<span class="bsrc-meta">共 ' + s.items.length + ' 项</span>' : '') + '</div>'
+      + '<div class="bitems">';
+    for (const it of s.items) {
+      const desc = it.key === 'preset'
+        ? '键位与设置预设 · 自动合入'
+        : fmt(it.bytes) + ' · ' + it.files + ' 文件 · ' + (it.hasEntry ? 'extension.js ✓' : '增量补充文件');
+      const tag = it.coveredBy
+        ? '<span class="tag cinnabar">已被后续包覆盖</span>'
+        : (it.autoMerge ? '<span class="tag jade">自动合入</span>'
+          : (it.installed ? '<span class="tag">覆盖已装</span>' : '<span class="tag jade">新安装</span>'));
+      h += '<label class="bitem' + (it.checked ? ' on' : '') + (it.coveredBy ? ' covered' : '') + '">'
+        + '<input type="checkbox" class="bitem-check" data-sid="' + esc(s.id) + '" data-key="' + esc(it.key) + '" '
+        + (it.checked ? 'checked' : '') + ' ' + (!it.coveredBy && s.status === 'ready' ? '' : 'disabled') + '>'
+        + '<span class="bi-name" title="' + esc(it.name) + '">' + esc(it.name) + '</span>'
+        + '<span class="bi-meta">' + esc(desc) + '</span>' + tag + '</label>';
+    }
+    h += '</div>';
+    if ((s.coverage || []).length) {
+      h += '<div class="bcover">冲突合并：' + s.coverage.map(c => esc(c.name) + ' ← ' + esc(c.overwrites)).join('；') + '</div>';
+    }
+    h += '</div></div>';
+  }
+  $('batchList').innerHTML = h;
+  const retry = (d.results || []).some(r => r.status === 'failed');
+  $('batchRetry').style.display = retry && !d.busy ? '' : 'none';
+}
+
+function chainStep(n) {
+  const ch = $('batchChain').querySelectorAll('.ch');
+  ch.forEach((el, i) => el.classList.toggle('on', i < n));
+}
+
+function renderBatchResults(rows) {
+  if (!rows || !rows.length) { $('batchResults').innerHTML = ''; return; }
+  let h = '<div class="note" style="margin-bottom:6px">执行清单（单包失败不回滚已成功包）</div>';
+  for (const r of rows) {
+    const cls = r.status === 'done' ? 'jade' : (r.status === 'failed' ? 'danger' : '');
+    h += '<div class="bsrc-status"><span class="tag ' + cls + '">'
+      + (r.status === 'done' ? '已完成' : r.status === 'failed' ? '失败' : '已跳过') + '</span>'
+      + '<span>' + esc(r.name) + '</span>'
+      + '<span class="bsrc-meta">' + ((r.installed || []).length ? esc((r.installed || []).join('、')) : esc(r.error || '')) + '</span></div>';
+  }
+  $('batchResults').innerHTML = h;
+}
+
 function renderProbe(pr){
   lastProbe=pr;
   if($('srcPickName'))$('srcPickName').textContent='已选来源 · '+((pr.items||[]).length)+' 个扩展'+(pr.prefix?'（前缀 '+pr.prefix+'）':'');
@@ -51,6 +154,34 @@ function renderProbe(pr){
 window.Geweisha = {
   onExt(ev){
     const t=ev.type||'', d=ev.data||{};
+    if(t.startsWith('batch')){
+      if(t==='batchChange'){renderBatch(d);refresh();if(!batchBusy&&d.freeKnown&&d.lackBytes>0)toast('空间不足：预计落盘 '+fmt(d.deltaBytes)+'，剩余 '+fmt(d.freeBytes)+'，缺 '+fmt(d.lackBytes),true);}
+      else if(t==='batchHint'){toast(d.message||'');}
+      else if(t==='batchRun'){batchBusy=true;batchRows=[];chainStep(2);$('cancel').disabled=false;$('progressWrap').style.display='block';$('progressText').textContent='逐包处理 '+d.index+' / '+d.total+'：'+d.name;$('progressBar').style.width=Math.round((d.index-1)/d.total*100)+'%';}
+      else if(t==='batchProgress'){
+        batchBusy=true;
+        const ph=d.phase||'处理中';
+        const idx={'读取中央目录':1,'剔除本体段':3,'抽取 extension/':3,'冲突合并':4,'合入键位预设':5,'原子生效':6}[ph]||3;
+        chainStep(idx);
+        const pct=d.total?Math.min(100,Math.round((d.done||0)/(d.total||1)*100)):0;
+        $('progressText').textContent=ph+' · '+(d.name?d.name+' · ':'')+(d.source||'')+' · '+pct+'%';
+        $('progressBar').style.width=pct+'%';
+      }
+      else if(t==='batchResult'){batchRows.push(d);renderBatchResults(batchRows);}
+      else if(t==='batchSpaceError'){toast('空间不足，未开始写入：需 '+fmt(d.need)+'，剩余 '+fmt(d.free)+'，缺 '+fmt(d.lack),true);}
+      else if(t==='batchDone'){
+        batchBusy=false;chainStep(6);$('cancel').disabled=true;$('progressBar').style.width='100%';
+        const ok=(d.results||[]).filter(r=>r.status==='done');
+        const fail=(d.results||[]).filter(r=>r.status==='failed');
+        batchRows=d.results||[];renderBatchResults(batchRows);
+        if(d.canceled)toast('已取消并清理 .tmp_* 暂存，零残留',true);
+        else if(fail.length)toast('批量导入部分完成：成功 '+ok.length+' 项，失败 '+fail.length+' 项，可点「重试失败项」',true);
+        else toast('批量导入完成：'+ok.length+' 个来源生效，本体段未改动；正在重载引擎…');
+        setTimeout(()=>{$('progressWrap').style.display='none';},1600);
+      }
+      else if(t==='batchRollback'){toast('已回退「'+d.name+'」到覆盖前备份');refresh();}
+      return;
+    }
     if(t==='probe'){renderProbe(d);toast('探测完成：'+(d.items||[]).length+' 个扩展');}
     else if(t==='preset'){toast('设置预设已识别：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
     else if(t==='progress'){
@@ -75,7 +206,7 @@ window.Geweisha = {
     else if(t==='m30List'){m30ListAccept(d);}
     else if(t==='m30Progress'){m30Progress(d);}
     else if(t==='m30Downloaded'){ND.busy=false;refreshM30Buttons();$('m30ProgBar').style.width='100%';toast('网盘文件已下载到本机私有目录：'+(d||[]).length+' 个');}
-    else if(t==='m30Ready'){toast('已衔接 M26 导入器：'+d.name+'，请在上方「2 · 勾选扩展」点「开始一键导入」');}
+    else if(t==='m30Ready'){toast('网盘文件已衔接批量导入器：'+d.name+'，请在「待导入清单」勾选并点「开始批量导入」');}
     else if(t==='m30Probe'){ND.busy=false;refreshM30Buttons();renderProbe(d);toast('网盘扩展包探测完成：'+(d.items||[]).length+' 个扩展');}
     else if(t==='m30Preset'){toast('网盘设置预设已合入键位：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
     else if(t==='m32Account'){renderAccount(typeof d==='string'?JSON.parse(d):d);}
@@ -94,21 +225,51 @@ window.Geweisha = {
   onReturn(){refresh();}
 };
 
-$('pickZip').onclick=()=>B&&B.extPickZip();
-$('pickDir').onclick=()=>B&&B.extPickDir();
+$('pickZip').onclick=()=>B&&B.extBatchAdd('apk');
+$('pickDir').onclick=()=>B&&B.extBatchAdd('dir');
 $('pickSavedDir').onclick=()=>B&&B.extProbeSavedDir();
-$('pickFiles').onclick=()=>B&&B.extPickFiles();
-$('pickPreset').onclick=()=>B&&B.extPickPreset();
-$('reload').onclick=()=>B&&B.extReload();
-$('all').onclick=()=>document.querySelectorAll('.pick:not(:disabled)').forEach(x=>x.checked=true);
-$('none').onclick=()=>document.querySelectorAll('.pick').forEach(x=>x.checked=false);
-$('install').onclick=()=>{
-  const names=[...document.querySelectorAll('.pick:checked')].map(x=>x.value);
-  if(!names.length){toast('请先勾选至少一个扩展',true);return;}
-  toast('开始流式解压：'+names.length+' 个扩展…');
-  B.extInstall(names.join(','));
+$('pickFiles').onclick=()=>B&&B.extBatchAdd('zip');
+$('pickPreset').onclick=()=>B&&B.extBatchAdd('preset');
+$('batchPresetBtn').onclick=()=>{if(B)B.extBatchPreset();toast('夜雨整包预设：按基础 → 全量 → 更新 → 键位排序');};
+$('batchClearBtn').onclick=()=>{if(!B)return;(lastBatch&&lastBatch.sources||[]).forEach(s=>B.extBatchRemove(s.id));batchRows=[];renderBatchResults([]);};
+$('batchPresetModeBtn').onclick=()=>{
+  const next=(lastBatch&&lastBatch.presetMode==='overwrite')?'merge':'overwrite';
+  if(B)B.extBatchPresetMode(next);
+  toast(next==='overwrite'?'预设冲突将覆盖本地键位':'预设冲突默认合入，保留本地已有键位');
 };
-$('cancel').onclick=()=>{B.extCancel();toast('正在取消并清理暂存…');};
+$('reload').onclick=()=>B&&B.extReload();
+$('all').onclick=()=>{(lastBatch&&lastBatch.sources||[]).forEach(s=>B&&B.extBatchToggleSource(s.id,true));};
+$('none').onclick=()=>{(lastBatch&&lastBatch.sources||[]).forEach(s=>B&&B.extBatchToggleSource(s.id,false));};
+$('install').onclick=()=>{
+  if(!B||!lastBatch||!lastBatch.selectedExts){toast('请先勾选至少一个扩展或预设',true);return;}
+  chainStep(1);toast('开始批量导入：预计落盘 '+fmt(lastBatch.deltaBytes)+'…');
+  B.extBatchStart();
+};
+$('batchRetry').onclick=()=>{chainStep(1);B&&B.extBatchRetryFailed();};
+$('cancel').onclick=()=>{B&&B.extBatchCancel();toast('正在取消并清理暂存…');};
+$('batchList').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.classList.contains('bsrc-check'))B&&B.extBatchToggleSource(t.dataset.sid,t.checked);
+  else if(t.classList.contains('bitem-check'))B&&B.extBatchToggle(t.dataset.sid,t.dataset.key,t.checked);
+});
+$('batchList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!B)return;
+  if(b.dataset.bdel)B.extBatchRemove(b.dataset.bdel);
+  else if(b.dataset.bup)B.extBatchMove(b.dataset.bup,-1);
+  else if(b.dataset.bdown)B.extBatchMove(b.dataset.bdown,1);
+  else if(b.dataset.btoggle){
+    const s=(lastBatch&&lastBatch.sources||[]).find(x=>x.id===b.dataset.btoggle);
+    if(s){if(openSids.has(s.id))openSids.delete(s.id);else openSids.add(s.id);renderBatch(lastBatch);}
+  }
+});
+let dragSid='';
+$('batchList').addEventListener('dragstart',e=>{const row=e.target.closest('.bsrc');if(!row)return;dragSid=row.dataset.sid;row.classList.add('dragging');});
+$('batchList').addEventListener('dragend',e=>{const row=e.target.closest('.bsrc');if(row)row.classList.remove('dragging');dragSid='';});
+$('batchList').addEventListener('dragover',e=>{if(dragSid)e.preventDefault();});
+$('batchList').addEventListener('drop',e=>{
+  const row=e.target.closest('.bsrc');if(!row||!dragSid||!B)return;e.preventDefault();
+  B.extBatchReorder(dragSid,row.dataset.sid);dragSid='';
+});
 $('installedBox').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.en)B.extSetEnabled(b.dataset.en,b.dataset.on==='1');
