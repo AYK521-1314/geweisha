@@ -86,7 +86,7 @@
     {
       "name": "扩展中心全屏浮层已打开并加载 geweisha_settings.html",
       "ok": true,
-      "detail": "./geweisha_settings.html?from=lobby&page=hub&t=1798862257175"
+      "detail": "./geweisha_settings.html?from=lobby&page=hub&t=1798870682298"
     },
     {
       "name": "扩展中心首屏真实渲染",
@@ -121,7 +121,7 @@
   ],
   "pass": 17,
   "fail": 0,
-  "generatedAt": "2027-01-02 11:57:42",
+  "generatedAt": "2027-01-02 14:18:07",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
   "summary": "17 PASS / 0 FAIL",
   "note": "本地 Chromium 加载交付 APK 真实内核验证（测试网关仅把 preload 平台判定临时指向 android，模拟真机 Capacitor 平台）；不替代真机验收。"

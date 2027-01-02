@@ -258,12 +258,12 @@ def patch_manifest(data: bytes) -> bytes:
         struct.pack_into("<H", buf, lpos, len(new16) // 2)
         struct.pack_into("<H", buf, dpos + len(new16), 0x0000)
 
-    # 2. 精确改写 AXML 属性：versionCode=5（M41 大厅直通选项版，覆盖 M37-F2 的 4）, targetSdkVersion=34
+    # 2. 精确改写 AXML 属性：versionCode=7（M43 上游公开扩展源 + 分层定向合成版，覆盖 M42 的 6）, targetSdkVersion=34
     #    RES_XML_START_ELEMENT_TYPE(0x0100): ns, name, attrStart, attrSize, attrCount ...
     #    RES_XML_ATTRIBUTE: ns(u32), name(u32), rawValue(u32), typed(size u16, res0 u8, dataType u8, data u32)
     str_idx = {s: idx for idx, _, _, _, s in entries}
     want = {
-        str_idx["versionCode"]: 5,
+        str_idx["versionCode"]: 7,
         str_idx["targetSdkVersion"]: 34,
     }
     changed = set()
@@ -420,6 +420,17 @@ def build_unsigned() -> dict:
     assert b"autoDowngrade" in runtime and b"idleWarmLimit" in runtime, "runtime 不是 F2 降级/可配置版"
     assert b"geweisha_pool" in sw and b"service-worker.js" in sw, "SW 不是 M37 叠加版"
     assert b"__gwLobby" in lobby and b"gw-lobby-console-frame" in lobby and b"attachShadow" in lobby and b"data-gw-tab" in lobby, "大厅直通选项脚本不是 M41 隔离版"
+    assert b"extUpStatus" in bridge and b"geweisha_pool/upstream/files" in bridge and b"local-manifest.json" in bridge, "M42 双通道更新中心未随包"
+    assert b"applyKernelManifest" in runtime and b"hookMismatch" in runtime, "M42 内核副本路由/钩子失配闸门未随包"
+    assert b"gw-kernel" in sw and b"gwKernelFiles" in sw, "M42 SW 内核路由未随包"
+    assert "不连三国杀官方（游卡）服务器与商业服务".encode() in settings and "不连官服".encode() not in settings and "不连接官服".encode() not in settings, "M42 合规口径未统一"
+    assert b"extPublicCatalog" in bridge and b"PUBLIC_CATALOG" in bridge and b"extPublicPull" in bridge, "M43 上游公开扩展源目录未随包"
+    assert b"ankhspirit/10thjl" in bridge and b"guaxiang/decadeUI" in bridge and b"zziyoo/decadeUI" in bridge, "M43 一将成名主题组合条目未随包"
+    assert b"extOverlayPlan" in bridge and b"extOverlayApply" in bridge and b"extOverlayUndo" in bridge and b"extOverlaySwitchUi" in bridge, "M43 分层定向合成未随包"
+    assert b".bak_overlay" in bridge and b"overlay_log" in bridge, "M43 覆盖备份/日志未随包"
+    assert b"image/character/" in bridge and b"audio/" in bridge, "M43 覆盖排除表（立绘/音频）未随包"
+    assert "上游公开扩展 · 兼容性未由本壳验证".encode() in bridge, "M43 兼容性提示未随包"
+    assert b"data-page=\"public\"" in settings and b"extInstalledNames" in settings, "M43 公开扩展源页签未随包"
     os.makedirs(WORK, exist_ok=True)
     report = {"source": SRC_APK, "patched": [], "added": [], "keptEntries": 0}
     with zipfile.ZipFile(SRC_APK, "r") as zin, \

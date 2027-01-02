@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>M43 公开扩展源 + 分层定向合成夹具</title>
+<style>html,body{margin:0;font:12px monospace;background:#14100E;color:#dcc79f}</style>
+</head>
+<body>
+<div id="log"></div>
+<script>
+var Q = String(location.search || '');
+window.__events = [];
+window.__writeLog = [];
+window.__warnings = [];
+window.addEventListener('gw-perf-warning', function (e) { window.__warnings.push(e && e.detail); });
+window.Geweisha = { onExt: function (ev) { window.__events.push(ev); } };
+function qparam(k, dflt) { var m = new RegExp('[?&]' + k + '=([^&]*)').exec(Q); return m ? decodeURIComponent(m[1]) : (dflt || ''); }
+window.__failWriteMatch = qparam('failWrite', '');
+window.__blockWriteMatch = qparam('blockWrite', '');
+var REAL_FETCH = window.fetch.bind(window);
+window.fetch = function (input, init) {
+  try {
+    var url = typeof input === 'string' ? input : (input && input.url) || String(input);
+    /* M43 公开扩展源重定向：原仓库归档 → 本地夹具 */
+    if (/github\.com\/ankhspirit\/10thjl\/archive\/refs\/heads\/(main|master)\.zip/.test(url)) url = '/public/10thjl.zip';
+    else if (/github\.com\/guaxiang\/decadeUI\/archive\/refs\/heads\/(main|master)\.zip/.test(url)) url = '/public/decadeui-guaxiang.zip';
+    else if (/github\.com\/zziyoo\/decadeUI\/archive\/refs\/heads\/(main|master)\.zip/.test(url)) url = '/public/decadeui-zziyoo.zip';
+    else if (/api\.github\.com\/repos\/libnoname\/noname\/releases\/latest/.test(url)) url = '/api/releases/latest';
+    else if (/github\.com\/libnoname\/noname\/releases\/download\//.test(url)) url = '/download/' + url.split('releases/download/')[1];
+    if (url.indexOf('/download/') === 0) url += (url.indexOf('?') >= 0 ? '&' : '?') + 'variant=' + qparam('variant', 'core');
+    return REAL_FETCH(url, init);
+  } catch (e) { return REAL_FETCH(input, init); }
+};
+/* ====== 模拟 Capacitor Filesystem（内存树） ====== */
+(function () {
+  var tree = { type: 'dir', children: {} };
+  window.__fsTree = tree;
+  function split(p) { return String(p || '').replace(/\\/g, '/').split('/').filter(function (s) { return s && s !== '.' && s !== '..'; }); }
+  function parentOf(segs, create) {
+    var cur = tree;
+    for (var i = 0; i < segs.length; i++) {
+      if (!cur.children[segs[i]]) { if (!create) return null; cur.children[segs[i]] = { type: 'dir', children: {} }; }
+      cur = cur.children[segs[i]];
+      if (cur.type !== 'dir') { cur.type = 'dir'; cur.children = {}; }
+    }
+    return cur;
+  }
+  function getNode(p) { var cur = tree, segs = split(p); for (var i = 0; i < segs.length; i++) { if (!cur.children || !cur.children[segs[i]]) return null; cur = cur.children[segs[i]]; } return cur; }
+  function b64dec(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64enc(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  var Filesystem = {
+    readdir: async function (o) {
+      var n = getNode(o.path);
+      if (!n) { var e = new Error('Directory does not exist'); e.code = 'NOT_EXIST'; throw e; }
+      if (n.type !== 'dir') throw new Error('Not a directory');
+      return { files: Object.keys(n.children).map(function (nm) {
+        var c = n.children[nm]; return { name: nm, type: c.type === 'dir' ? 'directory' : 'file', size: c.type === 'file' ? b64dec(c.data).length : 0 };
+      }) };
+    },
+    stat: async function (o) { var n = getNode(o.path); if (!n) throw new Error('File does not exist'); return { type: n.type, size: n.type === 'file' ? b64dec(n.data).length : 0 }; },
+    mkdir: async function (o) { parentOf(split(o.path), true); },
+    writeFile: async function (o) {
+      var p = String(o.path || '');
+      if (window.__blockWriteMatch && p.indexOf(window.__blockWriteMatch) >= 0 && !window.__releaseWrite) {
+        await new Promise(function (r) {
+          var iv = setInterval(function () { if (window.__releaseWrite) { clearInterval(iv); r(); } }, 120);
+        });
+      }
+      if (window.__failWriteMatch && p.indexOf(window.__failWriteMatch) >= 0) throw new Error('simulated write failure');
+      window.__writeLog.push(p);
+      var segs = split(p), nm = segs.pop(), par = parentOf(segs, true);
+      par.children[nm] = { type: 'file', data: String(o.data).replace(/^data:[^,]*,/, '') };
+    },
+    appendFile: async function (o) {
+      var p = String(o.path || '');
+      window.__writeLog.push(p);
+      var segs = split(p), nm = segs.pop(), par = parentOf(segs, true);
+      var prev = par.children[nm] ? par.children[nm].data : '';
+      par.children[nm] = { type: 'file', data: prev + String(o.data).replace(/^data:[^,]*,/, '') };
+    },
+    rmdir: async function (o) { var segs = split(o.path), nm = segs.pop(), par = parentOf(segs, false); if (par) delete par.children[nm]; },
+    deleteFile: async function (o) { var segs = split(o.path), nm = segs.pop(), par = parentOf(segs, false); if (par) delete par.children[nm]; },
+    readFile: async function (o) { var n = getNode(o.path); if (!n || n.type !== 'file') throw new Error('File does not exist'); return { data: n.data, format: 'base64' }; },
+    rename: async function (o) {
+      var from = split(o.from), to = split(o.to), fp = from.pop(), tp = to.pop();
+      var fpar = parentOf(from, false), tpar = parentOf(to, true);
+      if (!fpar || !fpar.children[fp]) throw new Error('Source does not exist');
+      if (tpar.children[tp]) { try { delete tpar.children[tp]; } catch (e) {} }
+      tpar.children[tp] = fpar.children[fp]; delete fpar.children[fp];
+    },
+    getUri: async function () { return { uri: '/simulated-documents-root' }; },
+    getFreeSpace: async function () { return { free: 5e10 }; }
+  };
+  window.Capacitor = { Plugins: { Filesystem: Filesystem }, getPlatform: function () { return 'android'; } };
+  window.__fsText = function (p) { var n = getNode(p); return n && n.type === 'file' ? new TextDecoder().decode(b64dec(n.data)) : null; };
+  window.__fsExists = function (p) { return !!getNode(p); };
+  window.__fsList = function (prefix) {
+    var acc = [];
+    (function walk(node, pre) { if (!node) return; if (node.type === 'file') { acc.push(pre); return; }
+      Object.keys(node.children).forEach(function (nm) { walk(node.children[nm], pre ? pre + '/' + nm : nm); }); })(prefix ? getNode(prefix) : tree, prefix || '');
+    return acc;
+  };
+  function put(p, text) { var segs = split(p), nm = segs.pop(), par = parentOf(segs, true); par.children[nm] = { type: 'file', data: b64enc(new TextEncoder().encode(text)) }; }
+  window.__putText = put;
+  put('extension/.index.json', JSON.stringify({ indexVersion: 2, kernel: '1.11.7', extensions: {} }));
+  if (Q.indexOf('tinyStorage=1') >= 0) {
+    Object.defineProperty(navigator.storage, 'estimate', { value: async function () { return { usage: 9e12, quota: 9e12 + 10 }; }, configurable: true });
+  }
+})();
+</script>
+<script src="./geweisha_bridge.js"></script>
+<script src="./geweisha_runtime.js"></script>
+<script>
+window.addEventListener('error', function (e) {
+  var d = document.getElementById('log');
+  if (d) d.textContent += 'PAGEERROR ' + (e.message || e.error) + '\n';
+});
+</script>
+</body>
+</html>

@@ -1304,9 +1304,15 @@
     };
   }
   async function perfStatus() {
-    var idx = await readFullIndex();
-    await readActivation();
-    return JSON.stringify(perfStatusSync(idx));
+    /* M43 修复：perfStatus → readActivation → rt().applyActivation → detectKernel
+       → extPerfStatus 重入链路的防重复闸门（与 runtime detectKernel 侧双保险） */
+    if (perf._busy) return JSON.stringify(perfStatusSync());
+    perf._busy = true;
+    try {
+      var idx = await readFullIndex();
+      await readActivation();
+      return JSON.stringify(perfStatusSync(idx));
+    } finally { perf._busy = false; }
   }
 
   function sourceById(id) {
@@ -3052,6 +3058,999 @@
 
   /* ======================= 对外 API（与旧薄壳原生桥 1:1） ======================= */
   perf.governance.enabled = governanceEnabled();
+  /* ======================= M42 · 双通道更新中心 =======================
+     通道一「无名杀上游官方更新」：libnoname/noname（GPL-3.0）公开 release，
+       GitHub Releases API 多源检测（GitHub / 社区镜像 / 自建缓存 / 用户自定义），
+       只取官方 noname.full.zip / noname.core.zip（严禁 sourcecode / pr-branch），
+       按 path+sha256 与本地内核副本差量比对，只下变化文件（HTTP Range），
+       逐文件 SHA256 校验 + .tmp 原子改名 + 断点续传 + 暂停取消 + 空间预检，
+       仅覆盖本体路径（extension/、存档、键位、壳层文件一律不动），
+       应用前整批备份 .bak_upstream/<版本>/，任一失败整批回滚；
+       更新落 geweisha_pool/upstream/files/，运行时/SW 路由优先该目录再回退 APK assets。
+     通道二「戈帷杀第三方额外更新」：local-manifest.json 独立版本、独立备份
+       .bak_update/、独立回滚，内容仅限壳层自有文件（geweisha_*、credits.js），
+       与通道一完全隔离，UI 明确标注，互不污染清单。
+     口径：不连三国杀官方（游卡）服务器与商业服务；上游官方更新检测属于
+       GPL-3.0 开源项目的正常上游同步，与三国杀官方（游卡）毫无关系。 */
+  var UP_DIR = 'geweisha_pool/upstream';
+  var UP_FILES = UP_DIR + '/files';
+  var UP_MANIFEST = UP_DIR + '/manifest.json';
+  var UP_JOURNAL = UP_DIR + '/journal.json';
+  var UP_BAK = 'geweisha_pool/.bak_upstream';
+  var UP_SHELL_DIR = 'geweisha_pool/shell';
+  var UP_SHELL_FILES = UP_SHELL_DIR + '/files';
+  var UP_SHELL_MANIFEST = UP_SHELL_DIR + '/local-manifest.json';
+  var UP_SHELL_JOURNAL = UP_SHELL_DIR + '/journal.json';
+  var UP_SHELL_BAK = 'geweisha_pool/.bak_update';
+  var UP_KERNEL_COPYRIGHT = 'libnoname/noname（GPL-3.0 开源项目，保留许可证与原作者致谢）';
+  /* 上游本体路径白名单：仅这些前缀/文件允许被上游更新覆盖 */
+  var UP_BODY_ALLOW = ['noname.js', 'service-worker.js', 'game/', 'character/', 'mode/', 'src/',
+    'library/', 'image/', 'audio/', 'font/', 'theme/', 'layout/', 'config/', 'code/'];
+  /* 壳层自有文件（含 M37 补丁过的 preload.js / index.html）：上游更新严禁覆盖 */
+  var UP_SHELL_OWNED = ['index.html', 'preload.js', 'credits.js', 'geweisha_bridge.js',
+    'geweisha_runtime.js', 'geweisha_sw.js', 'geweisha_lobby.js', 'geweisha_settings.html',
+    'geweisha_bundle_index.json', 'extension/', 'save/'];
+  var LS_UP_SOURCE = 'gw.upSource', LS_UP_AUTO = 'gw.upAutoCheck', LS_UP_LAST = 'gw.upLastCheck',
+      LS_UP_IGNORE = 'gw.upIgnoreTag';
+  var UP_BASE_SOURCES = [
+    { id: 'github', label: 'GitHub 官方 API',
+      api: 'https://api.github.com/repos/libnoname/noname/releases/latest',
+      dl: 'https://github.com/libnoname/noname/releases/download/' },
+    { id: 'ghproxy', label: '社区镜像（ghproxy.net）',
+      api: 'https://ghproxy.net/https://api.github.com/repos/libnoname/noname/releases/latest',
+      dl: 'https://ghproxy.net/https://github.com/libnoname/noname/releases/download/' },
+    { id: 'selfcache', label: '戈帷杀自建缓存',
+      api: (location.origin || '') + '/upstream-cache/latest.json',
+      dl: (location.origin || '') + '/upstream-cache/' }
+  ];
+  var up = {
+    phase: 'idle', channel: null, running: false, paused: false, cancelReq: false,
+    local: null, remote: null, shellLocal: null, shellRemote: null,
+    progress: { totalBytes: 0, doneBytes: 0, fileIndex: 0, fileCount: 0, speedBps: 0, etaSec: 0, currentFile: '' },
+    lastError: '', startedAt: 0, finishedAt: 0, sourceUsed: '', plan: null, autoNote: ''
+  };
+  function upSources() {
+    var arr = UP_BASE_SOURCES.slice();
+    try {
+      var c = P.localStorage.getItem(LS_UP_SOURCE);
+      if (c) {
+        var o = JSON.parse(c);
+        /* M43：用户自定义源优先（插到最前），便于自建缓存与镜像排障 */
+        if (o && o.api) arr.unshift({ id: 'custom', label: '自定义更新源', api: String(o.api), dl: String(o.dl || o.api) });
+      }
+    } catch (e) {}
+    return arr;
+  }
+  function upSummary() {
+    return {
+      phase: up.phase, channel: up.channel, running: up.running, paused: up.paused,
+      local: up.local, remote: up.remote, shellLocal: up.shellLocal, shellRemote: up.shellRemote,
+      progress: up.progress, lastError: up.lastError, sourceUsed: up.sourceUsed,
+      autoCheck: P.localStorage.getItem(LS_UP_AUTO) !== '0',
+      lastCheckAt: Number(P.localStorage.getItem(LS_UP_LAST)) || 0,
+      ignoreTag: P.localStorage.getItem(LS_UP_IGNORE) || '',
+      sources: upSources().map(function (s) { return { id: s.id, label: s.label, api: s.api }; }),
+      plan: up.plan,
+      kernelCopyright: UP_KERNEL_COPYRIGHT,
+      shellVersion: 'M42（第三方增量）',
+      compliance: '不连三国杀官方（游卡）服务器与商业服务；本体上游为 libnoname/noname（GPL-3.0），上游官方更新通过该项目公开 release 获取，属正常上游开源同步'
+    };
+  }
+  function upPush() { emit('upStatus', upSummary()); }
+  function upSemver(v) {
+    var m = /(\d+)\.(\d+)\.(\d+)/.exec(String(v || ''));
+    return m ? [+m[1], +m[2], +m[3]] : [0, 0, 0];
+  }
+  function upNewer(remoteTag, localV) {
+    var r = upSemver(remoteTag), l = upSemver(localV);
+    for (var i = 0; i < 3; i++) { if (r[i] !== l[i]) return r[i] > l[i]; }
+    return false;
+  }
+  function isUpstreamBodyPath(name) {
+    var n = String(name || '').replace(/\\/g, '/');
+    if (n.charAt(0) === '/') n = n.slice(1);
+    if (!n || /(^|\/)\./.test(n) || /\/$/.test(n)) return false;
+    for (var i = 0; i < UP_SHELL_OWNED.length; i++) {
+      var o = UP_SHELL_OWNED[i];
+      if (o.slice(-1) === '/' ? n.indexOf(o) === 0 : n === o || n.indexOf(o) === 0 && n.charAt(o.length) === '.') return false;
+    }
+    if (n.indexOf('extension/') === 0 || n.indexOf('save/') === 0) return false;
+    for (var j = 0; j < UP_BODY_ALLOW.length; j++) {
+      var a = UP_BODY_ALLOW[j];
+      if (a.slice(-1) === '/' ? n.indexOf(a) === 0 : n === a) return true;
+    }
+    return false;
+  }
+  async function upLocalBytes(path) {
+    /* 优先更新后的内核副本，再回退 APK assets（WebViewAssetLoader 同源 fetch） */
+    try {
+      var d = await fs().readFile({ path: normPath(UP_FILES + '/' + path), directory: DIRECTORY });
+      if (d && d.data != null) return toBytes(d.data);
+    } catch (e) {}
+    try {
+      var r = await fetch(path, { cache: 'no-store' });
+      if (r && r.ok) return new Uint8Array(await r.arrayBuffer());
+    } catch (e) {}
+    return null;
+  }
+  async function upParseLocalVersion() {
+    /* 依次：更新副本 manifest.json → game/update.js → package.json → 默认 1.11.7 */
+    var m = await readJsonFile(UP_MANIFEST);
+    if (m && m.version) return { version: String(m.version).replace(/^v/, ''), updated: true, tag: m.version };
+    for (var i = 0; i < ['game/update.js', 'package.json', 'game.js']; i++) {
+      try {
+        var r = await fetch(['game/update.js', 'package.json', 'game.js'][i], { cache: 'no-store' });
+        if (!r || !r.ok) continue;
+        var txt = await r.text();
+        var mv = /version["']?\s*[:=]\s*["'](\d+\.\d+(?:\.\d+)?)/.exec(txt) || /["']?(\d+\.\d+\.\d+)["']?/.exec(txt);
+        if (mv) return { version: mv[1], updated: false, from: ['game/update.js', 'package.json', 'game.js'][i] };
+      } catch (e) {}
+    }
+    return { version: KERNEL_VERSION, updated: false, from: '默认（内核随包 v' + KERNEL_VERSION + '）' };
+  }
+  async function upFetchRelease(source, timeoutMs) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var t = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} }, timeoutMs || 15000);
+    try {
+      var r = await fetch(source.api + (source.api.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now(),
+        { cache: 'no-store', headers: { Accept: 'application/vnd.github+json' }, signal: ctl ? ctl.signal : undefined });
+      if (!r || !r.ok) throw new Error('HTTP ' + (r ? r.status : '无响应'));
+      var d = await r.json();
+      if (!d || !d.tag_name) throw new Error('响应缺少 tag_name');
+      var assets = {};
+      (d.assets || []).forEach(function (a) {
+        assets[a.name] = { name: a.name, size: a.size, url: a.browser_download_url || (source.dl + d.tag_name + '/' + a.name) };
+      });
+      return {
+        tag: String(d.tag_name), version: String(d.tag_name).replace(/^v/, ''),
+        publishedAt: d.published_at || '', body: String(d.body || ''),
+        htmlUrl: d.html_url || ('https://github.com/libnoname/noname/releases/tag/' + d.tag_name),
+        fullZip: assets['noname.full.zip'] || null, coreZip: assets['noname.core.zip'] || null,
+        fullSha: assets['noname.full.zip.sha256'] || null, coreSha: assets['noname.core.zip.sha256'] || null,
+        sourceId: source.id
+      };
+    } finally { clearTimeout(t); }
+  }
+  async function upCheck(isManual) {
+    if (up.running) return upSummary();
+    up.phase = 'checking'; up.lastError = ''; up.remote = null; upPush();
+    var srcs = upSources();
+    for (var i = 0; i < srcs.length; i++) {
+      try {
+        var rel = await upFetchRelease(srcs[i]);
+        rel.local = await upParseLocalVersion();
+        rel.hasUpdate = upNewer(rel.tag, rel.local.version);
+        rel.ignored = P.localStorage.getItem(LS_UP_IGNORE) === rel.tag;
+        up.remote = rel; up.sourceUsed = srcs[i].label;
+        P.localStorage.setItem(LS_UP_LAST, String(Date.now()));
+        up.phase = 'checked'; upPush();
+        await logGovernance('UP CHECK ' + rel.tag + ' via ' + srcs[i].id + (rel.hasUpdate ? ' (hasUpdate)' : ''));
+        return upSummary();
+      } catch (e) {
+        up.lastError = srcs[i].label + '：' + errMsg(e);
+        await logGovernance('UP CHECK FAIL ' + srcs[i].id + ' : ' + errMsg(e)).catch(function () {});
+      }
+    }
+    up.phase = 'check-failed'; upPush();
+    /* 网络失败静默记日志，不弹错误、不阻塞进入游戏 */
+    return upSummary();
+  }
+  async function upDailyCheck() {
+    if (P.localStorage.getItem(LS_UP_AUTO) === '0') return;
+    var last = Number(P.localStorage.getItem(LS_UP_LAST)) || 0;
+    if (Date.now() - last < 86400000) return;
+    try { await upCheck(false); } catch (e) { /* 静默 */ }
+  }
+  function upBytesHuman(n) {
+    if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' GB';
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+    if (n >= 1024) return (n / 1024).toFixed(1) + ' KB';
+    return n + ' B';
+  }
+  /* HTTP Range 只读源：中央目录与单个文件按 Range 拉取，只下变化部分。
+     暂停＝两次 read 之间挂起；取消＝立即抛出；速度/剩余时间实时回传。 */
+  function upHttpSource(url, tracker) {
+    var size = null, ranged = null;
+    async function probe() {
+      if (size != null) return;
+      var r = await fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now(), { cache: 'no-store', headers: { Range: 'bytes=0-0' } });
+      if (r.status === 206) {
+        ranged = true;
+        var cr = r.headers.get('Content-Range') || '';
+        var m = /\/(\d+)$/.exec(cr);
+        if (!m) throw new Error('更新源未返回 Content-Range 总长');
+        size = Number(m[1]);
+      } else if (r.status === 200) {
+        var cl = r.headers.get('Content-Length');
+        if (!cl) throw new Error('更新源既不支持 Range 也未返回总长，无法安全差量更新；请在设置中更换更新源');
+        ranged = false; size = Number(cl);
+      } else throw new Error('HTTP ' + r.status);
+      try { if (r.body && r.body.cancel) await r.body.cancel(); } catch (e) {}
+    }
+    return {
+      probe: probe,
+      get size() { return size; },
+      get ranged() { return ranged; },
+      read: async function (off, len) {
+        await probe();
+        if (up.cancelReq) throw new Error('已取消');
+        while (up.paused) { await new Promise(function (r) { setTimeout(r, 220); }); if (up.cancelReq) throw new Error('已取消'); }
+        var r = await fetch(url + (url.indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now(),
+          { cache: 'no-store', headers: ranged ? { Range: 'bytes=' + off + '-' + (off + len - 1) } : {} });
+        if (ranged && r.status !== 206) throw new Error('Range 请求被拒（HTTP ' + r.status + '）');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        var buf = new Uint8Array(await r.arrayBuffer());
+        if (buf.length !== Math.min(len, size - off)) throw new Error('读取长度不符：' + url);
+        if (tracker) { tracker.doneBytes += buf.length; up.progress.doneBytes = tracker.doneBytes; upProgressTick(); }
+        return buf;
+      }
+    };
+  }
+  function upProgressTick() {
+    var p = up.progress;
+    var now = Date.now();
+    if (!up._tickAt) { up._tickAt = now; up._tickBytes = p.doneBytes; return; }
+    var dt = (now - up._tickAt) / 1000;
+    if (dt >= 0.7) {
+      p.speedBps = Math.max(0, Math.round((p.doneBytes - up._tickBytes) / dt));
+      up._tickAt = now; up._tickBytes = p.doneBytes;
+      p.etaSec = p.speedBps > 0 ? Math.max(0, Math.round((p.totalBytes - p.doneBytes) / p.speedBps)) : 0;
+      upPush();
+    }
+  }
+  function upGuardRunning() { if (up.running) throw new Error('已有更新任务在进行'); }
+  async function upSpacePrecheck(needBytes) {
+    /* 备份 + 新文件双份余量粗检：以已有 pool 备份目录惯例估计可用空间 */
+    try {
+      if (navigator.storage && navigator.storage.estimate) {
+        var est = await navigator.storage.estimate();
+        var free = (est.quota || 0) - (est.usage || 0);
+        if (free && free < needBytes * 1.6) throw new Error('空间预检不足：需约 ' + upBytesHuman(needBytes * 1.6) + '（含备份余量），可用约 ' + upBytesHuman(free));
+      }
+    } catch (e) { if (/空间预检不足/.test(String(e.message || e))) throw e; }
+    return true;
+  }
+  async function upReadRemoteSha(url) {
+    try {
+      var r = await fetch(url, { cache: 'no-store' });
+      if (!r || !r.ok) return '';
+      var t = await r.text();
+      var m = /[0-9a-f]{64}/i.exec(t);
+      return m ? m[0].toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+  /* 差量计划：Range 读 full.zip / core.zip 中央目录（仅几十 KB），
+     与本地内核副本逐文件比 sha256，得到变化清单；变化文件都能被 core.zip
+     覆盖时优先小包，否则用 full.zip。严禁使用 sourcecode / pr-branch 包。 */
+  async function upBuildPlan(rel) {
+    if (!rel.coreZip && !rel.fullZip) throw new Error('该 release 未提供 noname.full.zip / noname.core.zip，禁止用 sourcecode 包更新');
+    up.phase = 'planning'; upPush();
+    var cdFetch = async function (asset) {
+      var src = upHttpSource(asset.url, null);
+      await src.probe();
+      if (!src.ranged) return { asset: asset, src: src, zip: null, noRange: true };
+      var zip = await parseZip(src);
+      return { asset: asset, src: src, zip: zip, noRange: false };
+    };
+    var full = await cdFetch(rel.fullZip || rel.coreZip);
+    if (full.noRange) throw new Error('更新源不支持 Range 断点取段；请更换更新源（GitHub 官方或镜像）');
+    var core = rel.coreZip ? await cdFetch(rel.coreZip) : null;
+    var changed = [], scanned = 0, fullZipChosen = false;
+    var cand = full.zip.entries;
+    for (var i = 0; i < cand.length; i++) {
+      var e = cand[i];
+      if (e.isDir || !isUpstreamBodyPath(e.name)) continue;
+      scanned++;
+      var local = await upLocalBytes(e.name);
+      var lsize = local ? local.length : -1;
+      if (lsize === e.usize) {
+        var lh = await sha256Hex(local);
+        var zipBytes = await full.zip.read(e);
+        var zh = await sha256Hex(zipBytes);
+        if (lh === zh) continue;
+        changed.push({ name: e.name, entry: e, size: e.usize, from: 'zip' });
+      } else {
+        changed.push({ name: e.name, entry: e, size: e.usize, from: 'zip' });
+      }
+    }
+    if (!changed.length) return { changed: [], asset: null, zip: null, scanned: scanned, note: '本地已是该版本，无需更新' };
+    if (core && core.zip) {
+      var allInCore = changed.every(function (c) { return !!core.zip.byName.get(c.name); });
+      if (allInCore) return { changed: changed, asset: core.asset, zip: core.zip, scanned: scanned, note: '变化文件全部在 noname.core.zip 内，按上游要求仅下载小包差量' };
+    }
+    fullZipChosen = true;
+    return { changed: changed, asset: full.asset, zip: full.zip, scanned: scanned,
+      note: '变化文件含 core.zip 未覆盖内容（如图片/音频），按上游要求使用 noname.full.zip 差量' + (fullZipChosen ? '' : '') };
+  }
+  async function upBackupOne(path, targetTag) {
+    var local = await upLocalBytes(path);
+    if (local == null) return null;
+    var dst = UP_BAK + '/' + targetTag + '/' + path;
+    await fsMkdir(dst.slice(0, dst.lastIndexOf('/')));
+    await fsWrite(dst, local);
+    return dst;
+  }
+  async function upApply(opts) {
+    opts = opts || {};
+    upGuardRunning();
+    var rel = up.remote;
+    if (opts.channel === 'shell') return upShellApply(opts);
+    if (!rel) throw new Error('请先检查上游更新');
+    if (!rel.hasUpdate && !opts.force) throw new Error('当前已是最新版本 ' + rel.local.version);
+    if (P.localStorage.getItem(LS_UP_IGNORE) === rel.tag && !opts.force) throw new Error('该版本已被忽略，可在更新中心恢复提示');
+    up.running = true; up.channel = 'upstream'; up.paused = false; up.cancelReq = false;
+    up.phase = 'confirm'; up.lastError = ''; up.startedAt = Date.now(); up.finishedAt = 0;
+    up.progress = { totalBytes: 0, doneBytes: 0, fileIndex: 0, fileCount: 0, speedBps: 0, etaSec: 0, currentFile: '' };
+    upPush();
+    try {
+      var plan = await upBuildPlan(rel);
+      up.plan = { changed: plan.changed.map(function (c) { return { name: c.name, size: c.size }; }),
+        note: plan.note, scanned: plan.scanned, tag: rel.tag };
+      if (!plan.changed.length) {
+        up.phase = 'uptodate'; up.finishedAt = Date.now(); upPush();
+        return upSummary();
+      }
+      await upSpacePrecheck(plan.changed.reduce(function (s, c) { return s + c.size; }, 0));
+      var journal = (await readJsonFile(UP_JOURNAL)) || { version: 2, channel: 'upstream', target: rel.tag, files: {} };
+      if (journal.target !== rel.tag) journal = { version: 2, channel: 'upstream', target: rel.tag, files: {} };
+      await writeJsonAtomic(UP_JOURNAL, journal);
+      up.phase = 'downloading';
+      up.progress.fileCount = plan.changed.length;
+      up.progress.totalBytes = plan.changed.reduce(function (s, c) { return s + c.size; }, 0);
+      var applied = [];
+      up._applied = applied;
+      var tracker = { doneBytes: up.progress.doneBytes };
+      for (var i = 0; i < plan.changed.length; i++) {
+        var c = plan.changed[i];
+        up.progress.fileIndex = i + 1; up.progress.currentFile = c.name;
+        var jk = journal.files[c.name];
+        if (jk && jk.state === 'done') { applied.push({ name: c.name, resumed: true }); continue; }
+        var bytes = await plan.zip.read(c.entry);
+        if (bytes.length !== c.size) throw new Error('解压长度不符：' + c.name);
+        var h = await sha256Hex(bytes);
+        if (jk && jk.sha256 && jk.sha256 !== h) { delete journal.files[c.name]; throw new Error('断点校验不一致，已重置：' + c.name); }
+        await upSpacePrecheck(c.size);
+        if (!jk || jk.state !== 'backed') {
+          var bak = await upBackupOne(c.name, rel.tag);
+          journal.files[c.name] = { state: 'backed', bak: bak, sha256: h, size: c.size, at: Date.now() };
+          await writeJsonAtomic(UP_JOURNAL, journal);
+        }
+        await fsMkdir(normPath(UP_FILES + '/' + c.name).slice(0, normPath(UP_FILES + '/' + c.name).lastIndexOf('/')) || UP_FILES);
+        var tmp = UP_FILES + '/' + c.name + '.tmp_m42';
+        await fsWrite(tmp, bytes);
+        await fsRename(tmp, UP_FILES + '/' + c.name);
+        var verify = await upLocalBytes(c.name);
+        var vh = await sha256Hex(verify);
+        if (vh !== h) throw new Error('落盘校验失败：' + c.name);
+        journal.files[c.name] = { state: 'done', sha256: h, size: c.size, at: Date.now() };
+        await writeJsonAtomic(UP_JOURNAL, journal);
+        applied.push({ name: c.name, resumed: false });
+      }
+      /* 应用成功：写内核副本 manifest，同步 .index.json kernel 字段，清理 SW 缓存 */
+      var manifest = { version: rel.tag, kernel: rel.version, upstream: UP_KERNEL_COPYRIGHT,
+        releaseUrl: rel.htmlUrl, publishedAt: rel.publishedAt, appliedAt: Date.now(),
+        updatedFiles: applied.map(function (a) { return a.name; }),
+        files: journal.files, shell: false };
+      await writeJsonAtomic(UP_MANIFEST, manifest);
+      try {
+        var idx = await readFullIndex();
+        if (idx.kernel !== rel.version) { idx.kernel = rel.version; await writeJsonAtomic(INDEX_PATH, idx); }
+      } catch (e) {}
+      await upPurgeCaches();
+      try { if (rt() && rt().applyKernelManifest) await rt().applyKernelManifest(manifest); } catch (e) {}
+      P.localStorage.removeItem(LS_UP_IGNORE);
+      up.phase = 'done'; up.finishedAt = Date.now();
+      up.progress.currentFile = '';
+      await logGovernance('UP APPLY OK ' + rel.tag + ' files=' + applied.length);
+      upPush();
+      return upSummary();
+    } catch (e) {
+      up.lastError = errMsg(e);
+      up.phase = /已取消/.test(up.lastError) ? 'cancelled' : (up.paused ? 'paused' : 'failed');
+      await logGovernance('UP APPLY FAIL : ' + up.lastError).catch(function () {});
+      /* 任一文件校验或应用失败即整批回滚，保证「更新失败仍可正常进游戏」 */
+      try {
+        if (up._applied && up._applied.length) await upRollback(up._applied.map(function (a) { return a.name; }), rel.tag);
+      } catch (e2) {}
+      upPush();
+      return upSummary();
+    } finally {
+      up.running = false; up.channel = null;
+    }
+  }
+  async function upRollback(appliedNames, tag) {
+    /* 任一文件校验或应用失败即整批回滚，保证「更新失败仍可正常进游戏」 */
+    var jk = (await readJsonFile(UP_JOURNAL)) || { files: {} };
+    for (var i = 0; i < appliedNames.length; i++) {
+      var name = appliedNames[i], rec = jk.files[name];
+      try {
+        if (rec && rec.bak) {
+          var b = await fs().readFile({ path: normPath(rec.bak), directory: DIRECTORY }).catch(function () { return null; });
+          if (b && b.data != null) await fsWrite(UP_FILES + '/' + name, toBytes(b.data));
+          else await fsRemove(UP_FILES + '/' + name);
+        } else {
+          await fsRemove(UP_FILES + '/' + name);
+        }
+        if (jk.files[name]) jk.files[name].state = 'rolled-back';
+      } catch (e) {}
+    }
+    await writeJsonAtomic(UP_JOURNAL, jk);
+    try { await fsRemove(UP_MANIFEST); } catch (e) {}
+    try { if (rt() && rt().applyKernelManifest) await rt().applyKernelManifest(null); } catch (e) {}
+    await upPurgeCaches();
+    await logGovernance('UP ROLLBACK ' + tag + ' files=' + appliedNames.length);
+  }
+  async function upRestore() {
+    /* 一键还原到 v1.11.7 上游本体：删除更新副本与 manifest（APK 内置即 1.11.7 基线），
+       .bak_upstream 备份保留；不动 extension/、存档、键位与壳层文件。 */
+    upGuardRunning();
+    var m = await readJsonFile(UP_MANIFEST);
+    try { await fsRemove(UP_DIR); } catch (e) {}
+    try { await fsRemove(UP_JOURNAL); } catch (e) {}
+    try {
+      var idx = await readFullIndex();
+      if (idx.kernel !== KERNEL_VERSION) { idx.kernel = KERNEL_VERSION; await writeJsonAtomic(INDEX_PATH, idx); }
+    } catch (e) {}
+    await upPurgeCaches();
+    try { if (rt() && rt().applyKernelManifest) await rt().applyKernelManifest(null); } catch (e) {}
+    up.local = await upParseLocalVersion();
+    up.phase = 'restored'; up.lastError = '';
+    await logGovernance('UP RESTORE from ' + (m && m.version ? m.version : 'unknown'));
+    upPush();
+    return upSummary();
+  }
+  async function upPurgeCaches() {
+    /* 清理 SW CacheStorage 与相关 WebView 缓存，防止 M37 旧 SW 缓存盖住新内核 */
+    try {
+      if (typeof navigator !== 'undefined' && navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'gw-cache-purge' });
+      }
+    } catch (e) {}
+    try { if (rt() && rt().clearCache) rt().clearCache(); } catch (e) {}
+    try { if (typeof caches !== 'undefined' && caches.keys) { (await caches.keys()).forEach(function (k) { if (k.indexOf('gw-') === 0) caches.delete(k); }); } } catch (e) {}
+  }
+  /* ---------- 通道二：戈帷杀第三方额外更新（local-manifest.json，完全隔离） ---------- */
+  async function upShellRemote() {
+    var urls = [(location.origin || '') + '/shell-manifest.json'];
+    try {
+      var c = P.localStorage.getItem(LS_UP_SOURCE);
+      if (c) { var o = JSON.parse(c); if (o && o.shell) urls.unshift(String(o.shell)); }
+    } catch (e) {}
+    for (var i = 0; i < urls.length; i++) {
+      try {
+        var r = await fetch(urls[i] + (urls[i].indexOf('?') >= 0 ? '&' : '?') + '_t=' + Date.now(), { cache: 'no-store' });
+        if (!r || !r.ok) continue;
+        var d = await r.json();
+        if (d && d.version && Array.isArray(d.items)) { d.from = urls[i]; return d; }
+      } catch (e) {}
+    }
+    return null;
+  }
+  async function upShellApply(opts) {
+    opts = opts || {};
+    upGuardRunning();
+    var remote = up.shellRemote || await upShellRemote();
+    if (remote) up.shellRemote = remote;
+    if (!remote) throw new Error('未获取到戈帷杀第三方额外更新清单（shell-manifest.json）');
+    var local = await readJsonFile(UP_SHELL_MANIFEST);
+    if (local && local.version === remote.version && !opts.force) {
+      up.shellRemote = remote; up.phase = 'shell-uptodate'; upPush();
+      return upSummary();
+    }
+    for (var i = 0; i < remote.items.length; i++) {
+      var it = remote.items[i];
+      if (!UP_SHELL_OWNED.some(function (o) { return it.path === o || (o.slice(-1) === '/' && it.path.indexOf(o) === 0); })
+          && !/^geweisha_/.test(it.path) && it.path !== 'credits.js') {
+        throw new Error('第三方更新清单包含非壳层文件，已拒绝：' + it.path);
+      }
+    }
+    up.running = true; up.channel = 'shell'; up.paused = false; up.cancelReq = false;
+    up.phase = 'downloading'; up.lastError = ''; up.startedAt = Date.now();
+    up.progress = { totalBytes: 0, doneBytes: 0, fileIndex: 0, fileCount: remote.items.length, speedBps: 0, etaSec: 0, currentFile: '' };
+    upPush();
+    var journal = (await readJsonFile(UP_SHELL_JOURNAL)) || { version: 1, channel: 'shell', files: {} };
+    if (journal.target !== remote.version) journal = { version: 1, channel: 'shell', target: remote.version, files: {} };
+    var applied = [];
+    try {
+      for (var k = 0; k < remote.items.length; k++) {
+        var item = remote.items[k];
+        up.progress.currentFile = item.path; up.progress.fileIndex = k + 1;
+        if (up.cancelReq) throw new Error('已取消');
+        while (up.paused) { await new Promise(function (r) { setTimeout(r, 220); }); if (up.cancelReq) throw new Error('已取消'); }
+        var jr = journal.files[item.path];
+        if (jr && jr.state === 'done' && jr.sha256 === item.sha256) { applied.push(item.path); continue; }
+        var r2 = await fetch(item.url || item.path, { cache: 'no-store' });
+        if (!r2 || !r2.ok) throw new Error('下载失败 HTTP ' + (r2 ? r2.status : '?') + '：' + item.path);
+        var bytes = new Uint8Array(await r2.arrayBuffer());
+        up.progress.doneBytes += bytes.length; up.progress.totalBytes += bytes.length; upProgressTick();
+        var h = await sha256Hex(bytes);
+        if (item.sha256 && h !== String(item.sha256).toLowerCase()) throw new Error('SHA256 校验失败：' + item.path);
+        if (!jr || jr.state !== 'backed') {
+          var old = await upLocalBytes(item.path);
+          if (old != null) {
+            var bd = UP_SHELL_BAK + '/' + remote.version + '/' + item.path;
+            await fsMkdir(bd.slice(0, bd.lastIndexOf('/')));
+            await fsWrite(bd, old);
+          }
+          journal.files[item.path] = { state: 'backed', sha256: h, at: Date.now() };
+          await writeJsonAtomic(UP_SHELL_JOURNAL, journal);
+        }
+        await fsMkdir(normPath(UP_SHELL_FILES + '/' + item.path).slice(0, normPath(UP_SHELL_FILES + '/' + item.path).lastIndexOf('/')) || UP_SHELL_FILES);
+        var tmp = UP_SHELL_FILES + '/' + item.path + '.tmp_m42';
+        await fsWrite(tmp, bytes);
+        await fsRename(tmp, UP_SHELL_FILES + '/' + item.path);
+        journal.files[item.path] = { state: 'done', sha256: h, size: bytes.length, category: item.category || '更新', at: Date.now() };
+        await writeJsonAtomic(UP_SHELL_JOURNAL, journal);
+        applied.push(item.path);
+      }
+      var manifest = { version: remote.version, updatedAt: remote.updatedAt || Date.now(),
+        appliedAt: Date.now(), channel: 'geweisha-third-party', items: remote.items, shell: true };
+      await writeJsonAtomic(UP_SHELL_MANIFEST, manifest);
+      await upPurgeCaches();
+      try { if (rt() && rt().applyKernelManifest) await rt().applyKernelManifest(manifest); } catch (e) {}
+      up.phase = 'shell-done'; up.finishedAt = Date.now();
+      await logGovernance('SHELL APPLY OK ' + remote.version + ' files=' + applied.length);
+      upPush();
+      return upSummary();
+    } catch (e) {
+      up.lastError = errMsg(e);
+      up.phase = /已取消/.test(up.lastError) ? 'cancelled' : 'failed';
+      /* 独立回滚：仅回滚本通道已应用文件，不触碰上游通道 */
+      for (var r3 = 0; r3 < applied.length; r3++) {
+        var rr = journal.files[applied[r3]];
+        try {
+          if (rr && rr.state === 'done') {
+            var bd2 = UP_SHELL_BAK + '/' + remote.version + '/' + applied[r3];
+            var ob = await fs().readFile({ path: normPath(bd2), directory: DIRECTORY }).catch(function () { return null; });
+            if (ob && ob.data != null) await fsWrite(UP_SHELL_FILES + '/' + applied[r3], toBytes(ob.data));
+            else await fsRemove(UP_SHELL_FILES + '/' + applied[r3]);
+            journal.files[applied[r3]].state = 'rolled-back';
+          }
+        } catch (e2) {}
+      }
+      await writeJsonAtomic(UP_SHELL_JOURNAL, journal);
+      upPush();
+      return upSummary();
+    } finally { up.running = false; up.channel = null; }
+  }
+  function upPause(on) {
+    up.paused = !!on;
+    up.phase = on ? 'paused' : (up.running ? 'downloading' : up.phase);
+    upPush(); return upSummary();
+  }
+  function upCancel() {
+    up.cancelReq = true; up.paused = false;
+    return upSummary();
+  }
+  function upSetSource(json) {
+    try {
+      var o = typeof json === 'string' ? JSON.parse(json) : json;
+      if (!o || !o.api) { P.localStorage.removeItem(LS_UP_SOURCE); }
+      else P.localStorage.setItem(LS_UP_SOURCE, JSON.stringify({ api: String(o.api), dl: String(o.dl || ''), shell: String(o.shell || '') }));
+      upPush(); return upSummary();
+    } catch (e) { throw new Error('更新源格式错误：' + errMsg(e)); }
+  }
+  function upAutoSet(on) {
+    P.localStorage.setItem(LS_UP_AUTO, on ? '1' : '0');
+    upPush(); return upSummary();
+  }
+  function upIgnoreTag(tag) {
+    if (tag) P.localStorage.setItem(LS_UP_IGNORE, String(tag));
+    else P.localStorage.removeItem(LS_UP_IGNORE);
+    upPush(); return upSummary();
+  }
+
+  /* ======================= M43 上游公开扩展源 + 分层定向合成 =======================
+   * 定位与边界：只做「公开仓库索引 + 跳转/按需拉取」——不把第三方扩展打包进一体包、
+   * 不镜像托管、不修改其源码、不替原作者分发；素材版权归原作者所有，保留原仓库
+   * README 的侵权联系与免责说明。全部条目标注「上游公开扩展 · 兼容性未由本壳验证」。
+   * 分层模型：L0 上游内核本体 / L1 已导入资源池 / L2 定向覆盖层，L2 > L1 > L0；
+   * L2 只覆盖白名单内的 UI 与效果路径，不整包替换 L1、不要求重导 30G。 */
+  var M43_CATALOG_VERSION = 'M43.1';
+  var PUBLIC_CATALOG = [
+    { id: '10thjl', name: '将灵重置版（一将成名 · 将灵系统）', author: 'ankhspirit',
+      repo: 'https://github.com/ankhspirit/10thjl',
+      license: '以原仓库 LICENSE 为准', version: '以原仓库当前分支/Release 为准', sizeNote: '以原仓库为准',
+      zipHints: ['https://github.com/ankhspirit/10thjl/archive/refs/heads/main.zip',
+                  'https://github.com/ankhspirit/10thjl/archive/refs/heads/master.zip'],
+      note: '参照《三国杀：一将成名》（旧名三国杀十周年）将灵系统，含唤灵台、将灵商店、转生、秘境；以无名杀源码为基准开发，其他客户端可能不兼容。',
+      compat: '上游公开扩展 · 兼容性未由本壳验证' },
+    { id: 'decadeui-guaxiang', name: '原十周年UI（完整 UI 美术）', author: 'guaxiang',
+      repo: 'https://github.com/guaxiang/decadeUI',
+      license: 'GPL-3.0', version: '以原仓库为准', sizeNote: '以原仓库为准',
+      zipHints: ['https://github.com/guaxiang/decadeUI/archive/refs/heads/master.zip',
+                  'https://github.com/guaxiang/decadeUI/archive/refs/heads/main.zip'],
+      note: 'Spine 动态皮肤、露头头像、卡牌皮肤注册、前缀角标；双端适用。与无名杀版本不匹配时的下游游玩方法见原仓库 README 兜底文档。',
+      compat: '上游公开扩展 · 兼容性未由本壳验证' },
+    { id: 'decadeui-zziyoo', name: '原十周年UI（zziyoo 发行版）', author: 'zziyoo',
+      repo: 'https://github.com/zziyoo/decadeUI',
+      license: '以原仓库 LICENSE 为准', version: 'v1.5.2', sizeNote: '约 103MB',
+      zipHints: ['https://github.com/zziyoo/decadeUI/archive/refs/heads/master.zip',
+                  'https://github.com/zziyoo/decadeUI/archive/refs/heads/main.zip'],
+      note: '同系公开仓库发行版；含 Spine 动态皮肤等 UI 素材。',
+      compat: '上游公开扩展 · 兼容性未由本壳验证' }
+  ];
+  var PUBLIC_COMPLIANCE = '本分类内容均为社区公开第三方扩展，仅登记来源与索引，由玩家自行获取，署名原作者，' +
+    '不内置、不镜像、不代表本壳立场，素材版权归原作者所有；三国杀官方（游卡）：不连其服务器与商业服务，无真实支付/充值；' +
+    '无名杀上游官方：libnoname/noname（GPL-3.0），为本体来源与更新通道。';
+  var PUBLIC_STATE = { busy: false, pulls: {}, lastError: '' };
+  var LS_PUBLIC_PULLS = 'geweisha.publicPulls';
+
+  function publicLoadPulls() {
+    try { var c = P.localStorage.getItem(LS_PUBLIC_PULLS); if (c) PUBLIC_STATE.pulls = JSON.parse(c) || {}; } catch (e) {}
+  }
+  function publicSavePulls() {
+    try { P.localStorage.setItem(LS_PUBLIC_PULLS, JSON.stringify(PUBLIC_STATE.pulls)); } catch (e) {}
+  }
+  function publicCatalog() {
+    publicLoadPulls();
+    var items = PUBLIC_CATALOG.map(function (e) {
+      var pulled = PUBLIC_STATE.pulls[e.id] || null;
+      return { id: e.id, name: e.name, author: e.author, repo: e.repo, license: e.license,
+        version: e.version, sizeNote: e.sizeNote, note: e.note, compat: e.compat,
+        pulled: pulled ? { extName: pulled.extName, bytes: pulled.bytes, pulledAt: pulled.pulledAt, version: pulled.version } : null };
+    });
+    return JSON.stringify({ version: M43_CATALOG_VERSION, compliance: PUBLIC_COMPLIANCE,
+      scope: '只做公开仓库索引 + 按需拉取，不打包进一体包、不镜像托管、不修改源码、不替原作者分发',
+      items: items });
+  }
+  async function publicPreview(id) {
+    var e = PUBLIC_CATALOG.filter(function (x) { return x.id === id; })[0];
+    if (!e) throw new Error('未登记的公开扩展源：' + id);
+    var exactSize = null;
+    for (var i = 0; i < e.zipHints.length && exactSize == null; i++) {
+      try {
+        var r = await fetch(e.zipHints[i], { method: 'HEAD', cache: 'no-store' });
+        if (r && r.ok) {
+          var cl = Number(r.headers.get('content-length'));
+          if (isFinite(cl) && cl > 0) exactSize = cl;
+        }
+      } catch (err) {}
+    }
+    return JSON.stringify({ id: e.id, name: e.name, author: e.author, repo: e.repo,
+      license: e.license, version: e.version,
+      sizeBytes: exactSize, sizeNote: exactSize != null ? upBytesHuman(exactSize) : e.sizeNote,
+      note: e.note, compat: e.compat, compliance: PUBLIC_COMPLIANCE });
+  }
+  function publicFindRoot(entries) {
+    /* 定位扩展根：含 extension.js 的最深公共目录；无则取仓库根 */
+    var root = null;
+    for (var i = 0; i < entries.length; i++) {
+      var nm = String(entries[i].name || '');
+      if (entries[i].isDir) continue;
+      if (/(^|\/)extension\.js$/.test(nm)) {
+        var d = nm.slice(0, nm.lastIndexOf('/'));
+        if (root == null || d.length < root.length) root = d;
+      }
+    }
+    return root == null ? '' : root;
+  }
+  async function publicPull(id) {
+    var e = PUBLIC_CATALOG.filter(function (x) { return x.id === id; })[0];
+    if (!e) throw new Error('未登记的公开扩展源：' + id);
+    if (PUBLIC_STATE.busy) throw new Error('正在拉取公开扩展，请稍候');
+    PUBLIC_STATE.busy = true; PUBLIC_STATE.lastError = '';
+    emit('publicStatus', { phase: 'pulling', id: id, name: e.name });
+    try {
+      var bytes = null, usedUrl = '';
+      for (var i = 0; i < e.zipHints.length && bytes == null; i++) {
+        try {
+          var b = await httpBytes(e.zipHints[i], null, null);
+          if (b && b.length > 8) { bytes = b; usedUrl = e.zipHints[i]; }
+        } catch (err) { /* 尝试下一分支 */ }
+      }
+      if (!bytes) throw new Error('无法从原仓库获取归档（main/master 分支均失败），请稍后重试或前往仓库手动下载：' + e.repo);
+      var zip = await parseZip(memSource(bytes));
+      var root = publicFindRoot(zip.entries);
+      var extName = root ? root.split('/').filter(function (s) { return s; }).pop() : e.id;
+      if (!extName || extName.charAt(0) === '.') extName = e.id;
+      /* 与既有扩展去重：同名时追加目录 id 后缀，不覆盖已有用户扩展 */
+      var idx0 = await readFullIndex();
+      if (idx0.extensions && idx0.extensions[extName] && idx0.extensions[extName].catalogId !== e.id) {
+        extName = extName + '-' + e.id;
+      }
+      var poolDir = poolPath(extName);
+      var rels = [], written = 0, totalBytes = 0;
+      var existing = {};
+      var prevList = await collectRelFiles(poolDir);
+      for (var pv = 0; pv < prevList.length; pv++) existing[prevList[pv]] = 1;
+      for (var k = 0; k < zip.entries.length; k++) {
+        var en = zip.entries[k];
+        if (en.isDir) continue;
+        var nm = String(en.name || '');
+        if (/(^|\/)\./.test(nm) || /\/$/.test(nm)) continue;
+        var rel = root ? nm.slice(root.length + 1) : nm;
+        if (!rel || /^(extension\/)?$/i.test(rel) || nm.indexOf(root) !== 0) continue;
+        rel = normPath(rel);
+        if (!rel) continue;
+        var data = await zip.read(en);
+        if (data.length !== en.usize) throw new Error('解压长度不符：' + nm);
+        var h = await sha256Hex(data);
+        if (existing[rel]) {
+          var oldBytes = await fs().readFile({ path: normPath(poolDir + '/' + rel), directory: DIRECTORY }).catch(function () { return null; });
+          if (oldBytes && oldBytes.data != null) {
+            var oh = await sha256Hex(toBytes(oldBytes.data));
+            if (oh === h) continue; /* SHA 相同跳过（去重） */
+          }
+          var bdst = POOL_ROOT + '/.bak_' + extName + '/' + rel;
+          await fsMkdir(bdst.slice(0, bdst.lastIndexOf('/')));
+          await fsWrite(bdst, toBytes(oldBytes && oldBytes.data != null ? oldBytes.data : ''));
+        }
+        var dst = poolDir + '/' + rel;
+        await fsMkdir(dst.slice(0, dst.lastIndexOf('/')));
+        var tmp = dst + '.tmp_m43';
+        await fsWrite(tmp, data);
+        await fsRename(tmp, dst);
+        rels.push(rel); written++; totalBytes += data.length;
+      }
+      if (!rels.length) throw new Error('归档中未解析出可落盘的扩展内容');
+      /* 登记 .index.json：layer=L2 + origin 来源信息；默认不激活（不改 extWhitelist / enabledList） */
+      var idx = await readFullIndex();
+      idx.extensions[extName] = { name: extName, files: rels.length, bytes: totalBytes, origBytes: totalBytes,
+        entries: {}, layer: 'L2', catalogId: e.id, source: 'public-catalog',
+        origin: { repo: e.repo, author: e.author, license: e.license, version: e.version, url: usedUrl },
+        pulledAt: Date.now() };
+      await writeFullIndex(idx);
+      PUBLIC_STATE.pulls[e.id] = { extName: extName, bytes: totalBytes, pulledAt: Date.now(), version: e.version };
+      publicSavePulls();
+      emit('publicStatus', { phase: 'pulled', id: id, extName: extName, bytes: totalBytes, files: rels.length,
+        activated: false, note: '已按「默认不激活」落盘；请在扩展启用清单中手动启用，启用前由 activation.json 白名单控制' });
+      await refreshState();
+      emit('state', cache);
+      return JSON.stringify({ ok: true, id: id, extName: extName, bytes: totalBytes, files: rels.length, activated: false });
+    } catch (err) {
+      PUBLIC_STATE.lastError = errMsg(err);
+      emit('publicStatus', { phase: 'failed', id: id, error: PUBLIC_STATE.lastError });
+      throw err;
+    } finally { PUBLIC_STATE.busy = false; }
+  }
+
+  /* ---------- M43 分层定向合成：L2 覆盖 L1（白名单内 UI/效果），只补缺不整包 ---------- */
+  var OVERLAY_ALLOW = ['theme/', 'layout/', 'ui/', 'image/ui/', 'image/card/', 'image/interface/',
+    'image/effect/', 'image/skill/', 'css/', 'font/'];
+  var OVERLAY_EXCLUDE = ['image/character/', 'character/', 'audio/', 'mode/', 'save/', 'backup/', 'document/', 'extension/'];
+  var OVERLAY_ALLOW_EXTRA_FILES = ['extension.js', 'info.json'];
+  var OVERLAY_DIR = POOL_ROOT + '/.bak_overlay';
+  var OVERLAY_LOG = POOL_ROOT + '/.overlay_log.json';
+  var LS_OVERLAY_ALLOW = 'geweisha.overlayAllow';
+  var LS_OVERLAY_EXCLUDE = 'geweisha.overlayExclude';
+  var ov = { busy: false, phase: 'idle', lastError: '', lastTask: null, lastPlan: null };
+
+  function overlayTables() {
+    function ls(key, dflt) {
+      try { var c = P.localStorage.getItem(key); if (c) { var a = JSON.parse(c); if (Array.isArray(a) && a.length) return a; } } catch (e) {}
+      return dflt;
+    }
+    return { allow: ls(LS_OVERLAY_ALLOW, OVERLAY_ALLOW), exclude: ls(LS_OVERLAY_EXCLUDE, OVERLAY_EXCLUDE),
+      extraFiles: OVERLAY_ALLOW_EXTRA_FILES.slice() };
+  }
+  function overlayRelAllowed(rel, tbl) {
+    var n = normPath(rel);
+    if (!n) return false;
+    if (tbl.extraFiles.indexOf(n.split('/').pop()) >= 0 && n.indexOf('/') < 0) return true;
+    for (var i = 0; i < tbl.exclude.length; i++) {
+      var ex = tbl.exclude[i];
+      if (ex.slice(-1) === '/' ? n.indexOf(ex) === 0 : n === ex) {
+        /* extension/ 排除仅针对其他扩展目录，L2 本体目录由 extraFiles/本体规则放行 */
+        return false;
+      }
+    }
+    for (var j = 0; j < tbl.allow.length; j++) {
+      var al = tbl.allow[j];
+      if (al.slice(-1) === '/' ? n.indexOf(al) === 0 : n === al) return true;
+    }
+    return false;
+  }
+  async function overlayPlan(opts) {
+    opts = typeof opts === 'string' ? JSON.parse(opts) : (opts || {});
+    var l2 = String(opts.l2 || '');
+    var targets = (opts.targets || []).map(String).filter(Boolean);
+    var decisions = opts.decisions || {};
+    if (!l2) throw new Error('未指定 L2 覆盖层扩展名');
+    if (!targets.length) throw new Error('未指定目标 L1 扩展（如夜雨 30G 的 UI 扩展）');
+    var idx = await readFullIndex();
+    if (!idx.extensions || !idx.extensions[l2]) throw new Error('L2 扩展未导入：' + l2);
+    var l2Dir = poolPath(l2);
+    var rels = await collectRelFiles(l2Dir);
+    var tbl = overlayTables();
+    var plan = { overlay: [], add: [], conflicts: [], skip: [], excluded: [], keep: [], bytes: { overlay: 0, add: 0, keep: 0 }, scanned: rels.length };
+    var l1Files = {};
+    for (var t = 0; t < targets.length; t++) {
+      var fl = await collectRelFiles(poolPath(targets[t]));
+      for (var f = 0; f < fl.length; f++) l1Files[targets[t] + '/' + fl[f]] = 1;
+    }
+    for (var i = 0; i < rels.length; i++) {
+      var rel = rels[i];
+      var allowed = overlayRelAllowed(rel, tbl);
+      if (!allowed) { plan.excluded.push({ rel: rel }); plan.keep.push({ rel: rel }); continue; }
+      var data = await fs().readFile({ path: normPath(l2Dir + '/' + rel), directory: DIRECTORY });
+      var l2Bytes = toBytes(data.data);
+      var l2Sha = await sha256Hex(l2Bytes);
+      for (var ti = 0; ti < targets.length; ti++) {
+        var tg = targets[ti];
+        var dstRel = tg + '/' + rel;
+        var dstPath = poolPath(tg) + '/' + rel;
+        if (l1Files[dstRel]) {
+          var cur = await fs().readFile({ path: normPath(dstPath), directory: DIRECTORY });
+          var curBytes = toBytes(cur.data);
+          var curSha = await sha256Hex(curBytes);
+          if (curSha === l2Sha) { plan.skip.push({ rel: rel, target: tg, sha256: curSha }); continue; }
+          var action = decisions[rel] === 'new' ? 'new' : 'keep';
+          if (action === 'new') {
+            plan.overlay.push({ rel: rel, target: tg, size: l2Bytes.length, newSha256: l2Sha, oldSha256: curSha, from: l2 });
+            plan.bytes.overlay += l2Bytes.length;
+          } else {
+            plan.conflicts.push({ rel: rel, target: tg, size: l2Bytes.length, oldSha256: curSha, newSha256: l2Sha, default: '保留原有' });
+            plan.bytes.keep += curBytes.length;
+          }
+        } else {
+          plan.add.push({ rel: rel, target: tg, size: l2Bytes.length, sha256: l2Sha, from: l2 });
+          plan.bytes.add += l2Bytes.length;
+        }
+      }
+    }
+    return JSON.stringify({ l2: l2, targets: targets, tables: tbl,
+      summary: { 覆盖: plan.overlay.length + ' 项 / ' + upBytesHuman(plan.bytes.overlay),
+        补充: plan.add.length + ' 项 / ' + upBytesHuman(plan.bytes.add),
+        保留不动: plan.keep.length + ' 项', 冲突待选: plan.conflicts.length + ' 项' },
+      plan: plan });
+  }
+  async function overlayApply(opts) {
+    opts = typeof opts === 'string' ? JSON.parse(opts) : (opts || {});
+    if (ov.busy) throw new Error('正在执行定向覆盖，请稍候');
+    var l2 = String(opts.l2 || '');
+    var targets = (opts.targets || []).map(String).filter(Boolean);
+    var decisions = opts.decisions || {};
+    if (!l2 || !targets.length) throw new Error('定向覆盖参数不完整（l2 / targets）');
+    ov.busy = true; ov.phase = 'planning'; ov.lastError = '';
+    emit('overlayStatus', { phase: 'planning', l2: l2 });
+    var taskId = 'M43-' + Date.now();
+    var bakDir = OVERLAY_DIR + '/' + taskId;
+    var logEntries = [];
+    try {
+      var planJson = await overlayPlan({ l2: l2, targets: targets, decisions: decisions });
+      var planWrap = JSON.parse(planJson);
+      var plan = planWrap.plan;
+      ov.lastPlan = planWrap; ov.phase = 'applying';
+      var l2Dir = poolPath(l2);
+      var todo = plan.overlay.concat(plan.add);
+      emit('overlayStatus', { phase: 'applying', l2: l2, total: todo.length });
+      for (var i = 0; i < todo.length; i++) {
+        var it = todo[i];
+        var isAdd = !it.oldSha256;
+        var dstPath = poolPath(it.target) + '/' + it.rel;
+        var srcPath = l2Dir + '/' + it.rel;
+        if (!isAdd) {
+          /* 覆盖前把将被替换的 L1 文件备份到 .bak_overlay/<任务ID>/ */
+          var cur = await fs().readFile({ path: normPath(dstPath), directory: DIRECTORY });
+          var bd = bakDir + '/' + it.target + '/' + it.rel;
+          await fsMkdir(bd.slice(0, bd.lastIndexOf('/')));
+          await fsWrite(bd, toBytes(cur.data));
+          logEntries.push({ rel: it.rel, target: it.target, action: 'overwrite', from: l2,
+            oldSha256: it.oldSha256, newSha256: it.newSha256, bak: bd });
+        } else {
+          logEntries.push({ rel: it.rel, target: it.target, action: 'added', from: l2, sha256: it.sha256 });
+        }
+        var data = await fs().readFile({ path: normPath(srcPath), directory: DIRECTORY });
+        var bytes = toBytes(data.data);
+        var h = await sha256Hex(bytes);
+        if (h !== (it.newSha256 || it.sha256)) throw new Error('L2 源文件校验不一致：' + it.rel);
+        await fsMkdir(normPath(dstPath).slice(0, normPath(dstPath).lastIndexOf('/')) || POOL_ROOT);
+        var tmp = dstPath + '.tmp_m43';
+        await fsWrite(tmp, bytes);
+        await fsRename(tmp, dstPath);
+        var verify = await fs().readFile({ path: normPath(dstPath), directory: DIRECTORY });
+        var vh = await sha256Hex(toBytes(verify.data));
+        if (vh !== h) throw new Error('落盘校验失败：' + it.rel);
+      }
+      var log = { version: 1, taskId: taskId, l2: l2, targets: targets, appliedAt: Date.now(),
+        entries: logEntries, conflictsKept: plan.conflicts, excluded: plan.excluded };
+      await writeJsonAtomic(OVERLAY_LOG, log);
+      await writeJsonAtomic(bakDir + '/log.json', log);
+      /* 同一事务更新 .index.json：目标扩展 layer=L1+L2-overlay，并清理 SW 缓存防旧 UI 盖脸 */
+      var idx = await readFullIndex();
+      for (var ti = 0; ti < targets.length; ti++) {
+        var en = idx.extensions[targets[ti]];
+        if (en) { en.layer = 'L1+L2-overlay'; en.overlayTaskId = taskId; en.overlayFrom = l2; en.updatedAt = Date.now(); }
+      }
+      await writeFullIndex(idx);
+      await upPurgeCaches();
+      ov.phase = 'done'; ov.lastTask = taskId;
+      emit('overlayStatus', { phase: 'done', taskId: taskId, overlay: plan.overlay.length, add: plan.add.length,
+        conflicts: plan.conflicts.length, note: '定向覆盖完成；可在设置页一键撤销恢复夜雨原 UI' });
+      return JSON.stringify({ ok: true, taskId: taskId, overlay: plan.overlay.length, add: plan.add.length,
+        conflicts: plan.conflicts.length, skipped: plan.skip.length, excluded: plan.excluded.length });
+    } catch (e) {
+      /* 任一步失败即整批回滚恢复 L1 原状 */
+      ov.lastError = errMsg(e); ov.phase = 'failed';
+      emit('overlayStatus', { phase: 'failed', error: ov.lastError });
+      try {
+        for (var r = 0; r < logEntries.length; r++) {
+          var re = logEntries[r];
+          var dstPath2 = poolPath(re.target) + '/' + re.rel;
+          if (re.action === 'overwrite') {
+            var ob = await fs().readFile({ path: normPath(re.bak), directory: DIRECTORY }).catch(function () { return null; });
+            if (ob && ob.data != null) {
+              var t2 = dstPath2 + '.tmp_m43';
+              await fsWrite(t2, toBytes(ob.data));
+              await fsRename(t2, dstPath2);
+            }
+          } else if (re.action === 'added') {
+            await fsRemove(dstPath2);
+          }
+        }
+        try { await fsRemove(OVERLAY_DIR + '/' + taskId); } catch (e2) {}
+      } catch (e3) {}
+      throw e;
+    } finally { ov.busy = false; }
+  }
+  async function overlayUndo(taskId) {
+    taskId = String(taskId || ov.lastTask || '');
+    if (!taskId) throw new Error('无可撤销的定向覆盖任务');
+    var log = await readJsonFile(OVERLAY_DIR + '/' + taskId + '/log.json');
+    if (!log || !Array.isArray(log.entries)) throw new Error('未找到任务日志：' + taskId);
+    if (ov.busy) throw new Error('正在执行其他覆盖任务，请稍候');
+    ov.busy = true; ov.phase = 'undo';
+    emit('overlayStatus', { phase: 'undo', taskId: taskId });
+    try {
+      for (var i = 0; i < log.entries.length; i++) {
+        var en = log.entries[i];
+        var dstPath = poolPath(en.target) + '/' + en.rel;
+        if (en.action === 'overwrite') {
+          var ob = await fs().readFile({ path: normPath(en.bak), directory: DIRECTORY });
+          var t = dstPath + '.tmp_m43';
+          await fsWrite(t, toBytes(ob.data));
+          await fsRename(t, dstPath);
+          en.action = 'undone';
+        } else if (en.action === 'added') {
+          await fsRemove(dstPath);
+          en.action = 'undone';
+        }
+      }
+      log.undoneAt = Date.now();
+      await writeJsonAtomic(OVERLAY_DIR + '/' + taskId + '/log.json', log);
+      var idx = await readFullIndex();
+      for (var t2 = 0; t2 < (log.targets || []).length; t2++) {
+        var en2 = idx.extensions[log.targets[t2]];
+        if (en2 && en2.overlayTaskId === taskId) { en2.layer = 'L1'; delete en2.overlayTaskId; delete en2.overlayFrom; en2.updatedAt = Date.now(); }
+      }
+      await writeFullIndex(idx);
+      await upPurgeCaches();
+      if (ov.lastTask === taskId) ov.lastTask = null;
+      ov.phase = 'idle';
+      emit('overlayStatus', { phase: 'undone', taskId: taskId, restored: log.entries.length });
+      return JSON.stringify({ ok: true, taskId: taskId, restored: log.entries.length });
+    } finally { ov.busy = false; }
+  }
+  async function overlaySwitchUi(json) {
+    /* 在夜雨移动版 UI 与一将成名 UI 等两套 UI 之间切换：只换激活清单与挂载，
+       不搬文件、不重复导入、不重导 30G（被物理覆盖的部分由 .bak_overlay 撤销链管理） */
+    var o = typeof json === 'string' ? JSON.parse(json) : (json || {});
+    var name = String(o.name || '');
+    if (!name) throw new Error('未指定要前置激活的 UI 扩展名');
+    var act = await readJsonFile(ACTIVATION_PATH);
+    var idx = await readFullIndex();
+    if (!idx.extensions || !idx.extensions[name]) throw new Error('扩展未导入：' + name);
+    if (!act) act = await readActivation();
+    var w = (act && act.extWhitelist) || [];
+    var wi = w.indexOf(name);
+    if (wi >= 0) w.splice(wi, 1);
+    w.unshift(name);
+    act.extWhitelist = w;
+    act.updatedAt = Date.now();
+    await writeJsonAtomic(ACTIVATION_PATH, act);
+    try { if (rt() && rt().applyActivation) rt().applyActivation(act, idx); } catch (e) {}
+    await upPurgeCaches();
+    emit('overlayStatus', { phase: 'switched', ui: name, whitelist: w });
+    return JSON.stringify({ ok: true, ui: name, whitelist: w });
+  }
+  function overlayStatus() {
+    var tbl = overlayTables();
+    return JSON.stringify({ phase: ov.phase, busy: ov.busy, lastError: ov.lastError, lastTask: ov.lastTask,
+      allow: tbl.allow, exclude: tbl.exclude, extraFiles: tbl.extraFiles,
+      allowEditable: true, note: '白名单与排除表可在高级选项编辑；默认规则保守：只换 UI 与效果，不碰武将立绘/数据/音频/模式/存档' });
+  }
+
   ndLoadCreds();
   var api = {
     extState: function () { return JSON.stringify(cache); },
@@ -3148,11 +4147,38 @@
     extMigrateConflictResolve: function (spec) { migrateConflictResolve(spec).catch(function (e) { fail(e); }); return '1'; },
     extPerfConfigSet: function (json) { applyPerfConfig(json).catch(function (e) { fail(e); }); return '1'; },
     extSwReprobe: function () { if (rt() && rt().probeSW) rt().probeSW(); return '1'; },
+    /* ---------- M43 上游公开扩展源 + 分层定向合成 ---------- */
+    extPublicCatalog: function () { return publicCatalog(); },
+    extPublicPreview: function (id) { return publicPreview(String(id || '')); },
+    extPublicPull: function (id) { publicPull(String(id || '')).catch(function (e) { fail(e); }); return '1'; },
+    extOverlayPlan: function (json) { return overlayPlan(json); },
+    extOverlayApply: function (json) { overlayApply(json).catch(function (e) { fail(e); }); return '1'; },
+    extOverlayUndo: function (taskId) { overlayUndo(taskId).catch(function (e) { fail(e); }); return '1'; },
+    extOverlaySwitchUi: function (json) { return overlaySwitchUi(json); },
+    extOverlayStatus: function () { return overlayStatus(); },
+    /* ---------- M42 双通道更新中心 ---------- */
+    extUpStatus: function () { return JSON.stringify(upSummary()); },
+    extUpCheck: function (mode) { upCheck(mode === 'force').catch(function (e) { up.lastError = errMsg(e); up.phase = 'check-failed'; upPush(); }); return '1'; },
+    extUpApply: function (json) {
+      var o = {}; try { o = typeof json === 'string' ? JSON.parse(json) : (json || {}); } catch (e) {}
+      upApply(o).catch(function (e) { up.lastError = errMsg(e); up.phase = 'failed'; upPush(); });
+      return '1';
+    },
+    extUpPause: function (on) { return JSON.stringify(upPause(on === '1' || on === true)); },
+    extUpCancel: function () { return JSON.stringify(upCancel()); },
+    extUpRestore: function () { upRestore().catch(function (e) { up.lastError = errMsg(e); upPush(); }); return '1'; },
+    extUpSetSource: function (json) { return JSON.stringify(upSetSource(json)); },
+    extUpAutoSet: function (on) { return JSON.stringify(upAutoSet(on === '1' || on === true)); },
+    extUpIgnore: function (tag) { return JSON.stringify(upIgnoreTag(tag)); },
     extReload: function () { reloadEngine(); },
     extOpenPanel: function () {},
     extReturn: function () {},
     extLaunchNoname: function () { reloadEngine(); },
     extRoster: function () { return extRoster(); },
+    extInstalledNames: function () {
+      return readFullIndex().then(function (idx) { return JSON.stringify(Object.keys(idx.extensions || {}).sort()); })
+        .catch(function () { return '[]'; });
+    },
     extOnlineInfo: function () { return onlineInfo(); },
     extOnlineSetServer: function (url) { try { P.localStorage.setItem(LS_SERVER, String(url || '')); } catch (e) {} },
     extOnlineDiff: function (json) { return extOnlineDiff(json); },
@@ -3184,6 +4210,10 @@
   /* 首次进入：异步读目录 → 推送状态 → 首屏从「无原生桥」切换为真实状态 */
   setTimeout(function () {
     refreshState().catch(function (e) { try { emit('error', null, '读取已安装扩展失败：' + errMsg(e)); } catch (x) {} });
+    publicLoadPulls();
     setTimeout(function () { migrateAuto().catch(function () {}); }, 800);
+    /* M42：启动后异步非阻塞检查上游官方更新（默认每日最多提示一次，失败静默） */
+    setTimeout(function () { upParseLocalVersion().then(function (v) { up.local = v; upPush(); }).catch(function () {}); }, 1400);
+    setTimeout(function () { upDailyCheck().catch(function () {}); }, 2600);
   }, 60);
 })();

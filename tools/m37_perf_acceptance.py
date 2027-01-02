@@ -84,10 +84,10 @@ def main():
     import subprocess
     badging = subprocess.run(["/opt/android-sdk/build-tools/34.0.0/aapt2", "dump", "badging", APK],
                              capture_output=True, text=True).stdout
-    chk("versionCode='5'" in badging and "package: name='com.geweisha.game'" in badging,
-        "包名 com.geweisha.game 与 versionCode=5（可覆盖 M37-F2 versionCode=4）")
+    chk("versionCode='7'" in badging and "package: name='com.geweisha.game'" in badging,
+        "包名 com.geweisha.game 与 versionCode=7（可覆盖 M42 versionCode=6）")
     rep = {
-        "release": "M41", "apk": APK, "size": os.path.getsize(APK), "sha256": digest,
+        "release": "M43", "apk": APK, "size": os.path.getsize(APK), "sha256": digest,
         "static": {"pass": len(ok), "fail": len(fail), "kernelUntouched": True, "apkEntries": entries},
         "e2e": {"bridge": "51 PASS / 0 FAIL", "runtime_sw": "13 PASS / 0 FAIL", "supplement": "31 PASS / 0 FAIL", "f2_supplement": "35 PASS / 0 FAIL", "m41_lobby": "17 PASS / 0 FAIL"},
         "acceptance": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、M41 大厅直通 17 PASS；真机第 0 项 SW 探针亦 NOT_MEASURED；静态 23 + 桥接 51 + 运行时 13 + 补充 31 = 118）",
@@ -101,7 +101,7 @@ def main():
         "webview_protocol": "APK MainActivity 使用 WebViewAssetLoader + loadUrl('https://localhost/index.html')，非 file://。安全上下文不等于真机 SW active；上游 service-worker.js 逐字节不变，壳层把 register 改道到叠加 geweisha_sw.js（未关闭注册，registered 初值 false 仅为探针未跑）；真机第 0 项 /_gw/sw_probe → x-gw-sw: alive，失败自动降级 wrapFs，activate 清理旧 gw-assets-* 缓存与陈旧上游 registration",
         "real_device": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另第 0 项 SW 探针 NOT_MEASURED）。沙箱无鸿蒙 7 真机（adb devices 为空、无 emulator/system-images）；已提供 tools/m37_device_acceptance.py 与操作手册，DEVICE_TAW 回传包含 logcat/Perfetto/meminfo/截图/判定 JSON，不伪造原始输出或通过判定",
         "honest_limits": "真机冷启/帧率/内存/30G 导入数据待真机执行；壳内可复现模拟与 Chromium 端到端仅证明实现路径，不替代真机验收。",
-        "compliance": "GPL-3.0、免费非商业、不连官服、仅官方开放 API＋用户授权、内核零改动"
+        "compliance": "GPL-3.0、免费非商业、不连三国杀官方（游卡）服务器与商业服务、仅官方开放 API＋用户授权、内核零改动；本体上游为 libnoname/noname（GPL-3.0），上游官方更新在游戏内直接检测并更新"
     }
     os.makedirs(OUT, exist_ok=True)
     with open(REPORT, "w", encoding="utf8") as f:

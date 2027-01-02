@@ -472,6 +472,8 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
     <button class="nav-item" data-go="rooms"><span class="idx">04</span><span>联机房间</span></button>
     <button class="nav-item" data-go="cloud"><span class="idx">05</span><span>云存档</span></button>
     <button class="nav-item" data-go="perf"><span class="idx">06</span><span>流畅化</span></button>
+    <button class="nav-item" data-go="update"><span class="idx">07</span><span>更新中心</span></button>
+    <button class="nav-item" data-go="public"><span class="idx">08</span><span>公开扩展源</span></button>
   </nav>
   <div class="top-right">
     <span class="status-pill" id="stat">本体已就绪</span>
@@ -486,7 +488,7 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
   <div class="hero">
     <div class="hero-kicker">GEWEISHA · IN-GAME EXTENSION CONSOLE · FREE &amp; NON-COMMERCIAL</div>
     <h1>扩展中心 · 拓展你的牌局</h1>
-    <p>戈帷杀是独立开源同人项目，以 libnoname/noname v1.11.7（GPL-3.0）为上游内核。启动即进入游戏本体；这里集中管理本地一键导入、扩展市场与网盘连接器，永久免费、不连官服、无充值入口。</p>
+    <p>戈帷杀是独立开源同人项目，以 libnoname/noname v1.11.7（GPL-3.0）为上游内核。启动即进入游戏本体；这里集中管理本地一键导入、扩展市场与网盘连接器，永久免费、无充值入口。<b>不连三国杀官方（游卡）服务器与商业服务</b>；本体上游为 libnoname/noname（GPL-3.0），上游官方更新在「更新中心」直接检测并更新，属正常上游开源同步。</p>
     <div class="row">
       <button class="primary wide" data-go="import">进入一键导入</button>
       <button class="secondary" data-go="market">浏览扩展市场</button>
@@ -762,7 +764,7 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
     <div class="panel">
       <h3 class="panel-title"><span class="num">SOCIAL</span>好友与社交<span class="tail">03 / FRIENDS</span></h3>
       <div id="friendList" class="note">登录后可查看好友在线状态并邀请同局。</div>
-      <p class="note">六表 <span class="mono">profiles / saves / matches / rooms / room_messages / friends</span> 全部启用 RLS。<b>永久免费非商业</b>：无充值入口、无真实支付、不接付费渠道、不连接官服。</p>
+      <p class="note">六表 <span class="mono">profiles / saves / matches / rooms / room_messages / friends</span> 全部启用 RLS。<b>永久免费非商业</b>：无充值入口、无真实支付、不接付费渠道；不连三国杀官方（游卡）服务器与商业服务。</p>
     </div>
     <div class="panel">
       <h3 class="panel-title"><span class="num">CHAT</span>房间消息<span class="tail">LIVE</span></h3>
@@ -895,6 +897,193 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
   </div>
 </section>
 
+<!-- ============ 07 更新中心（M42 双通道） ============ -->
+<section class="page" data-page="update">
+<style>
+[data-page="update"]{background:#14100E;color:var(--text)}
+[data-page="update"] .panel{background:#17120F;border:1px solid var(--gold-line)}
+[data-page="update"] .up-status{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;border:1px solid var(--gold-line);background:#14100E;font-size:12.5px;color:var(--muted);align-items:center}
+[data-page="update"] .up-status b{color:var(--gold-hi);font-weight:500}
+[data-page="update"] .up-status .tag-up{border:1px solid rgba(110,155,142,.5);color:#a9d8cc;background:rgba(110,155,142,.12);border-radius:999px;padding:2px 10px;font:500 10.5px/1.6 var(--mono);letter-spacing:.06em}
+[data-page="update"] .up-status .tag-tp{border:1px solid rgba(200,164,92,.45);color:#dcc79f;background:rgba(200,164,92,.1);border-radius:999px;padding:2px 10px;font:500 10.5px/1.6 var(--mono);letter-spacing:.06em}
+[data-page="update"] .up-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:900px){[data-page="update"] .up-cards{grid-template-columns:1fr}}
+[data-page="update"] .up-card{border:1px solid var(--gold-line);background:#17120F;padding:16px 18px}
+[data-page="update"] .up-card.up{border-color:rgba(110,155,142,.4)}
+[data-page="update"] .up-card.tp{border-color:rgba(200,164,92,.4)}
+[data-page="update"] .up-card h3{margin:0 0 4px;font:500 18px/1.3 var(--serif);color:var(--gold-hi);letter-spacing:.04em}
+[data-page="update"] .up-card .src{font:500 10.5px/1.5 var(--mono);color:var(--soft);letter-spacing:.1em;margin-bottom:10px}
+[data-page="update"] .up-kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:12.5px;margin:8px 0}
+[data-page="update"] .up-kv .k{color:var(--soft);white-space:nowrap}
+[data-page="update"] .up-kv .v{color:var(--muted);word-break:break-word}
+[data-page="update"] .up-kv .v b{color:var(--gold-hi);font-weight:500}
+[data-page="update"] .up-log{max-height:130px;overflow:auto;white-space:pre-wrap;font:12px/1.6 var(--mono);color:var(--muted);background:#14100E;border:1px solid var(--gold-line);padding:9px 11px;margin:9px 0 3px}
+[data-page="update"] .up-prog{margin-top:11px;display:none}
+[data-page="update"] .up-prog.on{display:block}
+[data-page="update"] .up-bar{height:8px;background:#0C0A08;border:1px solid var(--gold-line);overflow:hidden}
+[data-page="update"] .up-bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#8C2A22,#C8A45C);transition:width .3s}
+[data-page="update"] .up-prog-meta{display:flex;gap:14px;flex-wrap:wrap;font:11px/1.6 var(--mono);color:var(--soft);margin-top:6px}
+[data-page="update"] .up-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+[data-page="update"] button.primary{background:#8C2A22;color:#F4EFE6;border-color:#A6342B}
+[data-page="update"] button.secondary{background:#14100E;color:var(--gold-hi);border-color:var(--gold-line)}
+[data-page="update"] button:disabled{opacity:.45}
+[data-page="update"] .note{color:var(--muted)}
+[data-page="update"] select,[data-page="update"] input{background:#14100E;color:var(--text);border:1px solid var(--gold-line);padding:6px 9px;font-size:12px;max-width:100%}
+</style>
+  <div class="panel">
+    <h3 class="panel-title"><span class="num">M42 / UPDATE</span>双通道更新中心<span class="tail">上游官方 · 第三方增量</span></h3>
+    <div class="up-status">
+      <span>内核：<b id="upKv">libnoname/noname v—（上游官方，GPL-3.0）</b></span>
+      <span class="tag-up" id="upTagUp">无名杀上游官方更新 · libnoname/noname</span>
+      <span>壳层：<b id="upSv">戈帷杀 M42（第三方增量）</b></span>
+      <span class="tag-tp">戈帷杀第三方额外更新 · 独立通道</span>
+    </div>
+    <p class="sub" style="margin-top:10px">左通道更新 <b>libnoname/noname 上游本体</b>（GPL-3.0 开源项目公开 release，仅取官方 noname.full.zip / noname.core.zip，严禁 sourcecode / pr-branch 包），差量比对只下变化文件，更新前整批备份、失败整批回滚；右通道更新 <b>戈帷杀壳层自有功能</b>（一键导入 / 扩展中心 / 流畅化治理等），两通道清单、备份与回滚完全隔离。<b>不连三国杀官方（游卡）服务器与商业服务</b>——上游官方更新检测针对开源项目 libnoname/noname，与三国杀官方（游卡）毫无关系。</p>
+    <div class="up-cards">
+      <div class="up-card up">
+        <h3>无名杀上游官方更新</h3>
+        <div class="src">libnoname/noname · GPL-3.0 · RELEASES</div>
+        <div class="up-kv">
+          <span class="k">本地版本</span><span class="v" id="upLocalV">读取中…</span>
+          <span class="k">上游最新</span><span class="v" id="upRemoteV">未检查</span>
+          <span class="k">发布日期</span><span class="v" id="upPubAt">—</span>
+          <span class="k">更新来源</span><span class="v" id="upSrcUsed">—</span>
+          <span class="k">包体大小</span><span class="v" id="upAssets">—</span>
+          <span class="k">兼容状态</span><span class="v" id="upCompat">—</span>
+          <span class="k">来源链接</span><span class="v" id="upLink">—</span>
+        </div>
+        <div class="up-log" id="upLog">官方更新日志原文将在此展示。</div>
+        <div class="up-actions">
+          <button class="secondary" id="upCheckBtn">检查上游更新</button>
+          <button class="primary" id="upApplyBtn" disabled>立即更新上游本体</button>
+          <button class="secondary" id="upLaterBtn" disabled>仅提醒，稍后</button>
+          <button class="secondary" id="upIgnoreBtn" disabled>忽略此版本</button>
+          <button class="secondary" id="upRestoreBtn">一键还原 v1.11.7</button>
+        </div>
+      </div>
+      <div class="up-card tp">
+        <h3>戈帷杀第三方额外更新</h3>
+        <div class="src">GEWEISHA SHELL · 独立 local-manifest.json</div>
+        <div class="up-kv">
+          <span class="k">壳层版本</span><span class="v" id="upShLocalV">M42（第三方增量）</span>
+          <span class="k">远端版本</span><span class="v" id="upShRemoteV">未检查</span>
+          <span class="k">更新内容</span><span class="v" id="upShItems">—</span>
+          <span class="k">精确大小</span><span class="v" id="upShSize">—</span>
+        </div>
+        <p class="note">仅覆盖壳层自有文件（geweisha_*、credits.js），独立备份到 <span class="mono">.bak_update/</span>、独立回滚；绝不伪装成上游官方更新，也绝不触碰上游本体与 extension/。</p>
+        <div class="up-actions">
+          <button class="secondary" id="upShCheckBtn">检查第三方更新</button>
+          <button class="primary" id="upShApplyBtn" disabled>更新戈帷杀壳层</button>
+        </div>
+      </div>
+    </div>
+    <div class="up-prog" id="upProg">
+      <div class="up-bar"><i id="upBarFill"></i></div>
+      <div class="up-prog-meta">
+        <span id="upProgFile">—</span>
+        <span id="upProgBytes">0 / 0</span>
+        <span id="upProgSpeed">0 B/s</span>
+        <span id="upProgEta">剩余 —</span>
+        <button class="secondary" id="upPauseBtn">暂停</button>
+        <button class="secondary" id="upCancelBtn">取消</button>
+      </div>
+    </div>
+    <p class="note" id="upMsg" style="margin-top:9px">更新完成后提示「重启游戏生效」，不强制重启；更新失败仍可正常进游戏（整批回滚）。</p>
+  </div>
+  <div class="panel">
+    <h3 class="panel-title"><span class="num">SOURCE</span>更新源与自动检查<span class="tail">多源自动切换</span></h3>
+    <p class="sub">远端版本检测按可用性依次切换：GitHub 官方 API → 社区镜像 → 戈帷杀自建缓存 → 自定义源。检测策略：启动后异步非阻塞，默认<b>每日最多提示一次</b>；网络失败静默记日志，不弹错误、不阻塞进入游戏。</p>
+    <div class="row">
+      <label class="batch-adv"><input type="checkbox" id="upAutoChk"> 启动时自动检查上游官方更新（每日一次，可关闭）</label>
+    </div>
+    <div class="row">
+      <select id="upSrcSel" style="min-width:230px"></select>
+      <input id="upSrcApi" placeholder="自定义 API 地址（releases/latest 兼容格式）" style="flex:1;min-width:220px">
+      <input id="upSrcDl" placeholder="自定义下载前缀（release/download/…）" style="flex:1;min-width:220px">
+      <input id="upSrcShell" placeholder="自定义 shell-manifest.json 地址（可选）" style="flex:1;min-width:220px">
+      <button class="secondary" id="upSrcSave">保存更新源</button>
+    </div>
+    <p class="note">社区镜像与自建缓存仅用于网络可达性，内容一致性以官方 release 的 per-file SHA256 校验为准；自定义源请自行确保与官方 release 数据一致。</p>
+  </div>
+  <div class="panel">
+    <h3 class="panel-title"><span class="num">COMPLIANCE</span>合规与开源口径<span class="tail">GPL-3.0</span></h3>
+    <p class="sub">① <b>不连三国杀官方（游卡）服务器与商业服务</b>，无真实支付/充值，免费、非商业、开源；② 本体来自 libnoname/noname（GPL-3.0），上游官方更新通过该项目公开 release 获取，GPL-3.0 允许获取、修改与再分发，保留许可证文本、标注来源项目与版本号、保留原作者致谢；③ 不冒充 libnoname/noname 官方客户端，本包为「基于上游官方本体的第三方衍生壳」；④ 玩家扩展与素材版权仍由原作者负责，本功能不判定、不改写其版权归属。</p>
+    <p class="note">更新只覆盖本体路径（noname.js、game/、character/、mode/、src/、library/、image/、audio/ 等上游本体文件），extension/、存档、键位预设、云存档与用户素材 SHA256 前后不变；未列入差量的内核文件逐字节不变。上游为破坏性大版本时会在确认弹窗中明确提示兼容风险。</p>
+  </div>
+</section>
+
+<!-- ============ 08 公开扩展源 + 分层定向合成（M43） ============ -->
+<section class="page" data-page="public">
+<style>
+[data-page="public"]{background:#14100E;color:var(--text)}
+[data-page="public"] .panel{background:#17120F;border:1px solid var(--gold-line)}
+[data-page="public"] .pb-status{display:flex;flex-wrap:wrap;gap:8px 16px;padding:11px 16px;border:1px solid var(--gold-line);background:#14100E;font-size:12.5px;color:var(--muted);align-items:center}
+[data-page="public"] .pb-status b{color:var(--gold-hi);font-weight:500}
+[data-page="public"] .pb-tag{border:1px solid rgba(110,155,142,.5);color:#a9d8cc;background:rgba(110,155,142,.12);border-radius:999px;padding:2px 10px;font:500 10.5px/1.6 var(--mono);letter-spacing:.06em}
+[data-page="public"] .pb-list{display:grid;gap:12px;margin-top:12px}
+[data-page="public"] .pb-card{border:1px solid var(--gold-line);background:#17120F;padding:14px 16px}
+[data-page="public"] .pb-card h4{margin:0 0 4px;font:500 16px/1.3 var(--serif);color:var(--gold-hi)}
+[data-page="public"] .pb-card .src{font:500 10.5px/1.6 var(--mono);color:var(--soft);letter-spacing:.08em;margin-bottom:8px}
+[data-page="public"] .pb-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px;margin:6px 0}
+[data-page="public"] .pb-kv .k{color:var(--soft);white-space:nowrap}
+[data-page="public"] .pb-kv .v{color:var(--muted);word-break:break-word}
+[data-page="public"] .pb-kv .v a{color:#a9d8cc}
+[data-page="public"] .pb-compat{border:1px solid rgba(140,42,34,.55);background:rgba(140,42,34,.12);color:#e8b9a8;border-radius:4px;padding:6px 10px;font-size:11.5px;margin:8px 0}
+[data-page="public"] .pb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+[data-page="public"] button.primary{background:#8C2A22;color:#F4EFE6;border-color:#A6342B}
+[data-page="public"] button.secondary{background:#14100E;color:var(--gold-hi);border-color:var(--gold-line)}
+[data-page="public"] button.jade{background:#173B33;color:#BFE3D6;border-color:#2E5F52}
+[data-page="public"] button:disabled{opacity:.45}
+[data-page="public"] select,[data-page="public"] textarea,[data-page="public"] input{background:#14100E;color:var(--text);border:1px solid var(--gold-line);padding:6px 9px;font-size:12px;max-width:100%}
+[data-page="public"] .ov-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:900px){[data-page="public"] .ov-cols{grid-template-columns:1fr}}
+[data-page="public"] .ov-col{border:1px solid var(--gold-line);background:#14100E;padding:10px 12px;min-height:70px}
+[data-page="public"] .ov-col h5{margin:0 0 6px;font:500 13px/1.4 var(--serif);color:var(--gold-hi)}
+[data-page="public"] .ov-col .n{font:500 20px/1.3 var(--mono);color:#dcc79f}
+[data-page="public"] .ov-col .b{font:11px/1.5 var(--mono);color:var(--soft)}
+[data-page="public"] .ov-col.warn h5{color:#e8b9a8}
+[data-page="public"] .ov-detail{max-height:170px;overflow:auto;white-space:pre-wrap;font:11.5px/1.6 var(--mono);color:var(--muted);background:#14100E;border:1px solid var(--gold-line);padding:9px 11px;margin:9px 0}
+[data-page="public"] .note{color:var(--muted)}
+</style>
+  <div class="panel">
+    <h3 class="panel-title"><span class="num">M43 / PUBLIC</span>上游公开扩展源<span class="tail">一将成名（原十周年）主题组合</span></h3>
+    <div class="pb-status">
+      <span>定位：<b>公开仓库索引 + 跳转/按需拉取</b></span>
+      <span class="pb-tag">不打包进一体包 · 不镜像托管 · 不修改源码 · 不替原作者分发</span>
+    </div>
+    <p class="sub" id="pbCompliance" style="margin-top:10px">本分类内容均为社区公开第三方扩展，仅登记来源与索引，由玩家自行获取，署名原作者，不内置、不镜像、不代表本壳立场，素材版权归原作者所有，保留原仓库 README 的侵权联系与免责说明。</p>
+    <div class="pb-list" id="pbList">目录加载中…</div>
+    <p class="note" id="pbMsg" style="margin-top:9px">拉取走 M36 导入器链路（SHA256 校验、.tmp 原子落地、.bak_ 备份与去重）；导入后写入 .index.json（layer=L2 + origin 来源），<b>默认不激活</b>，由玩家在启用清单（activation.json 白名单）中手动启用。</p>
+  </div>
+  <div class="panel">
+    <h3 class="panel-title"><span class="num">M43 / OVERLAY</span>分层定向合成<span class="tail">L2 ＞ L1 ＞ L0 · 已装 30G 后定向换 UI ＋ 补缺</span></h3>
+    <p class="sub">典型场景：已导入夜雨 30G 整合包（移动版 UI），再从上方获取「一将成名整体 UI」后，把其 <b>UI 与效果</b>定向覆盖到 30G、并把 30G 缺的内容定向补进来。<b>禁止整包替换、禁止要求重导 30G</b>：L1 中白名单外所有文件（武将立绘、武将数据、音频、模式、存档）一律保留不动，SHA256 前后不变。</p>
+    <div class="row">
+      <select id="ovL2" style="min-width:220px"></select>
+      <span style="color:var(--soft);font-size:12px">→ 覆盖到</span>
+      <select id="ovL1" style="min-width:220px"></select>
+      <button class="secondary" id="ovPlanBtn">生成三栏预览</button>
+      <button class="secondary" id="ovAdvBtn">高级：白名单编辑</button>
+    </div>
+    <div class="ov-cols" id="ovCols" style="display:none">
+      <div class="ov-col"><h5>① 定向覆盖（UI/效果）</h5><div class="n" id="ovN1">—</div><div class="b" id="ovB1">路径数 / 字节数</div></div>
+      <div class="ov-col"><h5>② 定向补充（30G 缺失）</h5><div class="n" id="ovN2">—</div><div class="b" id="ovB2">路径数 / 字节数</div></div>
+      <div class="ov-col"><h5>③ 保留不动（30G 其余）</h5><div class="n" id="ovN3">—</div><div class="b" id="ovB3">文件数 / 字节数</div></div>
+    </div>
+    <div class="ov-detail" id="ovDetail" style="display:none">三栏清单逐项详情将在此展示（覆盖 / 补充 / 冲突待选 / 跳过 / 排除）。</div>
+    <div class="row" id="ovConfRow" style="display:none">
+      <label class="batch-adv"><input type="checkbox" id="ovTakeNew"> 冲突项改用新包（默认保留 L1 原有，逐项可逆）</label>
+    </div>
+    <div class="pb-actions">
+      <button class="primary" id="ovApplyBtn" disabled>确认执行定向覆盖</button>
+      <button class="jade" id="ovUndoBtn" disabled>一键撤销此次定向覆盖 / 恢复夜雨原 UI</button>
+      <button class="jade" id="ovSwitchBtn" disabled>切换激活 UI（不搬文件、不重导）</button>
+    </div>
+    <p class="note" id="ovMsg" style="margin-top:9px">执行前展示三栏清单与数字，玩家确认后才执行；覆盖前把将被替换的 L1 文件备份到 .bak_overlay/&lt;任务ID&gt;/，逐条记录 overlay_log.json（路径、来源层、原/新 SHA256、动作），全部写入走 .tmp 原子改名，任一步失败即整批回滚恢复 L1 原状。覆盖完成后自动清理 SW 缓存，防止旧 UI 缓存盖住新 UI。</p>
+    <div class="ov-detail" id="ovAdv" style="display:none"></div>
+  </div>
+</section>
+
 </main>
 
 <div class="shortcut-bar">
@@ -909,7 +1098,6 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
 
 <script src="./geweisha_bridge.js"></script>
 <script>
-
 const B = window.GeweishaBridge;
 let lastProbe = null, busy = false;
 const $ = id => document.getElementById(id);
@@ -1102,6 +1290,9 @@ window.Geweisha = {
       return;
     }
     if(t==='perfStatus'){renderPerf(typeof d==='string'?JSON.parse(d):d);return;}
+    else if(t==='upStatus'){renderUp(typeof d==='string'?JSON.parse(d):d);return;}
+    else if(t==='publicStatus'){renderPublicStatus(typeof d==='string'?JSON.parse(d):d);return;}
+    else if(t==='overlayStatus'){renderOverlayStatus(typeof d==='string'?JSON.parse(d):d);return;}
     else if(t==='perfTier'){refreshPerf();toast('已切换为「'+d.label+'」：只改 activation.json 与挂载，原文件不动');return;}
     else if(t==='perfGovernance'){refreshPerf();return;}
     else if(t==='perfCache'){refreshPerf();return;}
@@ -1613,7 +1804,113 @@ function switchPage(key){
   if(key==='rooms')refreshRoster();
   if(key==='netdisk')ndRefreshSum();
   if(key==='perf')refreshPerf();
+  if(key==='update')refreshUp();
+  if(key==='public')refreshPublic();
 }
+
+/* ===================== M42 双通道更新中心 ===================== */
+let UPD=null;
+function upFmtDur(s){s=Math.max(0,Math.round(s||0));return s>=3600?Math.floor(s/3600)+'时'+Math.floor(s%3600/60)+'分':(s>=60?Math.floor(s/60)+'分'+s%60+'秒':s+'秒');}
+function upDate(x){if(!x)return '—';try{return new Date(x).toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});}catch(e){return x;}}
+function renderUp(s){
+  UPD=s;
+  const R=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+  const kv=s.local||{}, rv=s.remote||{};
+  R('upKv','libnoname/noname v'+(kv.version||'—')+(kv.updated?'（已从上游官方更新）':'（上游官方，GPL-3.0）'));
+  R('upSv','戈帷杀 '+(s.shellVersion||'M42（第三方增量）'));
+  R('upLocalV','v'+(kv.version||'—')+(kv.updated?'（已从上游官方更新）':'')+(kv.from?' · 来源 '+kv.from:''));
+  if(rv&&rv.tag){
+    R('upRemoteV','v'+rv.version+(rv.hasUpdate?'（可更新）':'（已是最新）'));
+    R('upPubAt',upDate(rv.publishedAt));
+    R('upSrcUsed',s.sourceUsed||rv.sourceId||'—');
+    R('upAssets',[(rv.coreZip&&rv.coreZip.size?fmt(rv.coreZip.size)+'（core.zip）':null),(rv.fullZip&&rv.fullZip.size?fmt(rv.fullZip.size)+'（full.zip）':null)].filter(Boolean).join(' · ')||'—');
+    R('upCompat',rv.hasUpdate?'待确认：更新前壳层会校验注入钩子基线，失配自动关闭注入并回退原版内核行为':'与当前壳层兼容');
+    const lk=$('upLink');if(lk)lk.innerHTML=rv.htmlUrl?'<a href="'+esc(rv.htmlUrl)+'" target="_blank" style="color:#a9d8cc">GitHub Release 页</a>':'—';
+    if(rv.body)$('upLog').textContent=rv.body;
+    $('upApplyBtn').disabled=!rv.hasUpdate||s.running;
+    $('upLaterBtn').disabled=!rv.hasUpdate;
+    $('upIgnoreBtn').disabled=!rv.hasUpdate;
+  }else{
+    R('upRemoteV','未检查'+(s.phase==='check-failed'?'（多源均失败：'+(s.lastError||'')+'，已静默记日志）':''));
+  }
+  R('upShRemoteV',s.shellRemote?('v'+s.shellRemote.version):'未检查（检查上游更新时会一并获取第三方清单）');
+  if(s.shellRemote&&Array.isArray(s.shellRemote.items)){
+    R('upShItems',s.shellRemote.items.map(i=>('【'+(i.category||'更新')+'】'+i.path)).join('；'));
+    R('upShSize',fmt(s.shellRemote.items.reduce((a,i)=>a+(i.size||0),0)));
+    $('upShApplyBtn').disabled=s.running;
+  }else R('upShSize','—');
+  /* 进度条 */
+  const p=s.progress||{},prog=$('upProg');
+  const show=s.running&&['downloading','planning','confirm'].includes(s.phase);
+  prog.className='up-prog'+(show?' on':'');
+  const pct=p.totalBytes?Math.min(100,Math.round(p.doneBytes/p.totalBytes*100)):(s.phase==='done'||s.phase==='shell-done'?100:0);
+  $('upBarFill').style.width=pct+'%';
+  R('upProgFile',(s.channel==='upstream'?'上游本体':'第三方壳层')+' · '+(p.currentFile||'—')+' · '+(p.fileIndex||0)+'/'+(p.fileCount||0));
+  R('upProgBytes',fmt(p.doneBytes)+' / '+fmt(p.totalBytes));
+  R('upProgSpeed',fmt(p.speedBps)+'/s');
+  R('upProgEta',p.speedBps>0?'剩余 '+upFmtDur(p.etaSec):'剩余 —');
+  $('upPauseBtn').textContent=s.paused?'继续':'暂停';
+  /* 消息行 */
+  let msg='';
+  if(s.phase==='done')msg='上游本体更新完成：重启游戏生效（可在顶部「重载引擎」或退出重进，不强制）。';
+  else if(s.phase==='shell-done')msg='第三方壳层更新完成：重启游戏生效，不强制重启。';
+  else if(s.phase==='failed')msg='更新失败：'+(s.lastError||'')+'。已整批回滚，游戏仍可正常进入。';
+  else if(s.phase==='cancelled')msg='已取消：已落盘部分回滚，游戏仍可正常进入。';
+  else if(s.phase==='paused')msg='已暂停：进度已保存，可断点续传。';
+  else if(s.phase==='uptodate')msg='本地已是该版本，无需更新。';
+  else if(s.phase==='restored')msg='已还原到 v1.11.7 上游本体（APK 内置基线）；.bak_upstream 备份保留。';
+  else if(s.phase==='checking')msg='正在多源检查上游官方更新…';
+  else if(s.phase==='planning')msg='正在读取官方 release 压缩包中央目录，与本地逐文件 SHA256 差量比对…';
+  else if(s.phase==='shell-uptodate')msg='第三方壳层已是最新。';
+  else if(s.lastError)msg=s.lastError;
+  R('upMsg',msg);
+  $('upRestoreBtn').disabled=s.running;
+  $('upCheckBtn').disabled=s.running;
+  /* 自动检查与源选择 */
+  const ac=$('upAutoChk');if(ac)ac.checked=s.autoCheck!==false;
+  const sel=$('upSrcSel');
+  if(sel&&!sel.options.length&&(s.sources||[]).forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.label+'（'+x.id+'）';sel.appendChild(o);}));
+}
+async function refreshUp(){
+  if(!upCall('extUpStatus'))return;
+  try{renderUp(JSON.parse(B.extUpStatus()));}catch(e){}
+  if(!UPD||!UPD.remote){try{if(upCall('extUpCheck'))B.extUpCheck('force');}catch(e){}}
+}
+function upCall(m){return B&&typeof B[m]==='function';}
+function bindUp(){
+  $('upCheckBtn').onclick=()=>{if(!upCall('extUpCheck'))return toast('更新中心需在应用内使用',true);toast('正在检查上游官方更新…');B.extUpCheck('force');};
+  $('upApplyBtn').onclick=()=>{
+    if(!upCall('extUpApply'))return;
+    const r=UPD&&UPD.remote;
+    const risk=(r&&r.tag&&upSemverMajor(r.version,(UPD.local&&UPD.local.version)||''))?'⚠ 上游为大版本更新，可能与当前壳层不兼容（确认后壳层钩子失配会自动关闭注入并回退原版内核行为）。':'本次将只更新 libnoname/noname 本体文件，不动 extension/、键位预设、云存档与用户素材；更新前整批备份、失败整批回滚。';
+    if(!confirm('立即更新上游本体到 '+(r?r.tag:'')+'？\n\n'+risk))return;
+    B.extUpApply(JSON.stringify({channel:'upstream'}));
+  };
+  $('upLaterBtn').onclick=()=>toast('已选择稍后提醒，本次会话不再自动弹出。');
+  $('upIgnoreBtn').onclick=()=>{if(UPD&&UPD.remote&&upCall('extUpIgnore')){B.extUpIgnore(UPD.remote.tag);toast('已忽略 '+UPD.remote.tag+'，可再次点击「检查上游更新」恢复提示。');}};
+  $('upRestoreBtn').onclick=()=>{
+    if(!upCall('extUpRestore'))return;
+    if(!confirm('一键还原到 v1.11.7 上游本体？\n\n将删除更新内核副本并回退 APK 内置基线；extension/、存档、键位与用户素材不受影响；.bak_upstream 备份保留。'))return;
+    B.extUpRestore();
+  };
+  $('upShCheckBtn').onclick=()=>{if(upCall('extUpCheck')){B.extUpCheck('force');toast('正在检查第三方更新清单…');}};
+  $('upShApplyBtn').onclick=()=>{
+    if(!upCall('extUpApply'))return;
+    if(!confirm('更新戈帷杀第三方壳层？\n\n仅覆盖壳层自有文件，独立备份 .bak_update/、独立回滚，与上游官方更新通道完全隔离。'))return;
+    B.extUpApply(JSON.stringify({channel:'shell'}));
+  };
+  $('upPauseBtn').onclick=()=>{if(upCall('extUpPause'))B.extUpPause(!(UPD&&UPD.paused)?'1':'0');};
+  $('upCancelBtn').onclick=()=>{if(confirm('取消本次更新？已落盘部分将回滚。')&&upCall('extUpCancel'))B.extUpCancel();};
+  const ac=$('upAutoChk');
+  if(ac)ac.onchange=()=>{if(upCall('extUpAutoSet'))B.extUpAutoSet(ac.checked?'1':'0');};
+  $('upSrcSave').onclick=()=>{
+    if(!upCall('extUpSetSource'))return;
+    const api=($('upSrcApi').value||'').trim(),dl=($('upSrcDl').value||'').trim(),shell=($('upSrcShell').value||'').trim();
+    B.extUpSetSource(JSON.stringify(api?{api,dl,shell}:{}, null));
+    toast(api?'自定义更新源已保存，多源切换时优先尝试。':'自定义更新源已清除，恢复默认多源。');
+  };
+}
+function upSemverMajor(a,b){const pa=String(a).split('.'),pb=String(b).split('.');return +pa[0]>+pb[0]||(+pa[0]===+pb[0]&&+pa[1]>+pb[1]);}
 function ndRefreshSum(){
   if(typeof document.querySelectorAll!=='function')return;
   const picks=[...document.querySelectorAll('.nd-pick:checked:not(:disabled)')];
@@ -1820,6 +2117,8 @@ function bindPerf(){
 function initShell(){
   if(typeof document.querySelectorAll!=='function')return;
   bindPerf();
+  bindUp();
+  bindPublic();
   document.querySelectorAll('.nav-item[data-go]').forEach(b=>b.onclick=()=>switchPage(b.dataset.go));
   document.querySelectorAll('.src-card[data-src]').forEach(c=>c.onclick=()=>{
     document.querySelectorAll('.src-card').forEach(x=>x.className='src-card'+(x===c?' active':''));
@@ -1857,6 +2156,335 @@ refresh();
 m30Init();
 ndRefreshSum();
 try{renderAccount(JSON.parse(B.m32AccountStatus()));}catch(e){}
+try{if(upCall('extUpStatus'))renderUp(JSON.parse(B.extUpStatus()));}catch(e){}
+try{if(pbCall('extPublicCatalog'))renderPublic(JSON.parse(B.extPublicCatalog()));}catch(e){}
+try{if(pbCall('extOverlayStatus'))renderOverlayStatus(JSON.parse(B.extOverlayStatus()));}catch(e){}
+
+
+/* ==================== M35 · 商业大作级渲染覆盖层 ====================
+   不改动上方任何原生桥接调用与事件处理；仅覆写四个渲染函数与快捷键。 */
+(function () {
+  const $ = id => document.getElementById(id);
+  const put = (id, val) => { const el = $(id); if (el) el.innerHTML = val; };
+
+  /* 已装扩展库：藏品卡网格，一键启停 / 删除，停用灰显 */
+  window.refresh = function () {
+    if (!B) { put('stat', '浏览器预览模式（无原生桥）'); return; }
+    try {
+      const d = JSON.parse(B.extState());
+      const s = d.status || {}, list = d.list || [];
+      const statLine = '已安装 <b>' + (s.installed || 0) + '</b> · 已启用 <b>' + (s.enabled || 0) + '</b> · 占用 <b>' + fmt(s.usedBytes) + '</b>';
+      put('stat', statLine);
+      put('hubStat', statLine);
+      put('coreImportState', '已装 ' + (s.installed || 0) + ' 项');
+      if ($('srcPreset')) $('srcPreset').textContent = d.preset
+        ? ('已合入 ' + d.preset.keys + ' 键 / 键位 ' + d.preset.keybindCount + ' 项')
+        : '随包自动识别设置预设';
+      if ($('srcTarget')) $('srcTarget').textContent = '应用私有目录 noname/extension/ · 已安装 ' + (s.installed || 0) + ' 项';
+      if ($('pickSavedDir')) $('pickSavedDir').disabled = !d.savedTree;
+      if ($('dirHint')) $('dirHint').innerHTML = '可一次勾选 3.9G 懒人包 APK、29G 全量资源包、3.05G 更新包与「无名杀-数据」键位预设；<b>仅安装 extension/ 段</b>，本体段不进清单不落盘，全程应用私有目录。';
+      if ($('presetInfo') && d.preset) {
+        $('presetInfo').textContent = '设置预设已合入：' + d.preset.keys + ' 键 / 键位 ' + d.preset.keybindCount + ' 项 / 扩展清单 ' + d.preset.extensions + ' 项';
+      }
+      if (!list.length) { put('installedBox', '<div class="note">暂无已安装扩展。选择上方来源即可一键导入。</div>'); return; }
+      let h = '<div class="ext-grid">';
+      for (const e of list) {
+        h += '<div class="ext-tile' + (e.enabled ? '' : ' off') + '">'
+          + '<div class="et-head"><span class="et-name" title="' + esc(e.name) + '">' + esc(e.name) + '</span>'
+          + '<span class="tag' + (e.enabled ? ' jade' : '') + '">' + (e.enabled ? '已启用' : '已停用') + '</span></div>'
+          + '<div class="et-meta">' + fmt(e.bytes) + ' · ' + e.files + ' FILES</div>'
+          + '<div class="et-act">'
+          + '<button class="sm ' + (e.enabled ? '' : 'secondary') + '" data-en="' + esc(e.name) + '" data-on="' + (e.enabled ? '0' : '1') + '">' + (e.enabled ? '停用' : '启用') + '</button>'
+          + '<button class="sm danger" data-del="' + esc(e.name) + '">删除</button>'
+          + '</div></div>';
+      }
+      put('installedBox', h + '</div>');
+    } catch (e) { put('stat', '状态读取失败：' + esc(e.message)); }
+  };
+
+  /* M40：批量清单由 geodes_settings.js 的 renderBatch 独占渲染，不覆写 */
+  /* 扩展市场：Steam 工坊式藏品网格卡 + 快速查看 */
+  MK.qvIndex = -1;
+  function qvIds() {
+    const q = ($('marketSearch').value || '').trim().toLowerCase();
+    const cat = MK.category || 'all';
+    return ((MK.data && MK.data.items) || []).filter(it => {
+      if (cat !== 'all' && !String([it.name, it.summary, it.category, it.tags].join(' ')).includes(cat)) return false;
+      return !q || [it.name, it.id, it.license, it.summary, it.category].some(x => String(x || '').toLowerCase().includes(q));
+    });
+  }
+  function qvOpen(idx) {
+    const list = qvIds();
+    if (!list.length) return;
+    MK.qvIndex = (idx + list.length) % list.length;
+    const it = list[MK.qvIndex];
+    put('qvKicker', 'QUICK VIEW · ' + (MK.qvIndex + 1) + ' / ' + list.length + ' · ' + esc(it.author || 'COMMUNITY'));
+    put('qvTitle', it.name);
+    put('qvBody', marketDetailHtml(it));
+    const mask = $('mkQuickView');
+    if (mask) mask.classList.add('open');
+  }
+  function qvClose() { const m = $('mkQuickView'); if (m) m.classList.remove('open'); }
+  window.marketRender = function () {
+    const list = qvIds();
+    if (!list.length) { put('marketList', '<div class="note" style="grid-column:1/-1">无匹配条目。</div>'); return; }
+    let h = '';
+    list.forEach((it, idx) => {
+      const st = it.stats || {};
+      const size = st.bytes != null ? fmt(st.bytes) : (it.releaseBytes ? fmt(it.releaseBytes) : '—');
+      const cnt = st.characters != null ? (st.characters + ' 武将') : '统计未提供';
+      h += '<article class="mk-card" data-mk-card="' + idx + '">'
+        + '<div class="mk-band"><span>' + String(idx + 1).padStart(2, '0') + ' / WORKSHOP</span>'
+        + '<span>' + (it.hasStats ? '<span class="tag jade">已预分析</span>' : '<span class="tag">清单收录</span>') + '</span></div>'
+        + '<h3 title="' + esc(it.name) + '">' + esc(it.name) + '</h3>'
+        + '<div class="mk-summary">' + esc(it.summary || '社区扩展内容，详情见快速查看。') + '</div>'
+        + '<div class="mk-foot"><span>' + esc(size) + ' · ★' + (it.stars == null ? '—' : it.stars) + '</span>'
+        + '<span>' + esc(it.license || '未标注') + '</span></div>'
+        + '<button class="quick" data-mk-qv="' + idx + '" title="快速查看">⌕</button>'
+        + '</article>';
+    });
+    if (MK.open.size) {
+      const first = list.find(x => MK.open.has(x.id));
+      if (first) h += '<div class="mk-detail-wrap">' + marketDetailHtml(first) + '</div>';
+    }
+    put('marketList', h);
+  };
+  /* 卡片点击打开快速查看；详情按钮/下载/复制保持原委托 */
+  $('marketList').addEventListener('click', e => {
+    const qv = e.target.closest('button[data-mk-qv]');
+    if (qv) { e.stopPropagation(); qvOpen(Number(qv.dataset.mkQv)); return; }
+    const card = e.target.closest('[data-mk-card]');
+    if (card && !e.target.closest('button')) qvOpen(Number(card.dataset.mkCard));
+  });
+  $('mkQuickView').addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'qvClose') qvClose();
+    else if (t.id === 'qvPrev') qvOpen(MK.qvIndex - 1);
+    else if (t.id === 'qvNext') qvOpen(MK.qvIndex + 1);
+    else if (t.dataset.mkDl) {
+      if (B && B.marketDownload) B.marketDownload(t.dataset.mkDl); else window.open(t.dataset.mkDl, '_blank');
+      toast('已调起系统下载器；下载完成后回到「一键导入」安装');
+    } else if (t.dataset.mkCopy) {
+      const ok = (B && B.marketCopy) ? B.marketCopy(t.dataset.mkCopy) === 'ok' : false;
+      toast(ok ? '已复制仓库地址：' + t.dataset.mkCopy : '复制失败：' + t.dataset.mkCopy, !ok);
+    }
+  });
+  $('mkQuickView').addEventListener('click', e => { if (e.target.id === 'mkQuickView') qvClose(); });
+
+  /* 网盘文件浏览：卡槽行，保留 .nd-pick 与 data-nd 契约 */
+  window.m30ListAccept = function (d) {
+    ND.busy = false;
+    ND.dir = d.dir || '/'; ND.items = d.entries || []; $('m30Dir').value = ND.dir;
+    $('m30ListMeta').textContent = '目录 ' + ND.dir + ' · ' + ND.items.length + ' 项' + (d.hasMore ? '（可继续浏览/搜索）' : '');
+    let h = '';
+    for (const it of ND.items) {
+      const data = esc(JSON.stringify({ id: it.id, name: it.name, size: it.size, path: it.path }));
+      const badge = it.dir ? '目录' : (it.kind === 'preset' ? '设置预设' : (it.kind === '7z' ? '7z（需解压）' : (it.importable ? it.kind.toUpperCase() : '非扩展包')));
+      const canPick = !it.dir && (it.kind === 'zip' || it.kind === 'apk' || it.kind === 'preset');
+      h += '<div class="nd-row">'
+        + (it.dir ? '<button class="sm secondary" data-nd-dir="' + esc(it.path || it.name) + '">进入</button>'
+                  : '<input type="checkbox" class="nd-pick" data-nd="' + data + '"' + (canPick ? '' : ' disabled') + '>')
+        + '<span class="nm">' + (it.dir ? '<i class="dir-dot"></i>' : '') + esc(it.name) + '</span>'
+        + '<span class="tag' + (canPick || it.dir ? ' jade' : '') + '">' + esc(badge) + '</span>'
+        + '<span class="mono note">' + (it.size != null ? fmt(it.size) : '—') + '</span>'
+        + '</div>';
+    }
+    put('m30List', h || '<div class="note">该目录为空。</div>');
+    refreshM30Buttons();
+    ndRefreshSum();
+  };
+
+  /* 市场清单就绪后联动首屏角标 */
+  const origMarketAccept = window.marketAccept;
+  window.marketAccept = function (data, fromCache) {
+    origMarketAccept(data, fromCache);
+    put('coreMarketState', (data.items || []).length + ' 仓已收录');
+  };
+
+  /* 游戏式快捷操作：1–6 分页 / ESC 关闭浮层或返回发现 / Q 快速查看 */
+  document.addEventListener('keydown', e => {
+    if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') {
+      if ($('mkQuickView') && $('mkQuickView').classList.contains('open')) qvClose();
+      else switchPage('hub');
+    } else if (e.key >= '1' && e.key <= '6') {
+      const keys = ['hub', 'import', 'market', 'netdisk', 'rooms', 'cloud'];
+      switchPage(keys[Number(e.key) - 1]);
+    } else if ((e.key === 'q' || e.key === 'Q') && $('marketSearch')) {
+      qvOpen(Math.max(0, MK.qvIndex));
+    }
+  });
+})();
+
+
+/* ===================== M43 上游公开扩展源 + 分层定向合成 ===================== */
+function pbCall(fn){return typeof B!=='undefined'&&B&&typeof B[fn]==='function';}
+let PB={data:null,plan:null,lastTask:null,busy:false};
+function pbEsc(s){return esc(String(s==null?'':s));}
+function renderPublic(cat){
+  PB.data=cat;
+  const el=$('pbList');if(!el)return;
+  const items=cat.items||[];
+  el.innerHTML=items.map(it=>{
+    const pulled=it.pulled;
+    return '<div class="pb-card" data-pb="'+pbEsc(it.id)+'">'
+      +'<h4>'+pbEsc(it.name)+'</h4>'
+      +'<div class="src">'+pbEsc((it.author||'未知作者')+' · '+String(it.repo||'').replace(/^https?:\/\//,''))+'</div>'
+      +'<div class="pb-kv">'
+      +'<span class="k">原作者</span><span class="v">'+pbEsc(it.author)+'</span>'
+      +'<span class="k">原仓库</span><span class="v"><a href="'+pbEsc(it.repo)+'" target="_blank">'+pbEsc(it.repo)+'</a></span>'
+      +'<span class="k">许可证</span><span class="v">'+pbEsc(it.license)+'</span>'
+      +'<span class="k">版本号</span><span class="v">'+pbEsc(it.version)+'</span>'
+      +'<span class="k">精确大小</span><span class="v" data-pbsize="'+pbEsc(it.id)+'">'+pbEsc(it.sizeNote)+'</span>'
+      +'<span class="k">来源声明</span><span class="v">社区公开第三方扩展 · 仅登记来源与索引 · 由玩家自行获取 · 素材版权归原作者</span>'
+      +'<span class="k">本机状态</span><span class="v">'+(pulled?('已拉取 → '+pbEsc(pulled.extName)+'（'+fmt(pulled.bytes||0)+'，默认未激活）'):'未拉取')+'</span>'
+      +'</div>'
+      +'<div class="pb-compat">'+pbEsc(it.compat)+'：'+pbEsc(it.note)+'</div>'
+      +'<div class="pb-actions">'
+      +'<button class="secondary" data-pbprev="'+pbEsc(it.id)+'">查看拉取预览</button>'
+      +'<button class="primary" data-pbpull="'+pbEsc(it.id)+'"'+(pulled?' disabled':'')+'>从原仓库拉取</button>'
+      +'<button class="secondary" data-pbopen="'+pbEsc(it.id)+'">打开原仓库</button>'
+      +'</div></div>';
+  }).join('')||'<p class="note">目录为空。</p>';
+  el.querySelectorAll('[data-pbprev]').forEach(b=>b.onclick=()=>pbPreview(b.dataset.pbprev));
+  el.querySelectorAll('[data-pbpull]').forEach(b=>b.onclick=()=>pbPull(b.dataset.pbpull,b));
+  el.querySelectorAll('[data-pbopen]').forEach(b=>b.onclick=()=>{
+    const it=(PB.data.items||[]).filter(x=>x.id===b.dataset.pbopen)[0];
+    if(it)window.open(it.repo,'_blank');
+  });
+  renderOverlaySelects();
+}
+async function pbPreview(id){
+  if(!pbCall('extPublicPreview')){toast('预览需在应用内使用',true);return;}
+  try{
+    const p=JSON.parse(B.extPublicPreview(id));
+    toast('预览：'+p.name+' · '+(p.sizeBytes!=null?fmt(p.sizeBytes):p.sizeNote)+' · '+p.license+' · '+p.version);
+    const el=document.querySelector('[data-pbsize="'+id+'"]');
+    if(el)el.textContent=p.sizeBytes!=null?fmt(p.sizeBytes):p.sizeNote;
+  }catch(e){toast('预览失败：'+e.message,true);}
+}
+function pbPull(id,btn){
+  if(!pbCall('extPublicPull')){toast('拉取需在应用内使用',true);return;}
+  if(PB.busy)return;
+  PB.busy=true;if(btn)btn.disabled=true;
+  try{B.extPublicPull(id);}catch(e){PB.busy=false;if(btn)btn.disabled=false;toast('拉取失败：'+e.message,true);}
+}
+function renderPublicStatus(d){
+  PB.busy=false;
+  if(d.phase==='pulled'){
+    toast('已拉取：'+(d.extName||'')+'（'+fmt(d.bytes||0)+'，默认未激活）；已登记 .index.json layer=L2 与来源信息');
+    refreshPublic();
+  }else if(d.phase==='failed')toast('拉取失败：'+(d.error||''),true);
+  else if(d.phase==='pulling')toast('正在从原仓库拉取：'+(d.name||d.id||'')+' …');
+}
+function refreshPublic(){
+  if(!pbCall('extPublicCatalog'))return;
+  try{renderPublic(JSON.parse(B.extPublicCatalog()));}catch(e){}
+}
+function renderOverlaySelects(){
+  const l2sel=$('ovL2'),l1sel=$('ovL1');
+  if(!l2sel||!l1sel)return;
+  let names=[];
+  if(pbCall('extInstalledNames')){
+    try{names=JSON.parse(B.extInstalledNames())||[];}catch(e){}
+  }
+  if(!names.length){
+    try{names=(JSON.parse(B.extRoster()||'[]')||[]).map(x=>x.name);}catch(e){}
+  }
+  const isL2=n=>/decadeui|10thjl|一将|原十周年/i.test(n);
+  const l2n=names.filter(isL2),l1n=names.filter(n=>!isL2(n));
+  const opt=(a,ph)=>a.length?a.map(n=>'<option value="'+pbEsc(n)+'">'+pbEsc(n)+'</option>').join(''):('<option value="">'+ph+'</option>');
+  l2sel.innerHTML=opt(l2n,'（尚未拉取公开扩展）');
+  l1sel.innerHTML=opt(l1n.length?l1n:names.filter(n=>!l2n.includes(n)),'（尚无已导入扩展）');
+}
+function ovPlan(){
+  if(!pbCall('extOverlayPlan')){toast('定向合成需在应用内使用',true);return;}
+  const l2=$('ovL2').value,t1=$('ovL1').value;
+  if(!l2||!t1){toast('请先选择 L2 UI 扩展与目标 L1 扩展',true);return;}
+  try{
+    const p=JSON.parse(B.extOverlayPlan(JSON.stringify({l2:l2,targets:[t1]})));
+    PB.plan={l2:l2,targets:[t1],raw:p};
+    const pl=p.plan||{};
+    $('ovCols').style.display='grid';
+    $('ovN1').textContent=(pl.overlay||[]).length+' 项';
+    $('ovB1').textContent=fmt((pl.overlay||[]).reduce((a,x)=>a+(x.size||0),0));
+    $('ovN2').textContent=(pl.add||[]).length+' 项';
+    $('ovB2').textContent=fmt((pl.add||[]).reduce((a,x)=>a+(x.size||0),0));
+    $('ovN3').textContent=(pl.keep||[]).length+' 项';
+    $('ovB3').textContent='白名单外与冲突保留项均不动';
+    const det=[];
+    det.push('【覆盖】'+((pl.overlay||[]).map(x=>x.target+'/'+x.rel).join('\n')||'无'));
+    det.push('【补充】'+((pl.add||[]).map(x=>x.target+'/'+x.rel).join('\n')||'无'));
+    det.push('【冲突待选·默认保留L1】'+((pl.conflicts||[]).map(x=>x.target+'/'+x.rel+'（原 '+String(x.oldSha256||'').slice(0,8)+' / 新 '+String(x.newSha256||'').slice(0,8)+'）').join('\n')||'无'));
+    det.push('【跳过·SHA相同】'+((pl.skip||[]).length)+' 项');
+    det.push('【排除·白名单外保留】'+((pl.excluded||[]).length)+' 项');
+    $('ovDetail').textContent=det.join('\n\n');
+    $('ovDetail').style.display='block';
+    $('ovConfRow').style.display=(pl.conflicts||[]).length?'flex':'none';
+    $('ovApplyBtn').disabled=!((pl.overlay||[]).length||(pl.add||[]).length);
+    $('ovMsg').textContent='预览完成：'+p.summary['覆盖']+' · '+p.summary['补充']+' · '+p.summary['保留不动']+' · '+p.summary['冲突待选'];
+  }catch(e){toast('预览失败：'+e.message,true);}
+}
+function ovApply(){
+  if(!pbCall('extOverlayApply'))return;
+  if(!PB.plan){toast('请先生成三栏预览',true);return;}
+  const takeNew=$('ovTakeNew')&&$('ovTakeNew').checked;
+  const pl=PB.plan.raw.plan;
+  const decisions={};
+  if(takeNew)(pl.conflicts||[]).forEach(c=>{decisions[c.rel]='new';});
+  try{
+    B.extOverlayApply(JSON.stringify({l2:PB.plan.l2,targets:PB.plan.targets,decisions:decisions}));
+    $('ovApplyBtn').disabled=true;
+    toast('正在执行定向覆盖（.tmp 原子写 + 整批可回滚）…');
+  }catch(e){toast('执行失败：'+e.message,true);}
+}
+function renderOverlayStatus(d){
+  if(d.phase==='done'){
+    PB.lastTask=d.taskId;$('ovUndoBtn').disabled=false;
+    toast('定向覆盖完成：覆盖 '+(d.overlay||0)+' 项 / 补充 '+(d.add||0)+' 项 / 冲突保留 '+(d.conflicts||0)+' 项；已清理 SW 缓存');
+    refreshPublic();$('ovSwitchBtn').disabled=false;
+  }else if(d.phase==='failed')toast('定向覆盖失败（已整批回滚恢复 L1 原状）：'+(d.error||''),true);
+  else if(d.phase==='undone'){toast('已撤销：恢复 '+d.restored+' 项，夜雨原 UI 与被覆盖文件 SHA256 已还原');$('ovUndoBtn').disabled=true;refreshPublic();}
+  else if(d.phase==='switched'){toast('已切换激活 UI：'+(d.ui||'')+'（只换激活清单与挂载，不搬文件、不重导 30G）');}
+  else if(d.phase==='planning'||d.phase==='applying'||d.phase==='undo')toast('定向合成进行中：'+d.phase);
+}
+function ovUndo(){
+  if(!pbCall('extOverlayUndo'))return;
+  try{B.extOverlayUndo(PB.lastTask||'');}catch(e){toast('撤销失败：'+e.message,true);}
+}
+function ovSwitch(){
+  if(!pbCall('extOverlaySwitchUi'))return;
+  const name=$('ovL2').value;
+  if(!name){toast('请选择要前置激活的 UI 扩展',true);return;}
+  try{
+    const r=JSON.parse(B.extOverlaySwitchUi(JSON.stringify({name:name})));
+    toast('已切换：'+r.ui+' 前置激活（白名单 '+r.whitelist.length+' 项）');
+  }catch(e){toast('切换失败：'+e.message,true);}
+}
+function renderOverlayTables(st){
+  const el=$('ovAdv');if(!el)return;
+  el.textContent='白名单（允许覆盖）：'+(st.allow||[]).join('、')
+    +'\n排除表（默认不覆盖）：'+(st.exclude||[]).join('、')
+    +'\n特例放行文件：'+(st.extraFiles||[]).join('、')
+    +'\n高级编辑：localStorage geweisha.overlayAllow / geweisha.overlayExclude（JSON 数组，改后重开设置页生效）；默认规则保守。';
+}
+function bindPublic(){
+  const plan=$('ovPlanBtn');if(plan)plan.onclick=ovPlan;
+  const app=$('ovApplyBtn');if(app)app.onclick=ovApply;
+  const undo=$('ovUndoBtn');if(undo)undo.onclick=ovUndo;
+  const sw=$('ovSwitchBtn');if(sw)sw.onclick=ovSwitch;
+  const adv=$('ovAdvBtn');if(adv)adv.onclick=()=>{
+    if(!pbCall('extOverlayStatus'))return;
+    try{
+      const st=JSON.parse(B.extOverlayStatus());
+      renderOverlayTables(st);
+      $('ovAdv').style.display='block';
+      PB.lastTask=PB.lastTask||st.lastTask;
+      if(PB.lastTask)$('ovUndoBtn').disabled=false;
+    }catch(e){toast('读取白名单失败：'+e.message,true);}
+  };
+}
 
 
 /* ==================== M35 · 商业大作级渲染覆盖层 ====================

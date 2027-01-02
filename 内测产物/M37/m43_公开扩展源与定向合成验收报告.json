@@ -1,0 +1,252 @@
+{
+  "steps": [
+    {
+      "name": "目录三条目：将灵 / guaxiang decadeUI / zziyoo decadeUI",
+      "ok": true,
+      "detail": "['10thjl', 'decadeui-guaxiang', 'decadeui-zziyoo']"
+    },
+    {
+      "name": "条目含原作者 / 原仓库地址 / 许可证",
+      "ok": true,
+      "detail": "GPL-3.0"
+    },
+    {
+      "name": "全部条目标注「上游公开扩展 · 兼容性未由本壳验证」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "目录声明：不打包进一体包 / 不镜像托管 / 不修改源码 / 不替原作者分发",
+      "ok": true,
+      "detail": "只做公开仓库索引 + 按需拉取，不打包进一体包、不镜像托管、不修改源码、不替原作者分发"
+    },
+    {
+      "name": "口径：三国杀官方（游卡）与无名杀上游官方并列声明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "将灵条目：一将成名将灵系统说明（唤灵台/商店/转生/秘境）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "将灵条目注明「以无名杀源码为基准开发，其他客户端可能不兼容」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zziyoo 条目 v1.5.2 / 约 103MB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "不预设、不虚构「一将成名 PVE 完整移植包」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拉取前预览：扩展名/来源仓库/许可证/兼容提示齐备",
+      "ok": true,
+      "detail": "原十周年UI（完整 UI 美术）"
+    },
+    {
+      "name": "L2 落盘：decadeUI/extension.js",
+      "ok": true,
+      "detail": "['geweisha_pool/extension/decadeUI/extension.js', 'geweisha_pool/extension/decadeUI/info.json', 'geweisha_pool/extension/decadeUI/image/ui/a.png', 'geweisha_pool/extension/decadeUI/image/ui/same.png']"
+    },
+    {
+      "name": "L2 落盘：decadeUI/info.json",
+      "ok": true,
+      "detail": "['geweisha_pool/extension/decadeUI/extension.js', 'geweisha_pool/extension/decadeUI/info.json', 'geweisha_pool/extension/decadeUI/image/ui/a.png', 'geweisha_pool/extension/decadeUI/image/ui/same.png']"
+    },
+    {
+      "name": "L2 落盘：decadeUI/image/ui/a.png",
+      "ok": true,
+      "detail": "['geweisha_pool/extension/decadeUI/extension.js', 'geweisha_pool/extension/decadeUI/info.json', 'geweisha_pool/extension/decadeUI/image/ui/a.png', 'geweisha_pool/extension/decadeUI/image/ui/same.png']"
+    },
+    {
+      "name": "L2 落盘：decadeUI/theme/x.css",
+      "ok": true,
+      "detail": "['geweisha_pool/extension/decadeUI/extension.js', 'geweisha_pool/extension/decadeUI/info.json', 'geweisha_pool/extension/decadeUI/image/ui/a.png', 'geweisha_pool/extension/decadeUI/image/ui/same.png']"
+    },
+    {
+      "name": "L2 内容正确（.tmp 原子改名后读取）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无 .tmp_m43 残留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": ".index.json 登记 layer=L2 + origin（仓库/作者/许可证）",
+      "ok": true,
+      "detail": "{\"repo\": \"https://github.com/guaxiang/decadeUI\", \"author\": \"guaxiang\", \"license\""
+    },
+    {
+      "name": "默认不激活：activation.json 白名单不含 decadeUI",
+      "ok": true,
+      "detail": "（无 activation.json）"
+    },
+    {
+      "name": "目录条目本机状态更新（已拉取 → decadeUI，默认未激活）",
+      "ok": true,
+      "detail": "decadeUI"
+    },
+    {
+      "name": "冲突清单：image/ui/a.png（L1 已存在且 SHA 不同，默认保留 L1）",
+      "ok": true,
+      "detail": "['extension.js', 'image/ui/a.png']"
+    },
+    {
+      "name": "补充清单：theme/x.css、info.json（L1 同路径不存在）",
+      "ok": true,
+      "detail": "['info.json', 'theme/x.css']"
+    },
+    {
+      "name": "跳过清单：image/ui/same.png（SHA 相同去重）",
+      "ok": true,
+      "detail": "['image/ui/same.png']"
+    },
+    {
+      "name": "排除清单：武将立绘 / 音频默认不覆盖（保守规则）",
+      "ok": true,
+      "detail": "['audio/bgm.mp3', 'image/character/c.png']"
+    },
+    {
+      "name": "三栏清单含路径数与总字节数",
+      "ok": true,
+      "detail": "{\"覆盖\": \"0 项 / 0 B\", \"补充\": \"2 项 / 47 B\", \"保留不动\": \"2 项\", \"冲突待选\": \"2 项\"}"
+    },
+    {
+      "name": "L2 本体文件（extension.js）在白名单内，冲突默认保留夜雨核心",
+      "ok": true,
+      "detail": "['extension.js', 'image/ui/a.png']"
+    },
+    {
+      "name": "覆盖生效：L1 a.png = 一将成名新版",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "补充生效：theme/x.css 写入 L1 缺失路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "冲突默认保留：夜雨 extension.js 未被覆盖",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "白名单外全部保留：武将立绘 / 音频 / 其他素材 SHA256 前后不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "覆盖前备份 .bak_overlay/<任务ID>/夜雨UI/image/ui/a.png",
+      "ok": true,
+      "detail": "['geweisha_pool/.bak_overlay/M43-1798870700232/夜雨UI/image/ui/a.png', 'geweisha_pool/.bak_overlay/M43-1798870700232/log.json']"
+    },
+    {
+      "name": "overlay_log.json 逐条记录（路径/来源层/原 SHA256/新 SHA256/动作）",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "overlay_log.json 含补充动作记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": ".index.json 目标扩展 layer 同步为 L1+L2-overlay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "不污染 M42 上游清单与 .index.json kernel 字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤销：a.png 恢复夜雨原内容（SHA256 完全恢复）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤销：补充文件 theme/x.css 已移除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤销：保留项不受影响",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤销后 L1 全部文件与导入时逐字节一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "中途失败整批回滚：a.png 恢复原状（不半新半旧）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回滚后保留项不动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "幂等重试成功：覆盖重新落盘",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换激活 UI：decadeUI 前置白名单",
+      "ok": true,
+      "detail": "['decadeUI', '夜雨UI']"
+    },
+    {
+      "name": "activation.json 两套 UI 共存于白名单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换不搬文件：夜雨 30G 内容原地不动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换只写 activation.json 等少量清单，不重复导入 30G",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "白名单与排除表在设置页可见（默认规则保守）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "白名单可编辑（高级选项）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "将灵系统独立拉取落盘（不伪装成三合一整合包）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全程无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": 49,
+  "fail": 0,
+  "realDevice": "NOT_MEASURED（沙箱无 adb 设备，不伪造真机数据）"
+}

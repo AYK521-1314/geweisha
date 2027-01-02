@@ -11,11 +11,14 @@
  * ============================================================================ */
 const GW_BUILD = 'M37-F2';
 const GW_CACHE = 'gw-assets-v1';
+const GW_KERNEL_CACHE = 'gw-kernel-v1';
 let gwActivation = null;
 let gwNativeBase = '/data/user/0/com.geweisha.game/files/Documents';
 let gwDedupe = {};
 let gwKernelOk = true;
 let gwDisabled = false;
+/* M42：更新内核副本读路由表 {内核相对路径: 私有目录绝对路径} */
+let gwKernelFiles = null;
 let gwStats = { hits: 0, misses: 0, evictions: 0, bytes: 0 };
 let gwMeta = new Map();
 
@@ -119,6 +122,31 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(gwProbeResponse());
     return;
   }
+  /* M42：更新内核副本 / 第三方壳层副本读路由——manifest 表内路径优先走
+     私有目录副本（上游官方更新或戈帷杀第三方额外更新），再回退 APK assets。 */
+  if (gwKernelFiles && u.pathname.startsWith('/')) {
+    const kpath = decodeURIComponent(u.pathname.slice(1));
+    const knative = gwKernelFiles[kpath];
+    if (knative) {
+      const knativeUrl = '/_capacitor_file_' + gwNativeBase + '/' + String(knative).replace(/^\/+/, '');
+      const kmime = gwMime(kpath);
+      e.respondWith((async () => {
+        try {
+          const cache = await caches.open(GW_KERNEL_CACHE);
+          const hit = await cache.match(knativeUrl);
+          if (hit) return hit;
+          const res = await fetch(knativeUrl);
+          if (!res.ok) return new Response('', { status: 404 });
+          const buf = await res.arrayBuffer();
+          try { await cache.put(knativeUrl, new Response(buf, { status: 200, headers: { 'Content-Type': kmime } })); } catch (err) {}
+          return new Response(buf, { status: 200, headers: { 'Content-Type': kmime, 'Cache-Control': 'no-cache', 'X-Geweisha-Kernel-Copy': '1' } });
+        } catch (err) {
+          return new Response('', { status: 404 });
+        }
+      })());
+      return;
+    }
+  }
   if (!u.pathname.startsWith('/extension/')) return;
   /* 上游 JIT 编译的 .ts 与 ?raw/?url/?worker 请求交还上游 worker */
   if (u.searchParams.has('raw') || u.searchParams.has('url') || u.searchParams.has('worker')
@@ -199,6 +227,9 @@ self.addEventListener('message', function (ev) {
     gwKernelOk = d.kernelOk !== false;
     gwDisabled = !!d.disabled;
     gwDedupe = {};
+    /* M42：内核副本路由表随激活态一起下发 */
+    gwKernelFiles = d.kernelFiles || gwKernelFiles;
+    caches.delete(GW_KERNEL_CACHE).catch(() => {});
     self.clients.matchAll({ includeUncontrolled: true }).then(list => {
       list.forEach(c => {
         if (!c || !c.postMessage) return;
@@ -212,7 +243,13 @@ self.addEventListener('message', function (ev) {
     gwMeta = new Map();
     gwStats = { hits: 0, misses: 0, evictions: 0, bytes: 0 };
     caches.delete(GW_CACHE).catch(() => {});
+    caches.delete(GW_KERNEL_CACHE).catch(() => {});
     if (d.type === 'gw-cache-purge') gwPurgeObsolete();
+    gwPostStats();
+  } else if (d.type === 'gw-kernel') {
+    /* M42：更新中心应用/还原后单独下发内核副本路由表 */
+    gwKernelFiles = d.kernelFiles || null;
+    caches.delete(GW_KERNEL_CACHE).catch(() => {});
     gwPostStats();
   } else if (d.type === 'gw-stats') {
     gwPostStats();

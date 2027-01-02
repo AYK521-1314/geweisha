@@ -1,0 +1,287 @@
+{
+  "steps": [
+    {
+      "name": "本地版本解析自 game/update.js = 1.11.7",
+      "ok": true,
+      "detail": "{'version': '1.11.7', 'updated': False, 'from': '默认（内核随包 v1.11.7）'}"
+    },
+    {
+      "name": "远端版本与发布日期解析（GitHub Releases 兼容格式）",
+      "ok": true,
+      "detail": "v1.11.9"
+    },
+    {
+      "name": "官方更新日志原文展示",
+      "ok": true,
+      "detail": "# v1.11.9更新内容\n※ 修复若干问题并优化体验（夹具模拟官方更新日志原文"
+    },
+    {
+      "name": "包体精确大小与 assets 一致",
+      "ok": true,
+      "detail": "core=1285"
+    },
+    {
+      "name": "semver 比对判定可更新（1.11.7 → 1.11.9）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "上游差量应用完成",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "name": "更新副本落盘：game/update.js",
+      "ok": true,
+      "detail": "window.nonameUpdateVersion='1.11.9';"
+    },
+    {
+      "name": "更新副本落盘：game/newfile.js",
+      "ok": true,
+      "detail": "NEW 9"
+    },
+    {
+      "name": "更新副本落盘：character/base.js",
+      "ok": true,
+      "detail": "CHAR 9"
+    },
+    {
+      "name": "变化文件 game/core.js 已更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "严禁路径全部被差量排除（extension/ save/ index.html preload.js 壳层文件 node_modules）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "extension/ 未被上游更新触碰",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "被覆盖文件整批备份 .bak_upstream/v1.11.9/",
+      "ok": true,
+      "detail": "CHAR 7"
+    },
+    {
+      "name": "新增文件不产生备份（原本不存在）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "内核副本 manifest 写入（版本/来源/许可）",
+      "ok": true,
+      "detail": "v1.11.9"
+    },
+    {
+      "name": ".index.json kernel 字段同步到 1.11.9",
+      "ok": true,
+      "detail": "1.11.9"
+    },
+    {
+      "name": "更新后内核经副本路由生效（优先私有副本，回退 APK assets）",
+      "ok": true,
+      "detail": "window.nonameUpdateVersion='1.11.9';"
+    },
+    {
+      "name": "SW active 路径：X-Geweisha-Kernel-Copy 且 swMode=sw-active",
+      "ok": true,
+      "detail": "{'t': \"window.nonameUpdateVersion='1.11.9';\", 'h': '1', 'sw': 'sw-active'}"
+    },
+    {
+      "name": "wrapFs 读路由：内核副本优先，APK assets 回退链路可用",
+      "ok": true,
+      "detail": "window.nonameUpdateVersion='1.11.9';"
+    },
+    {
+      "name": "运行时内核覆盖表含更新文件",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "P1 全程无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "任一文件失败 → 整批任务失败",
+      "ok": true,
+      "detail": "failed"
+    },
+    {
+      "name": "回滚：先已应用的 game/update.js 副本被移除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回滚：不写 manifest，更新未生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "回滚后 .index.json kernel 仍为 1.11.7（更新失败仍可正常进游戏）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "断点续传：失败后重试整批完成",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "name": "断点续传：无 .tmp_m42 临时文件残留（原子改名收尾干净）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "journal 逐文件状态记录",
+      "ok": true,
+      "detail": "['game/update.js', 'game/core.js', 'game/newfile.js', 'character/base.js']"
+    },
+    {
+      "name": "钩子失配自动关闭注入并回退原版内核行为",
+      "ok": true,
+      "detail": "{'disabled': True, 'overlay': False, 'km': 'kernel-hook-mismatch'}"
+    },
+    {
+      "name": "钩子失配向页面发出 gw-perf-warning 用户提示",
+      "ok": true,
+      "detail": "[{'kind': 'hook-mismatch', 'kernel': '9.9.9', 'message': '上游内核 9.9.9 与壳层注入基线不一致，兼容保护已自动关闭注入并回退原版内核行为；更新功能仍可用。'}]"
+    },
+    {
+      "name": "一键还原：更新副本与 manifest 已删除（.bak_upstream 保留）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "还原保留 .bak_upstream 备份",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "还原后 .index.json kernel 回到 1.11.7",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第三方壳层更新应用完成",
+      "ok": true,
+      "detail": "shell-done"
+    },
+    {
+      "name": "壳层副本落盘 geweisha_pool/shell/files/",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local-manifest.json 独立清单（channel 标注第三方）",
+      "ok": true,
+      "detail": "M42.1"
+    },
+    {
+      "name": "第三方独立备份 .bak_update/M42.1/",
+      "ok": true,
+      "detail": "['geweisha_pool/.bak_update/M42.1/geweisha_lobby.js']"
+    },
+    {
+      "name": "通道隔离：第三方更新不产生上游 manifest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "通道隔离：第三方更新不污染 .index.json / activation.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第三方条目 SHA256 校验失败即拒绝",
+      "ok": true,
+      "detail": "SHA256 校验失败：geweisha_lobby.js"
+    },
+    {
+      "name": "第三方独立回滚：副本未残留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第三方回滚不写清单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "暂停：进度保持，可断点续传",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "取消：任务置为已取消",
+      "ok": true,
+      "detail": "cancelled"
+    },
+    {
+      "name": "取消：整批回滚，未生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "差量计划按上游要求选择 full.zip / core.zip",
+      "ok": true,
+      "detail": "变化文件含 core.zip 未覆盖内容（如图片/音频），按上游要求使用 noname.full.zip 差量"
+    },
+    {
+      "name": "取消后 image/new.png 未残留（full.zip 路径差量被回滚）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空间预检不足即拒绝（含备份余量 1.6x）",
+      "ok": true,
+      "detail": "空间预检不足：需约 84.80000000000001 B（含备份余量），可用约 10 B"
+    },
+    {
+      "name": "用户自定义更新源已并入多源列表",
+      "ok": true,
+      "detail": "['custom', 'github', 'ghproxy', 'selfcache']"
+    },
+    {
+      "name": "自定义源优先成功返回",
+      "ok": true,
+      "detail": "自定义更新源"
+    },
+    {
+      "name": "仅提供 sourcecode 包时拒绝更新（严禁 pr-branch/sourcecode 覆盖）",
+      "ok": true,
+      "detail": "该 release 未提供 noname.full.zip / noname.core.zip，禁止用 sourceco"
+    },
+    {
+      "name": "自定义第三方清单地址生效",
+      "ok": true,
+      "detail": "shell-done"
+    },
+    {
+      "name": "设置页更新中心 UI（两张独立卡片/还原/第三方按钮）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "设置页合规口径：不连三国杀官方（游卡）服务器与商业服务",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "设置页无「不连官服」混用表述残留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "更新中心独立页签入口（07 更新中心）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pass": 56,
+  "fail": 0,
+  "realDevice": "NOT_MEASURED（沙箱无 adb 设备，不伪造真机数据）"
+}

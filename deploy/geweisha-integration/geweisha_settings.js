@@ -1,4 +1,3 @@
-
 const B = window.GeweishaBridge;
 let lastProbe = null, busy = false;
 const $ = id => document.getElementById(id);
@@ -191,6 +190,9 @@ window.Geweisha = {
       return;
     }
     if(t==='perfStatus'){renderPerf(typeof d==='string'?JSON.parse(d):d);return;}
+    else if(t==='upStatus'){renderUp(typeof d==='string'?JSON.parse(d):d);return;}
+    else if(t==='publicStatus'){renderPublicStatus(typeof d==='string'?JSON.parse(d):d);return;}
+    else if(t==='overlayStatus'){renderOverlayStatus(typeof d==='string'?JSON.parse(d):d);return;}
     else if(t==='perfTier'){refreshPerf();toast('已切换为「'+d.label+'」：只改 activation.json 与挂载，原文件不动');return;}
     else if(t==='perfGovernance'){refreshPerf();return;}
     else if(t==='perfCache'){refreshPerf();return;}
@@ -702,7 +704,113 @@ function switchPage(key){
   if(key==='rooms')refreshRoster();
   if(key==='netdisk')ndRefreshSum();
   if(key==='perf')refreshPerf();
+  if(key==='update')refreshUp();
+  if(key==='public')refreshPublic();
 }
+
+/* ===================== M42 双通道更新中心 ===================== */
+let UPD=null;
+function upFmtDur(s){s=Math.max(0,Math.round(s||0));return s>=3600?Math.floor(s/3600)+'时'+Math.floor(s%3600/60)+'分':(s>=60?Math.floor(s/60)+'分'+s%60+'秒':s+'秒');}
+function upDate(x){if(!x)return '—';try{return new Date(x).toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});}catch(e){return x;}}
+function renderUp(s){
+  UPD=s;
+  const R=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
+  const kv=s.local||{}, rv=s.remote||{};
+  R('upKv','libnoname/noname v'+(kv.version||'—')+(kv.updated?'（已从上游官方更新）':'（上游官方，GPL-3.0）'));
+  R('upSv','戈帷杀 '+(s.shellVersion||'M42（第三方增量）'));
+  R('upLocalV','v'+(kv.version||'—')+(kv.updated?'（已从上游官方更新）':'')+(kv.from?' · 来源 '+kv.from:''));
+  if(rv&&rv.tag){
+    R('upRemoteV','v'+rv.version+(rv.hasUpdate?'（可更新）':'（已是最新）'));
+    R('upPubAt',upDate(rv.publishedAt));
+    R('upSrcUsed',s.sourceUsed||rv.sourceId||'—');
+    R('upAssets',[(rv.coreZip&&rv.coreZip.size?fmt(rv.coreZip.size)+'（core.zip）':null),(rv.fullZip&&rv.fullZip.size?fmt(rv.fullZip.size)+'（full.zip）':null)].filter(Boolean).join(' · ')||'—');
+    R('upCompat',rv.hasUpdate?'待确认：更新前壳层会校验注入钩子基线，失配自动关闭注入并回退原版内核行为':'与当前壳层兼容');
+    const lk=$('upLink');if(lk)lk.innerHTML=rv.htmlUrl?'<a href="'+esc(rv.htmlUrl)+'" target="_blank" style="color:#a9d8cc">GitHub Release 页</a>':'—';
+    if(rv.body)$('upLog').textContent=rv.body;
+    $('upApplyBtn').disabled=!rv.hasUpdate||s.running;
+    $('upLaterBtn').disabled=!rv.hasUpdate;
+    $('upIgnoreBtn').disabled=!rv.hasUpdate;
+  }else{
+    R('upRemoteV','未检查'+(s.phase==='check-failed'?'（多源均失败：'+(s.lastError||'')+'，已静默记日志）':''));
+  }
+  R('upShRemoteV',s.shellRemote?('v'+s.shellRemote.version):'未检查（检查上游更新时会一并获取第三方清单）');
+  if(s.shellRemote&&Array.isArray(s.shellRemote.items)){
+    R('upShItems',s.shellRemote.items.map(i=>('【'+(i.category||'更新')+'】'+i.path)).join('；'));
+    R('upShSize',fmt(s.shellRemote.items.reduce((a,i)=>a+(i.size||0),0)));
+    $('upShApplyBtn').disabled=s.running;
+  }else R('upShSize','—');
+  /* 进度条 */
+  const p=s.progress||{},prog=$('upProg');
+  const show=s.running&&['downloading','planning','confirm'].includes(s.phase);
+  prog.className='up-prog'+(show?' on':'');
+  const pct=p.totalBytes?Math.min(100,Math.round(p.doneBytes/p.totalBytes*100)):(s.phase==='done'||s.phase==='shell-done'?100:0);
+  $('upBarFill').style.width=pct+'%';
+  R('upProgFile',(s.channel==='upstream'?'上游本体':'第三方壳层')+' · '+(p.currentFile||'—')+' · '+(p.fileIndex||0)+'/'+(p.fileCount||0));
+  R('upProgBytes',fmt(p.doneBytes)+' / '+fmt(p.totalBytes));
+  R('upProgSpeed',fmt(p.speedBps)+'/s');
+  R('upProgEta',p.speedBps>0?'剩余 '+upFmtDur(p.etaSec):'剩余 —');
+  $('upPauseBtn').textContent=s.paused?'继续':'暂停';
+  /* 消息行 */
+  let msg='';
+  if(s.phase==='done')msg='上游本体更新完成：重启游戏生效（可在顶部「重载引擎」或退出重进，不强制）。';
+  else if(s.phase==='shell-done')msg='第三方壳层更新完成：重启游戏生效，不强制重启。';
+  else if(s.phase==='failed')msg='更新失败：'+(s.lastError||'')+'。已整批回滚，游戏仍可正常进入。';
+  else if(s.phase==='cancelled')msg='已取消：已落盘部分回滚，游戏仍可正常进入。';
+  else if(s.phase==='paused')msg='已暂停：进度已保存，可断点续传。';
+  else if(s.phase==='uptodate')msg='本地已是该版本，无需更新。';
+  else if(s.phase==='restored')msg='已还原到 v1.11.7 上游本体（APK 内置基线）；.bak_upstream 备份保留。';
+  else if(s.phase==='checking')msg='正在多源检查上游官方更新…';
+  else if(s.phase==='planning')msg='正在读取官方 release 压缩包中央目录，与本地逐文件 SHA256 差量比对…';
+  else if(s.phase==='shell-uptodate')msg='第三方壳层已是最新。';
+  else if(s.lastError)msg=s.lastError;
+  R('upMsg',msg);
+  $('upRestoreBtn').disabled=s.running;
+  $('upCheckBtn').disabled=s.running;
+  /* 自动检查与源选择 */
+  const ac=$('upAutoChk');if(ac)ac.checked=s.autoCheck!==false;
+  const sel=$('upSrcSel');
+  if(sel&&!sel.options.length&&(s.sources||[]).forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.label+'（'+x.id+'）';sel.appendChild(o);}));
+}
+async function refreshUp(){
+  if(!upCall('extUpStatus'))return;
+  try{renderUp(JSON.parse(B.extUpStatus()));}catch(e){}
+  if(!UPD||!UPD.remote){try{if(upCall('extUpCheck'))B.extUpCheck('force');}catch(e){}}
+}
+function upCall(m){return B&&typeof B[m]==='function';}
+function bindUp(){
+  $('upCheckBtn').onclick=()=>{if(!upCall('extUpCheck'))return toast('更新中心需在应用内使用',true);toast('正在检查上游官方更新…');B.extUpCheck('force');};
+  $('upApplyBtn').onclick=()=>{
+    if(!upCall('extUpApply'))return;
+    const r=UPD&&UPD.remote;
+    const risk=(r&&r.tag&&upSemverMajor(r.version,(UPD.local&&UPD.local.version)||''))?'⚠ 上游为大版本更新，可能与当前壳层不兼容（确认后壳层钩子失配会自动关闭注入并回退原版内核行为）。':'本次将只更新 libnoname/noname 本体文件，不动 extension/、键位预设、云存档与用户素材；更新前整批备份、失败整批回滚。';
+    if(!confirm('立即更新上游本体到 '+(r?r.tag:'')+'？\n\n'+risk))return;
+    B.extUpApply(JSON.stringify({channel:'upstream'}));
+  };
+  $('upLaterBtn').onclick=()=>toast('已选择稍后提醒，本次会话不再自动弹出。');
+  $('upIgnoreBtn').onclick=()=>{if(UPD&&UPD.remote&&upCall('extUpIgnore')){B.extUpIgnore(UPD.remote.tag);toast('已忽略 '+UPD.remote.tag+'，可再次点击「检查上游更新」恢复提示。');}};
+  $('upRestoreBtn').onclick=()=>{
+    if(!upCall('extUpRestore'))return;
+    if(!confirm('一键还原到 v1.11.7 上游本体？\n\n将删除更新内核副本并回退 APK 内置基线；extension/、存档、键位与用户素材不受影响；.bak_upstream 备份保留。'))return;
+    B.extUpRestore();
+  };
+  $('upShCheckBtn').onclick=()=>{if(upCall('extUpCheck')){B.extUpCheck('force');toast('正在检查第三方更新清单…');}};
+  $('upShApplyBtn').onclick=()=>{
+    if(!upCall('extUpApply'))return;
+    if(!confirm('更新戈帷杀第三方壳层？\n\n仅覆盖壳层自有文件，独立备份 .bak_update/、独立回滚，与上游官方更新通道完全隔离。'))return;
+    B.extUpApply(JSON.stringify({channel:'shell'}));
+  };
+  $('upPauseBtn').onclick=()=>{if(upCall('extUpPause'))B.extUpPause(!(UPD&&UPD.paused)?'1':'0');};
+  $('upCancelBtn').onclick=()=>{if(confirm('取消本次更新？已落盘部分将回滚。')&&upCall('extUpCancel'))B.extUpCancel();};
+  const ac=$('upAutoChk');
+  if(ac)ac.onchange=()=>{if(upCall('extUpAutoSet'))B.extUpAutoSet(ac.checked?'1':'0');};
+  $('upSrcSave').onclick=()=>{
+    if(!upCall('extUpSetSource'))return;
+    const api=($('upSrcApi').value||'').trim(),dl=($('upSrcDl').value||'').trim(),shell=($('upSrcShell').value||'').trim();
+    B.extUpSetSource(JSON.stringify(api?{api,dl,shell}:{}, null));
+    toast(api?'自定义更新源已保存，多源切换时优先尝试。':'自定义更新源已清除，恢复默认多源。');
+  };
+}
+function upSemverMajor(a,b){const pa=String(a).split('.'),pb=String(b).split('.');return +pa[0]>+pb[0]||(+pa[0]===+pb[0]&&+pa[1]>+pb[1]);}
 function ndRefreshSum(){
   if(typeof document.querySelectorAll!=='function')return;
   const picks=[...document.querySelectorAll('.nd-pick:checked:not(:disabled)')];
@@ -909,6 +1017,8 @@ function bindPerf(){
 function initShell(){
   if(typeof document.querySelectorAll!=='function')return;
   bindPerf();
+  bindUp();
+  bindPublic();
   document.querySelectorAll('.nav-item[data-go]').forEach(b=>b.onclick=()=>switchPage(b.dataset.go));
   document.querySelectorAll('.src-card[data-src]').forEach(c=>c.onclick=()=>{
     document.querySelectorAll('.src-card').forEach(x=>x.className='src-card'+(x===c?' active':''));
@@ -946,3 +1056,332 @@ refresh();
 m30Init();
 ndRefreshSum();
 try{renderAccount(JSON.parse(B.m32AccountStatus()));}catch(e){}
+try{if(upCall('extUpStatus'))renderUp(JSON.parse(B.extUpStatus()));}catch(e){}
+try{if(pbCall('extPublicCatalog'))renderPublic(JSON.parse(B.extPublicCatalog()));}catch(e){}
+try{if(pbCall('extOverlayStatus'))renderOverlayStatus(JSON.parse(B.extOverlayStatus()));}catch(e){}
+
+
+/* ==================== M35 · 商业大作级渲染覆盖层 ====================
+   不改动上方任何原生桥接调用与事件处理；仅覆写四个渲染函数与快捷键。 */
+(function () {
+  const $ = id => document.getElementById(id);
+  const put = (id, val) => { const el = $(id); if (el) el.innerHTML = val; };
+
+  /* 已装扩展库：藏品卡网格，一键启停 / 删除，停用灰显 */
+  window.refresh = function () {
+    if (!B) { put('stat', '浏览器预览模式（无原生桥）'); return; }
+    try {
+      const d = JSON.parse(B.extState());
+      const s = d.status || {}, list = d.list || [];
+      const statLine = '已安装 <b>' + (s.installed || 0) + '</b> · 已启用 <b>' + (s.enabled || 0) + '</b> · 占用 <b>' + fmt(s.usedBytes) + '</b>';
+      put('stat', statLine);
+      put('hubStat', statLine);
+      put('coreImportState', '已装 ' + (s.installed || 0) + ' 项');
+      if ($('srcPreset')) $('srcPreset').textContent = d.preset
+        ? ('已合入 ' + d.preset.keys + ' 键 / 键位 ' + d.preset.keybindCount + ' 项')
+        : '随包自动识别设置预设';
+      if ($('srcTarget')) $('srcTarget').textContent = '应用私有目录 noname/extension/ · 已安装 ' + (s.installed || 0) + ' 项';
+      if ($('pickSavedDir')) $('pickSavedDir').disabled = !d.savedTree;
+      if ($('dirHint')) $('dirHint').innerHTML = '可一次勾选 3.9G 懒人包 APK、29G 全量资源包、3.05G 更新包与「无名杀-数据」键位预设；<b>仅安装 extension/ 段</b>，本体段不进清单不落盘，全程应用私有目录。';
+      if ($('presetInfo') && d.preset) {
+        $('presetInfo').textContent = '设置预设已合入：' + d.preset.keys + ' 键 / 键位 ' + d.preset.keybindCount + ' 项 / 扩展清单 ' + d.preset.extensions + ' 项';
+      }
+      if (!list.length) { put('installedBox', '<div class="note">暂无已安装扩展。选择上方来源即可一键导入。</div>'); return; }
+      let h = '<div class="ext-grid">';
+      for (const e of list) {
+        h += '<div class="ext-tile' + (e.enabled ? '' : ' off') + '">'
+          + '<div class="et-head"><span class="et-name" title="' + esc(e.name) + '">' + esc(e.name) + '</span>'
+          + '<span class="tag' + (e.enabled ? ' jade' : '') + '">' + (e.enabled ? '已启用' : '已停用') + '</span></div>'
+          + '<div class="et-meta">' + fmt(e.bytes) + ' · ' + e.files + ' FILES</div>'
+          + '<div class="et-act">'
+          + '<button class="sm ' + (e.enabled ? '' : 'secondary') + '" data-en="' + esc(e.name) + '" data-on="' + (e.enabled ? '0' : '1') + '">' + (e.enabled ? '停用' : '启用') + '</button>'
+          + '<button class="sm danger" data-del="' + esc(e.name) + '">删除</button>'
+          + '</div></div>';
+      }
+      put('installedBox', h + '</div>');
+    } catch (e) { put('stat', '状态读取失败：' + esc(e.message)); }
+  };
+
+  /* M40：批量清单由 geodes_settings.js 的 renderBatch 独占渲染，不覆写 */
+  /* 扩展市场：Steam 工坊式藏品网格卡 + 快速查看 */
+  MK.qvIndex = -1;
+  function qvIds() {
+    const q = ($('marketSearch').value || '').trim().toLowerCase();
+    const cat = MK.category || 'all';
+    return ((MK.data && MK.data.items) || []).filter(it => {
+      if (cat !== 'all' && !String([it.name, it.summary, it.category, it.tags].join(' ')).includes(cat)) return false;
+      return !q || [it.name, it.id, it.license, it.summary, it.category].some(x => String(x || '').toLowerCase().includes(q));
+    });
+  }
+  function qvOpen(idx) {
+    const list = qvIds();
+    if (!list.length) return;
+    MK.qvIndex = (idx + list.length) % list.length;
+    const it = list[MK.qvIndex];
+    put('qvKicker', 'QUICK VIEW · ' + (MK.qvIndex + 1) + ' / ' + list.length + ' · ' + esc(it.author || 'COMMUNITY'));
+    put('qvTitle', it.name);
+    put('qvBody', marketDetailHtml(it));
+    const mask = $('mkQuickView');
+    if (mask) mask.classList.add('open');
+  }
+  function qvClose() { const m = $('mkQuickView'); if (m) m.classList.remove('open'); }
+  window.marketRender = function () {
+    const list = qvIds();
+    if (!list.length) { put('marketList', '<div class="note" style="grid-column:1/-1">无匹配条目。</div>'); return; }
+    let h = '';
+    list.forEach((it, idx) => {
+      const st = it.stats || {};
+      const size = st.bytes != null ? fmt(st.bytes) : (it.releaseBytes ? fmt(it.releaseBytes) : '—');
+      const cnt = st.characters != null ? (st.characters + ' 武将') : '统计未提供';
+      h += '<article class="mk-card" data-mk-card="' + idx + '">'
+        + '<div class="mk-band"><span>' + String(idx + 1).padStart(2, '0') + ' / WORKSHOP</span>'
+        + '<span>' + (it.hasStats ? '<span class="tag jade">已预分析</span>' : '<span class="tag">清单收录</span>') + '</span></div>'
+        + '<h3 title="' + esc(it.name) + '">' + esc(it.name) + '</h3>'
+        + '<div class="mk-summary">' + esc(it.summary || '社区扩展内容，详情见快速查看。') + '</div>'
+        + '<div class="mk-foot"><span>' + esc(size) + ' · ★' + (it.stars == null ? '—' : it.stars) + '</span>'
+        + '<span>' + esc(it.license || '未标注') + '</span></div>'
+        + '<button class="quick" data-mk-qv="' + idx + '" title="快速查看">⌕</button>'
+        + '</article>';
+    });
+    if (MK.open.size) {
+      const first = list.find(x => MK.open.has(x.id));
+      if (first) h += '<div class="mk-detail-wrap">' + marketDetailHtml(first) + '</div>';
+    }
+    put('marketList', h);
+  };
+  /* 卡片点击打开快速查看；详情按钮/下载/复制保持原委托 */
+  $('marketList').addEventListener('click', e => {
+    const qv = e.target.closest('button[data-mk-qv]');
+    if (qv) { e.stopPropagation(); qvOpen(Number(qv.dataset.mkQv)); return; }
+    const card = e.target.closest('[data-mk-card]');
+    if (card && !e.target.closest('button')) qvOpen(Number(card.dataset.mkCard));
+  });
+  $('mkQuickView').addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'qvClose') qvClose();
+    else if (t.id === 'qvPrev') qvOpen(MK.qvIndex - 1);
+    else if (t.id === 'qvNext') qvOpen(MK.qvIndex + 1);
+    else if (t.dataset.mkDl) {
+      if (B && B.marketDownload) B.marketDownload(t.dataset.mkDl); else window.open(t.dataset.mkDl, '_blank');
+      toast('已调起系统下载器；下载完成后回到「一键导入」安装');
+    } else if (t.dataset.mkCopy) {
+      const ok = (B && B.marketCopy) ? B.marketCopy(t.dataset.mkCopy) === 'ok' : false;
+      toast(ok ? '已复制仓库地址：' + t.dataset.mkCopy : '复制失败：' + t.dataset.mkCopy, !ok);
+    }
+  });
+  $('mkQuickView').addEventListener('click', e => { if (e.target.id === 'mkQuickView') qvClose(); });
+
+  /* 网盘文件浏览：卡槽行，保留 .nd-pick 与 data-nd 契约 */
+  window.m30ListAccept = function (d) {
+    ND.busy = false;
+    ND.dir = d.dir || '/'; ND.items = d.entries || []; $('m30Dir').value = ND.dir;
+    $('m30ListMeta').textContent = '目录 ' + ND.dir + ' · ' + ND.items.length + ' 项' + (d.hasMore ? '（可继续浏览/搜索）' : '');
+    let h = '';
+    for (const it of ND.items) {
+      const data = esc(JSON.stringify({ id: it.id, name: it.name, size: it.size, path: it.path }));
+      const badge = it.dir ? '目录' : (it.kind === 'preset' ? '设置预设' : (it.kind === '7z' ? '7z（需解压）' : (it.importable ? it.kind.toUpperCase() : '非扩展包')));
+      const canPick = !it.dir && (it.kind === 'zip' || it.kind === 'apk' || it.kind === 'preset');
+      h += '<div class="nd-row">'
+        + (it.dir ? '<button class="sm secondary" data-nd-dir="' + esc(it.path || it.name) + '">进入</button>'
+                  : '<input type="checkbox" class="nd-pick" data-nd="' + data + '"' + (canPick ? '' : ' disabled') + '>')
+        + '<span class="nm">' + (it.dir ? '<i class="dir-dot"></i>' : '') + esc(it.name) + '</span>'
+        + '<span class="tag' + (canPick || it.dir ? ' jade' : '') + '">' + esc(badge) + '</span>'
+        + '<span class="mono note">' + (it.size != null ? fmt(it.size) : '—') + '</span>'
+        + '</div>';
+    }
+    put('m30List', h || '<div class="note">该目录为空。</div>');
+    refreshM30Buttons();
+    ndRefreshSum();
+  };
+
+  /* 市场清单就绪后联动首屏角标 */
+  const origMarketAccept = window.marketAccept;
+  window.marketAccept = function (data, fromCache) {
+    origMarketAccept(data, fromCache);
+    put('coreMarketState', (data.items || []).length + ' 仓已收录');
+  };
+
+  /* 游戏式快捷操作：1–6 分页 / ESC 关闭浮层或返回发现 / Q 快速查看 */
+  document.addEventListener('keydown', e => {
+    if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') {
+      if ($('mkQuickView') && $('mkQuickView').classList.contains('open')) qvClose();
+      else switchPage('hub');
+    } else if (e.key >= '1' && e.key <= '6') {
+      const keys = ['hub', 'import', 'market', 'netdisk', 'rooms', 'cloud'];
+      switchPage(keys[Number(e.key) - 1]);
+    } else if ((e.key === 'q' || e.key === 'Q') && $('marketSearch')) {
+      qvOpen(Math.max(0, MK.qvIndex));
+    }
+  });
+})();
+
+
+/* ===================== M43 上游公开扩展源 + 分层定向合成 ===================== */
+function pbCall(fn){return typeof B!=='undefined'&&B&&typeof B[fn]==='function';}
+let PB={data:null,plan:null,lastTask:null,busy:false};
+function pbEsc(s){return esc(String(s==null?'':s));}
+function renderPublic(cat){
+  PB.data=cat;
+  const el=$('pbList');if(!el)return;
+  const items=cat.items||[];
+  el.innerHTML=items.map(it=>{
+    const pulled=it.pulled;
+    return '<div class="pb-card" data-pb="'+pbEsc(it.id)+'">'
+      +'<h4>'+pbEsc(it.name)+'</h4>'
+      +'<div class="src">'+pbEsc((it.author||'未知作者')+' · '+String(it.repo||'').replace(/^https?:\/\//,''))+'</div>'
+      +'<div class="pb-kv">'
+      +'<span class="k">原作者</span><span class="v">'+pbEsc(it.author)+'</span>'
+      +'<span class="k">原仓库</span><span class="v"><a href="'+pbEsc(it.repo)+'" target="_blank">'+pbEsc(it.repo)+'</a></span>'
+      +'<span class="k">许可证</span><span class="v">'+pbEsc(it.license)+'</span>'
+      +'<span class="k">版本号</span><span class="v">'+pbEsc(it.version)+'</span>'
+      +'<span class="k">精确大小</span><span class="v" data-pbsize="'+pbEsc(it.id)+'">'+pbEsc(it.sizeNote)+'</span>'
+      +'<span class="k">来源声明</span><span class="v">社区公开第三方扩展 · 仅登记来源与索引 · 由玩家自行获取 · 素材版权归原作者</span>'
+      +'<span class="k">本机状态</span><span class="v">'+(pulled?('已拉取 → '+pbEsc(pulled.extName)+'（'+fmt(pulled.bytes||0)+'，默认未激活）'):'未拉取')+'</span>'
+      +'</div>'
+      +'<div class="pb-compat">'+pbEsc(it.compat)+'：'+pbEsc(it.note)+'</div>'
+      +'<div class="pb-actions">'
+      +'<button class="secondary" data-pbprev="'+pbEsc(it.id)+'">查看拉取预览</button>'
+      +'<button class="primary" data-pbpull="'+pbEsc(it.id)+'"'+(pulled?' disabled':'')+'>从原仓库拉取</button>'
+      +'<button class="secondary" data-pbopen="'+pbEsc(it.id)+'">打开原仓库</button>'
+      +'</div></div>';
+  }).join('')||'<p class="note">目录为空。</p>';
+  el.querySelectorAll('[data-pbprev]').forEach(b=>b.onclick=()=>pbPreview(b.dataset.pbprev));
+  el.querySelectorAll('[data-pbpull]').forEach(b=>b.onclick=()=>pbPull(b.dataset.pbpull,b));
+  el.querySelectorAll('[data-pbopen]').forEach(b=>b.onclick=()=>{
+    const it=(PB.data.items||[]).filter(x=>x.id===b.dataset.pbopen)[0];
+    if(it)window.open(it.repo,'_blank');
+  });
+  renderOverlaySelects();
+}
+async function pbPreview(id){
+  if(!pbCall('extPublicPreview')){toast('预览需在应用内使用',true);return;}
+  try{
+    const p=JSON.parse(B.extPublicPreview(id));
+    toast('预览：'+p.name+' · '+(p.sizeBytes!=null?fmt(p.sizeBytes):p.sizeNote)+' · '+p.license+' · '+p.version);
+    const el=document.querySelector('[data-pbsize="'+id+'"]');
+    if(el)el.textContent=p.sizeBytes!=null?fmt(p.sizeBytes):p.sizeNote;
+  }catch(e){toast('预览失败：'+e.message,true);}
+}
+function pbPull(id,btn){
+  if(!pbCall('extPublicPull')){toast('拉取需在应用内使用',true);return;}
+  if(PB.busy)return;
+  PB.busy=true;if(btn)btn.disabled=true;
+  try{B.extPublicPull(id);}catch(e){PB.busy=false;if(btn)btn.disabled=false;toast('拉取失败：'+e.message,true);}
+}
+function renderPublicStatus(d){
+  PB.busy=false;
+  if(d.phase==='pulled'){
+    toast('已拉取：'+(d.extName||'')+'（'+fmt(d.bytes||0)+'，默认未激活）；已登记 .index.json layer=L2 与来源信息');
+    refreshPublic();
+  }else if(d.phase==='failed')toast('拉取失败：'+(d.error||''),true);
+  else if(d.phase==='pulling')toast('正在从原仓库拉取：'+(d.name||d.id||'')+' …');
+}
+function refreshPublic(){
+  if(!pbCall('extPublicCatalog'))return;
+  try{renderPublic(JSON.parse(B.extPublicCatalog()));}catch(e){}
+}
+function renderOverlaySelects(){
+  const l2sel=$('ovL2'),l1sel=$('ovL1');
+  if(!l2sel||!l1sel)return;
+  let names=[];
+  if(pbCall('extInstalledNames')){
+    try{names=JSON.parse(B.extInstalledNames())||[];}catch(e){}
+  }
+  if(!names.length){
+    try{names=(JSON.parse(B.extRoster()||'[]')||[]).map(x=>x.name);}catch(e){}
+  }
+  const isL2=n=>/decadeui|10thjl|一将|原十周年/i.test(n);
+  const l2n=names.filter(isL2),l1n=names.filter(n=>!isL2(n));
+  const opt=(a,ph)=>a.length?a.map(n=>'<option value="'+pbEsc(n)+'">'+pbEsc(n)+'</option>').join(''):('<option value="">'+ph+'</option>');
+  l2sel.innerHTML=opt(l2n,'（尚未拉取公开扩展）');
+  l1sel.innerHTML=opt(l1n.length?l1n:names.filter(n=>!l2n.includes(n)),'（尚无已导入扩展）');
+}
+function ovPlan(){
+  if(!pbCall('extOverlayPlan')){toast('定向合成需在应用内使用',true);return;}
+  const l2=$('ovL2').value,t1=$('ovL1').value;
+  if(!l2||!t1){toast('请先选择 L2 UI 扩展与目标 L1 扩展',true);return;}
+  try{
+    const p=JSON.parse(B.extOverlayPlan(JSON.stringify({l2:l2,targets:[t1]})));
+    PB.plan={l2:l2,targets:[t1],raw:p};
+    const pl=p.plan||{};
+    $('ovCols').style.display='grid';
+    $('ovN1').textContent=(pl.overlay||[]).length+' 项';
+    $('ovB1').textContent=fmt((pl.overlay||[]).reduce((a,x)=>a+(x.size||0),0));
+    $('ovN2').textContent=(pl.add||[]).length+' 项';
+    $('ovB2').textContent=fmt((pl.add||[]).reduce((a,x)=>a+(x.size||0),0));
+    $('ovN3').textContent=(pl.keep||[]).length+' 项';
+    $('ovB3').textContent='白名单外与冲突保留项均不动';
+    const det=[];
+    det.push('【覆盖】'+((pl.overlay||[]).map(x=>x.target+'/'+x.rel).join('\n')||'无'));
+    det.push('【补充】'+((pl.add||[]).map(x=>x.target+'/'+x.rel).join('\n')||'无'));
+    det.push('【冲突待选·默认保留L1】'+((pl.conflicts||[]).map(x=>x.target+'/'+x.rel+'（原 '+String(x.oldSha256||'').slice(0,8)+' / 新 '+String(x.newSha256||'').slice(0,8)+'）').join('\n')||'无'));
+    det.push('【跳过·SHA相同】'+((pl.skip||[]).length)+' 项');
+    det.push('【排除·白名单外保留】'+((pl.excluded||[]).length)+' 项');
+    $('ovDetail').textContent=det.join('\n\n');
+    $('ovDetail').style.display='block';
+    $('ovConfRow').style.display=(pl.conflicts||[]).length?'flex':'none';
+    $('ovApplyBtn').disabled=!((pl.overlay||[]).length||(pl.add||[]).length);
+    $('ovMsg').textContent='预览完成：'+p.summary['覆盖']+' · '+p.summary['补充']+' · '+p.summary['保留不动']+' · '+p.summary['冲突待选'];
+  }catch(e){toast('预览失败：'+e.message,true);}
+}
+function ovApply(){
+  if(!pbCall('extOverlayApply'))return;
+  if(!PB.plan){toast('请先生成三栏预览',true);return;}
+  const takeNew=$('ovTakeNew')&&$('ovTakeNew').checked;
+  const pl=PB.plan.raw.plan;
+  const decisions={};
+  if(takeNew)(pl.conflicts||[]).forEach(c=>{decisions[c.rel]='new';});
+  try{
+    B.extOverlayApply(JSON.stringify({l2:PB.plan.l2,targets:PB.plan.targets,decisions:decisions}));
+    $('ovApplyBtn').disabled=true;
+    toast('正在执行定向覆盖（.tmp 原子写 + 整批可回滚）…');
+  }catch(e){toast('执行失败：'+e.message,true);}
+}
+function renderOverlayStatus(d){
+  if(d.phase==='done'){
+    PB.lastTask=d.taskId;$('ovUndoBtn').disabled=false;
+    toast('定向覆盖完成：覆盖 '+(d.overlay||0)+' 项 / 补充 '+(d.add||0)+' 项 / 冲突保留 '+(d.conflicts||0)+' 项；已清理 SW 缓存');
+    refreshPublic();$('ovSwitchBtn').disabled=false;
+  }else if(d.phase==='failed')toast('定向覆盖失败（已整批回滚恢复 L1 原状）：'+(d.error||''),true);
+  else if(d.phase==='undone'){toast('已撤销：恢复 '+d.restored+' 项，夜雨原 UI 与被覆盖文件 SHA256 已还原');$('ovUndoBtn').disabled=true;refreshPublic();}
+  else if(d.phase==='switched'){toast('已切换激活 UI：'+(d.ui||'')+'（只换激活清单与挂载，不搬文件、不重导 30G）');}
+  else if(d.phase==='planning'||d.phase==='applying'||d.phase==='undo')toast('定向合成进行中：'+d.phase);
+}
+function ovUndo(){
+  if(!pbCall('extOverlayUndo'))return;
+  try{B.extOverlayUndo(PB.lastTask||'');}catch(e){toast('撤销失败：'+e.message,true);}
+}
+function ovSwitch(){
+  if(!pbCall('extOverlaySwitchUi'))return;
+  const name=$('ovL2').value;
+  if(!name){toast('请选择要前置激活的 UI 扩展',true);return;}
+  try{
+    const r=JSON.parse(B.extOverlaySwitchUi(JSON.stringify({name:name})));
+    toast('已切换：'+r.ui+' 前置激活（白名单 '+r.whitelist.length+' 项）');
+  }catch(e){toast('切换失败：'+e.message,true);}
+}
+function renderOverlayTables(st){
+  const el=$('ovAdv');if(!el)return;
+  el.textContent='白名单（允许覆盖）：'+(st.allow||[]).join('、')
+    +'\n排除表（默认不覆盖）：'+(st.exclude||[]).join('、')
+    +'\n特例放行文件：'+(st.extraFiles||[]).join('、')
+    +'\n高级编辑：localStorage geweisha.overlayAllow / geweisha.overlayExclude（JSON 数组，改后重开设置页生效）；默认规则保守。';
+}
+function bindPublic(){
+  const plan=$('ovPlanBtn');if(plan)plan.onclick=ovPlan;
+  const app=$('ovApplyBtn');if(app)app.onclick=ovApply;
+  const undo=$('ovUndoBtn');if(undo)undo.onclick=ovUndo;
+  const sw=$('ovSwitchBtn');if(sw)sw.onclick=ovSwitch;
+  const adv=$('ovAdvBtn');if(adv)adv.onclick=()=>{
+    if(!pbCall('extOverlayStatus'))return;
+    try{
+      const st=JSON.parse(B.extOverlayStatus());
+      renderOverlayTables(st);
+      $('ovAdv').style.display='block';
+      PB.lastTask=PB.lastTask||st.lastTask;
+      if(PB.lastTask)$('ovUndoBtn').disabled=false;
+    }catch(e){toast('读取白名单失败：'+e.message,true);}
+  };
+}

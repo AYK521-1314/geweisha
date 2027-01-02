@@ -28,6 +28,7 @@
   var st = {
     activation: null, index: null, assetInfo: null, nativeBase: '',
     kernelOk: true, disabled: false, virtual: null, cache: { hits: 0, misses: 0, evictions: 0 },
+    kernel: { manifest: null, shellManifest: null, files: {}, hookMismatch: null },
     bootStart: performance.now ? performance.now() : Date.now(),
     indexMs: 0, activateMs: 0, assetList: null, ready: null,
     sw: {
@@ -123,20 +124,27 @@
     try { return JSON.parse(decodeText(txt)); } catch (e) { return null; }
   }
   function detectKernel() {
-    var found = '';
+    /* M43 修复：detectKernel → GeweishaBridge.extPerfStatus()（async perfStatus）
+       会同步启动 perfStatus → readActivation → rt().applyActivation → detectKernel
+       的微任务递归链，重入时必须短路返回，否则饿死全部宏任务（页面卡死）。 */
+    if (st._detecting) return st.kernelOk;
+    st._detecting = true;
     try {
-      if (window.lib && window.lib.config && window.lib.config.version) found = String(window.lib.config.version);
-      if (window.noname_package && window.noname_package.version) found = String(window.noname_package.version);
-      if (window.GeweishaBridge && typeof window.GeweishaBridge.extPerfStatus === 'function') {
-        var o = JSON.parse(window.GeweishaBridge.extPerfStatus());
-        if (o && o.kernel) found = String(o.kernel);
-      }
-    } catch (e) {}
-    var ok = !found || found.indexOf(KERNEL) >= 0;
-    st.kernelOk = ok;
-    window.__gwPerf.kernelOk = ok;
-    window.__gwPerf.overlayActive = ok && !st.disabled;
-    return ok;
+      var found = '';
+      try {
+        if (window.lib && window.lib.config && window.lib.config.version) found = String(window.lib.config.version);
+        if (window.noname_package && window.noname_package.version) found = String(window.noname_package.version);
+        if (window.GeweishaBridge && typeof window.GeweishaBridge.extPerfStatus === 'function') {
+          var o = JSON.parse(window.GeweishaBridge.extPerfStatus());
+          if (o && o.kernel) found = String(o.kernel);
+        }
+      } catch (e) {}
+      var ok = !found || found.indexOf(KERNEL) >= 0;
+      st.kernelOk = ok;
+      window.__gwPerf.kernelOk = ok;
+      window.__gwPerf.overlayActive = ok && !st.disabled;
+      return ok;
+    } finally { st._detecting = false; }
   }
   function activeNames() {
     if (!st.activation || !Array.isArray(st.activation.extWhitelist)) return [];
@@ -198,12 +206,18 @@
           var s = await docStat(await resolveReadPath(p));
           return { type: s && s.type === 'directory' ? 'directory' : (s ? 'file' : 'none') };
         }
+        /* M42：更新内核副本读路由 */
+        if (st.kernel.files[p]) {
+          var ks = await docStat(st.kernel.files[p]);
+          if (ks) return { type: 'file' };
+        }
         return base.statEntry(o);
       },
       exists: async function (p0) {
         await st.ready;
         var p = norm(p0);
         if (p.indexOf('extension/') === 0) return visible(p) && !!(await docStat(await resolveReadPath(p)));
+        if (st.kernel.files[p] && (await docStat(st.kernel.files[p]))) return true;
         return base.exists(p0);
       },
       getFileList: async function (o) {
@@ -237,6 +251,11 @@
           /* Android 上游 attach 层要求 base64 字符串；IosFileSystem 路径可接收 ArrayBuffer */
           return { data: b64enc(bytesOf(d)) };
         }
+        /* M42：更新内核副本读路由（私有副本 → APK assets 回退） */
+        if (st.kernel.files[p]) {
+          var kd = await docRead(st.kernel.files[p]);
+          if (kd != null) return { data: b64enc(bytesOf(kd)) };
+        }
         return base.readFile(o);
       },
       readFileAsText: async function (o) {
@@ -247,6 +266,10 @@
           var d = await docRead(await resolveReadPath(p));
           if (d == null) return base.readFileAsText(o);
           return { data: decodeText(d) };
+        }
+        if (st.kernel.files[p]) {
+          var kt = await docRead(st.kernel.files[p]);
+          if (kt != null) return { data: decodeText(kt) };
         }
         return base.readFileAsText(o);
       },
@@ -939,7 +962,7 @@
       window.__gwPerf.swMode = sw.mode;
       window.__gwPerf.swFallbackReason = '';
       /* 已将激活态同步给当前 active worker（若 controller 未就绪，下次导航继续） */
-      try { active.postMessage({ type: 'gw-activate', activation: st.activation, nativeBase: st.nativeBase, kernelOk: st.kernelOk, disabled: st.disabled, indexNames: activeNames() }); } catch (e) {}
+      try { active.postMessage({ type: 'gw-activate', activation: st.activation, nativeBase: st.nativeBase, kernelOk: st.kernelOk, disabled: st.disabled, indexNames: activeNames(), kernelFiles: st.kernel.files, kernelVersion: st.kernel.manifest ? st.kernel.manifest.version : null }); } catch (e) {}
       try { console.info('[GWPERF] swMode=' + sw.mode + ' controlled=' + sw.controlled + ' routeOk=' + sw.routeOk); } catch (e) {}
       /* SW 就绪后再开始预加载，避免首帧抢跑 404；降级时不启动 */
       if (preloadUsable()) startPreloadLoop();
@@ -953,7 +976,8 @@
   async function syncSW() {
     var msg = {
       type: 'gw-activate', activation: st.activation, nativeBase: st.nativeBase,
-      kernelOk: st.kernelOk, disabled: st.disabled, indexNames: activeNames()
+      kernelOk: st.kernelOk, disabled: st.disabled, indexNames: activeNames(),
+      kernelFiles: st.kernel.files, kernelVersion: st.kernel.manifest ? st.kernel.manifest.version : null
     };
     try {
       if (navigator.serviceWorker) {
@@ -991,6 +1015,8 @@
       } catch (e) {}
     }
     if (!st.nativeBase) st.nativeBase = '/data/user/0/com.geweisha.game/files/Documents';
+    /* M42：加载上游内核副本 / 第三方壳层更新清单，建立读路由覆盖表 */
+    try { await loadKernelManifest(); } catch (e) {}
     detectKernel();
     if (st.activation) {
       var t1 = Date.now();
@@ -1000,6 +1026,111 @@
       window.__gwPerf.activateMs = st.activateMs;
     }
     return st;
+  }
+
+  /* ---------- M42 更新内核副本读路由 ----------
+     更新落盘 geweisha_pool/upstream/files/<路径>（上游本体）与
+     geweisha_pool/shell/files/<路径>（第三方壳层），生效机制：
+       1. SW active：fetch 捕获路由按 kernelFiles 表改向 /_capacitor_file_/<native>/；
+       2. SW 降级：wrapFs 读路由（statEntry/exists/readFile/readFileAsText）
+          按 kernelFiles 表改向 Documents 私有副本，再回退 APK assets；
+       3. 页面级 fetch 补丁（fallback 模式下覆盖运行期资源请求）。
+     钩子失配保护：上游版本与注入钩子基线（1.11.7）不一致时自动关闭
+     覆盖注入并回退原版内核行为，路由仍生效（玩家运行的是新内核）。 */
+  function kernelManifestPaths(m, map) {
+    if (m && m.files) {
+      Object.keys(m.files).forEach(function (p) {
+        var rec = m.files[p];
+        if (rec && (rec.state === 'done' || rec.sha256)) map[p] = m.shell ? 'geweisha_pool/shell/files/' + p : 'geweisha_pool/upstream/files/' + p;
+      });
+    }
+    if (m && Array.isArray(m.updatedFiles)) {
+      m.updatedFiles.forEach(function (p) {
+        if (!map[p]) map[p] = m.shell ? 'geweisha_pool/shell/files/' + p : 'geweisha_pool/upstream/files/' + p;
+      });
+    }
+    return map;
+  }
+  async function loadKernelManifest() {
+    var km = await loadJson('geweisha_pool/upstream/manifest.json');
+    var sm = await loadJson('geweisha_pool/shell/local-manifest.json');
+    var map = {};
+    kernelManifestPaths(km, map);
+    kernelManifestPaths(sm, map);
+    st.kernel = { manifest: km, shellManifest: sm, files: map };
+    /* 钩子失配闸门：上游大版本失配 → 关闭覆盖注入（M37 钩子），路由保留 */
+    if (km && km.kernel && String(km.kernel).indexOf(KERNEL) !== 0) {
+      st.disabled = true;
+      st.kernelOk = false;
+      st.hookMismatch = { kernel: km.kernel, baseline: KERNEL, reason: 'kernel-hook-mismatch' };
+      window.__gwPerf.kernelOk = false;
+      window.__gwPerf.overlayActive = false;
+      try { console.warn('[GWPERF] hookMismatch kernel=' + km.kernel + ' baseline=' + KERNEL + ' 注入已自动关闭，回退原版内核行为'); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('gw-perf-warning', { detail: { kind: 'hook-mismatch', kernel: km.kernel, message: '上游内核 ' + km.kernel + ' 与壳层注入基线不一致，兼容保护已自动关闭注入并回退原版内核行为；更新功能仍可用。' } })); } catch (e) {}
+    } else if (st.hookMismatch) {
+      st.disabled = false;
+      st.hookMismatch = null;
+    }
+    await syncKernelToSW();
+    return st.kernel;
+  }
+  async function syncKernelToSW() {
+    var msg = { type: 'gw-kernel', kernelFiles: st.kernel.files, kernelVersion: st.kernel.manifest ? st.kernel.manifest.version : null };
+    try {
+      if (navigator.serviceWorker) {
+        var reg = await navigator.serviceWorker.getRegistration();
+        var target = navigator.serviceWorker.controller || (reg && reg.active);
+        if (target) target.postMessage(msg);
+      }
+    } catch (e) {}
+    installFetchFallback();
+  }
+  async function applyKernelManifest(manifest) {
+    /* 由更新中心调用：manifest=null 表示已还原/回滚，回退 APK 内置内核 */
+    if (manifest && manifest.shell) {
+      st.kernel.shellManifest = manifest;
+      kernelManifestPaths(manifest, st.kernel.files);
+    } else if (manifest) {
+      st.kernel.manifest = manifest;
+      st.kernel.files = {};
+      kernelManifestPaths(st.kernel.manifest, st.kernel.files);
+      kernelManifestPaths(st.kernel.shellManifest, st.kernel.files);
+    } else {
+      st.kernel.manifest = null;
+      st.kernel.files = {};
+      kernelManifestPaths(st.kernel.shellManifest, st.kernel.files);
+    }
+    await loadKernelManifest();
+    return st.kernel;
+  }
+  /* fallback 模式下的页面级 fetch 补丁：仅覆盖 kernelFiles 表内路径 */
+  var fetchPatched = false;
+  function installFetchFallback() {
+    if (fetchPatched || !st.kernel.files || !Object.keys(st.kernel.files).length) return;
+    if (st.sw && st.sw.mode === 'sw-active') return; /* SW 已接管，无需补丁 */
+    fetchPatched = true;
+    var orig = window.fetch ? window.fetch.bind(window) : null;
+    if (!orig) return;
+    window.fetch = function (input, init) {
+      try {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        if (/^https?:/i.test(url) && url.indexOf(location.origin) === 0) {
+          var path = decodeURIComponent(url.slice(location.origin.length).split('?')[0]).replace(/^\//, '');
+          var hit = st.kernel.files[path];
+          if (hit) {
+            return docRead(hit).then(function (d) {
+              if (d == null) return orig(input, init);
+              var bytes = bytesOf(d);
+              var mime = (/\.js$/.test(path) && 'text/javascript') || (/\.css$/.test(path) && 'text/css') ||
+                (/\.json$/.test(path) && 'application/json') || (/\.png$/.test(path) && 'image/png') ||
+                (/\.webp$/.test(path) && 'image/webp') || (/\.mp3$/.test(path) && 'audio/mpeg') || 'application/octet-stream';
+              return new Response(bytes.buffer, { status: 200, headers: { 'Content-Type': mime, 'X-Geweisha-Kernel-Copy': '1' } });
+            });
+          }
+        }
+      } catch (e) {}
+      return orig(input, init);
+    };
   }
 
   function applyActivation(act, idx) {
@@ -1088,6 +1219,10 @@
       idleWarmLimit: idleWarmLimit(), queued: st.preload.queue.length }; },
     setPerfConfig: setPerfConfig, autoDowngrade: autoDowngrade,
     deviceMetrics: deviceMetrics, startPoolSampler: startPoolSampler,
+    applyKernelManifest: applyKernelManifest, loadKernelManifest: loadKernelManifest,
+    syncKernelToSW: syncKernelToSW,
+    kernelStatus: function () { return { manifest: st.kernel.manifest, shellManifest: st.kernel.shellManifest,
+      files: Object.keys(st.kernel.files), hookMismatch: st.kernel.hookMismatch || (st.hookMismatch ? st.hookMismatch.reason : null) }; },
     markMainMenu: function () { st.device.coldStartMs = Math.round(performance.now ? performance.now() : 0); window.__gwPerf.coldStartMs = st.device.coldStartMs; },
     decodedStats: function () { return { images: st.decoded.map.size, bytes: st.decoded.bytes, decodes: st.decoded.decodes, reuse: st.decoded.reuse, maxPending: st.decoded.maxPending }; }
   };
