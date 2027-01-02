@@ -1,5 +1,35 @@
 #!/usr/bin/env python3
-"""M37：修复 M36「解析失败」的规范重建版戈帷杀一体包。
+"""M37：30G 懒人包/资源包流畅化治理（壳层四层）。
+
+在 M40（多源批量导入 + 本体段筛选）之上：
+  - L1 清单与去重：.index.json v2 文件级条目、activation.json、geweisha_pool 全量库、
+    SHA256 去重、断点续传、报耗时/包数/文件数/去重/剔除本体；
+  - L2 可选资产治理（默认关闭，可回滚）：WebP/限边长/静态首帧/SHA256 单副本/assetInfo.json；
+  - L3 运行时按需：叠加 Service Worker 清单挂载 + CacheStorage LRU + 将池虚拟挂载 +
+    内核版本校验失配自动回退；
+  - L4 三档画质与自有设置页 UI（玄墨/朱砂/鎏金/玉青）。
+
+内核源文件逐字节不变：noname.js、noname/、character/、card/、mode/、service-worker.js、
+所有 CSS 均保持上游原样；仅新增壳层脚本并对 index.html / preload.js 做壳层补丁。
+
+M40 历史（保持不变）：
+
+M40 核心：
+  - 只列、只写 extension/<名>/ 段；game/ character/ mode/ src/ audio/ config /
+    image/character/ noname.js index.html 等本体段既不进清单也不落盘；
+  - 文件级跨包覆盖合并 + .bak_<名>/ 备份 + .tmp_<名>/ 原子生效 + .index.json；
+  - 按实际落盘增量预检空间，支持夜雨整包预设、拖动排序、失败重试、取消。
+
+M39 历史（保持不变）：
+
+M39 根因与修复：
+  - M38 一体包沿用上游 Capacitor Android 壳，dex 中不存在旧薄壳 GeweishaBridge
+    原生类；扩展中心只能显示「浏览器预览模式（无原生桥）」，所有按钮无响应。
+  - 上游壳已内置 Capacitor Filesystem 与内核 CapacitorHttp 插件（Bridge 初始化时
+    无条件注册），因此无需改动 dex：以同源父窗口的 Capacitor 插件 + 引擎对象
+    lib/game 实现同一套 window.GeweishaBridge API，并随包注入 geweisha_bridge.js。
+
+M38 历史（保持不变）：彻底移除上游 Android 启动时的 SAF 目录授权/导入门禁，启动即进游戏。
 
 M36 失败根因：
   - AndroidManifest.xml 为二进制 AXML（UTF-16LE 字符串池），M36 用「等长字节替换 +
@@ -33,6 +63,9 @@ SRC_APK = os.path.join(ROOT, "public_packs", "dist", "mirror_l1", "noname.androi
 INTEG = os.path.join(ROOT, "deploy", "geweisha-integration")
 SETTINGS = os.path.join(INTEG, "geweisha_settings.html")
 CREDITS = os.path.join(INTEG, "credits.js")
+BRIDGE = os.path.join(INTEG, "geweisha_bridge.js")
+RUNTIME = os.path.join(INTEG, "geweisha_runtime.js")
+SW = os.path.join(INTEG, "geweisha_sw.js")
 OUT_DIR = os.path.join(ROOT, "内测产物", "M37")
 OUT_APK = os.path.join(OUT_DIR, "geweisha-allinone-com.geweisha.game.apk")
 WORK = "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-207517528000"
@@ -46,6 +79,79 @@ APK_SIGNER = "/opt/android-sdk/build-tools/34.0.0/apksigner"
 ZIPALIGN = "/opt/android-sdk/build-tools/34.0.0/zipalign"
 AAPT = "/opt/android-sdk/build-tools/34.0.0/aapt"
 MENU_REL = "assets/public/noname/ui/create/menu/pages/exetensionMenu.js"
+PRELOAD_REL = "assets/public/preload.js"
+BUNDLE_INDEX_REL = "assets/public/geweisha_bundle_index.json"
+
+OLD_ANDROID_INIT = """async function initializeAndroid() {
+  fs$1 = registerPlugin("SafFs");
+  let access = await fs$1.hasAccess();
+  if (!access.granted) {
+    access = await fs$1.requestAccess();
+  }
+  if (!access.granted) {
+    throw new Error("未授权游戏目录");
+  }
+  return { fs: fs$1 };
+}"""
+
+NEW_ANDROID_INIT = r"""async function initializeAndroid() {
+  /* GEWEISHA ZERO-SAF BOOT BEGIN */
+  // 戈帷杀：复用上游 iOS 的「内置资产 + 应用私有 Documents」文件系统，
+  // 不再调用 SafFs.hasAccess/requestAccess，启动零目录授权弹窗、零导入门禁。
+  let bundle = { d: [], f: [] };
+  try {
+    const resp = await fetch("./geweisha_bundle_index.json");
+    if (resp.ok) bundle = await resp.json();
+  } catch (e) {
+    console.warn("[geweisha] 资产索引加载失败，使用降级探测", e);
+  }
+  const gwDirs = new Set(bundle.d || []);
+  const gwFiles = new Set(bundle.f || []);
+  const norm = (p) => (p || "").replace(/\\/g, "/").split("/").filter((s) => s && s !== "." && s !== "..").join("/");
+  const gwBundled = {
+    async stat(options) {
+      const p = norm(options.path);
+      if (gwDirs.has(p)) return { type: "directory" };
+      if (gwFiles.has(p)) return { type: "file" };
+      try {
+        const r = await fetch("/" + p, { method: "HEAD" });
+        if (r.ok) return { type: "file" };
+      } catch (e) {}
+      return { type: "none" };
+    },
+    async readdir(options) {
+      const p = norm(options.path);
+      const prefix = p ? p + "/" : "";
+      const folders = new Set(), files = new Set();
+      for (const d of gwDirs) {
+        if (!d.startsWith(prefix)) continue;
+        const rest = d.slice(prefix.length);
+        if (rest && !rest.includes("/")) folders.add(rest);
+      }
+      for (const f of gwFiles) {
+        if (!f.startsWith(prefix)) continue;
+        const rest = f.slice(prefix.length);
+        if (rest && !rest.includes("/")) files.add(rest);
+      }
+      return { folders: [...folders], files: [...files] };
+    }
+  };
+  fs = new IosFileSystem(gwBundled);
+  fs.BundledBaseUrl = "";
+  /* GEWEISHA MANIFEST MOUNT BEGIN */
+  // M37：清单挂载，仅暴露 activation.json 白名单中的扩展，读路由指向私有全量库
+  try {
+    if (window.GeweishaRuntime && typeof window.GeweishaRuntime.wrapFs === "function") {
+      fs = window.GeweishaRuntime.wrapFs(fs);
+    }
+  } catch (e) {
+    console.warn("[geweisha] 清单挂载未启用，回退原版文件系统", e);
+  }
+  /* GEWEISHA MANIFEST MOUNT END */
+  fs$1 = fs;
+  return { fs: fs$1 };
+  /* GEWEISHA ZERO-SAF BOOT END */
+}"""
 
 OLD_PKG = "com.libnoname.noname"
 NEW_PKG = "com.geweisha.game"
@@ -156,7 +262,7 @@ def patch_manifest(data: bytes) -> bytes:
     #    RES_XML_ATTRIBUTE: ns(u32), name(u32), rawValue(u32), typed(size u16, res0 u8, dataType u8, data u32)
     str_idx = {s: idx for idx, _, _, _, s in entries}
     want = {
-        str_idx["versionCode"]: 2,
+        str_idx["versionCode"]: 3,
         str_idx["targetSdkVersion"]: 34,
     }
     changed = set()
@@ -235,6 +341,9 @@ def patch_index(html: str) -> str:
         out = out.replace("<title>无名杀</title>", "<title>戈帷杀</title>")
     else:
         out = out.replace("<head>", "<head>\n  <title>戈帷杀</title>", 1)
+    if "./geweisha_runtime.js" not in out:
+        # 必须早于 index.html 内联 module（serviceWorker.register 改道）执行
+        out = out.replace("<head>", '<head>\n  <script src="./geweisha_runtime.js"></script>', 1)
     if "./credits.js" not in out:
         out = out.replace("</head>", '\t<script src="./credits.js" defer></script>\n</head>', 1)
     return out
@@ -254,14 +363,61 @@ def patch_menu(js: str) -> str:
     return js.replace(tail, INJECT + tail, 1)
 
 
+def patch_preload(js: str) -> str:
+    if "/* GEWEISHA ZERO-SAF BOOT BEGIN */" in js:
+        return js
+    assert OLD_ANDROID_INIT in js, "上游 initializeAndroid 锚点未匹配"
+    out = js.replace(OLD_ANDROID_INIT, NEW_ANDROID_INIT, 1)
+    # IosFileSystem.readBundled 返回 ArrayBuffer；Android attach 层需与 iOS 一样兼容原始二进制
+    old_read = 'fs$1.readFile({ fileName }).then((result) => callback(base64ToArrayBuffer(result.data)))'
+    new_read = ('fs$1.readFile({ fileName }).then((result) => callback('
+                'typeof result.data === "string" ? base64ToArrayBuffer(result.data) : result.data))')
+    assert old_read in out, "attachAndroidFileSystem.readFile 锚点未匹配"
+    out = out.replace(old_read, new_read, 1)
+    assert 'registerPlugin("SafFs")' not in out
+    assert "requestAccess()" not in out and "未授权游戏目录" not in out
+    return out
+
+
+def build_bundle_index(zin: zipfile.ZipFile) -> bytes:
+    dirs, files = set(), set()
+    prefix = "assets/public/"
+    for name in zin.namelist():
+        if not name.startswith(prefix):
+            continue
+        rel = name[len(prefix):].strip("/")
+        if not rel or rel == "geweisha_bundle_index.json":
+            continue
+        parts = rel.split("/")
+        for i in range(len(parts) - 1):
+            dirs.add("/".join(parts[:i + 1]))
+        files.add(rel)
+    assert "noname.js" in files and "noname/init/index.js" in files and "character" in dirs
+    return json.dumps({"d": sorted(dirs), "f": sorted(files)}, ensure_ascii=False,
+                      separators=(",", ":")).encode("utf8")
+
+
 def build_unsigned() -> dict:
     settings = open(SETTINGS, "rb").read()
     credits = open(CREDITS, "rb").read()
-    added = ["assets/public/geweisha_settings.html", "assets/public/credits.js"]
+    bridge = open(BRIDGE, "rb").read()
+    runtime = open(RUNTIME, "rb").read()
+    sw = open(SW, "rb").read()
+    assert b"geweisha_bridge.js" in settings, "geweisha_settings.html 未引入 geweisha_bridge.js"
+    assert b"extBatchStart" in bridge and b"BODY_TOP_DIRS" in bridge, "bridge 不是批量版"
+    assert b"extPerfStatus" in bridge and b"POOL_ROOT" in bridge, "bridge 不是 M37 清单化版"
+    assert b"data-page=\"perf\"" in settings, "settings.html 缺少 M37 流畅化页"
+    assert b"gw-activate" in runtime and b"wrapFs" in runtime, "runtime 不是 M37 版"
+    assert b"geweisha_pool" in sw and b"service-worker.js" in sw, "SW 不是 M37 叠加版"
     os.makedirs(WORK, exist_ok=True)
     report = {"source": SRC_APK, "patched": [], "added": [], "keptEntries": 0}
     with zipfile.ZipFile(SRC_APK, "r") as zin, \
          zipfile.ZipFile(UNSIGNED, "w", allowZip64=True) as zout:
+        bundle_index = build_bundle_index(zin)
+        added = ["assets/public/geweisha_settings.html", "assets/public/geweisha_bridge.js",
+                 "assets/public/geweisha_runtime.js", "assets/public/geweisha_sw.js",
+                 "assets/public/credits.js", BUNDLE_INDEX_REL]
+        blobs = [settings, bridge, runtime, sw, credits, bundle_index]
         for info in zin.infolist():
             name = info.filename
             data = None
@@ -273,6 +429,8 @@ def build_unsigned() -> dict:
                 data = patch_index(zin.read(info).decode("utf8")).encode("utf8")
             elif name == MENU_REL:
                 data = patch_menu(zin.read(info).decode("utf8")).encode("utf8")
+            elif name == PRELOAD_REL:
+                data = patch_preload(zin.read(info).decode("utf8")).encode("utf8")
             new_info = zipfile.ZipInfo(name, date_time=info.date_time)
             new_info.compress_type = info.compress_type
             new_info.external_attr = info.external_attr
@@ -287,7 +445,7 @@ def build_unsigned() -> dict:
                         force_zip64=info.file_size >= 0xFFFFFFFF) as dst:
                     shutil.copyfileobj(src, dst, 1024 * 1024)
                 report["keptEntries"] += 1
-        for rel, blob in zip(added, (settings, credits)):
+        for rel, blob in zip(added, blobs):
             zi = zipfile.ZipInfo(rel, date_time=(1981, 1, 1, 1, 1, 1))
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.external_attr = 0o644 << 16
@@ -340,6 +498,11 @@ def align_and_sign() -> dict:
 
 def main():
     rep = build_unsigned()
+    expect_patched = {
+        "AndroidManifest.xml", "resources.arsc", "assets/public/index.html", MENU_REL, PRELOAD_REL
+    }
+    assert set(rep["patched"]) == expect_patched, f"内核文件被意外修改：{set(rep['patched']) - expect_patched}"
+    rep["kernelUntouched"] = True
     print("UNSIGNED PATCH:", json.dumps(rep, ensure_ascii=False))
     print("SIGNED:", json.dumps(align_and_sign(), ensure_ascii=False, indent=2))
 

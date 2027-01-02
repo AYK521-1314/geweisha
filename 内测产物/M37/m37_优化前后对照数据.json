@@ -1,0 +1,24 @@
+{
+  "scale": {
+    "exts": 60,
+    "filesPerExt": 200,
+    "totalFiles": 12000,
+    "poolDomNodes": 4000
+  },
+  "enumBeforeMs": 611.15,
+  "enumAfterMs": 75,
+  "poolBeforeMs": 12.8,
+  "poolAfterMs": 11.5,
+  "scrollLongBefore": 0,
+  "scrollLongAfter": 1,
+  "label": "Chromium 壳内可复现模拟对照（非鸿蒙 7 真机 Perfetto/dumpsys 数据）",
+  "realDeviceCommands": [
+    "adb shell am start -W -n com.geweisha.game/com.libnoname.noname.MainActivity  # 冷启耗时",
+    "adb shell perfetto -c /data/local/tmp/gw_trace.cfg --txt -o /data/misc/perfetto-traces/gw.perfetto-trace  # 启动与帧率",
+    "adb shell dumpsys meminfo com.geweisha.game  # 对局 10 分钟内存峰值"
+  ],
+  "enumIpcCallsBefore": 12181,
+  "enumIpcCallsAfter": 2,
+  "enumsSpeedup": 8.1,
+  "poolSpeedup": 1.1
+}

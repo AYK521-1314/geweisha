@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>M37 清单挂载与 SW 路由宿主模拟</title>
+<script src="./geweisha_runtime.js"></script>
+<style>html,body{margin:0;height:100%}iframe{display:block;width:100%;height:100vh;border:0}</style>
+</head>
+<body>
+<script>
+/* 模拟 Capacitor Filesystem(DOCUMENTS) + 上游 IosFileSystem 的最小形状 */
+(function () {
+  var tree = { type: 'dir', children: {} };
+  window.__fsTree = tree;
+  function split(p) { return String(p || '').replace(/\\/g, '/').split('/').filter(function (s) { return s && s !== '.' && s !== '..'; }); }
+  function parentOf(segs, create) {
+    var cur = tree;
+    for (var i = 0; i < segs.length; i++) {
+      if (!cur.children[segs[i]]) { if (!create) return null; cur.children[segs[i]] = { type: 'dir', children: {} }; }
+      cur = cur.children[segs[i]];
+      if (cur.type !== 'dir') { if (!create) return null; cur.type = 'dir'; cur.children = {}; }
+    }
+    return cur;
+  }
+  function node(p) {
+    var cur = tree, segs = split(p);
+    for (var i = 0; i < segs.length; i++) { if (!cur.children || !cur.children[segs[i]]) return null; cur = cur.children[segs[i]]; }
+    return cur;
+  }
+  function b64dec(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64enc(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function put(p, text) {
+    var segs = split(p), nm = segs.pop(), par = parentOf(segs, true);
+    par.children[nm] = { type: 'file', data: b64enc(new TextEncoder().encode(text)) };
+  }
+  function putBytes(p, bytes) {
+    var segs = split(p), nm = segs.pop(), par = parentOf(segs, true);
+    par.children[nm] = { type: 'file', data: b64enc(bytes) };
+  }
+  window.__put = put;
+  window.__putBytes = putBytes;
+  window.__fsText = function (p) { var n = node(p); return n && n.type === 'file' ? new TextDecoder().decode(b64dec(n.data)) : null; };
+  window.__fsNode = node;
+
+  var Filesystem = {
+    readFile: async function (o) { var n = node(o.path); if (!n || n.type !== 'file') throw new Error('File does not exist'); return { data: n.data }; },
+    stat: async function (o) { var n = node(o.path); if (!n) throw new Error('Not exist'); return { type: n.type, size: n.type === 'file' ? b64dec(n.data).length : 0 }; },
+    readdir: async function (o) { var n = node(o.path); if (!n || n.type !== 'dir') throw new Error('Not a directory');
+      return { files: Object.keys(n.children).map(function (nm) { return { name: nm, type: n.children[nm].type === 'dir' ? 'directory' : 'file' }; }) }; },
+    getUri: async function () { return { uri: 'file:///data/user/0/com.geweisha.game/files/Documents/' }; }
+  };
+  window.Capacitor = { Plugins: { Filesystem: Filesystem }, getPlatform: function () { return 'android'; } };
+  window.lib = { config: { extensions: ['alpha', 'beta'], version: '1.11.7' } };
+  window.game = { saveConfig: function () {}, reload: function () {} };
+
+  /* 预置索引、激活清单与全量资源库（仅全量库存真实素材） */
+  put('extension/.index.json', JSON.stringify({ indexVersion: 2, kernel: '1.11.7', extensions: {
+    alpha: { name: 'alpha', files: 2, bytes: 64, entries: { 'extension.js': { size: 13 }, 'image/a.png': { size: 8 } } },
+    beta: { name: 'beta', files: 1, bytes: 13, entries: { 'extension.js': { size: 13 } } }
+  } }));
+  put('extension/activation.json', JSON.stringify({ version: 1, tier: 'original', kernel: '1.11.7',
+    extWhitelist: ['alpha', 'beta'], maxBytes: 34359738368, lruBytes: 268435456,
+    virtualize: true, skinPolicy: 'original', mountRoot: 'geweisha_pool/extension' }));
+  put('geweisha_pool/extension/alpha/extension.js', '// alpha kernel\n');
+  put('geweisha_pool/extension/beta/extension.js', '// beta kernel\n');
+  putBytes('geweisha_pool/extension/alpha/image/a.png', new Uint8Array([137,80,78,71,13,10,26,10]));
+})();
+</script>
+<script>
+/* 主测试页：在同源子帧中加载完整设置页以验证真实 SW 注册改道 */
+var f = document.createElement('iframe');
+f.id = 'gw';
+f.src = './geweisha_settings.html';
+document.body.appendChild(f);
+</script>
+</body>
+</html>

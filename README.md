@@ -13,6 +13,16 @@
 
 本仓库自研代码与构建脚本采用 **GNU GPL v3.0**（见根目录 `LICENSE`，全文复制自项目既有 `licenses/8ceb4b9ee5adedde__LICENSE`，非网页模板）；各纳入仓素材按其自身许可证与作者声明使用，完整清单见 `docs/authorized_pack_catalog.tsv`（147 行＝88 纳入 / 59 排除）与 `licenses/`。AGPL-3.0 仓按网络条款公开完整对应源码并保留三处同源署名。
 
+## M37 30G 资源流畅化治理（壳层，内核零改动）
+
+- 交付物：可安装一体包 `内测产物/M37/geweisha-allinone-com.geweisha.game.apk`（`versionCode=3`，同包名同签名覆盖升级）；验收 `内测产物/M37/m37_流畅化验收报告.json`；优化前后对照 `内测产物/M37/m37_优化前后对照报告.md`。
+- **L1 清单化导入**：承接 M36 多源混选排队、Range 读中央目录、STORE 零拷贝、3.9G 懒人包只抽 `extension/`（本体段既不进清单也不落盘）、基础→全量→更新→键位排序、`.tmp_` 原子生效、`.bak_` 备份；新增文件级 `.index.json` v2（扩展名/相对路径/size/sha256/类型/来源包/版本/状态）、SHA256 去重、断点续传与「包数/文件数/去重/剔除本体/耗时」导入报告。
+- **L2 资产治理（默认关闭）**：用户主动开启且保留原图可回滚；WebP 与限边长（头像 256 / 卡牌 512 / 立绘 1024）、动态皮肤静态首帧、SHA256 单副本、生成 `assetInfo.json`；音频无原生编码器，仅去重与索引，**不静默转码**；失败跳过并记日志。
+- **L3 运行时按需**：全量资源只存应用私有 `Documents/geweisha_pool/extension/`；内核可见 `extension/` 通过 `activation.json` 白名单 + `wrapFs` 清单挂载暴露，启动查表不递归扫描；叠加 Service Worker（原样 `import './service-worker.js'`，内核 worker 逐字节不变）提供按需路由与 CacheStorage LRU；将池仅做可视区懒挂载与离屏位图回收；启动时校验内核 `v1.11.7`，失配自动关闭注入并回退原版。
+- **L4 三档画质**：原画质 / 均衡 / 流畅，切换只改 `activation.json` 与挂载，不搬文件、不重复导入；自有设置页「流畅化」使用玄墨 `#14100E`、朱砂 `#8C2A22`、鎏金 `#C8A45C`、玉青 `#6E9B8E`，展示档位、磁盘、索引、缓存命中、去重率、导入报告与优化前后对照。
+- **如实限制**：不承诺「全量动态皮肤原画质」达到官方 1.3G 的冷启动速度，这是 WebView 位图内存与 DOM 架构的硬上限，非调参问题；优化前后对照为 `tools/m37_baseline_compare.py` 的可复现壳内模拟数据，真机请以 Perfetto / `dumpsys meminfo` 复核，未编造真机帧率。
+- 验收：`python3 tools/m35_ui_build.py` → `python3 tools/m37_build_allinone.py` → `python3 tools/m37_bridge_e2e.py`（51 PASS）+ `python3 tools/m37_runtime_e2e.py`（13 PASS）+ `python3 tools/m37_perf_acceptance.py`（14 PASS，内核逐字节零改动）。
+
 ## 边界与状态
 
 - 非商业、免费、无真实充值；不含任何官方原资产，不接入官方服务。

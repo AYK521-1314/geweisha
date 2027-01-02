@@ -130,7 +130,8 @@ function renderBatchResults(rows) {
     h += '<div class="bsrc-status"><span class="tag ' + cls + '">'
       + (r.status === 'done' ? '已完成' : r.status === 'failed' ? '失败' : '已跳过') + '</span>'
       + '<span>' + esc(r.name) + '</span>'
-      + '<span class="bsrc-meta">' + ((r.installed || []).length ? esc((r.installed || []).join('、')) : esc(r.error || '')) + '</span></div>';
+      + '<span class="bsrc-meta">' + ((r.installed || []).length ? esc((r.installed || []).join('、')) : esc(r.error || ''))
+      + (r.files ? ' · 落盘 '+r.files+' 文件 / 去重 '+r.dedupHits+' / 剔除本体 '+r.bodySkipped+' / '+(r.elapsedMs/1000).toFixed(1)+'s' : '') + '</span></div>';
   }
   $('batchResults').innerHTML = h;
 }
@@ -174,14 +175,25 @@ window.Geweisha = {
         const ok=(d.results||[]).filter(r=>r.status==='done');
         const fail=(d.results||[]).filter(r=>r.status==='failed');
         batchRows=d.results||[];renderBatchResults(batchRows);
-        if(d.canceled)toast('已取消并清理 .tmp_* 暂存，零残留',true);
+        if(d.report){
+          const r=d.report;
+          $('pfImport').textContent='导入报告：'+r.sources+' 包 / '+r.files+' 文件 / 去重 '+r.dedupHits+' / 剔除本体 '+r.bodySkipped+' / '+Math.round(r.elapsedMs/1000)+'s';
+          $('pfLastImport').textContent='上次导入：'+r.sources+' 包、'+r.files+' 文件落盘、去重命中 '+r.dedupHits+'、剔除本体段 '+r.bodySkipped+'、耗时 '+(r.elapsedMs/1000).toFixed(1)+'s。真机请用 Perfetto 抓启动与帧率、adb shell dumpsys meminfo 取内存峰值。';
+          toast('导入完成：'+r.sources+' 包 / '+r.files+' 文件 / 去重 '+r.dedupHits+' / 剔除本体 '+r.bodySkipped+' / '+(r.elapsedMs/1000).toFixed(1)+'s');
+        }
+        else if(d.canceled)toast('已取消并清理 .tmp_* 暂存，零残留',true);
         else if(fail.length)toast('批量导入部分完成：成功 '+ok.length+' 项，失败 '+fail.length+' 项，可点「重试失败项」',true);
         else toast('批量导入完成：'+ok.length+' 个来源生效，本体段未改动；正在重载引擎…');
+        refreshPerf();
         setTimeout(()=>{$('progressWrap').style.display='none';},1600);
       }
       else if(t==='batchRollback'){toast('已回退「'+d.name+'」到覆盖前备份');refresh();}
       return;
     }
+    if(t==='perfStatus'){renderPerf(typeof d==='string'?JSON.parse(d):d);return;}
+    else if(t==='perfTier'){refreshPerf();toast('已切换为「'+d.label+'」：只改 activation.json 与挂载，原文件不动');return;}
+    else if(t==='perfGovernance'){refreshPerf();return;}
+    else if(t==='perfCache'){refreshPerf();return;}
     if(t==='probe'){renderProbe(d);toast('探测完成：'+(d.items||[]).length+' 个扩展');}
     else if(t==='preset'){toast('设置预设已识别：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
     else if(t==='progress'){
@@ -688,6 +700,7 @@ function switchPage(key){
   if(key==='hub'&&MK.data)marketRender();
   if(key==='rooms')refreshRoster();
   if(key==='netdisk')ndRefreshSum();
+  if(key==='perf')refreshPerf();
 }
 function ndRefreshSum(){
   if(typeof document.querySelectorAll!=='function')return;
@@ -743,8 +756,51 @@ function renderChat(rows){
   }).join('');
   box.scrollTop=box.scrollHeight;
 }
+/* ================= M37 流畅化治理 UI ================= */
+function refreshPerf(){
+  if(!B||typeof B.extPerfStatus!=='function')return;
+  try{renderPerf(JSON.parse(B.extPerfStatus()));}catch(e){}
+}
+function renderPerf(d){
+  if(!d)return;
+  $('pfKernel').textContent='内核 v'+esc(d.kernel||'1.11.7')+' · '+(d.activation&&d.activation.kernel===d.kernel?'注入校验通过':'回退原版');
+  $('pfTier').textContent=esc(d.tierLabel||d.tier||'—');
+  $('pfActive').textContent=(d.activeExts||0)+' / '+(d.installed||0);
+  $('pfDisk').textContent=fmt(d.diskBytes||0);
+  $('pfIndex').textContent=String(d.indexFiles||0)+' (v'+(d.indexVersion||2)+')';
+  $('pfHit').textContent=d.cacheHitRate?Math.round(d.cacheHitRate*100)+'%':'—';
+  $('pfDedup').textContent='去重率 '+((d.dedupRate||0)*100).toFixed(1)+'% · 命中 '+(d.dedupedFiles||0)+' 文件';
+  $('pfMount').textContent='清单挂载 · 全量库 '+esc(d.poolRoot||'geweisha_pool')+'（零复制）';
+  if(d.lastImport){
+    const r=d.lastImport;
+    $('pfImport').textContent='导入报告：'+r.sources+' 包 / '+r.files+' 文件 / 去重 '+r.dedupHits+' / 剔除本体 '+r.bodySkipped+' / '+Math.round(r.elapsedMs/1000)+'s';
+    $('pfLastImport').textContent='上次导入：'+r.sources+' 包、'+r.files+' 文件落盘、去重命中 '+r.dedupHits+'、剔除本体段 '+r.bodySkipped+'、耗时 '+(r.elapsedMs/1000).toFixed(1)+'s。真机请用 Perfetto 抓启动与帧率、adb shell dumpsys meminfo 取内存峰值。';
+  }
+  document.querySelectorAll('#pfTiers .tier-card').forEach(c=>c.classList.toggle('on',c.dataset.tier===d.tier));
+  const g=d.governance||{};
+  $('pfGovToggle').checked=!!g.enabled;
+  $('pfGovRun').disabled=!g.enabled;
+  $('pfGovStat').textContent='治理'+(g.enabled?'已开启':'关闭')+' · 节省 '+fmt(g.savedBytes||0)+' · 转码 '+(g.converted||0)+' · 去重 '+(g.deduped||0)+' · 跳过 '+(g.failed||0)+(g.audioNote?' · '+g.audioNote:'');
+}
+function bindPerf(){
+  if(!B)return;
+  document.querySelectorAll('#pfTiers .tier-card').forEach(c=>c.onclick=()=>{
+    if(typeof B.extTierSet!=='function')return;
+    B.extTierSet(c.dataset.tier);toast('正在切换画质档位：仅改激活清单与挂载，不搬文件…');
+  });
+  $('pfGovToggle').onchange=e=>{
+    const on=!!e.target.checked;
+    B.extGovernanceToggle(on);
+    $('pfGovRun').disabled=!on;
+    toast(on?'资产治理已开启（默认关闭，原图保留可回退）':'资产治理已关闭');
+  };
+  $('pfGovRun').onclick=()=>{toast('正在治理资产：失败文件跳过并记日志…');B.extGovernanceRun();};
+  $('pfGovRollback').onclick=()=>{if(confirm('确认用备份还原原始素材并清理 assetInfo.json？'))B.extGovernanceRollback();};
+  $('pfCacheClear').onclick=()=>{B.extCacheClear();toast('已清理图片缓存并按 .index.json 重建 assetInfo.json');};
+}
 function initShell(){
   if(typeof document.querySelectorAll!=='function')return;
+  bindPerf();
   document.querySelectorAll('.nav-item[data-go]').forEach(b=>b.onclick=()=>switchPage(b.dataset.go));
   document.querySelectorAll('.src-card[data-src]').forEach(c=>c.onclick=()=>{
     document.querySelectorAll('.src-card').forEach(x=>x.className='src-card'+(x===c?' active':''));

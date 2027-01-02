@@ -1,0 +1,160 @@
+/* ============================================================================
+ * 戈帷杀 · M37 叠加 Service Worker（清单挂载 + 图片 LRU 解码前缓存）
+ * ----------------------------------------------------------------------------
+ * 动态 import 上游 ./service-worker.js（逐字节不改内核文件），在其之前注册
+ * 清单驱动的 /extension/ 资源路由与 CacheStorage LRU，避免 30G 全量库被
+ * 一次性铺到内核可见路径，也避免上游 JIT worker 重复 respondWith。
+ * ============================================================================ */
+const GW_CACHE = 'gw-assets-v1';
+let gwActivation = null;
+let gwNativeBase = '/data/user/0/com.geweisha.game/files/Documents';
+let gwDedupe = {};
+let gwKernelOk = true;
+let gwDisabled = false;
+let gwStats = { hits: 0, misses: 0, evictions: 0, bytes: 0 };
+let gwMeta = new Map();
+
+function gwNorm(p) {
+  return String(p || '').replace(/\\/g, '/').split('/')
+    .filter(s => s && s !== '.' && s !== '..').join('/');
+}
+function gwMime(p) {
+  const n = String(p || '').toLowerCase();
+  if (n.endsWith('.js') || n.endsWith('.mjs')) return 'application/javascript; charset=utf-8';
+  if (n.endsWith('.css')) return 'text/css; charset=utf-8';
+  if (n.endsWith('.json')) return 'application/json; charset=utf-8';
+  if (n.endsWith('.png')) return 'image/png';
+  if (n.endsWith('.jpg') || n.endsWith('.jpeg')) return 'image/jpeg';
+  if (n.endsWith('.webp')) return 'image/webp';
+  if (n.endsWith('.gif')) return 'image/gif';
+  if (n.endsWith('.svg')) return 'image/svg+xml';
+  if (n.endsWith('.mp3')) return 'audio/mpeg';
+  if (n.endsWith('.ogg')) return 'audio/ogg';
+  if (n.endsWith('.wav')) return 'audio/wav';
+  if (n.endsWith('.woff2')) return 'font/woff2';
+  return 'application/octet-stream';
+}
+function gwActive() {
+  return !gwDisabled && gwKernelOk && gwActivation && Array.isArray(gwActivation.extWhitelist);
+}
+function gwPostStats() {
+  self.clients.matchAll({ includeUncontrolled: true }).then(list => {
+    list.forEach(c => { try { c.postMessage({ type: 'gw-cache', ...gwStats }); } catch (e) {} });
+  }).catch(() => {});
+}
+async function gwEvict(budget) {
+  if (gwStats.bytes <= budget) return;
+  const sorted = Array.from(gwMeta.entries()).sort((a, b) => a[1].last - b[1].last);
+  const cache = await caches.open(GW_CACHE);
+  for (const [key, rec] of sorted) {
+    if (gwStats.bytes <= budget) break;
+    try { await cache.delete(key); } catch (e) {}
+    gwMeta.delete(key);
+    gwStats.bytes -= rec.size;
+    gwStats.evictions++;
+  }
+}
+
+/* 捕获阶段先包一层 respondWith，保证上游 worker 的 fetch 监听不会二次调用。
+   静态 import 上游 worker（逐字节不改内核文件），其 fetch 监听为非捕获阶段，
+   因此本捕获监听总是先执行；上游 .ts / ?raw 请求继续交由原 worker 处理。 */
+self.addEventListener('fetch', function (e) {
+  let done = false;
+  const original = e.respondWith.bind(e);
+  e.respondWith = function (p) { if (done) return; done = true; return original(p); };
+  const req = e.request;
+  if (!req || req.method !== 'GET' || typeof req.url !== 'string') return;
+  let u;
+  try { u = new URL(req.url); } catch (err) { return; }
+  if (!u.pathname.startsWith('/extension/')) return;
+  /* 上游 JIT 编译的 .ts 与 ?raw/?url/?worker 请求交还上游 worker */
+  if (u.searchParams.has('raw') || u.searchParams.has('url') || u.searchParams.has('worker')
+    || u.searchParams.has('sharedworker') || u.pathname.endsWith('.ts')) return;
+  if (!gwActive()) {
+    e.respondWith(new Response('', { status: 404, statusText: 'Extension Not Activated' }));
+    return;
+  }
+  const sub = gwNorm(decodeURIComponent(u.pathname.slice('/extension/'.length)));
+  const parts = sub.split('/');
+  const ext = parts[0];
+  if (!ext || ext.charAt(0) === '.' || gwActivation.extWhitelist.indexOf(ext) < 0) {
+    e.respondWith(new Response('', { status: 404, statusText: 'Extension Not Activated' }));
+    return;
+  }
+  const rel = parts.slice(1).join('/');
+  const canonical = gwDedupe[ext + '/' + rel] || (ext + '/' + rel);
+  const nativeUrl = '/_capacitor_file_' + gwNativeBase + '/geweisha_pool/extension/' + canonical;
+  const mime = gwMime(canonical);
+  const cacheable = /\.(png|jpe?g|webp|gif|svg|apng|mp3|ogg|wav|m4a|woff2)$/i.test(canonical);
+  const budget = Number(gwActivation.lruBytes) || 268435456;
+
+  e.respondWith((async () => {
+    if (cacheable) {
+      try {
+        const cache = await caches.open(GW_CACHE);
+        const hit = await cache.match(nativeUrl);
+        if (hit) {
+          const m = gwMeta.get(nativeUrl);
+          if (m) m.last = Date.now();
+          gwStats.hits++;
+          gwPostStats();
+          return hit;
+        }
+      } catch (err) {}
+    }
+    gwStats.misses++;
+    gwPostStats();
+    try {
+      const res = await fetch(nativeUrl, { method: 'GET' });
+      if (!res.ok) return new Response('', { status: 404 });
+      const buf = await res.arrayBuffer();
+      const out = new Response(buf, {
+        status: 200,
+        headers: { 'Content-Type': mime, 'Cache-Control': 'no-cache', 'X-Geweisha-Mount': 'manifest' }
+      });
+      if (cacheable && buf.byteLength <= budget / 4) {
+        try {
+          const cache = await caches.open(GW_CACHE);
+          await cache.put(nativeUrl, new Response(buf, { status: 200, headers: { 'Content-Type': mime } }));
+          gwMeta.set(nativeUrl, { size: buf.byteLength, last: Date.now() });
+          gwStats.bytes += buf.byteLength;
+          await gwEvict(budget);
+        } catch (err) {}
+      }
+      return out;
+    } catch (err) {
+      return new Response('', { status: 404 });
+    }
+  })());
+}, { capture: true });
+
+self.addEventListener('message', function (ev) {
+  const d = ev && ev.data;
+  if (!d) return;
+  if (d.type === 'gw-activate') {
+    gwActivation = d.activation || null;
+    if (d.nativeBase) gwNativeBase = String(d.nativeBase).replace(/\/+$/, '');
+    gwKernelOk = d.kernelOk !== false;
+    gwDisabled = !!d.disabled;
+    gwDedupe = {};
+    self.clients.matchAll({ includeUncontrolled: true }).then(list => {
+      list.forEach(c => {
+        if (!c || !c.postMessage) return;
+        try {
+          c.postMessage({ type: 'gw-activate-ack', tier: gwActivation && gwActivation.tier });
+        } catch (e) {}
+      });
+    }).catch(() => {});
+    gwPostStats();
+  } else if (d.type === 'gw-clear-cache') {
+    gwMeta = new Map();
+    gwStats = { hits: 0, misses: 0, evictions: 0, bytes: 0 };
+    caches.delete(GW_CACHE).catch(() => {});
+    gwPostStats();
+  } else if (d.type === 'gw-stats') {
+    gwPostStats();
+  }
+});
+
+/* 原样引入上游内核 JIT worker（不修改其任何字节），仅接管其之外的静态资源路由 */
+import './service-worker.js';

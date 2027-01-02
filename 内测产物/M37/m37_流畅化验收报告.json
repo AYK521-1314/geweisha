@@ -1,0 +1,25 @@
+{
+  "release": "M37",
+  "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
+  "size": 1331864136,
+  "sha256": "02095345ecc611ccca1ca37b1b821266e8fba8809a21e57e9a96ab396a05f418",
+  "static": {
+    "pass": 14,
+    "fail": 0,
+    "kernelUntouched": true,
+    "apkEntries": 16468
+  },
+  "e2e": {
+    "bridge": "51 PASS / 0 FAIL",
+    "runtime_sw": "13 PASS / 0 FAIL"
+  },
+  "acceptance": "静态 14 / 14 PASS，端到端 51 + 13 = 64 PASS / 0 FAIL",
+  "features": {
+    "L1": "M36 多源混选排队 + Range 中央目录 + STORE 零拷贝 + 本体段剔除 + SHA256 去重 + 断点续传 + 导入报告",
+    "L2": "默认关闭且可回滚：WebP/限边长/静态首帧/SHA256 单副本/assetInfo.json；音频仅去重不静默转码",
+    "L3": "activation.json + .index.json 清单挂载 + 叠加 SW 按需路由与 LRU + 将池可视区懒挂载 + 内核版本闸门",
+    "L4": "原画质/均衡/流畅三档 + 自有设置页玄墨朱砂鎏金玉青 + 优化前后对照与诚实说明"
+  },
+  "honest_limits": "未执行鸿蒙 7 真机 Perfetto / dumpsys meminfo；优化前后对照包含壳内可复现模拟数据与真机测量命令，不伪造真机帧率。",
+  "compliance": "GPL-3.0、免费非商业、不连官服、仅官方开放 API＋用户授权、内核零改动"
+}

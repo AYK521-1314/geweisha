@@ -648,25 +648,41 @@
   var stateDirty = false;
   async function refreshState() {
     var enabled = enabledList();
-    var dirs = await fsReaddir('extension');
+    var idx = await readFullIndex();
+    var exts = (idx && idx.extensions) || {};
     var list = [], used = 0;
-    for (var i = 0; i < dirs.length; i++) {
-      var d = dirs[i];
-      if (d.type !== 'directory') continue;
-      if (d.name.charAt(0) === '.') continue;
-      var agg = await dirAggregate('extension/' + d.name);
-      if (!agg.hasEntry) continue;
-      var item = { name: d.name, bytes: agg.bytes, files: agg.files, enabled: enabled.indexOf(d.name) >= 0 };
-      list.push(item);
-      used += agg.bytes;
+    var names = Object.keys(exts).sort();
+    /* 启动一律查 .index.json，不做全目录递归扫描；索引缺失时才按目录重建一次 */
+    if (!names.length) {
+      var dirs = await fsReaddir(POOL_ROOT + '/extension');
+      if (!dirs.length) dirs = await fsReaddir('extension');
+      for (var i = 0; i < dirs.length; i++) {
+        var d = dirs[i];
+        if (d.type !== 'directory' || d.name.charAt(0) === '.') continue;
+        var agg = await dirAggregate((await fsStat(poolPath(d.name))) ? poolPath(d.name) : 'extension/' + d.name);
+        if (!agg.hasEntry && !agg.files) continue;
+        exts[d.name] = { name: d.name, files: agg.files, bytes: agg.bytes, origBytes: agg.bytes,
+          entries: {}, source: '本机重建', version: '1.0', status: 'active', installedAt: Date.now(), enabled: true };
+        names.push(d.name);
+      }
+      if (names.length) await writeFullIndex(idx);
     }
-    list.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    names.sort();
+    for (var j = 0; j < names.length; j++) {
+      var nm = names[j], e = exts[nm] || {};
+      var item = { name: nm, bytes: Number(e.bytes) || 0, files: Number(e.files) || 0,
+        enabled: enabled.indexOf(nm) >= 0, active: (perf.activation && perf.activation.extWhitelist || names).indexOf(nm) >= 0 };
+      list.push(item);
+      used += item.bytes;
+    }
     cache.list = list;
     cache.status = {
       installed: list.length,
       enabled: list.filter(function (x) { return x.enabled; }).length,
-      usedBytes: used
+      usedBytes: used,
+      fromIndex: true
     };
+    await readActivation();
     stateDirty = false;
     emit('state', cache);
   }
@@ -1061,8 +1077,198 @@
   var batch = {
     sources: [], nextId: 1, busy: false, cancel: false,
     results: [], indexEntries: {}, freeBytes: null, freeKnown: false,
-    presetMode: 'merge', presetConflictKeys: 0
+    presetMode: 'merge', presetConflictKeys: 0,
+    startedAt: 0, report: { sources: 0, files: 0, dedupHits: 0, bodySkipped: 0, bytes: 0, elapsedMs: 0 }
   };
+
+  /* ======================= M37 · 数据地基（清单 / 激活 / 挂载） =======================
+     全量资源库只落应用私有目录 geweisha_pool/extension/<名>/；内核可见的 extension/
+     通过 .index.json + activation.json 清单挂载暴露，启动查表，禁止递归扫描。
+     全部仅壳层实现，不修改任何上游内核源文件。 */
+  var POOL_ROOT = 'geweisha_pool';
+  var INDEX_PATH = 'extension/.index.json';
+  var ACTIVATION_PATH = 'extension/activation.json';
+  var ASSETINFO_PATH = 'extension/assetInfo.json';
+  var GOVERNANCE_LOG = 'extension/.governance.log';
+  var KERNEL_VERSION = '1.11.7';
+  var TIERS = {
+    original: { label: '原画质', maxBytes: 34359738368, lruBytes: 536870912, virtualize: false, skinPolicy: 'original', desc: '全量 30G 原画质，不做转码，受 WebView 位图内存上限约束' },
+    balanced: { label: '均衡', maxBytes: 5368709120, lruBytes: 268435456, virtualize: true, skinPolicy: 'static', desc: '静态皮肤 + 压缩图，虚拟将池 + 256MB 图片 LRU' },
+    smooth:   { label: '流畅', maxBytes: 3221225472, lruBytes: 134217728, virtualize: true, skinPolicy: 'auto', desc: '常用牌池 1~3G，紧凑 LRU + 可视区头像渲染' }
+  };
+  var perf = { tier: 'original', activation: null, cacheHits: 0, cacheMisses: 0, cacheEvictions: 0,
+               dedupRate: 0, governance: { enabled: false, savedBytes: 0, converted: 0, failed: 0, deduped: 0 },
+               bootMs: 0, lastImport: null };
+
+  async function readJsonFile(path) {
+    try {
+      var r = await fs().readFile({ path: normPath(path), directory: DIRECTORY });
+      var o = JSON.parse(utf8dec(toBytes(r && r.data ? r.data : '')));
+      return o && typeof o === 'object' ? o : null;
+    } catch (e) { return null; }
+  }
+  async function writeJsonAtomic(path, obj) {
+    var tmp = path + '.tmp_' + Date.now();
+    await fsWrite(tmp, utf8enc(JSON.stringify(obj, null, 2)));
+    try { await fsRename(tmp, path); }
+    catch (e) { await fsRemove(path); await fsRename(tmp, path); }
+  }
+  function poolPath(extName, rel) {
+    return POOL_ROOT + '/extension/' + extName + (rel ? '/' + rel : '');
+  }
+  function assetType(rel) {
+    var n = String(rel || '').toLowerCase();
+    if (/\.js$|\.ts$|\.json$|\.css$/.test(n)) return '代码';
+    if (/(skin|动态|dynamic|animate|spine|effect|particle)/.test(n) && /\.(png|webp|gif|apng|json|atlas)$/.test(n)) return '动态皮肤';
+    if (/\.(png|jpe?g|webp|gif|bmp|svg|apng)$/.test(n)) return '图片';
+    if (/\.(mp3|ogg|wav|m4a|aac|flac|opus)$/.test(n)) return '音频';
+    return '其他';
+  }
+  function versionOfSource(name) {
+    var m = /(\d{4}[.\-]\d{1,2}[.\-]\d{1,2}|v?\d+\.\d+(?:\.\d+)?)/i.exec(String(name || ''));
+    return m ? m[1] : '1.0';
+  }
+  async function sha256Hex(bytes) {
+    if (P && P.crypto && P.crypto.subtle && P.crypto.subtle.digest) {
+      try {
+        var buf = await P.crypto.subtle.digest('SHA-256', bytes);
+        return hexOf(new Uint8Array(buf));
+      } catch (e) {}
+    }
+    return hexOf(await extDigestStep(new Uint8Array(32), '', toBytes(bytes)));
+  }
+  async function readFullIndex() {
+    var o = await readJsonFile(INDEX_PATH);
+    if (!o || typeof o !== 'object') return { indexVersion: 2, kernel: KERNEL_VERSION, extensions: {} };
+    if (!o.extensions || typeof o.extensions !== 'object') {
+      /* 兼容 M40 扁平索引：原位升级为 v2 */
+      var exts = {};
+      Object.keys(o).forEach(function (k) {
+        if (o[k] && typeof o[k] === 'object' && o[k].name) exts[k] = o[k];
+      });
+      return { indexVersion: 2, kernel: KERNEL_VERSION, extensions: exts };
+    }
+    return o;
+  }
+  async function writeFullIndex(idx) {
+    idx.indexVersion = 2;
+    idx.kernel = KERNEL_VERSION;
+    idx.updatedAt = Date.now();
+    await writeJsonAtomic(INDEX_PATH, idx);
+    emit('perfStatus', perfStatusSync(idx));
+  }
+  function activeExtentNames(idx, act) {
+    if (act && Array.isArray(act.extWhitelist)) return act.extWhitelist.slice();
+    return Object.keys((idx && idx.extensions) || {});
+  }
+  async function readActivation() {
+    var a = await readJsonFile(ACTIVATION_PATH);
+    var idx = await readFullIndex();
+    var allNames = Object.keys(idx.extensions || {});
+    var tier = a && TIERS[a.tier] ? a.tier : 'original';
+    var cfg = TIERS[tier];
+    /* 档位白名单：原画质/均衡=全部；流畅=按体积与常用牌池优先，上限约 3G */
+    var white = a && Array.isArray(actWhitelistOf(a)) ? actWhitelistOf(a) : null;
+    if (!white) {
+      if (tier === 'smooth') {
+        var ranked = allNames.map(function (nm) {
+          var e = idx.extensions[nm] || {};
+          var common = /^(core|standard|legal|key|ui|skin|decadeui|夜雨|基础|常用)/i.test(nm);
+          return { name: nm, bytes: Number(e.bytes) || 0, common: common ? 0 : 1 };
+        }).sort(function (x, y) { return x.common - y.common || x.bytes - y.bytes; });
+        white = []; var used = 0;
+        for (var i = 0; i < ranked.length; i++) {
+          if (white.length && used + ranked[i].bytes > cfg.maxBytes) break;
+          white.push(ranked[i].name); used += ranked[i].bytes;
+        }
+        if (!white.length && allNames.length) white = [allNames[0]];
+      } else white = allNames.slice();
+    }
+    var act = {
+      version: 1, tier: tier, kernel: KERNEL_VERSION, updatedAt: a ? a.updatedAt : Date.now(),
+      extWhitelist: white, maxBytes: cfg.maxBytes, lruBytes: cfg.lruBytes,
+      virtualize: cfg.virtualize, skinPolicy: cfg.skinPolicy,
+      mountRoot: POOL_ROOT + '/extension', indexVersion: 2
+    };
+    perf.tier = tier;
+    perf.activation = act;
+    try {
+      if (window.GeweishaRuntime && typeof window.GeweishaRuntime.applyActivation === 'function') {
+        window.GeweishaRuntime.applyActivation(act, idx);
+      }
+    } catch (e) {}
+    emit('perfStatus', perfStatusSync(idx));
+    return act;
+  }
+  function actWhitelistOf(a) { return a && a.extWhitelist; }
+  async function applyTier(tier) {
+    if (!TIERS[tier]) throw new Error('未知画质档位：' + tier);
+    var idx = await readFullIndex();
+    var white;
+    if (tier === 'smooth') {
+      var ranked = Object.keys(idx.extensions || {}).map(function (nm) {
+        var e = idx.extensions[nm] || {};
+        var common = /^(core|standard|legal|key|ui|skin|decadeui|夜雨|基础|常用)/i.test(nm);
+        return { name: nm, bytes: Number(e.bytes) || 0, common: common ? 0 : 1 };
+      }).sort(function (x, y) { return x.common - y.common || x.bytes - y.bytes; });
+      white = []; var used = 0;
+      for (var i = 0; i < ranked.length; i++) {
+        if (white.length && used + ranked[i].bytes > TIERS[tier].maxBytes) break;
+        white.push(ranked[i].name); used += ranked[i].bytes;
+      }
+    } else white = Object.keys(idx.extensions || {});
+    var act = {
+      version: 1, tier: tier, kernel: KERNEL_VERSION, updatedAt: Date.now(),
+      extWhitelist: white, maxBytes: TIERS[tier].maxBytes, lruBytes: TIERS[tier].lruBytes,
+      virtualize: TIERS[tier].virtualize, skinPolicy: TIERS[tier].skinPolicy,
+      mountRoot: POOL_ROOT + '/extension', indexVersion: 2
+    };
+    await writeJsonAtomic(ACTIVATION_PATH, act);
+    /* 档位切换只改 activation.json 与挂载，不搬原文件、不重复导入 */
+    try {
+      if (window.GeweishaRuntime && typeof window.GeweishaRuntime.applyActivation === 'function') {
+        window.GeweishaRuntime.applyActivation(act, idx);
+      }
+    } catch (e) {}
+    emit('perfTier', { tier: tier, label: TIERS[tier].label, whitelist: white, activation: act });
+    emit('perfStatus', perfStatusSync(idx));
+    return act;
+  }
+  function perfStatusSync(idx) {
+    idx = idx || null;
+    var exts = (idx && idx.extensions) || {};
+    var names = Object.keys(exts);
+    var bytes = 0, files = 0, totalOrig = 0, deduped = 0;
+    for (var i = 0; i < names.length; i++) {
+      var e = exts[names[i]] || {};
+      bytes += Number(e.bytes) || 0;
+      files += Number(e.files) || 0;
+      totalOrig += Number(e.origBytes != null ? e.origBytes : e.bytes) || 0;
+      deduped += Number(e.dedupHits) || 0;
+    }
+    var hit = perf.cacheHits + perf.cacheMisses;
+    return {
+      kernel: KERNEL_VERSION, tier: perf.tier, tierLabel: TIERS[perf.tier].label,
+      tiers: Object.keys(TIERS).map(function (k) {
+        return { key: k, label: TIERS[k].label, desc: TIERS[k].desc, maxBytes: TIERS[k].maxBytes, lruBytes: TIERS[k].lruBytes };
+      }),
+      installed: names.length, enabled: enabledList().length,
+      activeExts: (perf.activation && perf.activation.extWhitelist || names).length,
+      indexFiles: files, indexVersion: 2,
+      diskBytes: bytes, originalBytes: totalOrig,
+      dedupedFiles: deduped, dedupRate: totalOrig > 0 ? Math.max(0, 1 - bytes / totalOrig) : perf.dedupRate,
+      cacheHits: perf.cacheHits, cacheMisses: perf.cacheMisses, cacheEvictions: perf.cacheEvictions,
+      cacheHitRate: hit > 0 ? perf.cacheHits / hit : 0,
+      governance: perf.governance, lastImport: perf.lastImport,
+      activation: perf.activation, poolRoot: POOL_ROOT,
+      note: '全量动态皮肤原画质无法承诺达到官方 1.3G 的冷启动速度；这是 WebView 位图内存与 DOM 架构的硬上限，非调参问题。'
+    };
+  }
+  async function perfStatus() {
+    var idx = await readFullIndex();
+    await readActivation();
+    return JSON.stringify(perfStatusSync(idx));
+  }
 
   function sourceById(id) {
     for (var i = 0; i < batch.sources.length; i++) if (batch.sources[i].id === id) return batch.sources[i];
@@ -1105,9 +1311,9 @@
     } catch (e) { return {}; }
   }
   async function writeIndexJson() {
-    var idx = await readIndexJson();
-    Object.keys(batch.indexEntries).forEach(function (k) { idx[k] = batch.indexEntries[k]; });
-    await fsWrite('extension/.index.json', utf8enc(JSON.stringify(idx, null, 2)));
+    var idx = await readFullIndex();
+    Object.keys(batch.indexEntries).forEach(function (k) { idx.extensions[k] = batch.indexEntries[k]; });
+    await writeFullIndex(idx);
   }
   async function extDigestStep(prev, rel, bytes) {
     var acc = new Uint8Array(prev.length + rel.length + 1 + bytes.length);
@@ -1514,9 +1720,9 @@
     await walk('');
     return out;
   }
-  /* 文件级冲突合并：前者包独有文件保留，同名文件覆盖前备份到 .bak_<名>/（保留首次覆盖前版本） */
+  /* 文件级冲突合并：前者包独有文件保留，同名文件覆盖前备份到池内 .bak_<名>/（保留首次覆盖前版本） */
   async function commitExtension(name, tmpDir) {
-    var dest = 'extension/' + name, bak = 'extension/.bak_' + name;
+    var dest = poolPath(name), bak = POOL_ROOT + '/.bak_' + name;
     var files = await collectRelFiles(tmpDir);
     if (!(await fsStat(dest))) { await fsRename(tmpDir, dest); return; }
     for (var i = 0; i < files.length; i++) {
@@ -1530,10 +1736,16 @@
     }
     await fsRemove(tmpDir);
   }
+  async function saveCheckpoint(sourceId, extName, nextIndex, total) {
+    await writeJsonAtomic('extension/.import_checkpoint.json', {
+      sourceId: sourceId, extName: extName, nextIndex: nextIndex, total: total, at: Date.now()
+    });
+  }
 
-  async function extractOneSource(s) {
+  async function extractOneSource(s, resumeCp) {
     var todos = (batch.emitPlan && batch.emitPlan[s.id]) || [];
-    var st = { id: s.id, name: s.name, status: 'done', installed: [], bytes: 0, error: '', skipped: 0 };
+    var st = { id: s.id, name: s.name, status: 'done', installed: [], bytes: 0, error: '', skipped: 0, dedupHits: 0, files: 0, elapsedMs: 0 };
+    var t0 = Date.now();
     emit('batchProgress', { phase: '读取中央目录', source: s.name, id: s.id, done: 0, total: todos.length || 1 });
     if (!todos.length) {
       st.status = 'skipped';
@@ -1541,6 +1753,7 @@
       return st;
     }
     emit('batchProgress', { phase: '剔除本体段', source: s.name, id: s.id, done: 0, total: todos.length, bodySegments: s.bodySegments });
+    var idx = await readFullIndex();
     var groups = new Map();
     todos.forEach(function (v) {
       if (!groups.has(v.name)) groups.set(v.name, []);
@@ -1551,40 +1764,77 @@
       if (batch.cancel) throw new Error('用户已取消导入');
       gi++;
       var nm = names[ni], items = groups.get(nm);
-      var tmp = 'extension/.tmp_' + nm;
+      var tmp = POOL_ROOT + '/.tmp_' + nm;
+      var prev = idx.extensions[nm] || null;
+      var entries = (prev && prev.entries && typeof prev.entries === 'object') ? prev.entries : {};
+      var origBytes = prev && prev.origBytes != null ? prev.origBytes : (prev ? prev.bytes : 0);
+      var digest = new Uint8Array(32), wrote = 0, skippedHere = 0, dedupHere = 0, writtenFiles = 0;
+      var resumeAt = (resumeCp && resumeCp.sourceId === s.id && resumeCp.extName === nm) ? (resumeCp.nextIndex || 0) : 0;
       await fsRemove(tmp);
       await fsMkdir(tmp);
-      var digest = new Uint8Array(32), wrote = 0, skippedHere = 0;
       try {
         for (var j = 0; j < items.length; j++) {
           if (batch.cancel) throw new Error('用户已取消导入');
           var v = items[j];
           if (isBodyRel(v.rel)) { skippedHere++; st.skipped++; continue; }
+          if (j < resumeAt) continue; /* 断点续传：已完成的文件跳过重写 */
+          var sha = entries[v.rel] && entries[v.rel].sha256;
           var bytes = v.rec.file
             ? new Uint8Array(await v.rec.file.arrayBuffer())
             : await s.zip.read(v.rec.entry);
+          var actualSha = await sha256Hex(bytes);
+          var fk = nm + '/' + v.rel;
+          var last = batch.seenKeys && batch.seenKeys.get(fk);
+          /* 去重键＝扩展名＋相对路径＋SHA256；命中且未变则增量跳过 */
+          if (sha && sha === actualSha && (await fsStat(poolPath(nm, v.rel)))) {
+            dedupHere++; st.dedupHits++;
+            entries[v.rel] = { size: bytes.length, sha256: actualSha, type: assetType(v.rel),
+              source: s.name, version: versionOfSource(s.name), status: 'active' };
+            if (last) batch.seenKeys.set(fk, { sha: actualSha });
+            continue;
+          }
+          if (last && last.sha === actualSha) { dedupHere++; st.dedupHits++; continue; }
+          batch.seenKeys.set(fk, { sha: actualSha });
           await fsWrite(tmp + '/' + v.rel, bytes);
-          digest = await extDigestStep(digest, v.rel, toBytes(bytes));
+          digest = await extDigestStep(digest, v.rel, bytes);
           wrote += bytes.length;
+          writtenFiles++;
+          entries[v.rel] = { size: bytes.length, sha256: actualSha, type: assetType(v.rel),
+            source: s.name, version: versionOfSource(s.name), status: 'active' };
+          origBytes += bytes.length;
+          if (writtenFiles % 25 === 0) await saveCheckpoint(s.id, nm, j + 1, items.length);
+          if (writtenFiles % 12 === 0) await sleep(0); /* 后台分批让出主线程，导入期间游戏保持可玩 */
           emit('batchProgress', { phase: '抽取 extension/', source: s.name, id: s.id, name: nm,
-            done: (gi - 1) + (j + 1) / Math.max(1, items.length), total: names.length, bytes: wrote });
+            done: (gi - 1) + (j + 1) / Math.max(1, items.length), total: names.length, bytes: wrote,
+            dedupHits: st.dedupHits, bodySkipped: st.skipped });
         }
         emit('batchProgress', { phase: '冲突合并', source: s.name, id: s.id, name: nm, done: gi, total: names.length });
         emit('batchProgress', { phase: '原子生效', source: s.name, id: s.id, name: nm, done: gi, total: names.length });
-        await commitExtension(nm, tmp);
-        var finalFiles = await collectRelFiles('extension/' + nm);
+        if (writtenFiles) await commitExtension(nm, tmp);
+        else await fsRemove(tmp);
+        var entryCount = Object.keys(entries).length, totalBytes = 0;
+        Object.keys(entries).forEach(function (k) { totalBytes += Number(entries[k].size) || 0; });
         batch.indexEntries[nm] = {
           name: nm, source: s.name, installedAt: Date.now(),
-          files: finalFiles.length, bytes: wrote, sha256: hexOf(digest), enabled: true
+          files: entryCount, bytes: totalBytes, origBytes: origBytes,
+          dedupHits: dedupHere, sha256: hexOf(digest), version: versionOfSource(s.name),
+          status: 'active', enabled: true, entries: entries
         };
         registerExtension(nm);
         st.installed.push(nm);
         st.bytes += wrote;
+        st.files += writtenFiles;
       } catch (e) {
         await fsRemove(tmp);
         throw e;
       }
     }
+    st.elapsedMs = Date.now() - t0;
+    batch.report.sources++;
+    batch.report.files += st.files;
+    batch.report.dedupHits += st.dedupHits;
+    batch.report.bodySkipped += st.skipped;
+    batch.report.bytes += st.bytes;
     return st;
   }
 
@@ -1605,7 +1855,13 @@
       }
     }
     batch.busy = true; batch.cancel = false;
-    if (!onlyIds) batch.results = [];
+    batch.seenKeys = new Map();
+    batch.startedAt = Date.now();
+    if (!onlyIds) {
+      batch.results = [];
+      batch.report = { sources: todo.length, files: 0, dedupHits: 0, bodySkipped: 0, bytes: 0, elapsedMs: 0 };
+    }
+    var resumeCp = onlyIds ? await readJsonFile('extension/.import_checkpoint.json') : null;
     var finishAll = false;
     try {
       for (var i = 0; i < todo.length; i++) {
@@ -1613,7 +1869,7 @@
         var s = todo[i];
         emit('batchRun', { id: s.id, name: s.name, index: i + 1, total: todo.length });
         try {
-          var st = await extractOneSource(s);
+          var st = await extractOneSource(s, resumeCp);
           batch.results.push(st);
           emit('batchResult', st);
         } catch (e) {
@@ -1643,12 +1899,17 @@
         }
       }
       await writeIndexJson();
+      await fsRemove('extension/.import_checkpoint.json');
+      batch.report.elapsedMs = Date.now() - batch.startedAt;
+      perf.lastImport = Object.assign({}, batch.report);
+      await applyTier(perf.tier);
       finishAll = true;
       emit('batchDone', {
         results: batch.results.slice(),
         installed: batch.results.reduce(function (a, r) { return a.concat(r.installed || []); }, []),
         failed: batch.results.filter(function (r) { return r.status === 'failed'; }),
-        deltaBytes: batch.deltaBytes, preset: presetInfo, canceled: false
+        deltaBytes: batch.deltaBytes, preset: presetInfo, canceled: false,
+        report: perf.lastImport
       });
     } catch (e) {
       emit('batchDone', { results: batch.results.slice(), installed: [], failed: [], canceled: true, error: errMsg(e) });
@@ -1664,7 +1925,7 @@
   }
 
   async function extRollbackName(name) {
-    var bak = 'extension/.bak_' + name, cur = 'extension/' + name;
+    var bak = POOL_ROOT + '/.bak_' + name, cur = poolPath(name);
     var files = await collectRelFiles(bak);
     if (!files.length) throw new Error('未找到「' + name + '」的覆盖前备份，无法回退');
     for (var i = 0; i < files.length; i++) {
@@ -2111,7 +2372,175 @@
     }
   }
 
+  /* ======================= M37 L2 · 可选资产治理（默认关闭，保留原图可回滚） ======================= */
+  function governanceEnabled() {
+    try { return P.localStorage.getItem('geweisha_governance') === '1'; } catch (e) { return false; }
+  }
+  function governanceToggle(on) {
+    var v = !!on;
+    try { P.localStorage.setItem('geweisha_governance', v ? '1' : '0'); } catch (e) {}
+    perf.governance.enabled = v;
+    emit('perfGovernance', perf.governance);
+    return v;
+  }
+  function maxEdgeFor(rel) {
+    var t = assetType(rel);
+    if (t === '动态皮肤') return 1024;
+    if (/avatar|头像|character|武将|hero/i.test(rel)) return 256;
+    if (/card|牌面/i.test(rel)) return 512;
+    return 1024;
+  }
+  async function transcodeImage(bytes, rel, maxEdge) {
+    if (!P.createImageBitmap || !P.OffscreenCanvas) return null;
+    var blob = new Blob([bytes], { type: /\.png$/i.test(rel) ? 'image/png' : 'image/jpeg' });
+    var bmp = await P.createImageBitmap(blob);
+    try {
+      var scale = Math.min(1, maxEdge / Math.max(bmp.width || 1, bmp.height || 1));
+      var w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
+      var cv = new P.OffscreenCanvas(w, h);
+      var ctx = cv.getContext('2d');
+      ctx.drawImage(bmp, 0, 0, w, h);
+      var out = await cv.convertToBlob({ type: 'image/webp', quality: 0.82 });
+      return new Uint8Array(await out.arrayBuffer());
+    } finally {
+      if (bmp && bmp.close) bmp.close();
+    }
+  }
+  function isAnimatedImage(rel, bytes) {
+    if (/\.gif$/i.test(rel)) return true;
+    if (/\.webp$/i.test(rel)) {
+      /* RIFF....WEBP 后 VP8X 标志位 0x02 = animation */
+      if (bytes.length > 30 && String.fromCharCode.apply(null, bytes.subarray(0, 4)) === 'RIFF'
+        && String.fromCharCode.apply(null, bytes.subarray(8, 12)) === 'WEBP'
+        && String.fromCharCode.apply(null, bytes.subarray(12, 16)) === 'VP8X') return !!(bytes[20] & 0x02);
+    }
+    return false;
+  }
+  async function logGovernance(line) {
+    try {
+      var prev = '';
+      try { var r = await fs().readFile({ path: GOVERNANCE_LOG, directory: DIRECTORY }); prev = utf8dec(toBytes(r.data)) || ''; } catch (e) {}
+      await fsWrite(GOVERNANCE_LOG, utf8enc(prev + new Date().toISOString() + ' ' + line + '\n'));
+    } catch (e) {}
+  }
+  async function governanceRun() {
+    if (!governanceEnabled()) throw new Error('资产治理默认关闭，请先主动开启开关');
+    if (batch.busy) throw new Error('正在导入中，请稍候');
+    var idx = await readFullIndex();
+    var names = Object.keys(idx.extensions || {});
+    var g = { enabled: true, savedBytes: 0, converted: 0, failed: 0, deduped: 0, audioNote: 'WebView 无原生音频编码器，音频仅做 SHA256 去重与索引，不静默转码' };
+    var bySha = new Map(), assetInfo = { version: 1, generatedAt: Date.now(), files: 0, byType: {}, dedupeTable: {} };
+    var dedupeTable = {};
+    for (var ni = 0; ni < names.length; ni++) {
+      var nm = names[ni], ext = idx.extensions[nm];
+      if (!ext || !ext.entries) continue;
+      var rels = Object.keys(ext.entries);
+      for (var ri = 0; ri < rels.length; ri++) {
+        var rel = rels[ri], rec = ext.entries[rel];
+        var t = assetType(rel);
+        assetInfo.files++;
+        assetInfo.byType[t] = (assetInfo.byType[t] || 0) + 1;
+        var key = String(rec.sha256 || '') + '/' + String(rec.size || 0);
+        if (rec.sha256) {
+          if (bySha.has(key)) {
+            /* SHA256 完全相同 → 合并为单副本（去重表指向规范路径），不删除用户原文件 */
+            dedupeTable[nm + '/' + rel] = bySha.get(key);
+            bySha.set(key, bySha.get(key));
+            g.deduped++; g.savedBytes += Number(rec.size) || 0;
+            rec.status = 'deduped';
+            continue;
+          }
+          bySha.set(key, nm + '/' + rel);
+        }
+        if (t !== '图片' && t !== '动态皮肤') continue;
+        var p = poolPath(nm, rel);
+        var old = await fsStat(p);
+        if (!old) continue;
+        try {
+          var r = await fs().readFile({ path: normPath(p), directory: DIRECTORY });
+          var bytes = toBytes(r && r.data ? r.data : '');
+          var edge = maxEdgeFor(rel);
+          var animated = isAnimatedImage(rel, bytes);
+          if (bytes.length < 4096 && !animated) { rec.status = 'active'; continue; }
+          var out = await transcodeImage(bytes, rel, edge);
+          if (!out || out.length >= bytes.length) { rec.status = 'active'; continue; }
+          /* 保留原图可回滚：备份至池内 .bak_governance/ */
+          var bp = POOL_ROOT + '/.bak_governance/' + nm + '/' + rel;
+          if (!(await fsStat(bp))) await fsWrite(bp, bytes);
+          await fsWrite(p, out);
+          var newSha = await sha256Hex(out);
+          rec.size = out.length; rec.sha256 = newSha;
+          rec.governance = { webp: true, maxEdge: edge, staticFirstFrame: animated, origBytes: bytes.length };
+          g.savedBytes += bytes.length - out.length;
+          g.converted++;
+          ext.origBytes = Math.max(Number(ext.origBytes) || 0, bytes.length);
+        } catch (e) {
+          g.failed++;
+          rec.status = 'active';
+          await logGovernance('SKIP ' + nm + '/' + rel + ' : ' + errMsg(e));
+        }
+      }
+      var used = 0;
+      Object.keys(ext.entries || {}).forEach(function (k) { used += Number(ext.entries[k].size) || 0; });
+      ext.bytes = used;
+      ext.governance = { converted: g.converted, deduped: g.deduped };
+    }
+    assetInfo.dedupeTable = dedupeTable;
+    await writeJsonAtomic(ASSETINFO_PATH, assetInfo);
+    await writeFullIndex(idx);
+    perf.governance = g;
+    emit('perfGovernance', g);
+    emit('perfStatus', perfStatusSync(idx));
+    return JSON.stringify(g);
+  }
+  async function governanceRollback() {
+    var bdir = POOL_ROOT + '/.bak_governance';
+    var files = await collectRelFiles(bdir);
+    for (var i = 0; i < files.length; i++) {
+      var r = await fs().readFile({ path: normPath(bdir + '/' + files[i]), directory: DIRECTORY });
+      await fsWrite(poolPath('', '') + '/' + files[i], toBytes(r && r.data ? r.data : ''));
+    }
+    if (files.length) await fsRemove(bdir);
+    await fsRemove(ASSETINFO_PATH);
+    perf.governance = { enabled: governanceEnabled(), savedBytes: 0, converted: 0, failed: 0, deduped: 0 };
+    var idx = await readFullIndex();
+    Object.keys(idx.extensions || {}).forEach(function (nm) {
+      var e = idx.extensions[nm];
+      if (!e || !e.entries) return;
+      Object.keys(e.entries).forEach(function (k) {
+        e.entries[k].governance = undefined;
+        if (e.entries[k].status === 'deduped') e.entries[k].status = 'active';
+      });
+    });
+    await writeFullIndex(idx);
+    emit('perfGovernance', perf.governance);
+    return JSON.stringify({ restored: files.length });
+  }
+  async function cacheClearAndReindex() {
+    try {
+      if (window.GeweishaRuntime && typeof window.GeweishaRuntime.clearCache === 'function') {
+        await window.GeweishaRuntime.clearCache();
+      }
+    } catch (e) {}
+    perf.cacheHits = 0; perf.cacheMisses = 0; perf.cacheEvictions = 0;
+    /* 清理缓存并从 .index.json 重建 assetInfo.json（不遍历全目录） */
+    var idx = await readFullIndex();
+    var info = { version: 1, rebuiltAt: Date.now(), files: 0, byType: {} };
+    Object.keys(idx.extensions || {}).forEach(function (nm) {
+      var e = idx.extensions[nm];
+      Object.keys((e && e.entries) || {}).forEach(function (rel) {
+        var t = assetType(rel);
+        info.files++;
+        info.byType[t] = (info.byType[t] || 0) + 1;
+      });
+    });
+    await writeJsonAtomic(ASSETINFO_PATH, info);
+    emit('perfStatus', perfStatusSync(idx));
+    return JSON.stringify({ cleared: true, files: info.files });
+  }
+
   /* ======================= 对外 API（与旧薄壳原生桥 1:1） ======================= */
+  perf.governance.enabled = governanceEnabled();
   ndLoadCreds();
   var api = {
     extState: function () { return JSON.stringify(cache); },
@@ -2131,6 +2560,17 @@
         saveExtensions(arr);
         var en = engine();
         try { if (en.game && typeof en.game.saveConfig === 'function') en.game.saveConfig('extension_' + name + '_enable', !!on); } catch (e) {}
+        /* 激活清单白名单同步：当前档位下启用的扩展必须可见 */
+        if (perf.activation) {
+          var w = (perf.activation.extWhitelist || []).slice();
+          var wi = w.indexOf(String(name));
+          if (on && wi < 0) w.push(String(name));
+          if (!on && wi >= 0) w.splice(wi, 1);
+          perf.activation.extWhitelist = w;
+          writeJsonAtomic(ACTIVATION_PATH, perf.activation).then(function () {
+            try { if (window.GeweishaRuntime && window.GeweishaRuntime.applyActivation) window.GeweishaRuntime.applyActivation(perf.activation); } catch (e) {}
+          }).catch(function () {});
+        }
         refreshState().then(function () { emit('state', cache); });
       } catch (e) { fail(e); }
     },
@@ -2144,6 +2584,14 @@
           await fsRemove('extension/' + name);
           var arr = enabledList().filter(function (n) { return n !== name; });
           saveExtensions(arr);
+        }
+        await fsRemove(poolPath(String(name)));
+        await fsRemove(POOL_ROOT + '/.bak_' + name);
+        var idx = await readFullIndex();
+        if (idx.extensions && idx.extensions[name]) { delete idx.extensions[name]; await writeFullIndex(idx); }
+        if (perf.activation && perf.activation.extWhitelist) {
+          perf.activation.extWhitelist = perf.activation.extWhitelist.filter(function (x) { return x !== String(name); });
+          await writeJsonAtomic(ACTIVATION_PATH, perf.activation);
         }
         await refreshState();
         emit('state', cache);
@@ -2171,6 +2619,17 @@
     extBatchCancel: function () { batch.cancel = true; ndCancel(); },
     extBatchPresetMode: function (mode) { batch.presetMode = mode === 'overwrite' ? 'overwrite' : 'merge'; emit('batchChange', batchSummary()); },
     extBatchFreeSpace: function () { return fsFreeSpace().then(function (v) { return v == null ? '' : String(v); }); },
+    extPerfStatus: function () { return perfStatus(); },
+    extTierGet: function () { return perf.tier; },
+    extTierSet: function (tier) { applyTier(tier).catch(function (e) { fail(e); }); },
+    extGovernanceStatus: function () {
+      perf.governance.enabled = governanceEnabled();
+      return JSON.stringify(perf.governance);
+    },
+    extGovernanceToggle: function (on) { return JSON.stringify({ enabled: governanceToggle(on) }); },
+    extGovernanceRun: function () { governanceRun().catch(function (e) { fail(e); }); },
+    extGovernanceRollback: function () { governanceRollback().catch(function (e) { fail(e); }); },
+    extCacheClear: function () { cacheClearAndReindex().catch(function (e) { fail(e); }); },
     extReload: function () { reloadEngine(); },
     extOpenPanel: function () {},
     extReturn: function () {},
