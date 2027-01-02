@@ -1,0 +1,82 @@
+{
+  "pass": 15,
+  "fail": 0,
+  "steps": [
+    {
+      "ok": true,
+      "name": "测试夹具严格复现真机 Capacitor 父目录约束",
+      "detail": "Missing parent directory - possibly recursive=false was passed or parent directory creation failed."
+    },
+    {
+      "ok": true,
+      "name": "一次混选 深层包/夜雨全量包/更新包/keydata.txt/坏预设",
+      "detail": "5 来源"
+    },
+    {
+      "ok": true,
+      "name": "严格父目录语义下无任何导入失败",
+      "detail": "danger=0 · 落盘 5 文件 / 去重 0 / 剔除本体 undefined / 0.0s已完成夜雨更新包.zipdecadeUI、updatePack · 落盘 2 文件 / 去重 0 / 剔除本体 undefined / 0.0s | TOAST:导入完成：6 包 / 12 文件 / 去重 0 / 剔除本体 0 / 0.0s"
+    },
+    {
+      "ok": true,
+      "name": "keydata.txt 识别为预设来源",
+      "detail": "{'任意深层目录扩展包.zip': 'bsrc selected ready', '夜雨整合优化扩展包.zip': 'bsrc selected ready', 'keydata.txt': 'bsrc selected ready', '夜雨更新包.zip': 'bsrc selected ready', 'broken_preset.txt': 'bsrc invalid error'}"
+    },
+    {
+      "ok": true,
+      "name": "落盘 12 文件与预期一致",
+      "detail": "包.zipdecadeUI、skins · 落盘 5 文件 / 去重 0 / 剔除本体 undefined / 0.0s已完成夜雨更新包.zipdecadeUI、updatePack · 落盘 2 文件 / 去重 0 / 剔除本体 undefined / 0.0s | TOAST:导入完成：6 包 / 12 文件 / 去重 0 / 剔除本体 0 / 0.0s"
+    },
+    {
+      "ok": true,
+      "name": "实际 Filesystem 树落盘核验: image/ui/sub/l1/a.png",
+      "detail": "['geweisha_pool/extension/DeepPack/image/ui/sub/l1/a.png', 'geweisha_pool/extension/decadeUI/image/ui/portrait/a.png']"
+    },
+    {
+      "ok": true,
+      "name": "实际 Filesystem 树落盘核验: image/effect/sub/l2/l3/b.png",
+      "detail": "['geweisha_pool/extension/DeepPack/image/effect/sub/l2/l3/b.png', 'geweisha_pool/extension/decadeUI/image/ui/portrait/sub/b.png', 'geweisha_pool/.bak_decadeUI/image/ui/portrait/sub"
+    },
+    {
+      "ok": true,
+      "name": "实际 Filesystem 树落盘核验: theme/css/sub/c.css",
+      "detail": "['geweisha_pool/extension/DeepPack/theme/css/sub/c.css']"
+    },
+    {
+      "ok": true,
+      "name": "实际 Filesystem 树落盘核验: image/ui/portrait/a.png",
+      "detail": "['geweisha_pool/extension/DeepPack/image/ui/sub/l1/a.png', 'geweisha_pool/extension/decadeUI/image/ui/portrait/a.png']"
+    },
+    {
+      "ok": true,
+      "name": "实际 Filesystem 树落盘核验: image/ui/portrait/sub/b.png",
+      "detail": "['geweisha_pool/extension/DeepPack/image/effect/sub/l2/l3/b.png', 'geweisha_pool/extension/decadeUI/image/ui/portrait/sub/b.png', 'geweisha_pool/.bak_decadeUI/image/ui/portrait/sub"
+    },
+    {
+      "ok": true,
+      "name": "实际 Filesystem 树落盘核验: extension.js",
+      "detail": "['geweisha_pool/extension/DeepPack/extension.js', 'geweisha_pool/extension/decadeUI/extension.js', 'geweisha_pool/extension/skins/extension.js', 'geweisha_pool/extension/updatePack"
+    },
+    {
+      "ok": true,
+      "name": "本体段（game/ 等）未落盘进扩展池",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "落盘文件数非零",
+      "detail": "执行清单（单包失败不回滚已成功包）已完成任意深层目录扩展包.zipDeepPack · 落盘 5 文件 / 去重 0 / 剔除本体 undefined / 0.0s已完成夜雨整合优化扩展包.zipdecadeUI、skins · 落盘 5 文件 / 去重 0 / 剔除本体 undefined / 0.0s已完成夜雨更新包.zipdecadeUI、updatePack · 落盘 2 文件 / 去重 "
+    },
+    {
+      "ok": true,
+      "name": "外部删除目录后桥接仍可用",
+      "detail": "OK"
+    },
+    {
+      "ok": true,
+      "name": "导入后批量摘要可用",
+      "detail": "{\"sources\":[{\"id\":\"S1\",\"name\":\"任意深层目录扩展包.zip\",\"kind\":\"zip\",\"size\":5327,\"order\":0,\"seq\":1,\"priority\":1,\"priorityLabel\":\"全量资源包\",\"status\":\"ready\",\"error\":\"\",\"bodyS"
+    }
+  ],
+  "realDevice": "NOT_MEASURED（真机 26.95GB 夜雨包需用户复核；本验收以严格 Capacitor Filesystem 语义全覆盖验证）"
+}

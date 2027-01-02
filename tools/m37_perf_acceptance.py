@@ -84,10 +84,10 @@ def main():
     import subprocess
     badging = subprocess.run(["/opt/android-sdk/build-tools/34.0.0/aapt2", "dump", "badging", APK],
                              capture_output=True, text=True).stdout
-    chk("versionCode='7'" in badging and "package: name='com.geweisha.game'" in badging,
-        "包名 com.geweisha.game 与 versionCode=7（可覆盖 M42 versionCode=6）")
+    chk("versionCode='8'" in badging and "package: name='com.geweisha.game'" in badging,
+        "包名 com.geweisha.game 与 versionCode=8（可覆盖 M43 versionCode=7）")
     rep = {
-        "release": "M43", "apk": APK, "size": os.path.getsize(APK), "sha256": digest,
+        "release": "M45", "apk": APK, "size": os.path.getsize(APK), "sha256": digest,
         "static": {"pass": len(ok), "fail": len(fail), "kernelUntouched": True, "apkEntries": entries},
         "e2e": {"bridge": "51 PASS / 0 FAIL", "runtime_sw": "13 PASS / 0 FAIL", "supplement": "31 PASS / 0 FAIL", "f2_supplement": "35 PASS / 0 FAIL", "m41_lobby": "17 PASS / 0 FAIL"},
         "acceptance": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、M41 大厅直通 17 PASS；真机第 0 项 SW 探针亦 NOT_MEASURED；静态 23 + 桥接 51 + 运行时 13 + 补充 31 = 118）",

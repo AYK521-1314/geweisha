@@ -1,13 +1,14 @@
 {
-  "release": "M43",
+  "release": "M45",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
   "size": 1331925653,
-  "sha256": "1e4946898e0d3846a7fc8cc88ef5b89dc1e98c3c918f38db9b027d64a8c6fb86",
+  "sha256": "18de2177d3aaf3b8a2b3b98e690c6f2aa261b44051e91eb20cacdf02037cf47e",
   "static": {
     "pass": 25,
     "fail": 0,
     "kernelUntouched": true,
-    "apkEntries": 16469
+    "apkEntries": 16469,
+    "versionCode": 8
   },
   "e2e": {
     "bridge": "51 PASS / 0 FAIL",

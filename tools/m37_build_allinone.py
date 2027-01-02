@@ -258,12 +258,12 @@ def patch_manifest(data: bytes) -> bytes:
         struct.pack_into("<H", buf, lpos, len(new16) // 2)
         struct.pack_into("<H", buf, dpos + len(new16), 0x0000)
 
-    # 2. 精确改写 AXML 属性：versionCode=7（M43 上游公开扩展源 + 分层定向合成版，覆盖 M42 的 6）, targetSdkVersion=34
+    # 2. 精确改写 AXML 属性：versionCode=8（M45 通用导入父目录修复版，覆盖 M43 的 7）, targetSdkVersion=34
     #    RES_XML_START_ELEMENT_TYPE(0x0100): ns, name, attrStart, attrSize, attrCount ...
     #    RES_XML_ATTRIBUTE: ns(u32), name(u32), rawValue(u32), typed(size u16, res0 u8, dataType u8, data u32)
     str_idx = {s: idx for idx, _, _, _, s in entries}
     want = {
-        str_idx["versionCode"]: 7,
+        str_idx["versionCode"]: 8,
         str_idx["targetSdkVersion"]: 34,
     }
     changed = set()
@@ -431,6 +431,7 @@ def build_unsigned() -> dict:
     assert b"image/character/" in bridge and b"audio/" in bridge, "M43 覆盖排除表（立绘/音频）未随包"
     assert "上游公开扩展 · 兼容性未由本壳验证".encode() in bridge, "M43 兼容性提示未随包"
     assert b"data-page=\"public\"" in settings and b"extInstalledNames" in settings, "M43 公开扩展源页签未随包"
+    assert b"async function fsMkdir" in bridge and b"Missing parent directory" in bridge and b"fsMkdir(parent)" in bridge, "M45 通用父目录创建修复未随包"
     os.makedirs(WORK, exist_ok=True)
     report = {"source": SRC_APK, "patched": [], "added": [], "keptEntries": 0}
     with zipfile.ZipFile(SRC_APK, "r") as zin, \

@@ -226,21 +226,64 @@
   async function fsMkdir(path) {
     try { await fs().mkdir({ path: normPath(path), directory: DIRECTORY, recursive: true }); } catch (e) { /* 已存在 */ }
   }
-  var WRITE_CHUNK = 3 * 1024 * 1024;
-  async function fsWrite(path, bytes) {
+  /* Capacitor Filesystem 的 writeFile/appendFile 不会自动创建多层父目录
+     （recursive 仅对 mkdir 有效），任何含子路径的扩展包都会报
+     "Missing parent directory - possibly recursive=false was passed ..."。
+     统一在写入底座逐级建目录并缓存，覆盖批量导入/单包导入/公开源拉取/
+     M42 更新/M43 定向合成等全部落盘路径；缓存失效时按错误自动重建重试。 */
+  var dirCache = Object.create(null);
+  async function fsEnsureParent(path) {
     var p = normPath(path);
-    var u8 = toBytes(bytes);
+    var i = p.lastIndexOf('/');
+    if (i <= 0) return;
+    var parent = p.slice(0, i);
+    if (dirCache[parent]) return;
+    var parts = parent.split('/'), cur = '';
+    for (var k = 0; k < parts.length; k++) {
+      cur = cur ? cur + '/' + parts[k] : parts[k];
+      if (dirCache[cur]) continue;
+      try {
+        await fs().mkdir({ path: normPath(cur), directory: DIRECTORY, recursive: true });
+        dirCache[cur] = 1;
+      } catch (e) {
+        try {
+          var st = await fs().stat({ path: normPath(cur), directory: DIRECTORY });
+          if (st && st.type === 'directory') { dirCache[cur] = 1; continue; }
+        } catch (x) {}
+        throw e;
+      }
+    }
+  }
+  var WRITE_CHUNK = 3 * 1024 * 1024;
+  async function fsWriteRaw(p, u8) {
     if (u8.length <= WRITE_CHUNK) {
-      await fs().writeFile({ path: p, directory: DIRECTORY, data: b64enc(u8), recursive: true });
+      await fs().writeFile({ path: p, directory: DIRECTORY, data: b64enc(u8) });
       return;
     }
-    await fs().writeFile({ path: p, directory: DIRECTORY, data: b64enc(u8.subarray(0, WRITE_CHUNK)), recursive: true });
+    await fs().writeFile({ path: p, directory: DIRECTORY, data: b64enc(u8.subarray(0, WRITE_CHUNK)) });
     for (var off = WRITE_CHUNK; off < u8.length; off += WRITE_CHUNK) {
       var part = u8.subarray(off, Math.min(u8.length, off + WRITE_CHUNK));
       await fs().appendFile({ path: p, directory: DIRECTORY, data: b64enc(part) });
     }
   }
+  async function fsWrite(path, bytes) {
+    var p = normPath(path);
+    var u8 = toBytes(bytes);
+    await fsEnsureParent(p);
+    try {
+      await fsWriteRaw(p, u8);
+    } catch (e) {
+      if (/Missing parent directory|parent directory creation failed/i.test(String(e && e.message || e))) {
+        dirCache = Object.create(null);
+        await fsEnsureParent(p);
+        await fsWriteRaw(p, u8);
+      } else {
+        throw e;
+      }
+    }
+  }
   async function fsRemove(path) {
+    dirCache = Object.create(null);
     try { await fs().rmdir({ path: normPath(path), directory: DIRECTORY, recursive: true }); return true; } catch (e) { return false; }
   }
   async function dirAggregate(path) {
@@ -741,14 +784,15 @@
   async function chooseAndProbe(kind) {
     if (ctx.busy) { fail('正在导入中，请先等待完成或取消'); return; }
     var accept;
-    if (kind === 'preset') accept = '.json,.noname_data,.noname-preset,text/plain,application/json';
+    if (kind === 'preset') accept = '.json,.txt,.noname_data,.noname-preset,text/plain,application/json';
     else if (kind === 'dir') accept = '.zip,.apk,application/zip,application/vnd.android.package-archive';
-    else accept = '.zip,.apk,application/zip,application/vnd.android.package-archive';
+    else accept = '.zip,.apk,.txt,application/zip,application/vnd.android.package-archive,text/plain';
     var files = await pickFiles(accept);
     if (!files.length) return;
     var presets = [], packages = [];
     files.forEach(function (f) {
-      if (isPresetName(f.name) || (kind === 'preset' && /\.json$/i.test(f.name))) presets.push(f);
+      if (isPresetName(f.name) || (/\.txt$/i.test(String(f.name || '')) && f.size < 16 * 1024 * 1024)
+          || (kind === 'preset' && /\.json$/i.test(f.name))) presets.push(f);
       else if (kind === 'preset' && !/\.(zip|apk)$/i.test(f.name)) presets.push(f);
       else packages.push(f);
     });
@@ -801,19 +845,7 @@
       || low.indexOf('keyboard') >= 0 || /_key$/.test(low) || low.indexOf('键位') >= 0 || low.indexOf('快捷键') >= 0;
   }
   async function applyPresetText(text, mode) {
-    if (!text) throw new Error('设置预设为空');
-    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
-    text = text.trim();
-    var obj;
-    if (text.charAt(0) === '{') {
-      obj = JSON.parse(text);
-    } else {
-      var clean = text.replace(/\s+/g, '');
-      var bin = atob(clean);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      obj = JSON.parse(utf8dec(bytes).trim());
-    }
+    var obj = decodePresetObj(text);
     if (!obj || typeof obj !== 'object') throw new Error('设置预设根节点不是对象');
     var flat = {};
     if (obj.config && typeof obj.config === 'object' && obj.data && typeof obj.data === 'object') {
@@ -1382,19 +1414,42 @@
     return s;
   }
 
-  function parsePresetObject(text) {
+  /* 宽容解析键位/设置预设：JSON 对象 → base64(JSON) → key=value / key: value 纯文本
+     覆盖 .noname_data / .noname-preset 与夜雨等整合包附带的 keydata.txt */
+  function decodePresetObj(text) {
     if (!text) throw new Error('设置预设为空');
     if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
     text = text.trim();
-    var obj;
-    if (text.charAt(0) === '{') obj = JSON.parse(text);
-    else {
+    if (!text) throw new Error('设置预设为空');
+    if (text.charAt(0) === '{') {
+      try { var o = JSON.parse(text); if (o && typeof o === 'object') return o; } catch (e) {}
+    }
+    try {
       var clean = text.replace(/\s+/g, '');
       var bin = atob(clean);
       var bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      obj = JSON.parse(utf8dec(bytes).trim());
+      var s = utf8dec(bytes).trim();
+      if (s.charAt(0) === '{') {
+        var o2 = JSON.parse(s);
+        if (o2 && typeof o2 === 'object') return o2;
+      }
+    } catch (e) {}
+    var flat = {}, lines = text.split(/\r?\n/), hit = 0;
+    for (var j = 0; j < lines.length; j++) {
+      var ln = lines[j].trim();
+      if (!ln || ln.charAt(0) === '#' || ln.charAt(0) === ';') continue;
+      var eq = ln.search(/[=:]/);
+      if (eq <= 0) continue;
+      var k = ln.slice(0, eq).trim(), v = ln.slice(eq + 1).trim();
+      if (!k) continue;
+      flat[k] = v; hit++;
     }
+    if (hit) return flat;
+    throw new Error('设置预设格式未识别（既非 JSON / base64，也非 key=value 文本）');
+  }
+  function parsePresetObject(text) {
+    var obj = decodePresetObj(text);
     if (!obj || typeof obj !== 'object') throw new Error('设置预设根节点不是对象');
     var flat = {};
     if (obj.config && typeof obj.config === 'object' && obj.data && typeof obj.data === 'object') {
@@ -1437,7 +1492,7 @@
     batch.sources.push(rec);
     emit('batchChange', batchSummary());
     try {
-      if (kind === 'preset' || isPresetName(rec.name)) {
+      if (kind === 'preset' || isPresetName(rec.name) || (/\.txt$/i.test(String(rec.name || '')) && file.size < 16 * 1024 * 1024)) {
         if (file.size > 16 * 1024 * 1024) throw new Error('设置预设超过 16 MB 上限');
         var txt = await file.text();
         var parsed = parsePresetObject(txt);
@@ -1517,8 +1572,8 @@
   async function batchAdd(kind) {
     if (batch.busy) { fail('正在批量导入中，请先等待完成或取消'); return; }
     var accept = kind === 'preset'
-      ? '.json,.noname_data,.noname-preset,application/json'
-      : '.zip,.apk,.obb,.json,.noname_data,.noname-preset,application/zip,application/vnd.android.package-archive';
+      ? '.json,.txt,.noname_data,.noname-preset,text/plain,application/json'
+      : '.zip,.apk,.obb,.json,.txt,.noname_data,.noname-preset,text/plain,application/zip,application/vnd.android.package-archive';
     var files = kind === 'dir' ? await pickDirFiles() : await pickFiles(accept);
     if (!files.length) return;
     /* 文件夹选择：按 webkitRelativePath 归组 extension/<名>/ */
@@ -1794,7 +1849,9 @@
     emit('batchProgress', { phase: '读取中央目录', source: s.name, id: s.id, done: 0, total: todos.length || 1 });
     if (!todos.length) {
       st.status = 'skipped';
-      st.error = '所选扩展的最终版本已由后续包提供，无需重复落盘';
+      st.error = (s.kind === 'preset' || s.preset)
+        ? '键位与设置预设将在最后一步单独合入，无需逐包落盘'
+        : '所选扩展的最终版本已由后续包提供，无需重复落盘';
       return st;
     }
     emit('batchProgress', { phase: '剔除本体段', source: s.name, id: s.id, done: 0, total: todos.length, bodySegments: s.bodySegments });
@@ -1888,7 +1945,7 @@
     recomputeBatchPlan();
     var todo = orderedSources().filter(function (s) {
       if (onlyIds && onlyIds.indexOf(s.id) < 0) return false;
-      return s.status === 'ready' && (s.items || []).some(function (it) { return it.checked; });
+      return s.status === 'ready' && (s.items || []).some(function (it) { return it.checked && it.key !== 'preset'; });
     });
     if (!todo.length) { fail('请先勾选至少一个来源中的扩展或预设'); return; }
     if (!onlyIds) {
@@ -1939,7 +1996,9 @@
           else if (ps.preset.zip && ps.preset.entry) await applyPresetFromEntry(ps.preset.zip, ps.preset.entry, batch.presetMode);
           presetInfo = cache.preset;
         } catch (e) {
-          batch.results.push({ id: ps.id, name: ps.name, status: 'failed', installed: [], bytes: 0, error: '预设合入失败：' + errMsg(e) });
+          /* 预设仅影响键位/配置，格式不识别或引擎未就绪不得判为整批导入失败 */
+          batch.results.push({ id: ps.id, name: ps.name, status: 'skipped', installed: [], bytes: 0,
+            error: '预设未合入（扩展导入不受影响）：' + errMsg(e) });
           emit('batchResult', batch.results[batch.results.length - 1]);
         }
       }

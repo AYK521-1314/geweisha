@@ -1,11 +1,11 @@
 {
-  "release": "M43",
+  "release": "M45",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
   "size": 1331925653,
-  "sha256": "1e4946898e0d3846a7fc8cc88ef5b89dc1e98c3c918f38db9b027d64a8c6fb86",
+  "sha256": "18de2177d3aaf3b8a2b3b98e690c6f2aa261b44051e91eb20cacdf02037cf47e",
   "versionCode": 7,
   "package": "com.geweisha.game",
-  "acceptanceStatus": "内测产物 · 待真机复核：本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、M41 大厅直通 17 PASS、M42 双通道更新中心 56 PASS、M43 公开扩展源与定向合成 49 PASS；真机验收第 0 项 SW 探针亦 NOT_MEASURED；M42 收尾修复 P0 级 detectKernel↔extPerfStatus 微任务递归死循环）",
+  "acceptanceStatus": "内测产物 · 待真机复核：本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、M41 大厅直通 17 PASS、M42 双通道更新中心 56 PASS、M43 公开扩展源与定向合成 49 PASS、M45 严格 Capacitor 父目录语义通用导入修复 15 PASS / 0 FAIL；真机验收第 0 项 SW 探针亦 NOT_MEASURED；M42 收尾修复 P0 级 detectKernel↔extPerfStatus 微任务递归死循环）",
   "webviewProtocol": {
     "value": "https://localhost/index.html (WebViewAssetLoader domain localhost, path / -> assets/public; usesCleartextTraffic=false; ServiceWorkerController setServiceWorkerClient path present when android.resolveServiceWorkerRequests default true)",
     "isFileScheme": false,
