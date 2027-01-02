@@ -1,25 +1,28 @@
 {
-  "release": "M37",
+  "release": "M37-r2",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
-  "size": 1331864136,
-  "sha256": "02095345ecc611ccca1ca37b1b821266e8fba8809a21e57e9a96ab396a05f418",
+  "size": 1331880520,
+  "sha256": "39b8d1b89958d075b52779eec9608505ffc70e33eb409b4746f34e6645a48680",
   "static": {
-    "pass": 14,
+    "pass": 23,
     "fail": 0,
     "kernelUntouched": true,
     "apkEntries": 16468
   },
   "e2e": {
     "bridge": "51 PASS / 0 FAIL",
-    "runtime_sw": "13 PASS / 0 FAIL"
+    "runtime_sw": "13 PASS / 0 FAIL",
+    "supplement": "31 PASS / 0 FAIL"
   },
-  "acceptance": "静态 14 / 14 PASS，端到端 51 + 13 = 64 PASS / 0 FAIL",
+  "acceptance": "静态 23 / 23 PASS，端到端 51 + 13 + 31 = 95 PASS，合计 118 PASS / 0 FAIL",
   "features": {
     "L1": "M36 多源混选排队 + Range 中央目录 + STORE 零拷贝 + 本体段剔除 + SHA256 去重 + 断点续传 + 导入报告",
     "L2": "默认关闭且可回滚：WebP/限边长/静态首帧/SHA256 单副本/assetInfo.json；音频仅去重不静默转码",
     "L3": "activation.json + .index.json 清单挂载 + 叠加 SW 按需路由与 LRU + 将池可视区懒挂载 + 内核版本闸门",
     "L4": "原画质/均衡/流畅三档 + 自有设置页玄墨朱砂鎏金玉青 + 优化前后对照与诚实说明"
   },
-  "honest_limits": "未执行鸿蒙 7 真机 Perfetto / dumpsys meminfo；优化前后对照包含壳内可复现模拟数据与真机测量命令，不伪造真机帧率。",
+  "webview_protocol": "APK MainActivity 使用 WebViewAssetLoader + loadUrl('https://localhost/index.html')，非 file://；SW 可注册，另有注册/路由探针与失败降级",
+  "real_device": "沙箱无鸿蒙 7 真机（adb devices 为空、无 emulator/system-images），真机五项指标尚未采集，状态 NOT_MEASURED；已提供 tools/m37_device_acceptance.py 与操作手册，不伪造 Perfetto/dumpsys 输出或通过判定",
+  "honest_limits": "真机冷启/帧率/内存/30G 导入数据待真机执行；壳内可复现模拟与 Chromium 端到端仅证明实现路径，不替代真机验收。",
   "compliance": "GPL-3.0、免费非商业、不连官服、仅官方开放 API＋用户授权、内核零改动"
 }

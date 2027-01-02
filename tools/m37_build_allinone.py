@@ -257,12 +257,12 @@ def patch_manifest(data: bytes) -> bytes:
         struct.pack_into("<H", buf, lpos, len(new16) // 2)
         struct.pack_into("<H", buf, dpos + len(new16), 0x0000)
 
-    # 2. 精确改写 AXML 属性：versionCode=2, targetSdkVersion=34
+    # 2. 精确改写 AXML 属性：versionCode=4（M37 补充验收版，覆盖 M37 的 3）, targetSdkVersion=34
     #    RES_XML_START_ELEMENT_TYPE(0x0100): ns, name, attrStart, attrSize, attrCount ...
     #    RES_XML_ATTRIBUTE: ns(u32), name(u32), rawValue(u32), typed(size u16, res0 u8, dataType u8, data u32)
     str_idx = {s: idx for idx, _, _, _, s in entries}
     want = {
-        str_idx["versionCode"]: 3,
+        str_idx["versionCode"]: 4,
         str_idx["targetSdkVersion"]: 34,
     }
     changed = set()
@@ -408,6 +408,8 @@ def build_unsigned() -> dict:
     assert b"extPerfStatus" in bridge and b"POOL_ROOT" in bridge, "bridge 不是 M37 清单化版"
     assert b"data-page=\"perf\"" in settings, "settings.html 缺少 M37 流畅化页"
     assert b"gw-activate" in runtime and b"wrapFs" in runtime, "runtime 不是 M37 版"
+    assert b"probeSW" in runtime and b"gw-probe" in sw and b"extMigrateLegacy" in bridge, "缺少 M37 补充验收（SW 探针/迁移）"
+    assert b"pfMigrateBtn" in settings and b"pfSwNote" in settings and b"#14100E" in settings, "设置页缺少 M37-r2 探针/迁移/玄墨底色"
     assert b"geweisha_pool" in sw and b"service-worker.js" in sw, "SW 不是 M37 叠加版"
     os.makedirs(WORK, exist_ok=True)
     report = {"source": SRC_APK, "patched": [], "added": [], "keptEntries": 0}

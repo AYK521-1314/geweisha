@@ -14,6 +14,25 @@ let gwDisabled = false;
 let gwStats = { hits: 0, misses: 0, evictions: 0, bytes: 0 };
 let gwMeta = new Map();
 
+/* 立即接管：真机首屏不必等下一次导航才受控；同时配合宿主的 SW 注册探针 */
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (event) {
+  event.waitUntil(self.clients.claim());
+});
+
+/* 独立的 SW 路由探针：只有真正进入 worker fetch 才带 X-Geweisha-SW 头。
+   页面侧同时用 MessageChannel 校验 worker 已解析（含 import 上游 worker）。 */
+function gwProbeResponse() {
+  return new Response(JSON.stringify({ ok: true, worker: 'geweisha_sw', build: 'M37-r2' }), {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Geweisha-SW': 'active'
+    }
+  });
+}
+
 function gwNorm(p) {
   return String(p || '').replace(/\\/g, '/').split('/')
     .filter(s => s && s !== '.' && s !== '..').join('/');
@@ -66,6 +85,10 @@ self.addEventListener('fetch', function (e) {
   if (!req || req.method !== 'GET' || typeof req.url !== 'string') return;
   let u;
   try { u = new URL(req.url); } catch (err) { return; }
+  if (u.pathname === '/__gw_sw_probe__') {
+    e.respondWith(gwProbeResponse());
+    return;
+  }
   if (!u.pathname.startsWith('/extension/')) return;
   /* 上游 JIT 编译的 .ts 与 ?raw/?url/?worker 请求交还上游 worker */
   if (u.searchParams.has('raw') || u.searchParams.has('url') || u.searchParams.has('worker')
@@ -131,6 +154,15 @@ self.addEventListener('fetch', function (e) {
 self.addEventListener('message', function (ev) {
   const d = ev && ev.data;
   if (!d) return;
+  if (d.type === 'gw-probe') {
+    const reply = {
+      type: 'gw-probe-ack', ok: true, worker: 'geweisha_sw', build: 'M37-r2',
+      active: !!gwActivation, upstream: true, controlled: true
+    };
+    try { if (ev.ports && ev.ports[0]) ev.ports[0].postMessage(reply); } catch (e) {}
+    try { if (ev.source && ev.source.postMessage) ev.source.postMessage(reply); } catch (e) {}
+    return;
+  }
   if (d.type === 'gw-activate') {
     gwActivation = d.activation || null;
     if (d.nativeBase) gwNativeBase = String(d.nativeBase).replace(/\/+$/, '');

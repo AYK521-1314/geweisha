@@ -194,6 +194,7 @@ window.Geweisha = {
     else if(t==='perfTier'){refreshPerf();toast('已切换为「'+d.label+'」：只改 activation.json 与挂载，原文件不动');return;}
     else if(t==='perfGovernance'){refreshPerf();return;}
     else if(t==='perfCache'){refreshPerf();return;}
+    else if(t==='perfMigrate'){renderMigrate(d);return;}
     if(t==='probe'){renderProbe(d);toast('探测完成：'+(d.items||[]).length+' 个扩展');}
     else if(t==='preset'){toast('设置预设已识别：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
     else if(t==='progress'){
@@ -781,6 +782,43 @@ function renderPerf(d){
   $('pfGovToggle').checked=!!g.enabled;
   $('pfGovRun').disabled=!g.enabled;
   $('pfGovStat').textContent='治理'+(g.enabled?'已开启':'关闭')+' · 节省 '+fmt(g.savedBytes||0)+' · 转码 '+(g.converted||0)+' · 去重 '+(g.deduped||0)+' · 跳过 '+(g.failed||0)+(g.audioNote?' · '+g.audioNote:'');
+  /* SW 注册探针/降级状态 */
+  const sw=d.sw||{};
+  const swLabel=sw.mode==='sw-active'?'SW 路由：已接管（'+esc(sw.protocol||'')+'，路由探针通过）'
+    :(sw.mode==='sw-pending'?'SW 路由：已注册待接管（下次导航生效）'
+    :(sw.mode==='fallback'?'SW 路由：已降级为纯清单挂载（'+esc(sw.fallbackReason||'未知')+'）':'SW 探针：检测中…'));
+  $('pfSw').textContent=swLabel;
+  $('pfProto').textContent='协议 '+(sw.protocol||'—')+' · '+(sw.secure?'安全上下文':'非安全上下文');
+  $('pfSwNote').textContent='SW 注册探针：'+(sw.mode||'probing')+' · registered='+(!!sw.registered)+' active='+(!!sw.active)+' controlled='+(!!sw.controlled)+' probeAck='+(!!sw.probeAck)+' routeOk='+(!!sw.routeOk)
+    +(sw.mode==='fallback'?'。已自动降级：activation.json + wrapFs 清单挂载继续生效，内核仍零改动，不影响进入游戏。':'。');
+  const pl=d.preload||{};
+  const ps=pl.stats||{};
+  $('pfPreload').textContent='预加载：P0 '+(ps.p0||0)+' · P1 '+(ps.p1||0)+' · P2 '+(ps.p2||0)+' · 空闲 '+(pl.idleWarmed||0);
+  /* 真机埋点（仅应用内可采集部分，不替代 Perfetto/dumpsys） */
+  const dv=d.device||{};
+  $('pfCold').textContent=dv.coldStartMs?dv.coldStartMs+' ms'+(dv.coldStartMs<=3000?' ✓':' ✗'):'—';
+  $('pfP95').textContent=dv.poolP95Ms!=null?dv.poolP95Ms+' ms（'+(dv.poolFrames||0)+' 帧）':'—';
+  $('pfLong').textContent=dv.longTasks!=null?String(dv.longTasks):'—';
+  $('pfDecode').textContent=dv.maxConcurrentDecodes!=null?String(dv.maxConcurrentDecodes):'—';
+  $('pfLru').textContent=(dv.decodedImages||0)+' 张 / 复用 '+(dv.decodeReuse||0)+(dv.decodedBytes?' · '+fmt(dv.decodedBytes):'');
+  renderMigrate(d.migrate);
+}
+function parentRt(){
+  try{ if(window.parent&&window.parent!==window&&window.parent.GeweishaRuntime)return window.parent.GeweishaRuntime; }catch(e){}
+  try{ if(window.GeweishaRuntime)return window.GeweishaRuntime; }catch(e){}
+  return null;
+}
+function renderMigrate(m){
+  if(!m)return;
+  const ph=m.phase||'idle';
+  const label={idle:'空闲',scan:'扫描旧目录',running:'迁移中',partial:'部分失败可重试',done:'迁移完成',failed:'迁移失败'}[ph]||ph;
+  $('pfMigratePhase').textContent=label;
+  let txt='旧版目录 '+ (m.legacy||0) +' 个扩展 · 全量库 '+(m.pool||0)+' 个';
+  if(m.total) txt+=' · 本次 '+m.done+'/'+m.total+' 成功 · 失败 '+m.failed+' · '+fmt(m.bytes||0);
+  if((m.backedUp||[]).length) txt+=' · 迁移前已备份：'+m.backedUp.join('、');
+  if(m.lastError) txt+=' · 最近错误：'+m.lastError;
+  if(m.running) txt+=' · 已自动扫描并开始迁移，请稍候…';
+  $('pfMigrateStat').textContent=txt;
 }
 function bindPerf(){
   if(!B)return;
@@ -797,6 +835,27 @@ function bindPerf(){
   $('pfGovRun').onclick=()=>{toast('正在治理资产：失败文件跳过并记日志…');B.extGovernanceRun();};
   $('pfGovRollback').onclick=()=>{if(confirm('确认用备份还原原始素材并清理 assetInfo.json？'))B.extGovernanceRollback();};
   $('pfCacheClear').onclick=()=>{B.extCacheClear();toast('已清理图片缓存并按 .index.json 重建 assetInfo.json');};
+  $('pfBench').onclick=()=>{
+    const R=parentRt();
+    if(!R||!R.startPoolSampler){toast('当前环境不支持将池采样（需在应用内打开将池）',true);return;}
+    R.startPoolSampler();
+    toast('已开始将池 60 帧滚动采样：请打开将池并连续滚动，采样结果回显在本页');
+    setTimeout(refreshPerf,1200);
+  };
+  $('pfSwProbe').onclick=()=>{
+    if(typeof B.extSwReprobe==='function')B.extSwReprobe();
+    toast('正在重新执行 SW 注册探针…');
+    setTimeout(refreshPerf,1600);
+  };
+  $('pfMigrateBtn').onclick=()=>{
+    if(typeof B.extMigrateLegacy!=='function'){toast('当前桥接版本不支持迁移',true);return;}
+    B.extMigrateLegacy();toast('开始迁移旧版 extension/ 到私有全量库（不重导 30G，失败可重试）');
+    setTimeout(refreshPerf,900);
+  };
+  $('pfMigrateScan').onclick=()=>{
+    if(typeof B.extMigrateRescan==='function')B.extMigrateRescan();
+    toast('正在重新扫描旧版目录…');setTimeout(refreshPerf,900);
+  };
 }
 function initShell(){
   if(typeof document.querySelectorAll!=='function')return;

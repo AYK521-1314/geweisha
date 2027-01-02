@@ -1,0 +1,68 @@
+{
+  "release": "M37-r2",
+  "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
+  "size": 1331880520,
+  "sha256": "39b8d1b89958d075b52779eec9608505ffc70e33eb409b4746f34e6645a48680",
+  "versionCode": 4,
+  "package": "com.geweisha.game",
+  "acceptanceStatus": "内测产物 · 待真机复核",
+  "webviewProtocol": {
+    "value": "https://localhost/index.html (WebViewAssetLoader domain localhost, path / -> assets/public; usesCleartextTraffic=false; ServiceWorkerController setServiceWorkerClient path present when android.resolveServiceWorkerRequests default true)",
+    "isFileScheme": false,
+    "serviceWorkerEligible": true,
+    "evidence": "dexdump classes.dex: com.libnoname.noname.MainActivity.onCreate -> WebViewAssetLoader.Builder().setDomain(\"localhost\") / addPathHandler(\"/\", JsAwarePathHandler(\"public\")) / WebView.loadUrl(\"https://localhost/index.html\"); CapConfig android.resolveServiceWorkerRequests default true; AndroidManifest usesCleartextTraffic=false",
+    "probe": "register -> active -> MessageChannel gw-probe ack -> controller -> fetch /__gw_sw_probe__ X-Geweisha-SW=active; failure -> fallback (wrapFs manifest mount unaffected)"
+  },
+  "supplementItems": {
+    "1_webview_protocol_sw_probe_fallback": "DONE: 协议已核实非 file://；新增三级 SW 探针与自动降级；降级后 activation.json + wrapFs 挂载仍生效（Chromium 实测 4 项）",
+    "2_real_device_five_metrics": "NOT_MEASURED: 沙箱无鸿蒙 7 真机/无 adb 设备；未伪造 Perfetto/dumpsys 输出；已交付 tools/m37_device_acceptance.py、操作手册与未执行状态 JSON，待真机采集后判定",
+    "3_preload_priority_virtualization": "DONE: P0 当前对局头像/卡牌 > P1 技能特效 > P2 背景音乐 > P3 其余；空闲延迟 2.5s 仅按 .index.json 最多 24 项预热；将池在 HTMLDivElement.prototype.setBackgroundImage 注入点懒挂载/离屏释放/已解码 LRU；60 节点仅 28 可视挂载、滚回复用 28 次不新增解码、像素一致无闪白",
+    "4_legacy_extension_migration": "DONE: 自动扫描旧 extension/<名>/，备份清单快照 .migrate/backup/，原子 rename 或失败拷贝校验，冲突备份 .bak_migrate_<名>/，journal 失败可重试，已测失败→重试成功且文件内容一致，不需重导 30G",
+    "5_boundary_checks": "DONE: 设置页明确音频不转码与 .bak_governance 原图备份；流畅化页玄墨 #14100E 补齐（页面/面板/卡片/指标/表格/按钮均深色，无浅色漏底）；官网与镜像网标注「内测产物 · 待真机复核」，保持免费非商业开源、不连官服口径"
+  },
+  "tests": {
+    "static": {
+      "pass": 23,
+      "fail": 0,
+      "total": 23
+    },
+    "bridge_e2e": {
+      "pass": 51,
+      "fail": 0,
+      "total": 51
+    },
+    "runtime_sw_e2e": {
+      "pass": 13,
+      "fail": 0,
+      "total": 13
+    },
+    "supplement_e2e": {
+      "pass": 31,
+      "fail": 0,
+      "total": 31
+    },
+    "total": {
+      "pass": 118,
+      "fail": 0,
+      "note": "上表合计 118 项（静态 23 + 桥接 51 + 运行时 13 + 补充 31）；不含未执行的真机五项"
+    }
+  },
+  "realDevice": {
+    "status": "NOT_MEASURED",
+    "report": "内测产物/M37/m37_真机验收结果_未执行.json",
+    "manual": "内测产物/M37/m37_真机验收操作手册.md",
+    "script": "tools/m37_device_acceptance.py",
+    "criteria": [
+      "冷启到主菜单 ≤3s（30G 全量在盘）",
+      "将池连续滚动 60 帧 P95/Long Task/同时解码图片数",
+      "对局 10 分钟 dumpsys meminfo 峰值 ≤1.2GB 无 OOM",
+      "30G 四件套真实导入耗时/断点/取消",
+      "整体 PASS/FAIL 判定"
+    ],
+    "rawOutputs": [],
+    "screenshots": [],
+    "verdict": "未执行（NOT_MEASURED），不得判定通过"
+  },
+  "honest": "真机五项指标尚未闭环；本报告与官网/镜像网均标注「内测产物 · 待真机复核」，不写成正式可用；不承诺全量动态皮肤原画质达到官方 1.3G 冷启动速度；内核源文件逐字节零改动。",
+  "compliance": "GPL-3.0 署名、永久免费非商业、无充值支付、不连官服、仅官方开放 API＋用户授权、内核零改动"
+}

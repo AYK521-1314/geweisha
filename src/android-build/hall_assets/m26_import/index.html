@@ -438,6 +438,21 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
 [data-page="perf"] .perf-table th,[data-page="perf"] .perf-table td{padding:8px 10px;border-bottom:1px solid var(--gold-line);text-align:left}
 [data-page="perf"] .perf-table th{color:var(--gold);font-weight:500}
 [data-page="perf"] .warnbox{border-color:rgba(140,42,34,.65);background:rgba(140,42,34,.14)}
+/* 玄墨 #14100E 底色补齐：页面、面板、卡片、指标格、表格、按钮、输入与提示行 */
+[data-page="perf"]{background:#14100E;color:var(--text)}
+[data-page="perf"] .panel,[data-page="perf"] .panel *{border-color:var(--gold-line)}
+[data-page="perf"] .panel{background:#17120F}
+[data-page="perf"] .tier-card,[data-page="perf"] .perf-metrics>div,[data-page="perf"] .perf-table th,
+[data-page="perf"] .perf-table td,[data-page="perf"] .note,[data-page="perf"] .tag,
+[data-page="perf"] button,[data-page="perf"] input,[data-page="perf"] .row>label{background-color:#14100E}
+[data-page="perf"] .tier-card.on{background:linear-gradient(180deg,rgba(110,155,142,.14),#14100E)}
+[data-page="perf"] .perf-table tr:nth-child(even) td{background-color:#17120F}
+[data-page="perf"] button.primary{background:#8C2A22;color:#F4EFE6;border-color:#A6342B}
+[data-page="perf"] button.secondary{background:#14100E;color:var(--gold-hi);border-color:var(--gold-line)}
+[data-page="perf"] button:disabled{opacity:.45}
+[data-page="perf"] .note,[data-page="perf"] .sub{color:var(--muted)}
+[data-page="perf"] .kvline{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;padding:10px 12px;border:1px solid var(--gold-line);background:#14100E;font-size:12px;color:var(--muted)}
+[data-page="perf"] .kvline b{color:var(--gold-hi);font-weight:500}
 @media(max-width:900px){[data-page="perf"] .tier-grid,[data-page="perf"] .perf-metrics{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -787,7 +802,37 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
       <span class="tag jade" id="pfDedup">去重率 0%</span>
       <span class="tag" id="pfMount">清单挂载 · 全量库零复制</span>
       <span class="tag" id="pfImport">导入报告：尚未执行</span>
+      <span class="tag" id="pfSw">SW 探针：检测中…</span>
+      <span class="tag" id="pfPreload">预加载：P0 0 · P1 0 · P2 0 · 空闲 0</span>
     </div>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h3 class="panel-title"><span class="num">RUNTIME</span>真机探针与真机验收<span class="tail" id="pfProto">协议检测中</span></h3>
+    <div class="perf-metrics">
+      <div><div class="bk">冷启到主菜单</div><div class="bv" id="pfCold">—</div></div>
+      <div><div class="bk">将池 60 帧 P95</div><div class="bv" id="pfP95">—</div></div>
+      <div><div class="bk">Long Task（采样期）</div><div class="bv" id="pfLong">—</div></div>
+      <div><div class="bk">同时解码图片峰值</div><div class="bv" id="pfDecode">—</div></div>
+      <div><div class="bk">已解码 LRU / 复用</div><div class="bv" id="pfLru">—</div></div>
+    </div>
+    <p class="note" id="pfSwNote">SW 注册探针：正在确认 WebView 加载协议与 Service Worker 可控性。若注册或路由探针失败会自动降级为纯 activation.json 清单挂载，wrapFs 仍照常生效、不影响进入游戏。</p>
+    <p class="sub" id="pfPreloadNote">预加载优先级：当前对局角色头像/卡牌 → 技能特效 → 背景音乐 → 其余。对局中只做前三档且不扫描全目录；空闲时按 .index.json 上限 24 项预热下一局可能用到的资源。将池头像在 HTMLDivElement.prototype.setBackgroundImage 注入点做视口懒挂载与离屏释放，离屏位图进入已解码 LRU，滚回时直接复用。</p>
+    <div class="row">
+      <button class="secondary" id="pfBench">开始 60 帧将池滚动采样</button>
+      <button class="secondary" id="pfSwProbe">重新执行 SW 注册探针</button>
+    </div>
+    <p class="note" id="pfDeviceVerdict">真机验收：待真机复核。五项指标（冷启 ≤3s、将池连续滚动 60 帧 P95、对局 10 分钟内存峰值 ≤1.2GB 无 OOM、30G 四件套导入耗时/断点续传/取消、整体判定）必须用 adb 采集 Perfetto / dumpsys meminfo 原始输出后判定；本页只展示应用内埋点，不伪造真机数值。</p>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h3 class="panel-title"><span class="num">MIGRATE</span>旧版扩展一次性迁移<span class="tail" id="pfMigratePhase">空闲</span></h3>
+    <p class="sub">旧版（M36–M40）直接落在 Documents/extension/；M37 起全量库在 Documents/geweisha_pool/extension/。升级后自动扫描迁移，迁移前把 .index.json / activation.json 备份到 <span class="mono">geweisha_pool/.migrate/backup/</span>，逐扩展原子 rename 并校验文件数与字节；目标已存在时先备份冲突文件到 <span class="mono">.bak_migrate_&lt;名&gt;/</span>；失败项保留 journal 可重试，不需要用户重导 30G。</p>
+    <div class="row">
+      <button class="primary" id="pfMigrateBtn">立即迁移 / 重试失败项</button>
+      <button class="secondary" id="pfMigrateScan">重新扫描</button>
+    </div>
+    <p class="note" id="pfMigrateStat">尚未扫描旧版目录。</p>
   </div>
 
   <div class="two-col">
@@ -803,6 +848,7 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
         <button id="pfCacheClear">清理缓存并重建索引</button>
       </div>
       <p class="note" id="pfGovStat">尚未执行 · 节省 0 B · 转码 0 · 去重 0 · 跳过 0</p>
+      <p class="note" id="pfGovAudio"><b>如实告知：</b>音频不转码——WebView 无原生音频编码器，仅做 SHA256 去重与索引，不静默转码；图片治理前完整备份到 <span class="mono">geweisha_pool/.bak_governance/</span>，可一键回退原图。</p>
     </div>
     <div class="panel">
       <h3 class="panel-title"><span class="num">MEASURE</span>优化前后对照<span class="tail">可自证</span></h3>
@@ -1039,6 +1085,7 @@ window.Geweisha = {
     else if(t==='perfTier'){refreshPerf();toast('已切换为「'+d.label+'」：只改 activation.json 与挂载，原文件不动');return;}
     else if(t==='perfGovernance'){refreshPerf();return;}
     else if(t==='perfCache'){refreshPerf();return;}
+    else if(t==='perfMigrate'){renderMigrate(d);return;}
     if(t==='probe'){renderProbe(d);toast('探测完成：'+(d.items||[]).length+' 个扩展');}
     else if(t==='preset'){toast('设置预设已识别：'+d.keyCount+' 键 / 键位 '+d.keybindCount+' 项');refresh();}
     else if(t==='progress'){
@@ -1626,6 +1673,43 @@ function renderPerf(d){
   $('pfGovToggle').checked=!!g.enabled;
   $('pfGovRun').disabled=!g.enabled;
   $('pfGovStat').textContent='治理'+(g.enabled?'已开启':'关闭')+' · 节省 '+fmt(g.savedBytes||0)+' · 转码 '+(g.converted||0)+' · 去重 '+(g.deduped||0)+' · 跳过 '+(g.failed||0)+(g.audioNote?' · '+g.audioNote:'');
+  /* SW 注册探针/降级状态 */
+  const sw=d.sw||{};
+  const swLabel=sw.mode==='sw-active'?'SW 路由：已接管（'+esc(sw.protocol||'')+'，路由探针通过）'
+    :(sw.mode==='sw-pending'?'SW 路由：已注册待接管（下次导航生效）'
+    :(sw.mode==='fallback'?'SW 路由：已降级为纯清单挂载（'+esc(sw.fallbackReason||'未知')+'）':'SW 探针：检测中…'));
+  $('pfSw').textContent=swLabel;
+  $('pfProto').textContent='协议 '+(sw.protocol||'—')+' · '+(sw.secure?'安全上下文':'非安全上下文');
+  $('pfSwNote').textContent='SW 注册探针：'+(sw.mode||'probing')+' · registered='+(!!sw.registered)+' active='+(!!sw.active)+' controlled='+(!!sw.controlled)+' probeAck='+(!!sw.probeAck)+' routeOk='+(!!sw.routeOk)
+    +(sw.mode==='fallback'?'。已自动降级：activation.json + wrapFs 清单挂载继续生效，内核仍零改动，不影响进入游戏。':'。');
+  const pl=d.preload||{};
+  const ps=pl.stats||{};
+  $('pfPreload').textContent='预加载：P0 '+(ps.p0||0)+' · P1 '+(ps.p1||0)+' · P2 '+(ps.p2||0)+' · 空闲 '+(pl.idleWarmed||0);
+  /* 真机埋点（仅应用内可采集部分，不替代 Perfetto/dumpsys） */
+  const dv=d.device||{};
+  $('pfCold').textContent=dv.coldStartMs?dv.coldStartMs+' ms'+(dv.coldStartMs<=3000?' ✓':' ✗'):'—';
+  $('pfP95').textContent=dv.poolP95Ms!=null?dv.poolP95Ms+' ms（'+(dv.poolFrames||0)+' 帧）':'—';
+  $('pfLong').textContent=dv.longTasks!=null?String(dv.longTasks):'—';
+  $('pfDecode').textContent=dv.maxConcurrentDecodes!=null?String(dv.maxConcurrentDecodes):'—';
+  $('pfLru').textContent=(dv.decodedImages||0)+' 张 / 复用 '+(dv.decodeReuse||0)+(dv.decodedBytes?' · '+fmt(dv.decodedBytes):'');
+  renderMigrate(d.migrate);
+}
+function parentRt(){
+  try{ if(window.parent&&window.parent!==window&&window.parent.GeweishaRuntime)return window.parent.GeweishaRuntime; }catch(e){}
+  try{ if(window.GeweishaRuntime)return window.GeweishaRuntime; }catch(e){}
+  return null;
+}
+function renderMigrate(m){
+  if(!m)return;
+  const ph=m.phase||'idle';
+  const label={idle:'空闲',scan:'扫描旧目录',running:'迁移中',partial:'部分失败可重试',done:'迁移完成',failed:'迁移失败'}[ph]||ph;
+  $('pfMigratePhase').textContent=label;
+  let txt='旧版目录 '+ (m.legacy||0) +' 个扩展 · 全量库 '+(m.pool||0)+' 个';
+  if(m.total) txt+=' · 本次 '+m.done+'/'+m.total+' 成功 · 失败 '+m.failed+' · '+fmt(m.bytes||0);
+  if((m.backedUp||[]).length) txt+=' · 迁移前已备份：'+m.backedUp.join('、');
+  if(m.lastError) txt+=' · 最近错误：'+m.lastError;
+  if(m.running) txt+=' · 已自动扫描并开始迁移，请稍候…';
+  $('pfMigrateStat').textContent=txt;
 }
 function bindPerf(){
   if(!B)return;
@@ -1642,6 +1726,27 @@ function bindPerf(){
   $('pfGovRun').onclick=()=>{toast('正在治理资产：失败文件跳过并记日志…');B.extGovernanceRun();};
   $('pfGovRollback').onclick=()=>{if(confirm('确认用备份还原原始素材并清理 assetInfo.json？'))B.extGovernanceRollback();};
   $('pfCacheClear').onclick=()=>{B.extCacheClear();toast('已清理图片缓存并按 .index.json 重建 assetInfo.json');};
+  $('pfBench').onclick=()=>{
+    const R=parentRt();
+    if(!R||!R.startPoolSampler){toast('当前环境不支持将池采样（需在应用内打开将池）',true);return;}
+    R.startPoolSampler();
+    toast('已开始将池 60 帧滚动采样：请打开将池并连续滚动，采样结果回显在本页');
+    setTimeout(refreshPerf,1200);
+  };
+  $('pfSwProbe').onclick=()=>{
+    if(typeof B.extSwReprobe==='function')B.extSwReprobe();
+    toast('正在重新执行 SW 注册探针…');
+    setTimeout(refreshPerf,1600);
+  };
+  $('pfMigrateBtn').onclick=()=>{
+    if(typeof B.extMigrateLegacy!=='function'){toast('当前桥接版本不支持迁移',true);return;}
+    B.extMigrateLegacy();toast('开始迁移旧版 extension/ 到私有全量库（不重导 30G，失败可重试）');
+    setTimeout(refreshPerf,900);
+  };
+  $('pfMigrateScan').onclick=()=>{
+    if(typeof B.extMigrateRescan==='function')B.extMigrateRescan();
+    toast('正在重新扫描旧版目录…');setTimeout(refreshPerf,900);
+  };
 }
 function initShell(){
   if(typeof document.querySelectorAll!=='function')return;

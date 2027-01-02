@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>M37 补充验收夹具（SW 探针 / 将池懒挂载 / 预加载优先级）</title>
+<script src="./geweisha_runtime.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#fff}
+.dialog .buttons{display:grid;grid-template-columns:repeat(4,72px);gap:8px;padding:8px}
+.button.character{width:72px;height:72px;background-color:#ddd;background-size:cover}
+#arena{position:fixed;left:-9999px;top:0;width:200px;height:200px}
+</style>
+</head>
+<body>
+<script>
+/* 最小 Capacitor Filesystem 模拟：供运行时读 .index.json / activation.json 与 wrapFs 读池 */
+(function () {
+  var tree = { type: 'dir', children: {} };
+  function split(p) { return String(p || '').replace(/\\/g, '/').split('/').filter(function (s) { return s && s !== '.' && s !== '..'; }); }
+  function parentOf(segs, create) {
+    var cur = tree;
+    for (var i = 0; i < segs.length; i++) {
+      if (!cur.children[segs[i]]) { if (!create) return null; cur.children[segs[i]] = { type: 'dir', children: {} }; }
+      cur = cur.children[segs[i]];
+    }
+    return cur;
+  }
+  function node(p) { var cur = tree, segs = split(p); for (var i = 0; i < segs.length; i++) { if (!cur.children || !cur.children[segs[i]]) return null; cur = cur.children[segs[i]]; } return cur; }
+  function b64enc(u) { var s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); }
+  function b64dec(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  window.__putText = function (p, text) {
+    var segs = split(p), nm = segs.pop(), par = parentOf(segs, true);
+    par.children[nm] = { type: 'file', data: b64enc(new TextEncoder().encode(text)) };
+  };
+  window.__putBytes = function (p, bytes) {
+    var segs = split(p), nm = segs.pop(), par = parentOf(segs, true);
+    par.children[nm] = { type: 'file', data: b64enc(bytes) };
+  };
+  window.__fsText = function (p) { var n = node(p); return n && n.type === 'file' ? new TextDecoder().decode(b64dec(n.data)) : null; };
+  window.Capacitor = { Plugins: { Filesystem: {
+    readFile: async function (o) { var n = node(o.path); if (!n || n.type !== 'file') throw new Error('File does not exist'); return { data: n.data }; },
+    stat: async function (o) { var n = node(o.path); if (!n) throw new Error('Not exist'); return { type: n.type, size: n.type === 'file' ? b64dec(n.data).length : 0 }; },
+    readdir: async function (o) { var n = node(o.path); if (!n || n.type !== 'dir') throw new Error('Not a directory');
+      return { files: Object.keys(n.children).map(function (nm) { return { name: nm, type: n.children[nm].type === 'dir' ? 'directory' : 'file' }; }) }; },
+    getUri: async function () { return { uri: 'file:///data/user/0/com.geweisha.game/files/Documents/' }; },
+    writeFile: async function () {}, mkdir: async function () {}, rmdir: async function () {}, rename: async function () {}
+  } }, getPlatform: function () { return 'android'; } };
+  window.__putText('extension/.index.json', JSON.stringify({ indexVersion: 2, kernel: '1.11.7', extensions: {
+    alpha: { name: 'alpha', files: 6, bytes: 120, entries: {
+      'extension.js': { size: 13, type: '代码', status: 'active' },
+      'image/effect_fire.png': { size: 8, type: '图片', status: 'active' },
+      'image/hero_1.png': { size: 8, type: '图片', status: 'active' },
+      'audio/bgm_main.mp3': { size: 8, type: '音频', status: 'active' }
+    } },
+    beta: { name: 'beta', files: 1, bytes: 13, entries: { 'extension.js': { size: 13, type: '代码', status: 'active' } } }
+  } }));
+  window.__putText('extension/activation.json', JSON.stringify({ version: 1, tier: 'balanced', kernel: '1.11.7',
+    extWhitelist: ['alpha', 'beta'], maxBytes: 5368709120, lruBytes: 67108864, virtualize: true,
+    skinPolicy: 'static', mountRoot: 'geweisha_pool/extension' }));
+  window.__putText('geweisha_pool/extension/alpha/extension.js', '// alpha kernel\n');
+  window.__putText('geweisha_pool/extension/beta/extension.js', '// beta kernel\n');
+  window.lib = { assetURL: '/', config: { version: '1.11.7', extensions: ['alpha', 'beta'], recentCharacter: ['hero_1'] }, character: {}, skin: {} };
+  window.game = { players: [], saveConfig: function () {} };
+})();
+</script>
+</body>
+</html>

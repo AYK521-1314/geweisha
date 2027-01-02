@@ -438,6 +438,21 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
 [data-page="perf"] .perf-table th,[data-page="perf"] .perf-table td{padding:8px 10px;border-bottom:1px solid var(--gold-line);text-align:left}
 [data-page="perf"] .perf-table th{color:var(--gold);font-weight:500}
 [data-page="perf"] .warnbox{border-color:rgba(140,42,34,.65);background:rgba(140,42,34,.14)}
+/* 玄墨 #14100E 底色补齐：页面、面板、卡片、指标格、表格、按钮、输入与提示行 */
+[data-page="perf"]{background:#14100E;color:var(--text)}
+[data-page="perf"] .panel,[data-page="perf"] .panel *{border-color:var(--gold-line)}
+[data-page="perf"] .panel{background:#17120F}
+[data-page="perf"] .tier-card,[data-page="perf"] .perf-metrics>div,[data-page="perf"] .perf-table th,
+[data-page="perf"] .perf-table td,[data-page="perf"] .note,[data-page="perf"] .tag,
+[data-page="perf"] button,[data-page="perf"] input,[data-page="perf"] .row>label{background-color:#14100E}
+[data-page="perf"] .tier-card.on{background:linear-gradient(180deg,rgba(110,155,142,.14),#14100E)}
+[data-page="perf"] .perf-table tr:nth-child(even) td{background-color:#17120F}
+[data-page="perf"] button.primary{background:#8C2A22;color:#F4EFE6;border-color:#A6342B}
+[data-page="perf"] button.secondary{background:#14100E;color:var(--gold-hi);border-color:var(--gold-line)}
+[data-page="perf"] button:disabled{opacity:.45}
+[data-page="perf"] .note,[data-page="perf"] .sub{color:var(--muted)}
+[data-page="perf"] .kvline{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;padding:10px 12px;border:1px solid var(--gold-line);background:#14100E;font-size:12px;color:var(--muted)}
+[data-page="perf"] .kvline b{color:var(--gold-hi);font-weight:500}
 @media(max-width:900px){[data-page="perf"] .tier-grid,[data-page="perf"] .perf-metrics{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -787,7 +802,37 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
       <span class="tag jade" id="pfDedup">去重率 0%</span>
       <span class="tag" id="pfMount">清单挂载 · 全量库零复制</span>
       <span class="tag" id="pfImport">导入报告：尚未执行</span>
+      <span class="tag" id="pfSw">SW 探针：检测中…</span>
+      <span class="tag" id="pfPreload">预加载：P0 0 · P1 0 · P2 0 · 空闲 0</span>
     </div>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h3 class="panel-title"><span class="num">RUNTIME</span>真机探针与真机验收<span class="tail" id="pfProto">协议检测中</span></h3>
+    <div class="perf-metrics">
+      <div><div class="bk">冷启到主菜单</div><div class="bv" id="pfCold">—</div></div>
+      <div><div class="bk">将池 60 帧 P95</div><div class="bv" id="pfP95">—</div></div>
+      <div><div class="bk">Long Task（采样期）</div><div class="bv" id="pfLong">—</div></div>
+      <div><div class="bk">同时解码图片峰值</div><div class="bv" id="pfDecode">—</div></div>
+      <div><div class="bk">已解码 LRU / 复用</div><div class="bv" id="pfLru">—</div></div>
+    </div>
+    <p class="note" id="pfSwNote">SW 注册探针：正在确认 WebView 加载协议与 Service Worker 可控性。若注册或路由探针失败会自动降级为纯 activation.json 清单挂载，wrapFs 仍照常生效、不影响进入游戏。</p>
+    <p class="sub" id="pfPreloadNote">预加载优先级：当前对局角色头像/卡牌 → 技能特效 → 背景音乐 → 其余。对局中只做前三档且不扫描全目录；空闲时按 .index.json 上限 24 项预热下一局可能用到的资源。将池头像在 HTMLDivElement.prototype.setBackgroundImage 注入点做视口懒挂载与离屏释放，离屏位图进入已解码 LRU，滚回时直接复用。</p>
+    <div class="row">
+      <button class="secondary" id="pfBench">开始 60 帧将池滚动采样</button>
+      <button class="secondary" id="pfSwProbe">重新执行 SW 注册探针</button>
+    </div>
+    <p class="note" id="pfDeviceVerdict">真机验收：待真机复核。五项指标（冷启 ≤3s、将池连续滚动 60 帧 P95、对局 10 分钟内存峰值 ≤1.2GB 无 OOM、30G 四件套导入耗时/断点续传/取消、整体判定）必须用 adb 采集 Perfetto / dumpsys meminfo 原始输出后判定；本页只展示应用内埋点，不伪造真机数值。</p>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h3 class="panel-title"><span class="num">MIGRATE</span>旧版扩展一次性迁移<span class="tail" id="pfMigratePhase">空闲</span></h3>
+    <p class="sub">旧版（M36–M40）直接落在 Documents/extension/；M37 起全量库在 Documents/geweisha_pool/extension/。升级后自动扫描迁移，迁移前把 .index.json / activation.json 备份到 <span class="mono">geweisha_pool/.migrate/backup/</span>，逐扩展原子 rename 并校验文件数与字节；目标已存在时先备份冲突文件到 <span class="mono">.bak_migrate_&lt;名&gt;/</span>；失败项保留 journal 可重试，不需要用户重导 30G。</p>
+    <div class="row">
+      <button class="primary" id="pfMigrateBtn">立即迁移 / 重试失败项</button>
+      <button class="secondary" id="pfMigrateScan">重新扫描</button>
+    </div>
+    <p class="note" id="pfMigrateStat">尚未扫描旧版目录。</p>
   </div>
 
   <div class="two-col">
@@ -803,6 +848,7 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
         <button id="pfCacheClear">清理缓存并重建索引</button>
       </div>
       <p class="note" id="pfGovStat">尚未执行 · 节省 0 B · 转码 0 · 去重 0 · 跳过 0</p>
+      <p class="note" id="pfGovAudio"><b>如实告知：</b>音频不转码——WebView 无原生音频编码器，仅做 SHA256 去重与索引，不静默转码；图片治理前完整备份到 <span class="mono">geweisha_pool/.bak_governance/</span>，可一键回退原图。</p>
     </div>
     <div class="panel">
       <h3 class="panel-title"><span class="num">MEASURE</span>优化前后对照<span class="tail">可自证</span></h3>

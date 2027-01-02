@@ -1,0 +1,56 @@
+{
+  "release": "M37-r2",
+  "status": "NOT_RUN",
+  "overall": "NOT_MEASURED",
+  "reason": "当前沙箱无鸿蒙 7 真机：/opt/android-sdk/platform-tools/adb devices 输出为空；无 emulator 与 system-images。真机数据不可伪造，未执行采集。",
+  "deviceProbe": {
+    "adbVersion": "Android Debug Bridge version 1.0.41 / Version 37.0.3-16887417",
+    "adbDevices": "List of devices attached\n(empty)",
+    "emulator": "不存在",
+    "systemImages": "不存在"
+  },
+  "criteria": {
+    "cold_start": {
+      "metric": "冷启到主菜单 ≤ 3s（30G 全量在盘）",
+      "target": "≤ 3000 ms",
+      "value": null,
+      "status": "NOT_MEASURED",
+      "rawOutput": null,
+      "note": "不得用启动枚举耗时替代；需真机 [GWPERF] coldStartMs 与 am start -W 原始输出"
+    },
+    "pool_scroll": {
+      "metric": "将池连续滚动 60 帧 P95 帧耗时 / Long Task 数 / 同时解码图片数",
+      "target": "P95 ≤ 16.7 ms，Long Task ≤ 1，同时解码 ≤ 48",
+      "value": null,
+      "status": "NOT_MEASURED",
+      "rawOutput": null,
+      "note": "首屏 12.8→11.5 ms 的壳内模拟不等于真机滚动帧率；需真机 [GWPERF] snapshot 与 gfxinfo framestats"
+    },
+    "memory_10min": {
+      "metric": "对局 10 分钟 dumpsys meminfo 峰值 ≤ 1.2GB、无 OOM",
+      "target": "≤ 1228.8 MB PSS，无 OOM/FATAL",
+      "value": null,
+      "status": "NOT_MEASURED",
+      "rawOutput": null,
+      "note": "需真机 600s meminfo 原始采样与 logcat OOM 检查"
+    },
+    "import_30g": {
+      "metric": "30G 四件套真实大包导入耗时、断点续传与取消",
+      "target": "≤ 180 s，可后台/断点/取消",
+      "value": null,
+      "status": "NOT_MEASURED",
+      "rawOutput": null,
+      "note": "需真机导入夜雨四件套并采集 [GWPERF] import= 原始行（含 canceled 行）"
+    },
+    "perfetto": {
+      "metric": "Perfetto 原始 trace（复核用）",
+      "value": null,
+      "status": "NOT_MEASURED",
+      "rawOutput": null,
+      "note": "需真机 perfetto 采集；设备不支持则记录原始报错，不伪造 trace"
+    }
+  },
+  "perCriterionVerdict": "NOT_MEASURED（不得判定为通过；待真机执行后由 tools/m37_device_acceptance.py 生成 PASS/FAIL/INCOMPLETE）",
+  "howToClose": "见 内测产物/M37/m37_真机验收操作手册.md；运行 python3 tools/m37_device_acceptance.py --serial <设备> --duration 600 --out 内测产物/M37/device_raw",
+  "honestStatement": "本文件不包含任何伪造的 Perfetto/dumpsys 输出或截图；五项真机指标一项未闭环，M37-r2 对外仍标注「内测产物 · 待真机复核」，不写成正式可用。"
+}

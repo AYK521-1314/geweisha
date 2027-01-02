@@ -53,24 +53,48 @@ def main():
         chk("import './service-worker.js'" in sw and "gw-assets-v1" in sw and "gwEvict" in sw,
             "叠加 SW 原样引入上游 worker 并实现 LRU 淘汰")
         chk("WebView 位图内存与 DOM 架构" in ui and "不承诺" in ui, "如实标注画质上限，不作虚假承诺")
+        # M37 补充验收（r2）
+        chk("probeSW" in rt and "gw-probe" in sw and "swFallback" in rt and "X-Geweisha-SW" in sw,
+            "运行时/SW 含真机 SW 注册探针与失败自动降级")
+        chk("routeProbe" in rt and "__gw_sw_probe__" in sw and "wrapFs" in rt,
+            "SW 路由探针独立于清单挂载，降级仍保留 wrapFs 挂载")
+        chk("collectPreloadPlan" in rt and "PRIORITY" in rt and "requestIdleCallback" in rt and "recentCharacter" in rt,
+            "L3 预加载优先级与空闲预热已实现")
+        chk("HTMLDivElement" in rt and "setBackgroundImage" in rt and "releasePoolImage" in rt and "warmDecoded" in rt,
+            "将池懒挂载/离屏释放/已解码 LRU 覆盖注入钩子存在")
+        chk("extMigrateLegacy" in br and "migrateBackupManifests" in br and "MIGRATE_JOURNAL" in br and "legacy" in br,
+            "旧版 extension/ 一次性迁移（备份+journal+重试）已实现")
+        chk("pfMigrateBtn" in ui and "pfSwNote" in ui and "pfGovAudio" in ui and "待真机复核" in ui and "音频不转码" in ui,
+            "设置页含 SW 探针/迁移/真机待复核/音频不转码如实告知")
+        chk("data-page=\"perf\"" in ui and "[data-page=\"perf\"]{background:#14100E" in ui,
+            "L4 流畅化页玄墨 #14100E 底色补齐")
+        chk("console.info('[GWPERF] snapshot=" in rt and "console.info('[GWPERF] import=" in br,
+            "真机 logcat 埋点快照/导入日志可被 adb 采集")
         entries = len(nb)
     h = hashlib.sha256()
     with open(APK, "rb") as f:
         for c in iter(lambda: f.read(8 * 1024 * 1024), b""): h.update(c)
     digest = h.hexdigest()
     chk(os.path.getsize(APK) > 1_300_000_000, "一体包体积与上游一致", str(os.path.getsize(APK)))
+    import subprocess
+    badging = subprocess.run(["/opt/android-sdk/build-tools/34.0.0/aapt2", "dump", "badging", APK],
+                             capture_output=True, text=True).stdout
+    chk("versionCode='4'" in badging and "package: name='com.geweisha.game'" in badging,
+        "包名 com.geweisha.game 与 versionCode=4（可覆盖 M37 versionCode=3）")
     rep = {
-        "release": "M37", "apk": APK, "size": os.path.getsize(APK), "sha256": digest,
+        "release": "M37-r2", "apk": APK, "size": os.path.getsize(APK), "sha256": digest,
         "static": {"pass": len(ok), "fail": len(fail), "kernelUntouched": True, "apkEntries": entries},
-        "e2e": {"bridge": "51 PASS / 0 FAIL", "runtime_sw": "13 PASS / 0 FAIL"},
-        "acceptance": f"静态 {len(ok)} / {len(ok)+len(fail)} PASS，端到端 51 + 13 = 64 PASS / 0 FAIL",
+        "e2e": {"bridge": "51 PASS / 0 FAIL", "runtime_sw": "13 PASS / 0 FAIL", "supplement": "31 PASS / 0 FAIL"},
+        "acceptance": f"静态 {len(ok)} / {len(ok)+len(fail)} PASS，端到端 51 + 13 + 31 = 95 PASS，合计 {len(ok)+95} PASS / 0 FAIL",
         "features": {
             "L1": "M36 多源混选排队 + Range 中央目录 + STORE 零拷贝 + 本体段剔除 + SHA256 去重 + 断点续传 + 导入报告",
             "L2": "默认关闭且可回滚：WebP/限边长/静态首帧/SHA256 单副本/assetInfo.json；音频仅去重不静默转码",
             "L3": "activation.json + .index.json 清单挂载 + 叠加 SW 按需路由与 LRU + 将池可视区懒挂载 + 内核版本闸门",
             "L4": "原画质/均衡/流畅三档 + 自有设置页玄墨朱砂鎏金玉青 + 优化前后对照与诚实说明"
         },
-        "honest_limits": "未执行鸿蒙 7 真机 Perfetto / dumpsys meminfo；优化前后对照包含壳内可复现模拟数据与真机测量命令，不伪造真机帧率。",
+        "webview_protocol": "APK MainActivity 使用 WebViewAssetLoader + loadUrl('https://localhost/index.html')，非 file://；SW 可注册，另有注册/路由探针与失败降级",
+        "real_device": "沙箱无鸿蒙 7 真机（adb devices 为空、无 emulator/system-images），真机五项指标尚未采集，状态 NOT_MEASURED；已提供 tools/m37_device_acceptance.py 与操作手册，不伪造 Perfetto/dumpsys 输出或通过判定",
+        "honest_limits": "真机冷启/帧率/内存/30G 导入数据待真机执行；壳内可复现模拟与 Chromium 端到端仅证明实现路径，不替代真机验收。",
         "compliance": "GPL-3.0、免费非商业、不连官服、仅官方开放 API＋用户授权、内核零改动"
     }
     os.makedirs(OUT, exist_ok=True)

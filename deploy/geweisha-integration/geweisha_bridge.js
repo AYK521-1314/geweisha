@@ -26,6 +26,11 @@
 
   var P = window;
   try { if (window.parent && window.parent !== window) P = window.parent; } catch (e) { P = window; }
+  function rt() {
+    try { if (P && P.GeweishaRuntime) return P.GeweishaRuntime; } catch (e) {}
+    try { if (window.GeweishaRuntime) return window.GeweishaRuntime; } catch (e) {}
+    return null;
+  }
 
   function capPlugins() {
     try { if (P && P.Capacitor && P.Capacitor.Plugins) return P.Capacitor.Plugins; } catch (e) {}
@@ -1097,7 +1102,9 @@
     smooth:   { label: '流畅', maxBytes: 3221225472, lruBytes: 134217728, virtualize: true, skinPolicy: 'auto', desc: '常用牌池 1~3G，紧凑 LRU + 可视区头像渲染' }
   };
   var perf = { tier: 'original', activation: null, cacheHits: 0, cacheMisses: 0, cacheEvictions: 0,
-               dedupRate: 0, governance: { enabled: false, savedBytes: 0, converted: 0, failed: 0, deduped: 0 },
+               dedupRate: 0, governance: { enabled: false, savedBytes: 0, converted: 0, failed: 0, deduped: 0,
+                 audioNote: '音频不转码：WebView 无原生音频编码器，仅做 SHA256 去重与索引，不静默转码',
+                 backupDir: 'geweisha_pool/.bak_governance/' },
                bootMs: 0, lastImport: null };
 
   async function readJsonFile(path) {
@@ -1193,8 +1200,8 @@
     perf.tier = tier;
     perf.activation = act;
     try {
-      if (window.GeweishaRuntime && typeof window.GeweishaRuntime.applyActivation === 'function') {
-        window.GeweishaRuntime.applyActivation(act, idx);
+      if (rt() && typeof rt().applyActivation === 'function') {
+        rt().applyActivation(act, idx);
       }
     } catch (e) {}
     emit('perfStatus', perfStatusSync(idx));
@@ -1226,8 +1233,8 @@
     await writeJsonAtomic(ACTIVATION_PATH, act);
     /* 档位切换只改 activation.json 与挂载，不搬原文件、不重复导入 */
     try {
-      if (window.GeweishaRuntime && typeof window.GeweishaRuntime.applyActivation === 'function') {
-        window.GeweishaRuntime.applyActivation(act, idx);
+      if (rt() && typeof rt().applyActivation === 'function') {
+        rt().applyActivation(act, idx);
       }
     } catch (e) {}
     emit('perfTier', { tier: tier, label: TIERS[tier].label, whitelist: white, activation: act });
@@ -1261,6 +1268,10 @@
       cacheHitRate: hit > 0 ? perf.cacheHits / hit : 0,
       governance: perf.governance, lastImport: perf.lastImport,
       activation: perf.activation, poolRoot: POOL_ROOT,
+      sw: (rt() && rt().swStatus) ? rt().swStatus() : null,
+      device: (rt() && rt().deviceMetrics) ? rt().deviceMetrics() : null,
+      preload: (rt() && rt().preloadStats) ? rt().preloadStats() : null,
+      migrate: migrateSummary(),
       note: '全量动态皮肤原画质无法承诺达到官方 1.3G 的冷启动速度；这是 WebView 位图内存与 DOM 架构的硬上限，非调参问题。'
     };
   }
@@ -1902,6 +1913,7 @@
       await fsRemove('extension/.import_checkpoint.json');
       batch.report.elapsedMs = Date.now() - batch.startedAt;
       perf.lastImport = Object.assign({}, batch.report);
+      try { console.info('[GWPERF] import=' + JSON.stringify({ status: 'done', report: batch.report, results: batch.results.map(function (r) { return { name: r.name, status: r.status, bytes: r.bytes, installed: (r.installed || []).length, error: r.error || '' }; }) })); } catch (e) {}
       await applyTier(perf.tier);
       finishAll = true;
       emit('batchDone', {
@@ -1912,6 +1924,7 @@
         report: perf.lastImport
       });
     } catch (e) {
+      try { console.info('[GWPERF] import=' + JSON.stringify({ status: 'canceled', reason: errMsg(e), report: batch.report, results: batch.results.map(function (r) { return { name: r.name, status: r.status, bytes: r.bytes, error: r.error || '' }; }) })); } catch (x) {}
       emit('batchDone', { results: batch.results.slice(), installed: [], failed: [], canceled: true, error: errMsg(e) });
     } finally {
       batch.busy = false;
@@ -2428,7 +2441,9 @@
     if (batch.busy) throw new Error('正在导入中，请稍候');
     var idx = await readFullIndex();
     var names = Object.keys(idx.extensions || {});
-    var g = { enabled: true, savedBytes: 0, converted: 0, failed: 0, deduped: 0, audioNote: 'WebView 无原生音频编码器，音频仅做 SHA256 去重与索引，不静默转码' };
+    var g = { enabled: true, savedBytes: 0, converted: 0, failed: 0, deduped: 0,
+      audioNote: '音频不转码：WebView 无原生音频编码器，仅做 SHA256 去重与索引，不静默转码',
+      backupDir: 'geweisha_pool/.bak_governance/' };
     var bySha = new Map(), assetInfo = { version: 1, generatedAt: Date.now(), files: 0, byType: {}, dedupeTable: {} };
     var dedupeTable = {};
     for (var ni = 0; ni < names.length; ni++) {
@@ -2502,7 +2517,9 @@
     }
     if (files.length) await fsRemove(bdir);
     await fsRemove(ASSETINFO_PATH);
-    perf.governance = { enabled: governanceEnabled(), savedBytes: 0, converted: 0, failed: 0, deduped: 0 };
+    perf.governance = { enabled: governanceEnabled(), savedBytes: 0, converted: 0, failed: 0, deduped: 0,
+      audioNote: '音频不转码：WebView 无原生音频编码器，仅做 SHA256 去重与索引，不静默转码',
+      backupDir: 'geweisha_pool/.bak_governance/' };
     var idx = await readFullIndex();
     Object.keys(idx.extensions || {}).forEach(function (nm) {
       var e = idx.extensions[nm];
@@ -2518,8 +2535,8 @@
   }
   async function cacheClearAndReindex() {
     try {
-      if (window.GeweishaRuntime && typeof window.GeweishaRuntime.clearCache === 'function') {
-        await window.GeweishaRuntime.clearCache();
+      if (rt() && typeof rt().clearCache === 'function') {
+        await rt().clearCache();
       }
     } catch (e) {}
     perf.cacheHits = 0; perf.cacheMisses = 0; perf.cacheEvictions = 0;
@@ -2537,6 +2554,211 @@
     await writeJsonAtomic(ASSETINFO_PATH, info);
     emit('perfStatus', perfStatusSync(idx));
     return JSON.stringify({ cleared: true, files: info.files });
+  }
+
+  /* ======================= M37-r2 · 旧版 extension/ 一次性迁移 =======================
+     旧版（M36-M40）直接落在 Documents/extension/<名>/；M37 起全量库在
+     Documents/geweisha_pool/extension/<名>/。升级不要求用户重导 30G：
+       - 自动扫描旧目录；迁移前把清单快照备份到 geweisha_pool/.migrate/backup/；
+       - 逐扩展原子 rename（失败则拷贝到 .tmp_ 校验后替换）；
+       - 目标已存在时按文件合并，冲突文件先备份到 .bak_migrate_<名>/；
+       - 每个扩展写 journal，失败项保留并可用「重试」续跑，已成功的不会重做；
+       - 迁移期间运行时只读回退旧路径，保证游戏可正常进入。 */
+  var MIGRATE_ROOT = POOL_ROOT + '/.migrate';
+  var MIGRATE_JOURNAL = MIGRATE_ROOT + '/journal.json';
+  var migrate = {
+    phase: 'idle', total: 0, done: 0, failed: 0, bytes: 0, files: 0,
+    legacy: 0, pool: 0, lastError: '', startedAt: 0, finishedAt: 0,
+    results: [], running: false, auto: false, backedUp: []
+  };
+  function migrateSummary() {
+    return {
+      phase: migrate.phase, total: migrate.total, done: migrate.done, failed: migrate.failed,
+      bytes: migrate.bytes, files: migrate.files, legacy: migrate.legacy, pool: migrate.pool,
+      lastError: migrate.lastError, startedAt: migrate.startedAt, finishedAt: migrate.finishedAt,
+      running: migrate.running, backedUp: migrate.backedUp.slice(),
+      results: migrate.results.slice(-20)
+    };
+  }
+  async function migrateScan() {
+    var es = await fsReaddir('extension');
+    var legacy = [];
+    for (var i = 0; i < es.length; i++) {
+      var e = es[i];
+      if (!e || e.type !== 'directory') continue;
+      if (!e.name || e.name.charAt(0) === '.') continue;
+      legacy.push(e.name);
+    }
+    var pes = await fsReaddir(POOL_ROOT + '/extension');
+    var pool = [];
+    for (var j = 0; j < pes.length; j++) {
+      var x = pes[j];
+      if (x && x.type === 'directory' && x.name && x.name.charAt(0) !== '.') pool.push(x.name);
+    }
+    migrate.legacy = legacy.length;
+    migrate.pool = pool.length;
+    return { legacy: legacy, pool: pool };
+  }
+  async function migrateBackupManifests() {
+    var done = [];
+    await fsMkdir(MIGRATE_ROOT + '/backup');
+    var maps = [['extension/.index.json', 'index.json'], ['extension/activation.json', 'activation.json'],
+                ['extension/assetInfo.json', 'assetInfo.json']];
+    for (var i = 0; i < maps.length; i++) {
+      try {
+        var r = await fs().readFile({ path: maps[i][0], directory: DIRECTORY });
+        if (r && r.data != null) {
+          await fsWrite(MIGRATE_ROOT + '/backup/' + maps[i][1], toBytes(r.data));
+          done.push(maps[i][1]);
+        }
+      } catch (e) { /* 该清单不存在则跳过 */ }
+    }
+    migrate.backedUp = done;
+    return done;
+  }
+  async function migrateOne(name, journal) {
+    var legacy = 'extension/' + name, dest = poolPath(name), tmp = POOL_ROOT + '/extension/.tmp_migrate_' + name;
+    var aggLegacy = await dirAggregate(legacy);
+    if (!aggLegacy.files && !aggLegacy.hasEntry) throw new Error('旧目录为空或无法读取');
+    journal.exts[name] = { state: 'migrating', from: legacy, to: dest,
+      files: aggLegacy.files, bytes: aggLegacy.bytes, at: Date.now() };
+    await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+    var destExists = !!(await fsStat(dest));
+    var mode = 'move';
+    if (destExists) {
+      mode = 'merge';
+      var files = await collectRelFiles(legacy);
+      for (var i = 0; i < files.length; i++) {
+        var rel = files[i], from = legacy + '/' + rel, to = dest + '/' + rel;
+        var toStat = await fsStat(to);
+        if (toStat) {
+          var fromStat = await fsStat(from);
+          if (fromStat && toStat.size != null && fromStat.size != null && fromStat.size === toStat.size) continue;
+          var bp = POOL_ROOT + '/.bak_migrate_' + name + '/' + rel;
+          if (!(await fsStat(bp))) {
+            var old = await fs().readFile({ path: normPath(to), directory: DIRECTORY });
+            await fsWrite(bp, toBytes(old && old.data ? old.data : ''));
+          }
+        }
+        var neu = await fs().readFile({ path: normPath(from), directory: DIRECTORY });
+        await fsWrite(to, toBytes(neu && neu.data ? neu.data : ''));
+      }
+      var aggDest = await dirAggregate(dest);
+      if (aggDest.files < aggLegacy.files) throw new Error('目标校验失败：文件数不足');
+      await fsRemove(legacy);
+    } else {
+      await fsMkdir(POOL_ROOT + '/extension');
+      await fsRemove(tmp);
+      var moved = false;
+      try { await fsRename(legacy, tmp); moved = true; } catch (e) { moved = false; mode = 'copy'; }
+      if (!moved) {
+        var list = await collectRelFiles(legacy);
+        for (var k = 0; k < list.length; k++) {
+          var fr = await fs().readFile({ path: normPath(legacy + '/' + list[k]), directory: DIRECTORY });
+          await fsWrite(tmp + '/' + list[k], toBytes(fr && fr.data ? fr.data : ''));
+        }
+      }
+      var aggTmp = await dirAggregate(tmp);
+      if (aggTmp.files !== aggLegacy.files || aggTmp.bytes !== aggLegacy.bytes) {
+        try { if (moved) await fsRename(tmp, legacy); else await fsRemove(tmp); } catch (e) {}
+        throw new Error('源/目标校验不一致：' + aggTmp.files + '/' + aggTmp.bytes + ' vs ' + aggLegacy.files + '/' + aggLegacy.bytes);
+      }
+      try { await fsRename(tmp, dest); }
+      catch (e2) {
+        mode = 'merge';
+        var l2 = await collectRelFiles(tmp);
+        for (var m = 0; m < l2.length; m++) {
+          var fr2 = await fs().readFile({ path: normPath(tmp + '/' + l2[m]), directory: DIRECTORY });
+          await fsWrite(dest + '/' + l2[m], toBytes(fr2 && fr2.data ? fr2.data : ''));
+        }
+        await fsRemove(tmp);
+      }
+      if (!moved) await fsRemove(legacy);
+    }
+    var idx = await readFullIndex();
+    if (!idx.extensions[name]) {
+      var agg = await dirAggregate(dest);
+      idx.extensions[name] = { name: name, source: '旧版扩展自动迁移', files: agg.files, bytes: agg.bytes,
+        origBytes: agg.bytes, entries: {}, version: '1.0', status: 'active', installedAt: Date.now(), enabled: true };
+      await writeFullIndex(idx);
+    }
+    journal.exts[name].state = 'done';
+    journal.exts[name].mode = mode;
+    journal.exts[name].finishedAt = Date.now();
+    await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+    return { name: name, files: aggLegacy.files, bytes: aggLegacy.bytes, mode: mode };
+  }
+  async function migrateRun(isAuto) {
+    if (migrate.running) return migrateSummary();
+    migrate.running = true; migrate.auto = !!isAuto; migrate.phase = 'scan';
+    migrate.startedAt = Date.now(); migrate.finishedAt = 0; migrate.lastError = '';
+    migrate.results = []; migrate.done = 0; migrate.failed = 0; migrate.bytes = 0; migrate.files = 0;
+    emit('perfMigrate', migrateSummary());
+    try {
+      var scan = await migrateScan();
+      if (!scan.legacy.length) {
+        migrate.phase = 'idle'; migrate.finishedAt = Date.now();
+        emit('perfMigrate', migrateSummary());
+        return migrateSummary();
+      }
+      migrate.total = scan.legacy.length;
+      await fsMkdir(MIGRATE_ROOT + '/backup');
+      await migrateBackupManifests();
+      var journal = { version: 1, startedAt: Date.now(), status: 'running', exts: {} };
+      await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+      for (var i = 0; i < scan.legacy.length; i++) {
+        var name = scan.legacy[i];
+        migrate.phase = 'running';
+        emit('perfMigrate', migrateSummary());
+        try {
+          var res = await migrateOne(name, journal);
+          migrate.done++; migrate.files += res.files; migrate.bytes += res.bytes;
+          migrate.results.push(Object.assign({ status: 'done' }, res));
+        } catch (e) {
+          migrate.failed++;
+          var msg = errMsg(e);
+          migrate.lastError = name + '：' + msg;
+          journal.exts[name] = { state: 'failed', error: msg, at: Date.now() };
+          await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+          migrate.results.push({ name: name, status: 'failed', error: msg });
+          await logGovernance('MIGRATE FAIL ' + name + ' : ' + msg);
+        }
+        emit('perfMigrate', migrateSummary());
+      }
+      journal.status = migrate.failed ? 'partial' : 'done';
+      journal.finishedAt = Date.now();
+      await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+      migrate.phase = migrate.failed ? 'partial' : 'done';
+      migrate.finishedAt = Date.now();
+      if (migrate.done > 0) {
+        try { await refreshState(); } catch (e) {}
+      }
+      emit('perfMigrate', migrateSummary());
+      /* 迁移完成后清理旧目录残留的 .tmp_migrate_*（仅壳层临时目录） */
+      try {
+        var dirs = await fsReaddir(POOL_ROOT + '/extension');
+        for (var d = 0; d < dirs.length; d++) {
+          if (dirs[d].type === 'directory' && dirs[d].name.indexOf('.tmp_migrate_') === 0) {
+            await fsRemove(POOL_ROOT + '/extension/' + dirs[d].name);
+          }
+        }
+      } catch (e) {}
+      return migrateSummary();
+    } catch (e) {
+      migrate.phase = 'failed'; migrate.lastError = errMsg(e); migrate.finishedAt = Date.now();
+      emit('perfMigrate', migrateSummary());
+      return migrateSummary();
+    } finally {
+      migrate.running = false;
+    }
+  }
+  async function migrateAuto() {
+    try {
+      var scan = await migrateScan();
+      if (scan.legacy.length) return migrateRun(true);
+      emit('perfMigrate', migrateSummary());
+    } catch (e) {}
+    return migrateSummary();
   }
 
   /* ======================= 对外 API（与旧薄壳原生桥 1:1） ======================= */
@@ -2568,7 +2790,7 @@
           if (!on && wi >= 0) w.splice(wi, 1);
           perf.activation.extWhitelist = w;
           writeJsonAtomic(ACTIVATION_PATH, perf.activation).then(function () {
-            try { if (window.GeweishaRuntime && window.GeweishaRuntime.applyActivation) window.GeweishaRuntime.applyActivation(perf.activation); } catch (e) {}
+            try { if (rt() && rt().applyActivation) rt().applyActivation(perf.activation); } catch (e) {}
           }).catch(function () {});
         }
         refreshState().then(function () { emit('state', cache); });
@@ -2630,6 +2852,10 @@
     extGovernanceRun: function () { governanceRun().catch(function (e) { fail(e); }); },
     extGovernanceRollback: function () { governanceRollback().catch(function (e) { fail(e); }); },
     extCacheClear: function () { cacheClearAndReindex().catch(function (e) { fail(e); }); },
+    extMigrateLegacy: function () { migrateRun(false).catch(function (e) { fail(e); }); return '1'; },
+    extMigrateStatus: function () { return JSON.stringify(migrateSummary()); },
+    extMigrateRescan: function () { migrateAuto().catch(function () {}); return '1'; },
+    extSwReprobe: function () { if (rt() && rt().probeSW) rt().probeSW(); return '1'; },
     extReload: function () { reloadEngine(); },
     extOpenPanel: function () {},
     extReturn: function () {},
@@ -2666,5 +2892,6 @@
   /* 首次进入：异步读目录 → 推送状态 → 首屏从「无原生桥」切换为真实状态 */
   setTimeout(function () {
     refreshState().catch(function (e) { try { emit('error', null, '读取已安装扩展失败：' + errMsg(e)); } catch (x) {} });
+    setTimeout(function () { migrateAuto().catch(function () {}); }, 800);
   }, 60);
 })();
