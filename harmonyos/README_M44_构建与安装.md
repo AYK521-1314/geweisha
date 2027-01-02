@@ -9,7 +9,10 @@
 - **HAP 纯壳 568 KB**：不内置 1.3G 本体与 30G 资源池；首次启动通过引导页选择已解压的本体目录（或夜雨 30G 整合包目录），流式复制到应用私有沙箱 `filesDir/noname/`，仅此一次。
 - **合规口径**：不连三国杀官方（游卡）服务器与商业服务；本体上游 libnoname/noname（GPL-3.0）；社区公开扩展仅登记来源、由玩家自行获取，素材版权归原作者。
 
-交付产物：`内测产物/M44/geweisha-hos-M44-unsigned.hap`（SHA256 `2efd9fd0ac5b6164abbca4f1b8c2248761be29d4cb993f81560569323664eba8`）。**这是无签名包，不能直接安装**，需按下面步骤签名。
+交付产物（`内测产物/M44/`）：
+- `geweisha-hos-M44-unsigned.hap`：无签名基线 HAP，568433 B，SHA256 `2efd9fd0ac5b6164abbca4f1b8c2248761be29d4cb993f81560569323664eba8`。**无签名不能直接安装**，需按下面步骤签名。
+- `geweisha-hos-M44-独立调试包.zip`：独立可调试工程归档（约 520 KB，含完整 DevEco 工程 + `.sign/sign-config.json5.example` 签名模板 + `tools/build-and-install.sh/.bat` 一键脚本 + 裸 HAP + 快速开始）。解压到任意目录即可独立打开/构建，**不依赖本仓库其它文件**；隔离构建验收 33 PASS / 0 FAIL。
+- `快速开始.md`、`m44_独立调试包验收报告.json`：最短上手路径与验收记录。
 
 ## 二、为什么必须你本地签名
 
@@ -73,6 +76,8 @@ DevEco Studio 里直接点 `Run` 会自动签名 + 安装 + 启动，最省事�
 ## 六、验收口径（诚实声明）
 
 **已通过（42 PASS / 0 FAIL）**：`tools/m44_hos_acceptance.py` —— HAP 构建与内容、壳层与 Android 版字节一致、原生桥方法覆盖全集、路径穿越防护、JS 层无死循环，M42 更新中心 / M43 公开扩展源与定向合成 API 在鸿蒙桥上全部可用。
+
+**独立调试包已通过（33 PASS / 0 FAIL）**：`tools/m44_standalone_package_e2e.py` —— 隔离目录解压 + 不依赖工作区的 `hvigorw assembleHap` 独立构建成功 + 构建产物与交付 HAP 内容逐项一致 + 一键脚本语法与签名模板完整。
 
 **NOT_MEASURED（沙箱无 HarmonyOS 真机）**：ArkWeb 实际渲染、`onInterceptRequest` 主文档拦截、Service Worker 支持与 SW 探针、30G 目录导入耗时与稳定性、`hdc install` 签名安装、M36–M43 全链路真机交互、内存与性能表现。以上一律待真机复核，不以模拟冒充通过。
 

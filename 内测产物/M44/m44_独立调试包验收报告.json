@@ -1,0 +1,172 @@
+{
+  "steps": [
+    {
+      "ok": true,
+      "name": "独立调试包存在且为轻量纯壳归档",
+      "detail": "339082"
+    },
+    {
+      "ok": true,
+      "name": "无签名基线 HAP 存在且 568433 B",
+      "detail": "568433"
+    },
+    {
+      "ok": true,
+      "name": "ZIP 归档 CRC 完整",
+      "detail": "None"
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos-M44-unsigned.hap",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 快速开始.md",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/AppScope/app.json5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/build-profile.json5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/hvigor/hvigor-config.json5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/hvigorfile.ts",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/oh-package.json5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/entry/src/main/module.json5",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/entry/src/main/ets/EntryAbility.ets",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/entry/src/main/ets/pages/Index.ets",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/entry/src/main/ets/bridge/GeweishaNative.ets",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/entry/src/main/resources/rawfile/gw_shell.js",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/entry/src/main/resources/rawfile/gw_boot.html",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/.sign/sign-config.json5.example",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/tools/build-and-install.sh",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立包含 geweisha-hos/tools/build-and-install.bat",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "归档不含构建缓存与 oh_modules",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "未混入含密钥的真实签名配置",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "独立工程包名 com.geweisha.game.hos",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "entry 模块 EntryAbility 与包名一致",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "壳层逐字节一致: geweisha_bridge.js",
+      "detail": "210248"
+    },
+    {
+      "ok": true,
+      "name": "壳层逐字节一致: geweisha_runtime.js",
+      "detail": "55498"
+    },
+    {
+      "ok": true,
+      "name": "壳层逐字节一致: geweisha_sw.js",
+      "detail": "11772"
+    },
+    {
+      "ok": true,
+      "name": "壳层逐字节一致: geweisha_lobby.js",
+      "detail": "22391"
+    },
+    {
+      "ok": true,
+      "name": "壳层逐字节一致: geweisha_settings.html",
+      "detail": "176789"
+    },
+    {
+      "ok": true,
+      "name": "解压后顶层可见无签名 HAP",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "一键安装脚本 bash 语法通过",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "签名模板结构完整（含 signingConfigs 与 signAlg）",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "隔离目录独立 hvigorw 构建成功（不依赖工作区）",
+      "detail": "[33m\u001b[33mArkTS:WARN File: /tmp/gw_hos_standalone_onlzi6d8/geweisha-hos/entry/src/main/ets/pages/Index.ets:122:56\n 'encode' has been deprecated.\n\u001b[39m\u001b[39m\n\u001b[33mWARN: \u001b[33m\u001b[33mArkTS:WARN File: /tmp/gw_hos_standalone_onlzi6d8/geweisha-hos/entry/src/main/ets/pages/Index.ets:167:56\n 'getContext' has be"
+    },
+    {
+      "ok": true,
+      "name": "独立构建产物与交付 HAP 内容逐项一致（可复现；仅容器时间戳不同）",
+      "detail": "差异条目: "
+    }
+  ],
+  "pass": 33,
+  "fail": 0,
+  "realDevice": "NOT_MEASURED（沙箱无 HarmonyOS 真机与 AGC 账号，签名/安装待用户侧复核）"
+}

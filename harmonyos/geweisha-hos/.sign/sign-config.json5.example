@@ -1,0 +1,22 @@
+// 戈帷杀 M44 纯鸿蒙版 · 独立签名配置模板
+// 用法：复制本文件为同目录 sign-config.json5，把下面 7 项替换为你的 AGC 调试签名材料。
+// 签名材料获取：AppGallery Connect → HarmonyOS 应用调试证书 / 调试 Profile（绑定手机 UDID）
+// 注意：本文件不要提交到公开仓库，内含密钥密码。
+
+{
+  "signingConfigs": [
+    {
+      "name": "geweishaDebug",
+      "type": "HarmonyOS",
+      "material": {
+        "storePassword": "替换为keystore密码",
+        "certpath": "cert/debug.cer",
+        "keyAlias": "替换为keyAlias",
+        "keyPassword": "替换为key密码",
+        "profile": "cert/debug.p7b",
+        "signAlg": "SHA256withECDSA",
+        "storeFile": "cert/debug.p12"
+      }
+    }
+  ]
+}
