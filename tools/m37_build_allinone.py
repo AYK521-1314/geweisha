@@ -66,6 +66,7 @@ CREDITS = os.path.join(INTEG, "credits.js")
 BRIDGE = os.path.join(INTEG, "geweisha_bridge.js")
 RUNTIME = os.path.join(INTEG, "geweisha_runtime.js")
 SW = os.path.join(INTEG, "geweisha_sw.js")
+LOBBY = os.path.join(INTEG, "geweisha_lobby.js")
 OUT_DIR = os.path.join(ROOT, "内测产物", "M37")
 OUT_APK = os.path.join(OUT_DIR, "geweisha-allinone-com.geweisha.game.apk")
 WORK = "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1dac-207517528000"
@@ -257,12 +258,12 @@ def patch_manifest(data: bytes) -> bytes:
         struct.pack_into("<H", buf, lpos, len(new16) // 2)
         struct.pack_into("<H", buf, dpos + len(new16), 0x0000)
 
-    # 2. 精确改写 AXML 属性：versionCode=4（M37 补充验收版，覆盖 M37 的 3）, targetSdkVersion=34
+    # 2. 精确改写 AXML 属性：versionCode=5（M41 大厅直通选项版，覆盖 M37-F2 的 4）, targetSdkVersion=34
     #    RES_XML_START_ELEMENT_TYPE(0x0100): ns, name, attrStart, attrSize, attrCount ...
     #    RES_XML_ATTRIBUTE: ns(u32), name(u32), rawValue(u32), typed(size u16, res0 u8, dataType u8, data u32)
     str_idx = {s: idx for idx, _, _, _, s in entries}
     want = {
-        str_idx["versionCode"]: 4,
+        str_idx["versionCode"]: 5,
         str_idx["targetSdkVersion"]: 34,
     }
     changed = set()
@@ -346,6 +347,8 @@ def patch_index(html: str) -> str:
         out = out.replace("<head>", '<head>\n  <script src="./geweisha_runtime.js"></script>', 1)
     if "./credits.js" not in out:
         out = out.replace("</head>", '\t<script src="./credits.js" defer></script>\n</head>', 1)
+    if "./geweisha_lobby.js" not in out:
+        out = out.replace("</head>", '\t<script src="./geweisha_lobby.js" defer></script>\n</head>', 1)
     return out
 
 
@@ -403,6 +406,7 @@ def build_unsigned() -> dict:
     bridge = open(BRIDGE, "rb").read()
     runtime = open(RUNTIME, "rb").read()
     sw = open(SW, "rb").read()
+    lobby = open(LOBBY, "rb").read()
     assert b"geweisha_bridge.js" in settings, "geweisha_settings.html 未引入 geweisha_bridge.js"
     assert b"extBatchStart" in bridge and b"BODY_TOP_DIRS" in bridge, "bridge 不是批量版"
     assert b"extPerfStatus" in bridge and b"POOL_ROOT" in bridge, "bridge 不是 M37 清单化版"
@@ -415,6 +419,7 @@ def build_unsigned() -> dict:
     assert b"/_gw/sw_probe" in sw and b"x-gw-sw" in sw and b"gwPurgeObsolete" in sw, "SW 不是 F2 探针/缓存清理版"
     assert b"autoDowngrade" in runtime and b"idleWarmLimit" in runtime, "runtime 不是 F2 降级/可配置版"
     assert b"geweisha_pool" in sw and b"service-worker.js" in sw, "SW 不是 M37 叠加版"
+    assert b"__gwLobby" in lobby and b"gw-lobby-console-frame" in lobby and b"attachShadow" in lobby and b"data-gw-tab" in lobby, "大厅直通选项脚本不是 M41 隔离版"
     os.makedirs(WORK, exist_ok=True)
     report = {"source": SRC_APK, "patched": [], "added": [], "keptEntries": 0}
     with zipfile.ZipFile(SRC_APK, "r") as zin, \
@@ -422,8 +427,8 @@ def build_unsigned() -> dict:
         bundle_index = build_bundle_index(zin)
         added = ["assets/public/geweisha_settings.html", "assets/public/geweisha_bridge.js",
                  "assets/public/geweisha_runtime.js", "assets/public/geweisha_sw.js",
-                 "assets/public/credits.js", BUNDLE_INDEX_REL]
-        blobs = [settings, bridge, runtime, sw, credits, bundle_index]
+                 "assets/public/geweisha_lobby.js", "assets/public/credits.js", BUNDLE_INDEX_REL]
+        blobs = [settings, bridge, runtime, sw, lobby, credits, bundle_index]
         for info in zin.infolist():
             name = info.filename
             data = None

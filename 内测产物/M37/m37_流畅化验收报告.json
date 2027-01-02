@@ -1,26 +1,28 @@
 {
-  "release": "M37-F2",
+  "release": "M41",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
-  "size": 1331888712,
-  "sha256": "3cb0180547a9eea465adf0252cc4c0eb65aa0fcaa2b5197cc13299829d837b32",
+  "size": 1331896981,
+  "sha256": "cc4572ab24b38583a82842e4cbd40225d792079e57c4c7710464f108fed14d6c",
   "static": {
-    "pass": 23,
+    "pass": 25,
     "fail": 0,
     "kernelUntouched": true,
-    "apkEntries": 16468
+    "apkEntries": 16469
   },
   "e2e": {
     "bridge": "51 PASS / 0 FAIL",
     "runtime_sw": "13 PASS / 0 FAIL",
     "supplement": "31 PASS / 0 FAIL",
-    "f2_supplement": "35 PASS / 0 FAIL"
+    "f2_supplement": "35 PASS / 0 FAIL",
+    "m41_lobby": "17 PASS / 0 FAIL"
   },
-  "acceptance": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS；真机第 0 项 SW 探针亦 NOT_MEASURED；静态 23 + 桥接 51 + 运行时 13 + 补充 31 = 118）",
+  "acceptance": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、M41 大厅直通 17 PASS；真机第 0 项 SW 探针亦 NOT_MEASURED；静态 23 + 桥接 51 + 运行时 13 + 补充 31 = 118）",
   "features": {
     "L1": "M36 多源混选排队 + Range 中央目录 + STORE 零拷贝 + 本体段剔除 + SHA256 去重 + 断点续传 + 导入报告",
     "L2": "默认关闭且可回滚：WebP/限边长/静态首帧/SHA256 单副本/assetInfo.json；音频仅去重不静默转码",
     "L3": "activation.json + .index.json 清单挂载 + 叠加 SW 按需路由与 LRU + 将池可视区懒挂载 + 内核版本闸门",
-    "L4": "原画质/均衡/流畅三档 + 自有设置页玄墨朱砂鎏金玉青 + 优化前后对照与诚实说明"
+    "L4": "原画质/均衡/流畅三档 + 自有设置页玄墨朱砂鎏金玉青 + 优化前后对照与诚实说明",
+    "lobby": "M41 大厅直通选项：菜单/大厅可见时右上角出现「选项」，Shadow DOM 隔离样式；原生 选项/扩展/武将/卡牌/其它 页签直达，戈帷杀扩展中心全屏直达，无需先进入对局；对局内原有系统栏不变"
   },
   "webview_protocol": "APK MainActivity 使用 WebViewAssetLoader + loadUrl('https://localhost/index.html')，非 file://。安全上下文不等于真机 SW active；上游 service-worker.js 逐字节不变，壳层把 register 改道到叠加 geweisha_sw.js（未关闭注册，registered 初值 false 仅为探针未跑）；真机第 0 项 /_gw/sw_probe → x-gw-sw: alive，失败自动降级 wrapFs，activate 清理旧 gw-assets-* 缓存与陈旧上游 registration",
   "real_device": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另第 0 项 SW 探针 NOT_MEASURED）。沙箱无鸿蒙 7 真机（adb devices 为空、无 emulator/system-images）；已提供 tools/m37_device_acceptance.py 与操作手册，DEVICE_TAW 回传包含 logcat/Perfetto/meminfo/截图/判定 JSON，不伪造原始输出或通过判定",

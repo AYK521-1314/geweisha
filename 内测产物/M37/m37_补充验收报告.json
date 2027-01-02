@@ -1,11 +1,11 @@
 {
-  "release": "M37-F2",
+  "release": "M41",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
-  "size": 1331888712,
-  "sha256": "3cb0180547a9eea465adf0252cc4c0eb65aa0fcaa2b5197cc13299829d837b32",
+  "size": 1331896981,
+  "sha256": "cc4572ab24b38583a82842e4cbd40225d792079e57c4c7710464f108fed14d6c",
   "versionCode": 4,
   "package": "com.geweisha.game",
-  "acceptanceStatus": "内测产物 · 待真机复核：本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS；真机验收第 0 项 SW 探针亦 NOT_MEASURED）",
+  "acceptanceStatus": "内测产物 · 待真机复核：本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、M41 大厅直通 17 PASS；真机验收第 0 项 SW 探针亦 NOT_MEASURED）",
   "webviewProtocol": {
     "value": "https://localhost/index.html (WebViewAssetLoader domain localhost, path / -> assets/public; usesCleartextTraffic=false; ServiceWorkerController setServiceWorkerClient path present when android.resolveServiceWorkerRequests default true)",
     "isFileScheme": false,
@@ -53,6 +53,12 @@
       "fail": 0,
       "total": 35,
       "script": "tools/m37_f2_acceptance.py"
+    },
+    "m41_lobby": {
+      "pass": 17,
+      "fail": 0,
+      "script": "tools/m41_lobby_e2e.py",
+      "note": "真实内核加载交付 APK：大厅「选项」入口/Shadow DOM 隔离/原生页签直达/扩展中心直达/无页签回退"
     }
   },
   "realDevice": {
@@ -82,5 +88,12 @@
     "configurable": "空闲预取默认 24 项可配 0–200；已解码 LRU 上限可配 64–1024 MB；超内存自动降档 + 用户提示",
     "pool_4000": "4000 节点回归与上一轮基线对齐：可视挂载 28/4000，创建耗时 60=0.60ms/400=1.50ms/4000=13.70ms，线性可扩展，滚回复用 LRU 且像素一致无闪白",
     "device_taw": "DEVICE_TAW 回传包包含 logcat.txt、gw_perf.perfetto-trace 或 perfetto_note.txt、meminfo.txt、screenshots/*.png、m37_真机验收结果.json、DEVICE_TAW_回传清单.json"
+  },
+  "m41Lobby": {
+    "entry": "大厅（.menu-container 可见）右上角「选项」悬浮入口；对局中菜单隐藏时不显示，原生系统栏不变",
+    "panel": "6 个原生页签直达（选项/扩展/武将/卡牌/其它/开始）+「戈帷杀扩展中心」全屏直达",
+    "isolation": "Shadow DOM 隔离内核全局 div 绝对定位样式；宿主挂 documentElement 规避 body transform 缩放",
+    "fallback": "第三方主题无原生页签时点击 选项/扩展 自动回退打开扩展中心",
+    "acceptance": "17 PASS / 0 FAIL（tools/m41_lobby_e2e.py）"
   }
 }

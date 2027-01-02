@@ -1,5 +1,5 @@
 {
-  "release": "M37-F2",
+  "release": "M41",
   "status": "NOT_RUN",
   "overall": "NOT_MEASURED",
   "reason": "当前沙箱无鸿蒙 7 真机：/opt/android-sdk/platform-tools/adb devices 输出为空；无 emulator 与 system-images。真机数据不可伪造，未执行采集。",
@@ -75,5 +75,5 @@
     "status": "NOT_COLLECTED"
   },
   "honestStatement": "本文件不包含任何伪造的 Perfetto/dumpsys 输出或截图；五项真机指标与第 0 项 SW 探针一项未闭环，对外仍标注「内测产物 · 待真机复核」，不写成正式可用。",
-  "summary": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、真机验收第 0 项 SW 探针亦 NOT_MEASURED）"
+  "summary": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、M41 大厅直通 17 PASS、真机验收第 0 项 SW 探针亦 NOT_MEASURED）"
 }

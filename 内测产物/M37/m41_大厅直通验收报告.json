@@ -1,0 +1,128 @@
+{
+  "steps": [
+    {
+      "name": "大厅入口脚本已注入并暴露 __gwLobby",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对局中/菜单隐藏时不显示大厅选项按钮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "原生菜单/大厅已打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "大厅「选项」入口自动出现",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "入口文案为「选项」且可见",
+      "ok": true,
+      "detail": {
+        "text": "选项",
+        "display": "flex",
+        "top": 10,
+        "right": 12
+      }
+    },
+    {
+      "name": "浮层位于 Shadow DOM，不与内核 DOM/样式冲突",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "选项面板正常打开且未被内核全局样式压扁",
+      "ok": true,
+      "detail": {
+        "cls": "show",
+        "w": 520,
+        "h": 359,
+        "headPos": "static",
+        "tabs": [
+          "选项",
+          "扩展",
+          "武将",
+          "卡牌",
+          "其它",
+          "开始"
+        ],
+        "consoleBtn": true
+      }
+    },
+    {
+      "name": "面板含 6 个原生页签与戈帷杀扩展中心入口",
+      "ok": true,
+      "detail": [
+        "选项",
+        "扩展",
+        "武将",
+        "卡牌",
+        "其它",
+        "开始"
+      ]
+    },
+    {
+      "name": "无需进入对局即可切到原生「扩展」页并看到戈帷杀·扩展中心",
+      "ok": true,
+      "detail": "扩展"
+    },
+    {
+      "name": "「游戏选项」页签可直接切换",
+      "ok": true,
+      "detail": [
+        "通用",
+        "外观",
+        "显示",
+        "音效",
+        "技能",
+        "其它"
+      ]
+    },
+    {
+      "name": "扩展中心全屏浮层已打开并加载 geweisha_settings.html",
+      "ok": true,
+      "detail": "./geweisha_settings.html?from=lobby&page=hub&t=1798862257175"
+    },
+    {
+      "name": "扩展中心首屏真实渲染",
+      "ok": true,
+      "detail": "扩展中心 · 拓展你的牌局"
+    },
+    {
+      "name": "扩展中心「一键导入」可从大厅直达",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "「返回大厅」关闭扩展中心回到大厅",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ESC 可关闭选项面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第三方主题无原生页签时自动回退打开扩展中心",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全程无页面脚本异常",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": 17,
+  "fail": 0,
+  "generatedAt": "2027-01-02 11:57:42",
+  "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
+  "summary": "17 PASS / 0 FAIL",
+  "note": "本地 Chromium 加载交付 APK 真实内核验证（测试网关仅把 preload 平台判定临时指向 android，模拟真机 Capacitor 平台）；不替代真机验收。"
+}
