@@ -32,17 +32,20 @@
     indexMs: 0, activateMs: 0, assetList: null, ready: null,
     sw: {
       mode: 'probing', protocol: location.protocol, secure: !!window.isSecureContext,
+      /* registered 初值 false 仅代表探针未运行，不代表壳层关闭了 SW 注册；
+         注册由下方 register 改道到叠加 worker，探针结果会覆盖这些字段 */
       registered: false, active: false, controlled: false, probeAck: false, routeOk: false,
-      fallbackReason: '', checkedAt: 0, origin: location.origin || ''
+      routeProbe: null, fallbackReason: '', checkedAt: 0, origin: location.origin || ''
     },
     preload: {
-      queue: [], seen: {}, running: false, idleWarmed: 0,
+      queue: [], seen: {}, running: false, idleWarmed: 0, idleWarmLimit: null,
       stats: { p0: 0, p1: 0, p2: 0, p3: 0, failed: 0, lastPlanAt: 0 }
     },
     decoded: { map: new Map(), bytes: 0, pending: 0, maxPending: 0, decodes: 0, reuse: 0 },
     device: {
       coldStartMs: null, longTasks: 0, poolP95Ms: null, poolFrames: 0,
-      poolVisible: false, benchSampling: false
+      poolVisible: false, benchSampling: false,
+      memPressureEvents: 0, autoDowngrades: 0, lastAutoDowngrade: null
     }
   };
   window.__gwPerf = {
@@ -519,8 +522,15 @@
     } catch (e) {}
     return out;
   }
+  function idleWarmLimit() {
+    var v = null;
+    if (st.activation && st.activation.idleWarmLimit != null) v = Number(st.activation.idleWarmLimit);
+    if (st.preload && st.preload.idleWarmLimit != null) v = Number(st.preload.idleWarmLimit);
+    if (v == null || !isFinite(v) || v < 0) v = 24;
+    return Math.max(0, Math.min(200, Math.round(v)));
+  }
   function collectPreloadPlan() {
-    var plan = { match: [], effect: [], bgm: [], rest: [], inMatch: isInMatch() };
+    var plan = { match: [], effect: [], bgm: [], rest: [], inMatch: isInMatch(), idleWarmLimit: idleWarmLimit() };
     function push(arr, u) { if (u && arr.indexOf(u) < 0) arr.push(u); }
     if (plan.inMatch) {
       /* P0：当前对局角色头像与手牌/装备区卡牌（只读 DOM 内联样式 + 引擎皮肤配置，不扫盘） */
@@ -552,7 +562,8 @@
         if (/(bgm|music|audio\/)/i.test(a.rel) && /\.(mp3|ogg|wav|m4a|aac)$/i.test(a.rel)) push(plan.bgm, a.url);
       });
     } else {
-      /* 空闲：预热下一局可能用到的少量资源（只读 .index.json，上限 24 张，不触发全量扫描） */
+      /* 空闲：预热下一局可能用到的少量资源（只读 .index.json，上限可由 activation.idleWarmLimit 配置，默认 24） */
+      var idleCap = idleWarmLimit();
       var lib = getLib();
       var recent = [];
       try {
@@ -568,11 +579,11 @@
         var s = (a.ext + '/' + a.rel).toLowerCase();
         return keys.some(function (k) { return s.indexOf(k) >= 0; }) && /\.(png|jpe?g|webp|gif|apng)$/i.test(a.rel);
       }) : []).forEach(function (a) {
-        if (plan.rest.length < 24) push(plan.rest, a.url);
+        if (plan.rest.length < idleCap) push(plan.rest, a.url);
       });
-      if (plan.rest.length < 24) {
+      if (plan.rest.length < idleCap) {
         assets.forEach(function (a) {
-          if (plan.rest.length >= 24) return;
+          if (plan.rest.length >= idleCap) return;
           if (/\.(png|jpe?g|webp|gif|apng)$/i.test(a.rel)) push(plan.rest, a.url);
         });
       }
@@ -717,7 +728,72 @@
     st.device.poolVisible = vis;
     if (vis) startPoolSampler();
   }
+  /* ---------- 真机不达标自动降级：内存压力 → 自动降档 + 收紧 LRU + 用户提示 ---------- */
+  var TIER_ORDER = ['original', 'balanced', 'smooth'];
+  var TIER_LRU = { original: 512 * 1024 * 1024, balanced: 256 * 1024 * 1024, smooth: 128 * 1024 * 1024 };
+  function autoDowngrade(reason) {
+    var act = st.activation || {};
+    if (act.autoDowngrade === false) return null;
+    var from = act.tier || 'original';
+    var i = Math.max(0, TIER_ORDER.indexOf(from));
+    if (i >= TIER_ORDER.length - 1) {
+      /* 已是最低档：仅收紧 LRU 与停空闲预热 */
+      act.lruBytes = Math.min(Number(act.lruBytes) || TIER_LRU.smooth, 96 * 1024 * 1024);
+      act.idleWarmLimit = Math.min(idleWarmLimit(), 4);
+      st.device.autoDowngrades++;
+      st.device.lastAutoDowngrade = { from: from, to: 'smooth', reason: reason, lruBytes: act.lruBytes, at: Date.now() };
+      try { clearCache(); } catch (e) {}
+      try { console.warn('[GWPERF] autoDowngrade=' + JSON.stringify(st.device.lastAutoDowngrade)); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('gw-perf-warning', { detail: st.device.lastAutoDowngrade })); } catch (e) {}
+      return st.device.lastAutoDowngrade;
+    }
+    var to = TIER_ORDER[i + 1];
+    act.tier = to;
+    act.lruBytes = Math.min(TIER_LRU[to] || (Number(act.lruBytes) || TIER_LRU[to]), 96 * 1024 * 1024);
+    act.idleWarmLimit = Math.min(idleWarmLimit(), to === 'smooth' ? 8 : 16);
+    act.autoDowngraded = true;
+    act.autoDowngradeAt = Date.now();
+    st.activation = act;
+    st.preload.queue.length = 0;
+    st.preload.seen = {};
+    st.device.autoDowngrades++;
+    st.device.lastAutoDowngrade = { from: from, to: to, reason: reason, lruBytes: act.lruBytes, at: Date.now() };
+    window.__gwPerf.tier = to;
+    window.__gwPerf.autoDowngraded = true;
+    try { clearCache(); } catch (e) {}
+    try { syncSW(); syncVirtual(); } catch (e) {}
+    try { console.warn('[GWPERF] autoDowngrade=' + JSON.stringify(st.device.lastAutoDowngrade)); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('gw-perf-warning', { detail: st.device.lastAutoDowngrade })); } catch (e) {}
+    return st.device.lastAutoDowngrade;
+  }
+  function watchMemoryPressure() {
+    var check = function () {
+      var pm = (typeof performance !== 'undefined' && performance.memory) || null;
+      var ratio = pm && pm.jsHeapSizeLimit ? (pm.usedJSHeapSize || 0) / pm.jsHeapSizeLimit : 0;
+      if (ratio > 0.85 || (st.device.longTasks > 20 && st.device.poolP95Ms != null && st.device.poolP95Ms > 16.7)) {
+        st.device.memPressureEvents++;
+        autoDowngrade(ratio > 0.85 ? ('jsHeapRatio=' + ratio.toFixed(2)) : 'poolP95=' + st.device.poolP95Ms);
+      }
+    };
+    try { window.addEventListener('memorywarning', function () { st.device.memPressureEvents++; autoDowngrade('memorywarning'); }); } catch (e) {}
+    setInterval(check, 5000);
+  }
+  function setPerfConfig(cfg) {
+    var o = cfg || {};
+    if (o.idleWarmLimit != null) st.preload.idleWarmLimit = Math.max(0, Math.min(200, Math.round(Number(o.idleWarmLimit))));
+    if (o.lruBytes != null) {
+      var v = Number(o.lruBytes);
+      if (o.lruMB != null) v = Number(o.lruMB) * 1024 * 1024;
+      if (isFinite(v) && v > 0 && st.activation) st.activation.lruBytes = Math.max(64 * 1024 * 1024, Math.min(1024 * 1024 * 1024, Math.round(v)));
+    }
+    if (o.autoDowngrade != null && st.activation) st.activation.autoDowngrade = !!o.autoDowngrade;
+    st.preload.queue.length = 0;
+    st.preload.seen = {};
+    syncSW();
+    return { idleWarmLimit: idleWarmLimit(), lruBytes: (st.activation && st.activation.lruBytes) || lruBudget() };
+  }
   function installPerfObservers() {
+    watchMemoryPressure();
     try {
       if (typeof PerformanceObserver !== 'undefined') {
         var po = new PerformanceObserver(function (list) {
@@ -741,7 +817,12 @@
           maxConcurrentDecodes: st.decoded.maxPending,
           virtualizedNodes: st.virtual ? st.virtual.count : 0,
           liveBackgrounds: st.virtual ? st.virtual.live : 0,
-          swMode: st.sw.mode, tier: st.activation ? st.activation.tier : 'original',
+          swMode: st.sw.mode, swFallbackReason: st.sw.fallbackReason,
+          routeProbe: st.sw.routeProbe, overlayActive: window.__gwPerf.overlayActive,
+          tier: st.activation ? st.activation.tier : 'original',
+          autoDowngrades: st.device.autoDowngrades,
+          lastAutoDowngrade: st.device.lastAutoDowngrade,
+          idleWarmLimit: idleWarmLimit(),
           activeExts: activeNames().length, preload: window.__gwPerf.preload
         }));
       } catch (e) {}
@@ -760,6 +841,10 @@
       decodeCount: st.decoded.decodes,
       decodeReuse: st.decoded.reuse,
       virtualizedNodes: st.virtual ? st.virtual.count : 0,
+      idleWarmLimit: idleWarmLimit(),
+      memPressureEvents: st.device.memPressureEvents,
+      autoDowngrades: st.device.autoDowngrades,
+      lastAutoDowngrade: st.device.lastAutoDowngrade,
       protocol: location.protocol,
       secure: !!window.isSecureContext,
       userAgent: navigator.userAgent || ''
@@ -807,11 +892,23 @@
     });
   }
   async function routeProbe() {
-    try {
-      var res = await fetch('./__gw_sw_probe__', { cache: 'no-store' });
-      if (!res || !res.ok) return false;
-      return res.headers.get('X-Geweisha-SW') === 'active';
-    } catch (e) { return false; }
+    var routes = [
+      { path: '/_gw/sw_probe', header: 'x-gw-sw', expect: 'alive', legacy: false },
+      { path: '/__gw_sw_probe__', header: 'X-Geweisha-SW', expect: 'active', legacy: true }
+    ];
+    for (var i = 0; i < routes.length; i++) {
+      var r = routes[i], ok = false;
+      try {
+        var res = await fetch(r.path, { cache: 'no-store' });
+        if (res && res.ok && res.headers.get(r.header) === r.expect) ok = true;
+      } catch (e) { ok = false; }
+      st.sw.routeProbe = { path: r.path, header: r.header, expect: r.expect, ok: ok, legacy: r.legacy };
+      try {
+        console.info('[GWPERF] swRouteProbe=' + JSON.stringify(st.sw.routeProbe));
+      } catch (e) {}
+      if (ok) return true;
+    }
+    return false;
   }
   async function probeSW() {
     var sw = st.sw;
@@ -933,7 +1030,7 @@
       if (navigator.serviceWorker) {
         var reg = await navigator.serviceWorker.getRegistration();
         var target = navigator.serviceWorker.controller || (reg && reg.active);
-        if (target) target.postMessage({ type: 'gw-clear-cache' });
+        if (target) target.postMessage({ type: 'gw-cache-purge' });
       }
     } catch (e) {}
     if (window.caches && caches.delete) await caches.delete('gw-assets-v1');
@@ -947,7 +1044,9 @@
   installProtoHooks();
   installPerfObservers();
 
-  /* SW 注册改道：加载叠加 worker（内部原样 import 上游 service-worker.js） */
+  /* SW 注册改道（非关闭注册）：上游 service-worker.js 逐字节不改；
+     运行时把所有指向 service-worker.js 的 register 请求改指叠加 worker，
+     叠加 worker 顶层原样 import './service-worker.js' 保留上游 JIT 逻辑。 */
   if (typeof navigator !== 'undefined' && navigator.serviceWorker && navigator.serviceWorker.register) {
     var origRegister = navigator.serviceWorker.register.bind(navigator.serviceWorker);
     navigator.serviceWorker.register = function (url, opts) {
@@ -985,7 +1084,9 @@
     state: st, detectKernel: detectKernel,
     probeSW: probeSW, swStatus: function () { return st.sw; },
     collectPreloadPlan: collectPreloadPlan, runPreloadNow: function () { refreshPreload(); schedulePreloadDrain(); },
-    preloadStats: function () { return { stats: st.preload.stats, idleWarmed: st.preload.idleWarmed, queued: st.preload.queue.length }; },
+    preloadStats: function () { return { stats: st.preload.stats, idleWarmed: st.preload.idleWarmed,
+      idleWarmLimit: idleWarmLimit(), queued: st.preload.queue.length }; },
+    setPerfConfig: setPerfConfig, autoDowngrade: autoDowngrade,
     deviceMetrics: deviceMetrics, startPoolSampler: startPoolSampler,
     markMainMenu: function () { st.device.coldStartMs = Math.round(performance.now ? performance.now() : 0); window.__gwPerf.coldStartMs = st.device.coldStartMs; },
     decodedStats: function () { return { images: st.decoded.map.size, bytes: st.decoded.bytes, decodes: st.decoded.decodes, reuse: st.decoded.reuse, maxPending: st.decoded.maxPending }; }

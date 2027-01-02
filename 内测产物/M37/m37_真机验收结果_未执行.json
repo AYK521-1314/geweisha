@@ -1,5 +1,5 @@
 {
-  "release": "M37-r2",
+  "release": "M37-F2",
   "status": "NOT_RUN",
   "overall": "NOT_MEASURED",
   "reason": "当前沙箱无鸿蒙 7 真机：/opt/android-sdk/platform-tools/adb devices 输出为空；无 emulator 与 system-images。真机数据不可伪造，未执行采集。",
@@ -9,7 +9,17 @@
     "emulator": "不存在",
     "systemImages": "不存在"
   },
+  "swProbeNote": "反编译确认 MainActivity 使用 https://localhost 仅证明安全上下文（secure context），不等于真机 Service Worker 已 active；必须以 /_gw/sw_probe → x-gw-sw: alive 实测判定，并与「SW 注册失败自动降级清单挂载」结果一并回传。",
   "criteria": {
+    "0_sw_probe": {
+      "metric": "真机验收第 0 项：/_gw/sw_probe → x-gw-sw: alive（同时回传 SW 注册失败自动降级清单挂载结果）",
+      "target": "/_gw/sw_probe 返回 x-gw-sw: alive 且 [GWPERF] swMode=sw-active；失败降级需 snapshot overlayActive=true",
+      "value": null,
+      "status": "NOT_MEASURED",
+      "swFallbackManifestMount": "NOT_MEASURED",
+      "rawOutput": null,
+      "note": "壳层未关闭 SW 注册，而是把上游 service-worker.js 的 register 改道到叠加 geweisha_sw.js（上游文件逐字节不变）；state.sw.registered 初值 false 只是探针未跑，不是关闭注册。真机必须读 logcat [GWPERF] swRouteProbe= 与 swMode=/swFallback=。"
+    },
     "cold_start": {
       "metric": "冷启到主菜单 ≤ 3s（30G 全量在盘）",
       "target": "≤ 3000 ms",
@@ -52,5 +62,18 @@
   },
   "perCriterionVerdict": "NOT_MEASURED（不得判定为通过；待真机执行后由 tools/m37_device_acceptance.py 生成 PASS/FAIL/INCOMPLETE）",
   "howToClose": "见 内测产物/M37/m37_真机验收操作手册.md；运行 python3 tools/m37_device_acceptance.py --serial <设备> --duration 600 --out 内测产物/M37/device_raw",
-  "honestStatement": "本文件不包含任何伪造的 Perfetto/dumpsys 输出或截图；五项真机指标一项未闭环，M37-r2 对外仍标注「内测产物 · 待真机复核」，不写成正式可用。"
+  "deviceTawReturnPackage": {
+    "dir": "内测产物/M37/device_raw/DEVICE_TAW/",
+    "mustInclude": [
+      "logcat.txt",
+      "gw_perf.perfetto-trace 或 perfetto_note.txt（原始报错）",
+      "meminfo.txt",
+      "screenshots/*.png",
+      "m37_真机验收结果.json（判定 JSON）",
+      "DEVICE_TAW_回传清单.json"
+    ],
+    "status": "NOT_COLLECTED"
+  },
+  "honestStatement": "本文件不包含任何伪造的 Perfetto/dumpsys 输出或截图；五项真机指标与第 0 项 SW 探针一项未闭环，对外仍标注「内测产物 · 待真机复核」，不写成正式可用。",
+  "summary": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS、真机验收第 0 项 SW 探针亦 NOT_MEASURED）"
 }

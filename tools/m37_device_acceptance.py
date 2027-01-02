@@ -14,7 +14,14 @@
      同时抓 dumpsys gfxinfo framestats 原始输出；可用 --auto-swipe 自动发送滑动；
   3) 对局 10 分钟内存：每 10s dumpsys meminfo，记录峰值与 OOM/崩溃日志；
   4) 30G 四件套导入：读取 [GWPERF] import= 日志（需在设备上手动完成导入/取消/重试）；
-  5) 抓 20s Perfetto 原始 trace（若设备支持），供人工复核。
+  5) 抓 20s Perfetto 原始 trace（若设备支持），供人工复核；
+  0) 第 0 项（前置）：/_gw/sw_probe → x-gw-sw: alive，与 SW 注册失败自动降级清单挂载结果一并回传。
+     注意：反编译确认 https://localhost 仅证明安全上下文，不等于真机 SW 已 active。
+
+DEVICE_TAW 回传包（<out>/DEVICE_TAW/）包含：
+  logcat.txt、gw_perf.perfetto-trace（或 perfetto_note.txt 原始报错）、
+  meminfo.txt、screenshots/*.png、m37_真机验收结果.json（判定 JSON）、
+  DEVICE_TAW_回传清单.json（逐项存在性清单）。
 """
 import argparse, json, os, re, shutil, subprocess, sys, time
 
@@ -95,6 +102,14 @@ def main():
     logcat_path = os.path.join(args.out, "logcat.txt")
     lf = open(logcat_path, "w", encoding="utf8")
     lc = subprocess.Popen([adb] + (["-s", serial] if serial else []) + ["logcat", "-v", "time"], stdout=lf, stderr=subprocess.STDOUT, text=True)
+    shots = os.path.join(args.out, "screenshots")
+    os.makedirs(shots, exist_ok=True)
+    def capture_shot(name):
+        dev_png = "/sdcard/gw_m37_" + name + ".png"
+        rc_s, _ = A("shell", "screencap", "-p", dev_png, timeout=20)
+        if rc_s == 0:
+            A("pull", dev_png, os.path.join(shots, name + ".png"), timeout=30)
+    capture_shot("screen_cold")
     cold_ms = None
     t0 = time.time()
     try:
@@ -142,6 +157,7 @@ def main():
         except Exception:
             return None
 
+    capture_shot("screen_pool")
     snap_pool = latest_snapshot()
     _, gfx = A("shell", "dumpsys", "gfxinfo", PKG, "framestats", timeout=30)
     open(os.path.join(args.out, "gfxinfo_framestats.txt"), "w", encoding="utf8").write(gfx)
@@ -188,6 +204,31 @@ def main():
             pass
     snap_final = latest_snapshot()
 
+    # 第 0 项：SW 路由探针 /_gw/sw_probe → x-gw-sw: alive 与失败降级清单挂载
+    sw_route = None
+    for m in re.finditer(r"\[GWPERF\] swRouteProbe=(\{.*?\})", logtxt):
+        try:
+            d = json.loads(m.group(1))
+            if d.get("path") == "/_gw/sw_probe":
+                sw_route = d
+        except Exception:
+            pass
+    sw_mode_lines = re.findall(r"\[GWPERF\] swMode=(\S+)", logtxt)
+    sw_mode = sw_mode_lines[-1] if sw_mode_lines else (snap_final or {}).get("swMode")
+    sw_fb_lines = re.findall(r"\[GWPERF\] swFallback=(\S+)", logtxt)
+    sw_fallback_reason = sw_fb_lines[-1] if sw_fb_lines else (snap_final or {}).get("swFallbackReason")
+    sw_probe_ok = bool(sw_route and sw_route.get("ok") and sw_route.get("header") == "x-gw-sw"
+                       and sw_route.get("expect") == "alive" and sw_mode == "sw-active")
+    sw_probe_status = "PASS" if sw_probe_ok else ("FAIL" if (sw_route or sw_fallback_reason or sw_mode) else "NOT_MEASURED")
+    sw_fallback_ok = bool(sw_mode == "fallback" and (snap_final or {}).get("overlayActive"))
+    sw_fallback_mount = {
+        "status": "PASS" if sw_fallback_ok else ("FALLBACK_FAILED" if sw_mode == "fallback" else
+                   ("NOT_APPLICABLE" if sw_mode == "sw-active" else "NOT_MEASURED")),
+        "swMode": sw_mode, "fallbackReason": sw_fallback_reason,
+        "overlayActive": (snap_final or {}).get("overlayActive"),
+        "evidence": "logcat [GWPERF] swFallback= 与 [GWPERF] snapshot overlayActive；降级后 activation.json + wrapFs 清单挂载继续生效"
+    }
+
     # 判定
     mem_peak_kb = max(mem_samples) if mem_samples else None
     mem_peak_mb = round(mem_peak_kb / 1024.0, 1) if mem_peak_kb else None
@@ -212,6 +253,13 @@ def main():
             import_detail += "；未观察到取消/断点重试日志"
 
     criteria = {
+        "0_sw_probe": {
+            "metric": "真机验收第 0 项：/_gw/sw_probe → x-gw-sw: alive（SW 是否真正 active）",
+            "target": "x-gw-sw: alive 且 swMode=sw-active；反编译 https://localhost 仅证明安全上下文，不等于 SW active",
+            "value": {"routeProbe": sw_route, "swMode": sw_mode, "fallbackReason": sw_fallback_reason},
+            "status": sw_probe_status,
+            "evidence": "logcat [GWPERF] swRouteProbe= / [GWPERF] swMode= / [GWPERF] swFallback="
+        },
         "cold_start": {
             "metric": "冷启到主菜单（performance.now 到 .main.menu 可见）",
             "target": "≤ 3000 ms",
@@ -245,12 +293,46 @@ def main():
         "FAIL" if any(c["status"] == "FAIL" for c in criteria.values()) else "INCOMPLETE")
     result = {
         "device": raw_meta, "package": PKG, "apk": args.apk, "collectedAt": time.strftime("%Y-%m-%d %H:%M:%S"),
-        "rawDir": args.out, "criteria": criteria, "overall": overall,
+        "rawDir": args.out, "criteria": criteria, "swFallbackManifestMount": sw_fallback_mount,
+        "overall": overall,
+        "summary": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（采集后按本判定 JSON 更新）",
         "note": "判定仅基于本次采集到的原始输出；NOT_MEASURED 表示未采集到，不视为通过。"
     }
     out_json = os.path.join(args.out, "m37_真机验收结果.json")
     json.dump(result, open(out_json, "w", encoding="utf8"), ensure_ascii=False, indent=2)
+
+    # DEVICE_TAW 回传包：logcat + Perfetto + dumpsys meminfo + 截图 + 判定 JSON
+    taw = os.path.join(args.out, "DEVICE_TAW")
+    os.makedirs(taw, exist_ok=True)
+    required = [
+        ("logcat.txt", logcat_path),
+        ("gw_perf.perfetto-trace" if os.path.exists(os.path.join(args.out, "gw_perf.perfetto-trace"))
+         else "perfetto_note.txt", None),
+        ("meminfo.txt", mem_raw),
+        ("screenshots", shots),
+        ("m37_真机验收结果.json", out_json)
+    ]
+    manifest = {"package": "DEVICE_TAW", "collectedAt": result["collectedAt"], "files": []}
+    for name, src in required:
+        src = src or os.path.join(args.out, name)
+        dst = os.path.join(taw, name)
+        if os.path.isdir(src):
+            shutil.rmtree(dst, ignore_errors=True)
+            shutil.copytree(src, dst)
+            ok = os.path.isdir(dst) and bool(os.listdir(dst))
+        elif os.path.exists(src):
+            shutil.copyfile(src, dst)
+            ok = True
+        else:
+            ok = False
+        manifest["files"].append({"name": name, "present": ok, "bytes": (
+            sum(os.path.getsize(os.path.join(dst, f)) for f in os.listdir(dst)) if ok and os.path.isdir(dst)
+            else (os.path.getsize(dst) if ok else 0))})
+    manifest["complete"] = all(f["present"] for f in manifest["files"])
+    with open(os.path.join(taw, "DEVICE_TAW_回传清单.json"), "w", encoding="utf8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    print("DEVICE_TAW:", os.path.join(taw, "DEVICE_TAW_回传清单.json"))
     return 0 if overall == "PASS" else 1
 
 if __name__ == "__main__":

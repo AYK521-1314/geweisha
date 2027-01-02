@@ -1,23 +1,23 @@
 {
-  "release": "M37-r2",
+  "release": "M37-F2",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
-  "size": 1331880520,
-  "sha256": "39b8d1b89958d075b52779eec9608505ffc70e33eb409b4746f34e6645a48680",
+  "size": 1331888712,
+  "sha256": "3cb0180547a9eea465adf0252cc4c0eb65aa0fcaa2b5197cc13299829d837b32",
   "versionCode": 4,
   "package": "com.geweisha.game",
-  "acceptanceStatus": "内测产物 · 待真机复核",
+  "acceptanceStatus": "内测产物 · 待真机复核：本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS；真机验收第 0 项 SW 探针亦 NOT_MEASURED）",
   "webviewProtocol": {
     "value": "https://localhost/index.html (WebViewAssetLoader domain localhost, path / -> assets/public; usesCleartextTraffic=false; ServiceWorkerController setServiceWorkerClient path present when android.resolveServiceWorkerRequests default true)",
     "isFileScheme": false,
     "serviceWorkerEligible": true,
     "evidence": "dexdump classes.dex: com.libnoname.noname.MainActivity.onCreate -> WebViewAssetLoader.Builder().setDomain(\"localhost\") / addPathHandler(\"/\", JsAwarePathHandler(\"public\")) / WebView.loadUrl(\"https://localhost/index.html\"); CapConfig android.resolveServiceWorkerRequests default true; AndroidManifest usesCleartextTraffic=false",
-    "probe": "register -> active -> MessageChannel gw-probe ack -> controller -> fetch /__gw_sw_probe__ X-Geweisha-SW=active; failure -> fallback (wrapFs manifest mount unaffected)"
+    "probe": "注册改道到叠加 geweisha_sw.js（上游 service-worker.js 逐字节不变，未关闭注册，registered 初值 false 仅为探针未跑）；/_gw/sw_probe → x-gw-sw: alive 为真机第 0 项；失败自动降级 wrapFs 清单挂载；activate 清理旧 gw-assets-* 缓存与陈旧上游 registration"
   },
   "supplementItems": {
-    "1_webview_protocol_sw_probe_fallback": "DONE: 协议已核实非 file://；新增三级 SW 探针与自动降级；降级后 activation.json + wrapFs 挂载仍生效（Chromium 实测 4 项）",
+    "1_webview_protocol_sw_probe_fallback": "DONE: 协议已核实非 file://；澄清注册改道机制；新增 /_gw/sw_probe → x-gw-sw: alive 与旧缓存/版本升级清理；真机第 0 项与降级清单挂载结果待回传",
     "2_real_device_five_metrics": "NOT_MEASURED: 沙箱无鸿蒙 7 真机/无 adb 设备；未伪造 Perfetto/dumpsys 输出；已交付 tools/m37_device_acceptance.py、操作手册与未执行状态 JSON，待真机采集后判定",
     "3_preload_priority_virtualization": "DONE: P0 当前对局头像/卡牌 > P1 技能特效 > P2 背景音乐 > P3 其余；空闲延迟 2.5s 仅按 .index.json 最多 24 项预热；将池在 HTMLDivElement.prototype.setBackgroundImage 注入点懒挂载/离屏释放/已解码 LRU；60 节点仅 28 可视挂载、滚回复用 28 次不新增解码、像素一致无闪白",
-    "4_legacy_extension_migration": "DONE: 自动扫描旧 extension/<名>/，备份清单快照 .migrate/backup/，原子 rename 或失败拷贝校验，冲突备份 .bak_migrate_<名>/，journal 失败可重试，已测失败→重试成功且文件内容一致，不需重导 30G",
+    "4_legacy_extension_migration": "DONE: 优先同分区硬链接→rename→复制，校验通过后再删旧目录；逐文件 journal 中断幂等续迁；_migrate_conflicts.json 冲突处置（保留新/保留旧/手动选择）设置页可见",
     "5_boundary_checks": "DONE: 设置页明确音频不转码与 .bak_governance 原图备份；流畅化页玄墨 #14100E 补齐（页面/面板/卡片/指标/表格/按钮均深色，无浅色漏底）；官网与镜像网标注「内测产物 · 待真机复核」，保持免费非商业开源、不连官服口径"
   },
   "tests": {
@@ -44,7 +44,15 @@
     "total": {
       "pass": 118,
       "fail": 0,
-      "note": "上表合计 118 项（静态 23 + 桥接 51 + 运行时 13 + 补充 31）；不含未执行的真机五项"
+      "f2Pass": 35,
+      "f2Fail": 0,
+      "note": "本地模拟 118 PASS（静态 23 + 桥接 51 + 运行时 13 + 补充 31），另 F2 壳层补充 35 PASS；真机 5 项 NOT_MEASURED，真机验收第 0 项 SW 探针亦 NOT_MEASURED，不写整体通过"
+    },
+    "f2_supplement": {
+      "pass": 35,
+      "fail": 0,
+      "total": 35,
+      "script": "tools/m37_f2_acceptance.py"
     }
   },
   "realDevice": {
@@ -53,6 +61,7 @@
     "manual": "内测产物/M37/m37_真机验收操作手册.md",
     "script": "tools/m37_device_acceptance.py",
     "criteria": [
+      "第 0 项：/_gw/sw_probe → x-gw-sw: alive 与 SW 注册失败降级清单挂载结果",
       "冷启到主菜单 ≤3s（30G 全量在盘）",
       "将池连续滚动 60 帧 P95/Long Task/同时解码图片数",
       "对局 10 分钟 dumpsys meminfo 峰值 ≤1.2GB 无 OOM",
@@ -61,8 +70,17 @@
     ],
     "rawOutputs": [],
     "screenshots": [],
-    "verdict": "未执行（NOT_MEASURED），不得判定通过"
+    "verdict": "真机 5 项 NOT_MEASURED + 第 0 项 SW 探针 NOT_MEASURED；不得判定通过"
   },
-  "honest": "真机五项指标尚未闭环；本报告与官网/镜像网均标注「内测产物 · 待真机复核」，不写成正式可用；不承诺全量动态皮肤原画质达到官方 1.3G 冷启动速度；内核源文件逐字节零改动。",
-  "compliance": "GPL-3.0 署名、永久免费非商业、无充值支付、不连官服、仅官方开放 API＋用户授权、内核零改动"
+  "honest": "口径统一为「本地模拟 118 PASS / 真机 5 项 NOT_MEASURED」（另 F2 壳层补充 35 PASS、第 0 项 SW 探针待真机采集）；不承诺全量动态皮肤原画质达到官方 1.3G 冷启动速度；内核源文件逐字节零改动。",
+  "compliance": "GPL-3.0 署名、永久免费非商业、无充值支付、不连官服、仅官方开放 API＋用户授权、内核零改动",
+  "f2Supplement": {
+    "sw_clarification": "上游 service-worker.js 逐字节不变；壳层未关闭注册而是改道 navigator.serviceWorker.register 到叠加 geweisha_sw.js（顶层原样 import 上游 worker）；state.sw.registered=false 仅为探针运行前初值。安全上下文不等于真机 SW active。",
+    "sw_probe_0": "/_gw/sw_probe → x-gw-sw: alive（兼容 /__gw_sw_probe__ + X-Geweisha-SW: active）；失败 [GWPERF] swFallback= 与 snapshot overlayActive=true 一并回传",
+    "cache_cleanup": "activate 清理非当前版本的 gw-assets-* 缓存并注销陈旧上游 /service-worker.js registration；gw-cache-purge 主动清理，不动上游内核缓存",
+    "migration": "_migrate_conflicts.json + 设置页保留新/保留旧/手动选择；硬链接优先→rename→复制；校验后再删旧目录；逐文件 journal 幂等续迁",
+    "configurable": "空闲预取默认 24 项可配 0–200；已解码 LRU 上限可配 64–1024 MB；超内存自动降档 + 用户提示",
+    "pool_4000": "4000 节点回归与上一轮基线对齐：可视挂载 28/4000，创建耗时 60=0.60ms/400=1.50ms/4000=13.70ms，线性可扩展，滚回复用 LRU 且像素一致无闪白",
+    "device_taw": "DEVICE_TAW 回传包包含 logcat.txt、gw_perf.perfetto-trace 或 perfetto_note.txt、meminfo.txt、screenshots/*.png、m37_真机验收结果.json、DEVICE_TAW_回传清单.json"
+  }
 }

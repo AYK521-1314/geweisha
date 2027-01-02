@@ -27,11 +27,28 @@
   function joinB64(a, b) { var ua = b64dec(a), ub = b64dec(b), o = new Uint8Array(ua.length + ub.length); o.set(ua, 0); o.set(ub, ua.length); return b64enc(o); }
   window.__failWriteMatch = '';
   window.__failRenameMatch = '';
-  if (String(location.search || '').indexOf('fail=1') >= 0) {
+  window.__linkCount = 0;
+  var Q = String(location.search || '');
+  if (Q.indexOf('fail=1') >= 0) {
     window.__failWriteMatch = 'legacyFail';
     window.__failRenameMatch = 'legacyFail';
   }
+  if (Q.indexOf('interrupt=1') >= 0) {
+    /* 第一个文件可成功并写 journal，第二个文件写入时中断，用于验证幂等续迁 */
+    window.__failWriteMatch = 'x.txt';
+    window.__failRenameMatch = 'interruptTarget';
+  }
   var Filesystem = {
+    link: async function (o) {
+      if (Q.indexOf('link=1') < 0 || Q.indexOf('failLink=1') >= 0) throw new Error('simulated hardlink unsupported');
+      var from = split(o.path || o.from), to = split(o.toPath || o.to);
+      var fn = from.pop(), tn = to.pop();
+      var fp = parentOf(from, false), tp = parentOf(to, true);
+      if (!fp || !fp.children[fn]) throw new Error('Source does not exist');
+      tp.children[tn] = fp.children[fn]; /* 共享同一 inode 对象，模拟硬链接零复制 */
+      window.__linkCount++;
+      return {};
+    },
     readdir: async function (o) {
       var n = getNode(o.path);
       if (!n) { var e = new Error('Directory does not exist'); e.code = 'NOT_EXIST'; throw e; }
@@ -53,6 +70,10 @@
     deleteFile: async function (o) { var segs = split(o.path), nm = segs.pop(), par = parentOf(segs, false); if (par) delete par.children[nm]; },
     readFile: async function (o) { var n = getNode(o.path); if (!n || n.type !== 'file') throw new Error('File does not exist'); return { data: n.data, format: 'base64' }; },
     rename: async function (o) {
+      if (Q.indexOf('forceCopy=1') >= 0 &&
+          ((String(o.from).indexOf('extension/') === 0 && String(o.from).indexOf('extension/.') !== 0)
+           || String(o.from).indexOf('.tmp_migrate_') >= 0))
+        throw new Error('simulated cross-partition rename failure');
       if (window.__failRenameMatch && String(o.from).indexOf(window.__failRenameMatch) >= 0) throw new Error('simulated rename failure');
       var from = split(o.from), to = split(o.to), fp = from.pop(), tp = to.pop();
       var fpar = parentOf(from, false), tpar = parentOf(to, true);
@@ -78,6 +99,14 @@
   put('extension/legacyA/extension.js', '// legacy A\n');
   put('extension/legacyA/image/a.txt', 'legacy-a-image\n');
   put('extension/legacyFail/extension.js', '// legacy fail\n');
+  if (Q.indexOf('conflict=1') >= 0) {
+    /* 模拟新包已有同名扩展且与旧目录内容不同 */
+    put('geweisha_pool/extension/legacyA/extension.js', '// pool new A\n');
+  }
+  if (Q.indexOf('interrupt=1') >= 0) {
+    put('extension/interruptTarget/extension.js', '// interrupt A\n');
+    put('extension/interruptTarget/image/x.txt', 'interrupt-payload\n');
+  }
   put('extension/.index.json', JSON.stringify({
     legacyA: { name: 'legacyA', source: '旧版', installedAt: 1, files: 2, bytes: 30, sha256: 'aa', enabled: true },
     legacyFail: { name: 'legacyFail', source: '旧版', installedAt: 1, files: 1, bytes: 14, sha256: 'bb', enabled: true }

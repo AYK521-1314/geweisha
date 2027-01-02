@@ -1,8 +1,8 @@
 {
-  "release": "M37-r2",
+  "release": "M37-F2",
   "apk": "/workspace/内测产物/M37/geweisha-allinone-com.geweisha.game.apk",
-  "size": 1331880520,
-  "sha256": "39b8d1b89958d075b52779eec9608505ffc70e33eb409b4746f34e6645a48680",
+  "size": 1331888712,
+  "sha256": "3cb0180547a9eea465adf0252cc4c0eb65aa0fcaa2b5197cc13299829d837b32",
   "static": {
     "pass": 23,
     "fail": 0,
@@ -12,17 +12,18 @@
   "e2e": {
     "bridge": "51 PASS / 0 FAIL",
     "runtime_sw": "13 PASS / 0 FAIL",
-    "supplement": "31 PASS / 0 FAIL"
+    "supplement": "31 PASS / 0 FAIL",
+    "f2_supplement": "35 PASS / 0 FAIL"
   },
-  "acceptance": "静态 23 / 23 PASS，端到端 51 + 13 + 31 = 95 PASS，合计 118 PASS / 0 FAIL",
+  "acceptance": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另 F2 壳层补充 35 PASS；真机第 0 项 SW 探针亦 NOT_MEASURED；静态 23 + 桥接 51 + 运行时 13 + 补充 31 = 118）",
   "features": {
     "L1": "M36 多源混选排队 + Range 中央目录 + STORE 零拷贝 + 本体段剔除 + SHA256 去重 + 断点续传 + 导入报告",
     "L2": "默认关闭且可回滚：WebP/限边长/静态首帧/SHA256 单副本/assetInfo.json；音频仅去重不静默转码",
     "L3": "activation.json + .index.json 清单挂载 + 叠加 SW 按需路由与 LRU + 将池可视区懒挂载 + 内核版本闸门",
     "L4": "原画质/均衡/流畅三档 + 自有设置页玄墨朱砂鎏金玉青 + 优化前后对照与诚实说明"
   },
-  "webview_protocol": "APK MainActivity 使用 WebViewAssetLoader + loadUrl('https://localhost/index.html')，非 file://；SW 可注册，另有注册/路由探针与失败降级",
-  "real_device": "沙箱无鸿蒙 7 真机（adb devices 为空、无 emulator/system-images），真机五项指标尚未采集，状态 NOT_MEASURED；已提供 tools/m37_device_acceptance.py 与操作手册，不伪造 Perfetto/dumpsys 输出或通过判定",
+  "webview_protocol": "APK MainActivity 使用 WebViewAssetLoader + loadUrl('https://localhost/index.html')，非 file://。安全上下文不等于真机 SW active；上游 service-worker.js 逐字节不变，壳层把 register 改道到叠加 geweisha_sw.js（未关闭注册，registered 初值 false 仅为探针未跑）；真机第 0 项 /_gw/sw_probe → x-gw-sw: alive，失败自动降级 wrapFs，activate 清理旧 gw-assets-* 缓存与陈旧上游 registration",
+  "real_device": "本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另第 0 项 SW 探针 NOT_MEASURED）。沙箱无鸿蒙 7 真机（adb devices 为空、无 emulator/system-images）；已提供 tools/m37_device_acceptance.py 与操作手册，DEVICE_TAW 回传包含 logcat/Perfetto/meminfo/截图/判定 JSON，不伪造原始输出或通过判定",
   "honest_limits": "真机冷启/帧率/内存/30G 导入数据待真机执行；壳内可复现模拟与 Chromium 端到端仅证明实现路径，不替代真机验收。",
   "compliance": "GPL-3.0、免费非商业、不连官服、仅官方开放 API＋用户授权、内核零改动"
 }

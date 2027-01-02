@@ -1,10 +1,15 @@
 /* ============================================================================
- * 戈帷杀 · M37 叠加 Service Worker（清单挂载 + 图片 LRU 解码前缓存）
+ * 戈帷杀 · M37-F2 叠加 Service Worker（清单挂载 + 图片 LRU 解码前缓存）
  * ----------------------------------------------------------------------------
- * 动态 import 上游 ./service-worker.js（逐字节不改内核文件），在其之前注册
- * 清单驱动的 /extension/ 资源路由与 CacheStorage LRU，避免 30G 全量库被
- * 一次性铺到内核可见路径，也避免上游 JIT worker 重复 respondWith。
+ * 注册行为说明（澄清「register: false」与「register/active 探针」）：
+ *   上游 ./service-worker.js 逐字节不变；壳层并未关闭 SW 注册，而是在
+ *   geweisha_runtime.js 中改道 navigator.serviceWorker.register()：凡指向
+ *   service-worker.js 的注册均改指本叠加 worker（geweisha_sw.js, module），
+ *   本 worker 顶层原样 `import './service-worker.js'` 加载上游 JIT 逻辑。
+ *   runtime.state.sw.registered 初值为 false 仅表示探针尚未执行，并非关闭注册。
+ *   真机兼容性由 /_gw/sw_probe → x-gw-sw: alive 实测；失败自动降级 wrapFs。
  * ============================================================================ */
+const GW_BUILD = 'M37-F2';
 const GW_CACHE = 'gw-assets-v1';
 let gwActivation = null;
 let gwNativeBase = '/data/user/0/com.geweisha.game/files/Documents';
@@ -16,19 +21,44 @@ let gwMeta = new Map();
 
 /* 立即接管：真机首屏不必等下一次导航才受控；同时配合宿主的 SW 注册探针 */
 self.addEventListener('install', function () { self.skipWaiting(); });
+
+/* 旧 SW 缓存残留与版本升级清理策略：
+   1) 本层缓存统一以 gw-assets- 前缀版本命名，activate 时清理非当前版本的同名前缀缓存；
+   2) 若旧构建曾直接注册上游 /service-worker.js，升级时注销该陈旧 registration，
+      避免双 worker 竞态；上游文件本身不改、上游 JIT 路由由本 worker 原样 import；
+   3) clearCache / gw-cache-purge 可在档位切换、索引重建或内存压力降档时主动清理。 */
+async function gwPurgeObsolete() {
+  try {
+    const names = await caches.keys();
+    await Promise.all(names.filter(n => n.indexOf('gw-assets-') === 0 && n !== GW_CACHE).map(n => caches.delete(n)));
+  } catch (e) {}
+  try {
+    if (self.registration && self.registration.unregister) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.filter(r => {
+        const u = String((r.active && r.active.scriptURL) || (r.waiting && r.waiting.scriptURL) || '');
+        return /\/service-worker\.js(?:[?#].*)?$/.test(u) && !/\/geweisha_sw\.js$/.test(u);
+      }).map(r => r.unregister().catch(() => {})));
+    }
+  } catch (e) {}
+}
 self.addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(Promise.all([gwPurgeObsolete(), self.clients.claim()]));
 });
 
-/* 独立的 SW 路由探针：只有真正进入 worker fetch 才带 X-Geweisha-SW 头。
-   页面侧同时用 MessageChannel 校验 worker 已解析（含 import 上游 worker）。 */
+/* 独立的 SW 路由探针：只有真正进入 worker fetch 才带 x-gw-sw: alive 头。
+   同时兼容 r2 的 /__gw_sw_probe__ + X-Geweisha-SW: active，保持旧验收口径。
+   页面侧另用 MessageChannel 校验 worker 已解析（含 import 上游 worker）。 */
 function gwProbeResponse() {
-  return new Response(JSON.stringify({ ok: true, worker: 'geweisha_sw', build: 'M37-r2' }), {
+  return new Response(JSON.stringify({
+    ok: true, worker: 'geweisha_sw', build: GW_BUILD, probe: '/_gw/sw_probe', header: 'x-gw-sw: alive'
+  }), {
     status: 200,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
-      'X-Geweisha-SW': 'active'
+      'X-Geweisha-SW': 'active',
+      'x-gw-sw': 'alive'
     }
   });
 }
@@ -85,7 +115,7 @@ self.addEventListener('fetch', function (e) {
   if (!req || req.method !== 'GET' || typeof req.url !== 'string') return;
   let u;
   try { u = new URL(req.url); } catch (err) { return; }
-  if (u.pathname === '/__gw_sw_probe__') {
+  if (u.pathname === '/_gw/sw_probe' || u.pathname === '/__gw_sw_probe__') {
     e.respondWith(gwProbeResponse());
     return;
   }
@@ -156,7 +186,7 @@ self.addEventListener('message', function (ev) {
   if (!d) return;
   if (d.type === 'gw-probe') {
     const reply = {
-      type: 'gw-probe-ack', ok: true, worker: 'geweisha_sw', build: 'M37-r2',
+      type: 'gw-probe-ack', ok: true, worker: 'geweisha_sw', build: GW_BUILD,
       active: !!gwActivation, upstream: true, controlled: true
     };
     try { if (ev.ports && ev.ports[0]) ev.ports[0].postMessage(reply); } catch (e) {}
@@ -178,10 +208,11 @@ self.addEventListener('message', function (ev) {
       });
     }).catch(() => {});
     gwPostStats();
-  } else if (d.type === 'gw-clear-cache') {
+  } else if (d.type === 'gw-clear-cache' || d.type === 'gw-cache-purge') {
     gwMeta = new Map();
     gwStats = { hits: 0, misses: 0, evictions: 0, bytes: 0 };
     caches.delete(GW_CACHE).catch(() => {});
+    if (d.type === 'gw-cache-purge') gwPurgeObsolete();
     gwPostStats();
   } else if (d.type === 'gw-stats') {
     gwPostStats();

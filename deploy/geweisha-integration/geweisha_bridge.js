@@ -1241,6 +1241,34 @@
     emit('perfStatus', perfStatusSync(idx));
     return act;
   }
+  /* F2：把空闲预取条数与已解码 LRU 上限改为用户可配置（持久化在 activation.json） */
+  async function applyPerfConfig(cfg) {
+    var o = {};
+    try { o = typeof cfg === 'string' ? JSON.parse(cfg) : (cfg || {}); } catch (e) { throw new Error('配置不是合法 JSON'); }
+    var act = await readActivation();
+    if (!act) act = { version: 1, tier: perf.tier, kernel: KERNEL_VERSION,
+      extWhitelist: enabledList(), maxBytes: TIERS[perf.tier].maxBytes,
+      lruBytes: TIERS[perf.tier].lruBytes, virtualize: TIERS[perf.tier].virtualize,
+      skinPolicy: TIERS[perf.tier].skinPolicy, mountRoot: POOL_ROOT + '/extension', indexVersion: 2 };
+    if (o.idleWarmLimit != null) {
+      var n = Math.max(0, Math.min(200, Math.round(Number(o.idleWarmLimit))));
+      act.idleWarmLimit = isFinite(n) ? n : 24;
+    }
+    if (o.lruBytes != null) {
+      var v = Number(o.lruBytes);
+      if (o.lruMB != null) v = Number(o.lruMB) * 1024 * 1024;
+      if (!isFinite(v) || v <= 0) throw new Error('LRU 上限无效');
+      act.lruBytes = Math.max(64 * 1024 * 1024, Math.min(1024 * 1024 * 1024, Math.round(v)));
+    }
+    if (o.autoDowngrade != null) act.autoDowngrade = !!o.autoDowngrade;
+    act.updatedAt = Date.now();
+    await writeJsonAtomic(ACTIVATION_PATH, act);
+    try {
+      if (rt() && typeof rt().applyActivation === 'function') rt().applyActivation(act, await readFullIndex());
+    } catch (e) {}
+    emit('perfStatus', perfStatusSync());
+    return act;
+  }
   function perfStatusSync(idx) {
     idx = idx || null;
     var exts = (idx && idx.extensions) || {};
@@ -2556,20 +2584,25 @@
     return JSON.stringify({ cleared: true, files: info.files });
   }
 
-  /* ======================= M37-r2 · 旧版 extension/ 一次性迁移 =======================
+  /* ======================= M37-F2 · 旧版 extension/ 一次性迁移 =======================
      旧版（M36-M40）直接落在 Documents/extension/<名>/；M37 起全量库在
      Documents/geweisha_pool/extension/<名>/。升级不要求用户重导 30G：
        - 自动扫描旧目录；迁移前把清单快照备份到 geweisha_pool/.migrate/backup/；
-       - 逐扩展原子 rename（失败则拷贝到 .tmp_ 校验后替换）；
-       - 目标已存在时按文件合并，冲突文件先备份到 .bak_migrate_<名>/；
-       - 每个扩展写 journal，失败项保留并可用「重试」续跑，已成功的不会重做；
+       - 优先同分区硬链接（探测 Filesystem.link）；不支持时优先原子 rename（同分区零复制），
+         仅当两者皆失败才退化为逐文件复制；绝不在校验通过前删旧目录，避免 30G 双倍空间撑爆；
+       - 逐文件写 journal（journal.files["<扩展>/<相对路径>"]），中断后幂等续迁，已校验文件不重做；
+       - 目标已存在且内容不同时写 _migrate_conflicts.json，设置页提示「保留新 / 保留旧 / 手动选择」；
+         未决冲突默认保留新（全量库）并把旧文件另存 .bak_migrate_legacy_<名>/，旧目录暂不删除；
        - 迁移期间运行时只读回退旧路径，保证游戏可正常进入。 */
   var MIGRATE_ROOT = POOL_ROOT + '/.migrate';
   var MIGRATE_JOURNAL = MIGRATE_ROOT + '/journal.json';
+  var MIGRATE_CONFLICTS = MIGRATE_ROOT + '/_migrate_conflicts.json';
   var migrate = {
     phase: 'idle', total: 0, done: 0, failed: 0, bytes: 0, files: 0,
     legacy: 0, pool: 0, lastError: '', startedAt: 0, finishedAt: 0,
-    results: [], running: false, auto: false, backedUp: []
+    results: [], running: false, auto: false, backedUp: [],
+    linkSupported: false, linkCount: 0, renameCount: 0, copyCount: 0,
+    conflicts: [], conflictPending: 0
   };
   function migrateSummary() {
     return {
@@ -2577,8 +2610,126 @@
       bytes: migrate.bytes, files: migrate.files, legacy: migrate.legacy, pool: migrate.pool,
       lastError: migrate.lastError, startedAt: migrate.startedAt, finishedAt: migrate.finishedAt,
       running: migrate.running, backedUp: migrate.backedUp.slice(),
+      linkSupported: migrate.linkSupported, linkCount: migrate.linkCount,
+      renameCount: migrate.renameCount, copyCount: migrate.copyCount,
+      conflictPending: migrate.conflictPending, conflicts: migrate.conflicts.slice(0, 20),
+      needsDecision: migrate.conflictPending > 0,
       results: migrate.results.slice(-20)
     };
+  }
+  async function readConflicts() {
+    var o = {};
+    try {
+      var r = await fs().readFile({ path: normPath(MIGRATE_CONFLICTS), directory: DIRECTORY });
+      o = JSON.parse(utf8dec(toBytes(r && r.data ? r.data : '')));
+    } catch (e) {}
+    return {
+      version: 1, updatedAt: o.updatedAt || 0, conflicts: Array.isArray(o.conflicts) ? o.conflicts : [],
+      pending: (o.conflicts || []).filter(function (c) { return !c.decision || c.decision === 'pending'; }).length
+    };
+  }
+  async function saveConflicts(obj) {
+    obj.updatedAt = Date.now();
+    obj.pending = (obj.conflicts || []).filter(function (c) { return !c.decision || c.decision === 'pending'; }).length;
+    await writeJsonAtomic(MIGRATE_CONFLICTS, obj);
+    migrate.conflicts = obj.conflicts.slice();
+    migrate.conflictPending = obj.pending;
+    return obj;
+  }
+  async function migrateProbeLink() {
+    try {
+      await fsMkdir(MIGRATE_ROOT);
+      var a = MIGRATE_ROOT + '/.link_probe_a', b = MIGRATE_ROOT + '/.link_probe_b';
+      await fsWrite(a, utf8enc('probe'));
+      await fsRemove(b);
+      var f = fs();
+      for (var i = 0; i < 2; i++) {
+        var link = i === 0 ? (f && f.link) : (f && f.Filesystem && f.Filesystem.link);
+        if (typeof link !== 'function') continue;
+        try {
+          await link(i === 0
+            ? { path: normPath(a), toPath: normPath(b), directory: DIRECTORY }
+            : { from: normPath(a), to: normPath(b), directory: DIRECTORY });
+          if (await fsStat(b)) { await fsRemove(b); await fsRemove(a); return true; }
+        } catch (e) {}
+      }
+      await fsRemove(a);
+    } catch (e) {}
+    return false;
+  }
+  async function migrateHardlink(from, to) {
+    if (!migrate.linkSupported) return false;
+    var f = fs();
+    for (var i = 0; i < 2; i++) {
+      var link = i === 0 ? (f && f.link) : (f && f.Filesystem && f.Filesystem.link);
+      if (typeof link !== 'function') continue;
+      try {
+        await link(i === 0
+          ? { path: normPath(from), toPath: normPath(to), directory: DIRECTORY }
+          : { from: normPath(from), to: normPath(to), directory: DIRECTORY });
+        if (await fsStat(to)) { migrate.linkCount++; return true; }
+      } catch (e) {}
+    }
+    return false;
+  }
+  async function fsReadBytes(path) {
+    var r = await fs().readFile({ path: normPath(path), directory: DIRECTORY });
+    return toBytes(r && r.data ? r.data : '');
+  }
+  async function migrateSameContent(from, to, size) {
+    var sf = await fsStat(from), st = await fsStat(to);
+    if (!sf || !st || sf.size !== st.size) return false;
+    if (size != null && st.size !== size) return false;
+    if (st.size > 2 * 1024 * 1024) return true; /* 大文件以精确字节数校验，避免 30G 全量重读 */
+    var a = await fsReadBytes(from), b = await fsReadBytes(to);
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+    return true;
+  }
+  /* 单文件落盘：硬链接 → 同分区 rename → 复制；每步校验通过才写 journal */
+  async function migratePutFile(from, to, expectBytes, journal, jkey) {
+    var toDone = await fsStat(to);
+    if (journal.files && journal.files[jkey] && journal.files[jkey].state === 'done'
+        && toDone && (expectBytes == null || toDone.size === expectBytes)) return 'resume-skip';
+    var parent = to.split('/').slice(0, -1).join('/');
+    if (parent) await fsMkdir(parent);
+    await fsRemove(to);
+    var mode = '';
+    if (await migrateHardlink(from, to)) mode = 'hardlink';
+    if (!mode) {
+      try {
+        await fsRename(from, to);
+        migrate.renameCount++;
+        mode = 'rename';
+      } catch (e) { mode = ''; }
+    }
+    if (mode) {
+      var st = await fsStat(to);
+      if (!st || (expectBytes != null && st.size !== expectBytes)) {
+        await fsRemove(to);
+        throw new Error('校验失败：目标字节数不一致 ' + (st ? st.size : 'none') + ' vs ' + expectBytes);
+      }
+    } else {
+      var bytes = await fsReadBytes(from);
+      if (expectBytes != null && bytes.length !== expectBytes) throw new Error('源文件字节数变化');
+      await fsWrite(to, bytes);
+      migrate.copyCount++;
+      mode = 'copy';
+      if (!(await migrateSameContent(from, to, bytes.length))) {
+        await fsRemove(to);
+        throw new Error('复制后内容校验失败');
+      }
+    }
+    if (!journal.files) journal.files = {};
+    journal.files[jkey] = { state: 'done', bytes: expectBytes || 0, mode: mode, at: Date.now() };
+    await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+    return mode;
+  }
+  async function migrateBackupFile(destPath, backupPath) {
+    if (await fsStat(backupPath)) return;
+    var parent = backupPath.split('/').slice(0, -1).join('/');
+    if (parent) await fsMkdir(parent);
+    await fsWrite(backupPath, await fsReadBytes(destPath));
   }
   async function migrateScan() {
     var es = await fsReaddir('extension');
@@ -2616,64 +2767,144 @@
     migrate.backedUp = done;
     return done;
   }
-  async function migrateOne(name, journal) {
+  async function migrateOne(name, journal, conflicts) {
     var legacy = 'extension/' + name, dest = poolPath(name), tmp = POOL_ROOT + '/extension/.tmp_migrate_' + name;
     var aggLegacy = await dirAggregate(legacy);
     if (!aggLegacy.files && !aggLegacy.hasEntry) throw new Error('旧目录为空或无法读取');
+    var prev = journal.exts[name];
+    if (prev && prev.state === 'done' && !(await fsStat(legacy))) return { name: name, files: 0, bytes: 0, mode: 'already-done' };
     journal.exts[name] = { state: 'migrating', from: legacy, to: dest,
-      files: aggLegacy.files, bytes: aggLegacy.bytes, at: Date.now() };
+      files: aggLegacy.files, bytes: aggLegacy.bytes, at: Date.now(),
+      doneFiles: prev && prev.doneFiles || 0 };
     await writeJsonAtomic(MIGRATE_JOURNAL, journal);
     var destExists = !!(await fsStat(dest));
     var mode = 'move';
+    var pending = 0;
     if (destExists) {
       mode = 'merge';
       var files = await collectRelFiles(legacy);
       for (var i = 0; i < files.length; i++) {
-        var rel = files[i], from = legacy + '/' + rel, to = dest + '/' + rel;
-        var toStat = await fsStat(to);
-        if (toStat) {
-          var fromStat = await fsStat(from);
-          if (fromStat && toStat.size != null && fromStat.size != null && fromStat.size === toStat.size) continue;
-          var bp = POOL_ROOT + '/.bak_migrate_' + name + '/' + rel;
-          if (!(await fsStat(bp))) {
-            var old = await fs().readFile({ path: normPath(to), directory: DIRECTORY });
-            await fsWrite(bp, toBytes(old && old.data ? old.data : ''));
-          }
+        var rel = files[i], from = legacy + '/' + rel, to = dest + '/' + rel, key = name + '/' + rel;
+        var fromStat = await fsStat(from), toStat = await fsStat(to);
+        if (!fromStat) continue;
+        var jdone = journal.files && journal.files[key] && journal.files[key].state === 'done';
+        var conflict = null;
+        for (var c = 0; c < conflicts.conflicts.length; c++) {
+          if (conflicts.conflicts[c].name === name && conflicts.conflicts[c].rel === rel) { conflict = conflicts.conflicts[c]; break; }
         }
-        var neu = await fs().readFile({ path: normPath(from), directory: DIRECTORY });
-        await fsWrite(to, toBytes(neu && neu.data ? neu.data : ''));
+        if (toStat) {
+          var same = await migrateSameContent(from, to, fromStat.size);
+          if (!same) {
+            var decision = conflict ? (conflict.decision || 'pending') : 'pending';
+            if (!conflict) {
+              conflict = { id: key, name: name, rel: rel, legacyPath: from, poolPath: to,
+                legacyBytes: fromStat.size, poolBytes: toStat.size, decision: 'pending', detectedAt: Date.now() };
+              conflicts.conflicts.push(conflict);
+            }
+            conflict.poolBytes = toStat.size;
+            conflict.legacyBytes = fromStat.size;
+            if (decision === 'pending' || decision === 'keep_new') {
+              /* 默认保护新包：保留全量库文件，旧文件另存以便用户日后找回 */
+              await migrateBackupFile(from, POOL_ROOT + '/.bak_migrate_legacy_' + name + '/' + rel);
+              if (decision === 'pending') { conflict.decision = 'pending'; pending++; }
+              continue;
+            }
+            if (decision === 'keep_old') {
+              await migrateBackupFile(to, POOL_ROOT + '/.bak_migrate_' + name + '/' + rel);
+              await migratePutFile(from, to, fromStat.size, journal, key);
+              conflict.decision = 'keep_old'; conflict.resolvedAt = Date.now();
+              continue;
+            }
+            if (decision === 'manual') {
+              var target = conflict.manualRel ? (dest + '/' + String(conflict.manualRel).replace(/^\/+/, '')) : to;
+              if (target !== to) {
+                await fsMkdir(target.split('/').slice(0, -1).join('/'));
+                await migratePutFile(from, target, fromStat.size, journal, key);
+              }
+              conflict.decision = 'manual'; conflict.resolvedAt = Date.now();
+              continue;
+            }
+          } else if (jdone) continue;
+        }
+        await migratePutFile(from, to, fromStat.size, journal, key);
+        journal.exts[name].doneFiles = (journal.exts[name].doneFiles || 0) + 1;
+        await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+      }
+      if (pending) {
+        await saveConflicts(conflicts);
+        journal.exts[name] = Object.assign({}, journal.exts[name], { state: 'awaiting-conflict-resolution',
+          pending: pending, updatedAt: Date.now() });
+        await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+        return { name: name, files: aggLegacy.files, bytes: aggLegacy.bytes, mode: 'conflicts', pending: pending };
       }
       var aggDest = await dirAggregate(dest);
-      if (aggDest.files < aggLegacy.files) throw new Error('目标校验失败：文件数不足');
+      if (aggDest.files + countBackedUpLegacy(name) < aggLegacy.files) throw new Error('目标校验失败：文件数不足');
       await fsRemove(legacy);
     } else {
       await fsMkdir(POOL_ROOT + '/extension');
-      await fsRemove(tmp);
-      var moved = false;
-      try { await fsRename(legacy, tmp); moved = true; } catch (e) { moved = false; mode = 'copy'; }
-      if (!moved) {
+      var aggTmp = await fsStat(tmp) ? await dirAggregate(tmp) : null;
+      if (aggTmp && aggTmp.files === aggLegacy.files && aggTmp.bytes === aggLegacy.bytes) {
+        /* 中断后续迁：上次已把旧目录挪进 .tmp_migrate_，直接校验落地 */
+        mode = 'resume-rename';
+      } else if (migrate.linkSupported) {
+        /* 优先同分区硬链接进 .tmp_：旧目录仍完整，校验通过后删旧目录并原子改名 */
+        await fsRemove(tmp);
         var list = await collectRelFiles(legacy);
         for (var k = 0; k < list.length; k++) {
-          var fr = await fs().readFile({ path: normPath(legacy + '/' + list[k]), directory: DIRECTORY });
-          await fsWrite(tmp + '/' + list[k], toBytes(fr && fr.data ? fr.data : ''));
+          var fr = legacy + '/' + list[k];
+          var fs0 = await fsStat(fr);
+          await migratePutFile(fr, tmp + '/' + list[k], fs0 ? fs0.size : null, journal, name + '/' + list[k]);
         }
-      }
-      var aggTmp = await dirAggregate(tmp);
-      if (aggTmp.files !== aggLegacy.files || aggTmp.bytes !== aggLegacy.bytes) {
-        try { if (moved) await fsRename(tmp, legacy); else await fsRemove(tmp); } catch (e) {}
-        throw new Error('源/目标校验不一致：' + aggTmp.files + '/' + aggTmp.bytes + ' vs ' + aggLegacy.files + '/' + aggLegacy.bytes);
+        mode = 'hardlink';
+        aggTmp = await dirAggregate(tmp);
+        if (aggTmp.files !== aggLegacy.files || aggTmp.bytes !== aggLegacy.bytes) {
+          await fsRemove(tmp);
+          throw new Error('硬链接校验不一致，保留旧目录');
+        }
+      } else {
+        /* 无 link 能力：同分区原子 rename 零复制；失败才逐文件复制，
+           若 .tmp_migrate_ 已存在则从 journal 幂等续迁已完成文件 */
+        if (await fsStat(tmp)) {
+          mode = 'copy-resume';
+        } else {
+          await fsMkdir(POOL_ROOT + '/extension');
+          try {
+            await fsRename(legacy, tmp);
+            migrate.renameCount++;
+            mode = 'rename';
+          } catch (e) { mode = 'copy'; }
+        }
+        if (mode !== 'rename') {
+          var l2 = await collectRelFiles(legacy);
+          for (var m = 0; m < l2.length; m++) {
+            var f2 = legacy + '/' + l2[m], st2 = await fsStat(f2);
+            await migratePutFile(f2, tmp + '/' + l2[m], st2 ? st2.size : null, journal, name + '/' + l2[m]);
+          }
+        }
+        aggTmp = await dirAggregate(tmp);
+        if (aggTmp.files !== aggLegacy.files || aggTmp.bytes !== aggLegacy.bytes) {
+          try { if (mode === 'rename') await fsRename(tmp, legacy); } catch (e) {}
+          await fsRemove(tmp);
+          throw new Error('源/目标校验不一致：' + aggTmp.files + '/' + aggTmp.bytes + ' vs ' + aggLegacy.files + '/' + aggLegacy.bytes);
+        }
       }
       try { await fsRename(tmp, dest); }
       catch (e2) {
         mode = 'merge';
-        var l2 = await collectRelFiles(tmp);
-        for (var m = 0; m < l2.length; m++) {
-          var fr2 = await fs().readFile({ path: normPath(tmp + '/' + l2[m]), directory: DIRECTORY });
-          await fsWrite(dest + '/' + l2[m], toBytes(fr2 && fr2.data ? fr2.data : ''));
+        /* 从 .tmp_ 合并到最终 dest：清除 staging 阶段的 journal 键，确保逐文件真实落地并校验 */
+        Object.keys(journal.files || {}).forEach(function (k) {
+          if (k.indexOf(name + '/') === 0) delete journal.files[k];
+        });
+        await writeJsonAtomic(MIGRATE_JOURNAL, journal);
+        var l3 = await collectRelFiles(tmp);
+        for (var n = 0; n < l3.length; n++) {
+          var f3 = tmp + '/' + l3[n], st3 = await fsStat(f3);
+          await migratePutFile(f3, dest + '/' + l3[n], st3 ? st3.size : null, journal, name + '/' + l3[n]);
         }
         await fsRemove(tmp);
       }
-      if (!moved) await fsRemove(legacy);
+      /* 校验通过后才删旧目录；复制模式下 legacy 仍完整 */
+      if (await fsStat(legacy)) await fsRemove(legacy);
     }
     var idx = await readFullIndex();
     if (!idx.extensions[name]) {
@@ -2688,61 +2919,88 @@
     await writeJsonAtomic(MIGRATE_JOURNAL, journal);
     return { name: name, files: aggLegacy.files, bytes: aggLegacy.bytes, mode: mode };
   }
+  async function countBackedUpLegacy(name) {
+    var files = await collectRelFiles(POOL_ROOT + '/.bak_migrate_legacy_' + name);
+    return files.length;
+  }
+  async function loadMigrateJournal() {
+    try {
+      var r = await fs().readFile({ path: normPath(MIGRATE_JOURNAL), directory: DIRECTORY });
+      var o = JSON.parse(utf8dec(toBytes(r && r.data ? r.data : '')));
+      if (o && o.version === 1 && o.exts) return o;
+    } catch (e) {}
+    return { version: 1, startedAt: Date.now(), status: 'running', exts: {}, files: {} };
+  }
   async function migrateRun(isAuto) {
     if (migrate.running) return migrateSummary();
     migrate.running = true; migrate.auto = !!isAuto; migrate.phase = 'scan';
     migrate.startedAt = Date.now(); migrate.finishedAt = 0; migrate.lastError = '';
     migrate.results = []; migrate.done = 0; migrate.failed = 0; migrate.bytes = 0; migrate.files = 0;
+    migrate.linkCount = 0; migrate.renameCount = 0; migrate.copyCount = 0;
     emit('perfMigrate', migrateSummary());
     try {
       var scan = await migrateScan();
+      var conflicts = await readConflicts();
+      migrate.conflicts = conflicts.conflicts.slice();
+      migrate.conflictPending = conflicts.pending;
       if (!scan.legacy.length) {
-        migrate.phase = 'idle'; migrate.finishedAt = Date.now();
+        migrate.phase = migrate.conflictPending ? 'conflicts' : 'idle';
+        migrate.finishedAt = Date.now();
         emit('perfMigrate', migrateSummary());
         return migrateSummary();
       }
       migrate.total = scan.legacy.length;
       await fsMkdir(MIGRATE_ROOT + '/backup');
       await migrateBackupManifests();
-      var journal = { version: 1, startedAt: Date.now(), status: 'running', exts: {} };
+      migrate.linkSupported = await migrateProbeLink();
+      var journal = await loadMigrateJournal(); /* 保留历史 journal，实现中断幂等续迁 */
+      journal.status = 'running';
       await writeJsonAtomic(MIGRATE_JOURNAL, journal);
       for (var i = 0; i < scan.legacy.length; i++) {
         var name = scan.legacy[i];
         migrate.phase = 'running';
         emit('perfMigrate', migrateSummary());
         try {
-          var res = await migrateOne(name, journal);
-          migrate.done++; migrate.files += res.files; migrate.bytes += res.bytes;
-          migrate.results.push(Object.assign({ status: 'done' }, res));
+          var res = await migrateOne(name, journal, conflicts);
+          if (res.mode === 'conflicts') {
+            migrate.done++;
+            migrate.results.push(Object.assign({ status: 'conflicts' }, res));
+          } else {
+            migrate.done++; migrate.files += res.files; migrate.bytes += res.bytes;
+            migrate.results.push(Object.assign({ status: 'done' }, res));
+          }
         } catch (e) {
           migrate.failed++;
           var msg = errMsg(e);
           migrate.lastError = name + '：' + msg;
-          journal.exts[name] = { state: 'failed', error: msg, at: Date.now() };
+          journal.exts[name] = Object.assign({}, journal.exts[name] || {}, { state: 'failed', error: msg, at: Date.now() });
           await writeJsonAtomic(MIGRATE_JOURNAL, journal);
           migrate.results.push({ name: name, status: 'failed', error: msg });
           await logGovernance('MIGRATE FAIL ' + name + ' : ' + msg);
         }
         emit('perfMigrate', migrateSummary());
       }
-      journal.status = migrate.failed ? 'partial' : 'done';
+      await saveConflicts(conflicts);
+      journal.status = migrate.failed ? 'partial' : (migrate.conflictPending ? 'conflicts' : 'done');
       journal.finishedAt = Date.now();
       await writeJsonAtomic(MIGRATE_JOURNAL, journal);
-      migrate.phase = migrate.failed ? 'partial' : 'done';
+      migrate.phase = migrate.failed ? 'partial' : (migrate.conflictPending ? 'conflicts' : 'done');
       migrate.finishedAt = Date.now();
       if (migrate.done > 0) {
         try { await refreshState(); } catch (e) {}
       }
       emit('perfMigrate', migrateSummary());
-      /* 迁移完成后清理旧目录残留的 .tmp_migrate_*（仅壳层临时目录） */
-      try {
-        var dirs = await fsReaddir(POOL_ROOT + '/extension');
-        for (var d = 0; d < dirs.length; d++) {
-          if (dirs[d].type === 'directory' && dirs[d].name.indexOf('.tmp_migrate_') === 0) {
-            await fsRemove(POOL_ROOT + '/extension/' + dirs[d].name);
+      /* 仅在所有扩展 journal 完成后清理残留的 .tmp_migrate_*（仅壳层临时目录） */
+      if (!migrate.failed && !migrate.conflictPending) {
+        try {
+          var dirs = await fsReaddir(POOL_ROOT + '/extension');
+          for (var d = 0; d < dirs.length; d++) {
+            if (dirs[d].type === 'directory' && dirs[d].name.indexOf('.tmp_migrate_') === 0) {
+              await fsRemove(POOL_ROOT + '/extension/' + dirs[d].name);
+            }
           }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
       return migrateSummary();
     } catch (e) {
       migrate.phase = 'failed'; migrate.lastError = errMsg(e); migrate.finishedAt = Date.now();
@@ -2752,10 +3010,41 @@
       migrate.running = false;
     }
   }
+  async function migrateConflictResolve(spec) {
+    var conflicts = await readConflicts();
+    var s = String(spec || '');
+    try {
+      var parsed = JSON.parse(s);
+      var arr = Array.isArray(parsed) ? parsed : (parsed.decisions || []);
+      arr.forEach(function (d) {
+        conflicts.conflicts.forEach(function (c) {
+          if ((d.id && c.id === d.id) || (c.name === d.name && c.rel === d.rel)) {
+            c.decision = ['keep_new', 'keep_old', 'manual'].indexOf(d.decision) >= 0 ? d.decision : 'pending';
+            if (c.decision === 'manual' && d.manualRel) c.manualRel = String(d.manualRel).replace(/^\/+|\.\./g, '');
+            c.resolvedAt = Date.now();
+          }
+        });
+      });
+    } catch (e) {
+      var m = /^(all|([^:]+)):(keep_new|keep_old)$/.exec(s);
+      if (m) {
+        conflicts.conflicts.forEach(function (c) {
+          if (m[1] === 'all' || c.id === m[2] || c.name === m[2]) {
+            c.decision = m[3]; c.resolvedAt = Date.now();
+          }
+        });
+      }
+    }
+    await saveConflicts(conflicts);
+    return migrateRun(false);
+  }
   async function migrateAuto() {
     try {
       var scan = await migrateScan();
-      if (scan.legacy.length) return migrateRun(true);
+      var conflicts = await readConflicts();
+      if (scan.legacy.length || conflicts.pending) return migrateRun(true);
+      migrate.conflicts = conflicts.conflicts.slice();
+      migrate.conflictPending = conflicts.pending;
       emit('perfMigrate', migrateSummary());
     } catch (e) {}
     return migrateSummary();
@@ -2855,6 +3144,9 @@
     extMigrateLegacy: function () { migrateRun(false).catch(function (e) { fail(e); }); return '1'; },
     extMigrateStatus: function () { return JSON.stringify(migrateSummary()); },
     extMigrateRescan: function () { migrateAuto().catch(function () {}); return '1'; },
+    extMigrateConflicts: function () { return readConflicts().then(function (c) { return JSON.stringify(c); }).catch(function () { return JSON.stringify({ version: 1, conflicts: [], pending: 0 }); }); },
+    extMigrateConflictResolve: function (spec) { migrateConflictResolve(spec).catch(function (e) { fail(e); }); return '1'; },
+    extPerfConfigSet: function (json) { applyPerfConfig(json).catch(function (e) { fail(e); }); return '1'; },
     extSwReprobe: function () { if (rt() && rt().probeSW) rt().probeSW(); return '1'; },
     extReload: function () { reloadEngine(); },
     extOpenPanel: function () {},

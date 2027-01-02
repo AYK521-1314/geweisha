@@ -410,6 +410,10 @@ def build_unsigned() -> dict:
     assert b"gw-activate" in runtime and b"wrapFs" in runtime, "runtime 不是 M37 版"
     assert b"probeSW" in runtime and b"gw-probe" in sw and b"extMigrateLegacy" in bridge, "缺少 M37 补充验收（SW 探针/迁移）"
     assert b"pfMigrateBtn" in settings and b"pfSwNote" in settings and b"#14100E" in settings, "设置页缺少 M37-r2 探针/迁移/玄墨底色"
+    assert b"pfMigrateConflictsBox" in settings and b"pfIdleLimit" in settings and b"pfPerfCfgSave" in settings, "设置页缺少 F2 冲突处置/可调预取"
+    assert b"_migrate_conflicts.json" in bridge and b"migrateHardlink" in bridge and b"applyPerfConfig" in bridge, "bridge 不是 F2 迁移/配置版"
+    assert b"/_gw/sw_probe" in sw and b"x-gw-sw" in sw and b"gwPurgeObsolete" in sw, "SW 不是 F2 探针/缓存清理版"
+    assert b"autoDowngrade" in runtime and b"idleWarmLimit" in runtime, "runtime 不是 F2 降级/可配置版"
     assert b"geweisha_pool" in sw and b"service-worker.js" in sw, "SW 不是 M37 叠加版"
     os.makedirs(WORK, exist_ok=True)
     report = {"source": SRC_APK, "patched": [], "added": [], "keptEntries": 0}

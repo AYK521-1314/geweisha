@@ -794,8 +794,12 @@ function renderPerf(d){
   const pl=d.preload||{};
   const ps=pl.stats||{};
   $('pfPreload').textContent='预加载：P0 '+(ps.p0||0)+' · P1 '+(ps.p1||0)+' · P2 '+(ps.p2||0)+' · 空闲 '+(pl.idleWarmed||0);
-  /* 真机埋点（仅应用内可采集部分，不替代 Perfetto/dumpsys） */
+  const act=d.activation||{};
   const dv=d.device||{};
+  if($('pfIdleLimit')&&document.activeElement!==$('pfIdleLimit'))$('pfIdleLimit').value=String(act.idleWarmLimit!=null?act.idleWarmLimit:24);
+  if($('pfLruCap')&&document.activeElement!==$('pfLruCap'))$('pfLruCap').value=String(Math.max(64,Math.round((act.lruBytes||268435456)/1048576)));
+  $('pfAutoDowngrade').textContent='内存压力自动降档：'+(act.autoDowngrade===false?'已关闭':'已启用')+'；当前 LRU 上限 '+Math.round((act.lruBytes||268435456)/1048576)+' MB，空闲预取 '+(act.idleWarmLimit!=null?act.idleWarmLimit:24)+' 项（可调）'+(dv.lastAutoDowngrade?'；已自动降档 '+esc(dv.lastAutoDowngrade.from)+'→'+esc(dv.lastAutoDowngrade.to)+'（'+esc(dv.lastAutoDowngrade.reason)+'）':'');
+  /* 真机埋点（仅应用内可采集部分，不替代 Perfetto/dumpsys） */
   $('pfCold').textContent=dv.coldStartMs?dv.coldStartMs+' ms'+(dv.coldStartMs<=3000?' ✓':' ✗'):'—';
   $('pfP95').textContent=dv.poolP95Ms!=null?dv.poolP95Ms+' ms（'+(dv.poolFrames||0)+' 帧）':'—';
   $('pfLong').textContent=dv.longTasks!=null?String(dv.longTasks):'—';
@@ -818,7 +822,29 @@ function renderMigrate(m){
   if((m.backedUp||[]).length) txt+=' · 迁移前已备份：'+m.backedUp.join('、');
   if(m.lastError) txt+=' · 最近错误：'+m.lastError;
   if(m.running) txt+=' · 已自动扫描并开始迁移，请稍候…';
+  if(m.linkSupported) txt+=' · 同分区硬链接可用'+(m.linkCount?'（已链接 '+m.linkCount+' 文件）':'');
+  else txt+=' · 硬链接不可用，使用原子 rename / 失败才复制（rename '+m.renameCount+' / 复制 '+m.copyCount+'）';
+  if(m.conflictPending) txt+=' · 待处置冲突 '+m.conflictPending+' 项（见下方）';
   $('pfMigrateStat').textContent=txt;
+  renderMigrateConflicts(m);
+}
+function renderMigrateConflicts(m){
+  const box=$('pfMigrateConflictsBox'), list=$('pfMigrateConflictList');
+  if(!box||!list)return;
+  const confs=(m&&Array.isArray(m.conflicts)?m.conflicts:[]).filter(c=>!c.decision||c.decision==='pending');
+  const pend=(m&&m.conflictPending!=null)?m.conflictPending:confs.length;
+  box.style.display=pend>0?'block':'none';
+  if(!pend)return;
+  $('pfMigrateConflictHint').innerHTML='<b>发现迁移冲突（'+pend+' 项）：</b>旧版 extension/ 与私有全量库存在同名不同内容文件。请逐项选择「保留新（全量库）/ 保留旧（旧目录）/ 手动选择」；未决项默认保留新并把旧文件另存 <span class="mono">.bak_migrate_legacy_&lt;名&gt;/</span>，旧目录暂不删除。';
+  list.innerHTML=confs.slice(0,30).map(c=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--gold-line);padding:6px 0"><span class="mono" style="font-size:11px">'+esc(c.name+'/'+c.rel)+' <small>旧 '+fmt(c.legacyBytes||0)+' / 新 '+fmt(c.poolBytes||0)+'</small></span>'+
+    '<span><button class="secondary" data-mig-id="'+esc(c.id)+'" data-mig-dec="keep_new">保留新</button> '+
+    '<button class="secondary" data-mig-id="'+esc(c.id)+'" data-mig-dec="keep_old">保留旧</button> '+
+    '<button class="secondary" data-mig-id="'+esc(c.id)+'" data-mig-dec="manual">手动选择</button></span></div>').join('');
+}
+function resolveMigrate(spec,msg){
+  if(typeof B.extMigrateConflictResolve!=='function'){toast('当前桥接版本不支持冲突处置',true);return;}
+  B.extMigrateConflictResolve(spec);toast(msg||'已提交迁移冲突处置，正在续迁…');
+  setTimeout(refreshPerf,1200);
 }
 function bindPerf(){
   if(!B)return;
@@ -856,6 +882,29 @@ function bindPerf(){
     if(typeof B.extMigrateRescan==='function')B.extMigrateRescan();
     toast('正在重新扫描旧版目录…');setTimeout(refreshPerf,900);
   };
+  $('pfPerfCfgSave').onclick=()=>{
+    if(typeof B.extPerfConfigSet!=='function'){toast('当前桥接版本不支持性能配置',true);return;}
+    const idle=Math.max(0,Math.min(200,parseInt($('pfIdleLimit').value,10)||0));
+    const lru=Math.max(64,Math.min(1024,parseInt($('pfLruCap').value,10)||256));
+    B.extPerfConfigSet(JSON.stringify({idleWarmLimit:idle,lruMB:lru}));
+    toast('已保存：空闲预取 '+idle+' 项、LRU 上限 '+lru+' MB');
+    setTimeout(refreshPerf,700);
+  };
+  $('pfMigKeepAllNew').onclick=()=>resolveMigrate('all:keep_new','已选择全部保留新（全量库），旧文件另存备份，正在续迁…');
+  $('pfMigKeepAllOld').onclick=()=>resolveMigrate('all:keep_old','已选择全部保留旧（旧目录），旧全量库文件已备份，正在续迁…');
+  const cl=$('pfMigrateConflictList');
+  if(cl)cl.addEventListener('click',e=>{
+    const btn=e.target&&e.target.closest?e.target.closest('button[data-mig-id]'):null;
+    if(!btn)return;
+    const id=btn.getAttribute('data-mig-id'),dec=btn.getAttribute('data-mig-dec');
+    if(dec==='manual'){
+      const manualRel=prompt('手动选择：输入保留到全量库的目标相对路径（可填 pool 保留新 / legacy 保留旧 / 自定义相对路径）','');
+      if(manualRel==null)return;
+      const norm=String(manualRel).trim();
+      if(norm==='pool'||norm==='legacy')resolveMigrate(JSON.stringify([{id:id,decision:norm==='pool'?'keep_new':'keep_old'}]));
+      else resolveMigrate(JSON.stringify([{id:id,decision:'manual',manualRel:norm}]));
+    }else resolveMigrate(JSON.stringify([{id:id,decision:dec}]));
+  });
 }
 function initShell(){
   if(typeof document.querySelectorAll!=='function')return;

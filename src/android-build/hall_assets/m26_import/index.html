@@ -816,23 +816,43 @@ tbody tr:hover{background:rgba(200,164,92,.045)}
       <div><div class="bk">同时解码图片峰值</div><div class="bv" id="pfDecode">—</div></div>
       <div><div class="bk">已解码 LRU / 复用</div><div class="bv" id="pfLru">—</div></div>
     </div>
-    <p class="note" id="pfSwNote">SW 注册探针：正在确认 WebView 加载协议与 Service Worker 可控性。若注册或路由探针失败会自动降级为纯 activation.json 清单挂载，wrapFs 仍照常生效、不影响进入游戏。</p>
-    <p class="sub" id="pfPreloadNote">预加载优先级：当前对局角色头像/卡牌 → 技能特效 → 背景音乐 → 其余。对局中只做前三档且不扫描全目录；空闲时按 .index.json 上限 24 项预热下一局可能用到的资源。将池头像在 HTMLDivElement.prototype.setBackgroundImage 注入点做视口懒挂载与离屏释放，离屏位图进入已解码 LRU，滚回时直接复用。</p>
+    <p class="note" id="pfSwNote">SW 注册探针：正在确认 WebView 加载协议与 Service Worker 可控性。上游 service-worker.js 逐字节不变，壳层把注册改道至叠加 geweisha_sw.js（未关闭注册）；真机第 0 项以 /_gw/sw_probe → x-gw-sw: alive 判定，失败自动降级纯 activation.json + wrapFs 清单挂载。</p>
+    <p class="sub" id="pfPreloadNote">预加载优先级：当前对局角色头像/卡牌 → 技能特效 → 背景音乐 → 其余。对局中只做前三档且不扫描全目录；空闲时按 .index.json 预热下一局可能用到的资源（默认 24 项，可在下方调整）。将池头像在 HTMLDivElement.prototype.setBackgroundImage 注入点做视口懒挂载与离屏释放，离屏位图进入已解码 LRU，滚回时直接复用。</p>
+    <div class="row">
+      <label class="batch-adv">空闲预取上限 <input type="number" id="pfIdleLimit" min="0" max="200" value="24" style="width:72px"> 项</label>
+      <label class="batch-adv">LRU 上限 <input type="number" id="pfLruCap" min="64" max="1024" value="256" style="width:72px"> MB</label>
+      <button class="secondary" id="pfPerfCfgSave">保存性能配置</button>
+    </div>
     <div class="row">
       <button class="secondary" id="pfBench">开始 60 帧将池滚动采样</button>
-      <button class="secondary" id="pfSwProbe">重新执行 SW 注册探针</button>
+      <button class="secondary" id="pfSwProbe">重新执行 SW 注册探针（/_gw/sw_probe）</button>
     </div>
-    <p class="note" id="pfDeviceVerdict">真机验收：待真机复核。五项指标（冷启 ≤3s、将池连续滚动 60 帧 P95、对局 10 分钟内存峰值 ≤1.2GB 无 OOM、30G 四件套导入耗时/断点续传/取消、整体判定）必须用 adb 采集 Perfetto / dumpsys meminfo 原始输出后判定；本页只展示应用内埋点，不伪造真机数值。</p>
+    <p class="note" id="pfDeviceVerdict">真机验收（内测产物 · 待真机复核）：本地模拟 118 PASS / 真机 5 项 NOT_MEASURED（另含第 0 项 SW 探针待真机采集）。五项指标（冷启 ≤3s、将池连续滚动 60 帧 P95、对局 10 分钟内存峰值 ≤1.2GB 无 OOM、30G 四件套导入耗时/断点续传/取消、整体判定）必须用 adb 采集 Perfetto / dumpsys meminfo 原始输出、截图与判定 JSON 后判定；本页只展示应用内埋点，不伪造真机数值。</p>
+    <table class="perf-table"><thead><tr><th>真机不达标情形</th><th>自动处置</th><th>用户提示</th></tr></thead><tbody>
+      <tr><td>对局内存峰值 &gt; 1.2GB / JS 堆压力</td><td>自动降档（原画质→均衡→流畅），收紧 LRU 并清理 SW 缓存</td><td>提示已自动降档保护，可在档位卡手动切回</td></tr>
+      <tr><td>将池 60 帧 P95 &gt; 16.7ms 或 Long Task &gt; 1</td><td>启用可视区懒挂载、降低同时解码上限，可调低 LRU 上限</td><td>建议切至「流畅」或调低 LRU MB 上限</td></tr>
+      <tr><td>冷启 &gt; 3s / 30G 导入剩余空间不足</td><td>保留清单挂载、停空闲预取，降级纯本地读取</td><td>提示清理冗余扩展或释放存储，不删用户原文件</td></tr>
+      <tr><td>SW 注册或 /_gw/sw_probe 失败</td><td>自动降级 activation.json + wrapFs 清单挂载，停 /extension/ 预热</td><td>显示降级原因，游戏进入与读取不受影响</td></tr>
+    </tbody></table>
+    <p class="note" id="pfAutoDowngrade">内存压力自动降档：已启用；LRU 上限与空闲预取可随时调整。</p>
   </div>
 
   <div class="panel" style="margin-top:14px">
     <h3 class="panel-title"><span class="num">MIGRATE</span>旧版扩展一次性迁移<span class="tail" id="pfMigratePhase">空闲</span></h3>
-    <p class="sub">旧版（M36–M40）直接落在 Documents/extension/；M37 起全量库在 Documents/geweisha_pool/extension/。升级后自动扫描迁移，迁移前把 .index.json / activation.json 备份到 <span class="mono">geweisha_pool/.migrate/backup/</span>，逐扩展原子 rename 并校验文件数与字节；目标已存在时先备份冲突文件到 <span class="mono">.bak_migrate_&lt;名&gt;/</span>；失败项保留 journal 可重试，不需要用户重导 30G。</p>
+    <p class="sub">旧版（M36–M40）直接落在 Documents/extension/；M37 起全量库在 Documents/geweisha_pool/extension/。升级后自动扫描迁移：优先同分区硬链接，失败退化为原子 rename，仍失败才复制，校验通过后才删旧目录，避免 30G 迁移撑爆手机；逐文件 journal 支持中断幂等续迁，不需要用户重导 30G。迁移前备份清单到 <span class="mono">geweisha_pool/.migrate/backup/</span>。</p>
     <div class="row">
-      <button class="primary" id="pfMigrateBtn">立即迁移 / 重试失败项</button>
+      <button class="primary" id="pfMigrateBtn">立即迁移 / 续迁失败项</button>
       <button class="secondary" id="pfMigrateScan">重新扫描</button>
     </div>
     <p class="note" id="pfMigrateStat">尚未扫描旧版目录。</p>
+    <div id="pfMigrateConflictsBox" style="display:none;margin-top:10px;padding:12px;border:1px solid #8C2A22;border-radius:6px;background:rgba(140,42,34,.12)">
+      <p class="note" id="pfMigrateConflictHint" style="margin:0 0 8px"><b>发现迁移冲突：</b>旧版 extension/ 与私有全量库存在同名不同内容文件。请逐项选择「保留新（全量库）/ 保留旧（旧目录）/ 手动选择」；未决项默认保留新并把旧文件另存 <span class="mono">.bak_migrate_legacy_&lt;名&gt;/</span>，旧目录暂不删除。</p>
+      <div id="pfMigrateConflictList"></div>
+      <div class="row">
+        <button class="primary" id="pfMigKeepAllNew">全部保留新</button>
+        <button class="secondary" id="pfMigKeepAllOld">全部保留旧</button>
+      </div>
+    </div>
   </div>
 
   <div class="two-col">
@@ -1685,8 +1705,12 @@ function renderPerf(d){
   const pl=d.preload||{};
   const ps=pl.stats||{};
   $('pfPreload').textContent='预加载：P0 '+(ps.p0||0)+' · P1 '+(ps.p1||0)+' · P2 '+(ps.p2||0)+' · 空闲 '+(pl.idleWarmed||0);
-  /* 真机埋点（仅应用内可采集部分，不替代 Perfetto/dumpsys） */
+  const act=d.activation||{};
   const dv=d.device||{};
+  if($('pfIdleLimit')&&document.activeElement!==$('pfIdleLimit'))$('pfIdleLimit').value=String(act.idleWarmLimit!=null?act.idleWarmLimit:24);
+  if($('pfLruCap')&&document.activeElement!==$('pfLruCap'))$('pfLruCap').value=String(Math.max(64,Math.round((act.lruBytes||268435456)/1048576)));
+  $('pfAutoDowngrade').textContent='内存压力自动降档：'+(act.autoDowngrade===false?'已关闭':'已启用')+'；当前 LRU 上限 '+Math.round((act.lruBytes||268435456)/1048576)+' MB，空闲预取 '+(act.idleWarmLimit!=null?act.idleWarmLimit:24)+' 项（可调）'+(dv.lastAutoDowngrade?'；已自动降档 '+esc(dv.lastAutoDowngrade.from)+'→'+esc(dv.lastAutoDowngrade.to)+'（'+esc(dv.lastAutoDowngrade.reason)+'）':'');
+  /* 真机埋点（仅应用内可采集部分，不替代 Perfetto/dumpsys） */
   $('pfCold').textContent=dv.coldStartMs?dv.coldStartMs+' ms'+(dv.coldStartMs<=3000?' ✓':' ✗'):'—';
   $('pfP95').textContent=dv.poolP95Ms!=null?dv.poolP95Ms+' ms（'+(dv.poolFrames||0)+' 帧）':'—';
   $('pfLong').textContent=dv.longTasks!=null?String(dv.longTasks):'—';
@@ -1709,7 +1733,29 @@ function renderMigrate(m){
   if((m.backedUp||[]).length) txt+=' · 迁移前已备份：'+m.backedUp.join('、');
   if(m.lastError) txt+=' · 最近错误：'+m.lastError;
   if(m.running) txt+=' · 已自动扫描并开始迁移，请稍候…';
+  if(m.linkSupported) txt+=' · 同分区硬链接可用'+(m.linkCount?'（已链接 '+m.linkCount+' 文件）':'');
+  else txt+=' · 硬链接不可用，使用原子 rename / 失败才复制（rename '+m.renameCount+' / 复制 '+m.copyCount+'）';
+  if(m.conflictPending) txt+=' · 待处置冲突 '+m.conflictPending+' 项（见下方）';
   $('pfMigrateStat').textContent=txt;
+  renderMigrateConflicts(m);
+}
+function renderMigrateConflicts(m){
+  const box=$('pfMigrateConflictsBox'), list=$('pfMigrateConflictList');
+  if(!box||!list)return;
+  const confs=(m&&Array.isArray(m.conflicts)?m.conflicts:[]).filter(c=>!c.decision||c.decision==='pending');
+  const pend=(m&&m.conflictPending!=null)?m.conflictPending:confs.length;
+  box.style.display=pend>0?'block':'none';
+  if(!pend)return;
+  $('pfMigrateConflictHint').innerHTML='<b>发现迁移冲突（'+pend+' 项）：</b>旧版 extension/ 与私有全量库存在同名不同内容文件。请逐项选择「保留新（全量库）/ 保留旧（旧目录）/ 手动选择」；未决项默认保留新并把旧文件另存 <span class="mono">.bak_migrate_legacy_&lt;名&gt;/</span>，旧目录暂不删除。';
+  list.innerHTML=confs.slice(0,30).map(c=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--gold-line);padding:6px 0"><span class="mono" style="font-size:11px">'+esc(c.name+'/'+c.rel)+' <small>旧 '+fmt(c.legacyBytes||0)+' / 新 '+fmt(c.poolBytes||0)+'</small></span>'+
+    '<span><button class="secondary" data-mig-id="'+esc(c.id)+'" data-mig-dec="keep_new">保留新</button> '+
+    '<button class="secondary" data-mig-id="'+esc(c.id)+'" data-mig-dec="keep_old">保留旧</button> '+
+    '<button class="secondary" data-mig-id="'+esc(c.id)+'" data-mig-dec="manual">手动选择</button></span></div>').join('');
+}
+function resolveMigrate(spec,msg){
+  if(typeof B.extMigrateConflictResolve!=='function'){toast('当前桥接版本不支持冲突处置',true);return;}
+  B.extMigrateConflictResolve(spec);toast(msg||'已提交迁移冲突处置，正在续迁…');
+  setTimeout(refreshPerf,1200);
 }
 function bindPerf(){
   if(!B)return;
@@ -1747,6 +1793,29 @@ function bindPerf(){
     if(typeof B.extMigrateRescan==='function')B.extMigrateRescan();
     toast('正在重新扫描旧版目录…');setTimeout(refreshPerf,900);
   };
+  $('pfPerfCfgSave').onclick=()=>{
+    if(typeof B.extPerfConfigSet!=='function'){toast('当前桥接版本不支持性能配置',true);return;}
+    const idle=Math.max(0,Math.min(200,parseInt($('pfIdleLimit').value,10)||0));
+    const lru=Math.max(64,Math.min(1024,parseInt($('pfLruCap').value,10)||256));
+    B.extPerfConfigSet(JSON.stringify({idleWarmLimit:idle,lruMB:lru}));
+    toast('已保存：空闲预取 '+idle+' 项、LRU 上限 '+lru+' MB');
+    setTimeout(refreshPerf,700);
+  };
+  $('pfMigKeepAllNew').onclick=()=>resolveMigrate('all:keep_new','已选择全部保留新（全量库），旧文件另存备份，正在续迁…');
+  $('pfMigKeepAllOld').onclick=()=>resolveMigrate('all:keep_old','已选择全部保留旧（旧目录），旧全量库文件已备份，正在续迁…');
+  const cl=$('pfMigrateConflictList');
+  if(cl)cl.addEventListener('click',e=>{
+    const btn=e.target&&e.target.closest?e.target.closest('button[data-mig-id]'):null;
+    if(!btn)return;
+    const id=btn.getAttribute('data-mig-id'),dec=btn.getAttribute('data-mig-dec');
+    if(dec==='manual'){
+      const manualRel=prompt('手动选择：输入保留到全量库的目标相对路径（可填 pool 保留新 / legacy 保留旧 / 自定义相对路径）','');
+      if(manualRel==null)return;
+      const norm=String(manualRel).trim();
+      if(norm==='pool'||norm==='legacy')resolveMigrate(JSON.stringify([{id:id,decision:norm==='pool'?'keep_new':'keep_old'}]));
+      else resolveMigrate(JSON.stringify([{id:id,decision:'manual',manualRel:norm}]));
+    }else resolveMigrate(JSON.stringify([{id:id,decision:dec}]));
+  });
 }
 function initShell(){
   if(typeof document.querySelectorAll!=='function')return;
