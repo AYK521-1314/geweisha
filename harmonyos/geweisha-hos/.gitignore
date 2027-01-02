@@ -1,0 +1,5 @@
+entry/build/
+oh_modules/
+.hvigor/
+node_modules/
+*.hap

@@ -1,0 +1,218 @@
+{
+  "release": "M44",
+  "steps": [
+    {
+      "name": "无签名 HAP 已由 hvigorw 构建",
+      "ok": true,
+      "detail": "568433"
+    },
+    {
+      "name": "HAP 内置壳层 geweisha_bridge.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HAP 内置壳层 geweisha_runtime.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HAP 内置壳层 geweisha_sw.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HAP 内置壳层 geweisha_lobby.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HAP 内置壳层 geweisha_settings.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HAP 内置壳层 gw_shell.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HAP 内置壳层 gw_boot.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "包名 com.geweisha.game.hos",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "应用图标随包",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 字节码 modules.abc 随包",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "HAP 为纯壳（不含 1.3G 本体）",
+      "ok": true,
+      "detail": "568433"
+    },
+    {
+      "name": "壳层与 Android 版逐字节一致 geweisha_bridge.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "壳层与 Android 版逐字节一致 geweisha_runtime.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "壳层与 Android 版逐字节一致 geweisha_sw.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "壳层与 Android 版逐字节一致 geweisha_lobby.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "壳层与 Android 版逐字节一致 geweisha_settings.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.appendFile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.getFreeSpace",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.mkdir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.readFile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.readdir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.rename",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.rmdir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.stat",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkTS 原生桥覆盖 Filesystem.writeFile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CapacitorHttp 原生实现（含二进制 base64）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空间预检 dual-path（原生优先 + estimate 回退）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首次引导目录导入（分片流式复制）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "本体 HTML 注入 Capacitor 垫片与大厅直通",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArkWeb 资源拦截 + JSProxy 注入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gw_shell.js 垫片完备",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "引导页合规口径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "引导页真机待复核口径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "JS 层识别 platform=harmonyos",
+      "ok": true,
+      "detail": "harmonyos"
+    },
+    {
+      "name": "Capacitor 垫片方法全集",
+      "ok": true,
+      "detail": "['readFile', 'writeFile', 'appendFile', 'mkdir', 'readdir', 'stat', 'rename', 'deleteFile', 'rmdir', 'getUri', 'getFreeSpace']"
+    },
+    {
+      "name": "M42 更新中心在鸿蒙桥上可用",
+      "ok": true,
+      "detail": "{'version': '1.11.7', 'updated': False, 'from': '默认（内核随包 v1.11.7）'}"
+    },
+    {
+      "name": "M43 一将成名三独立条目可用",
+      "ok": true,
+      "detail": "['10thjl', 'decadeui-guaxiang', 'decadeui-zziyoo']"
+    },
+    {
+      "name": "M43 定向合成白名单/排除表可用",
+      "ok": true,
+      "detail": "{'phase': 'idle', 'busy': False, 'lastError': '', 'lastTask': None, 'allow': ['theme/', 'layout/', 'ui/', 'image/ui/', 'image/card/', 'image/interface/', 'image"
+    },
+    {
+      "name": "M42 内核副本清单路由 API 可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "路径穿越被原生桥拒绝",
+      "ok": true,
+      "detail": "{\"ok\":false,\"error\":\"Error: ENOENT etc/passwd\"}"
+    },
+    {
+      "name": "JS 层零未捕获异常（无 detectKernel 死循环）",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "pass": 42,
+  "fail": 0,
+  "realDevice": "NOT_MEASURED（沙箱无 HarmonyOS 真机与 AGC 调试签名；ArkWeb 渲染/SW/目录导入/安装均待真机复核）"
+}

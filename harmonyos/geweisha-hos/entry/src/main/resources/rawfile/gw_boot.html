@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>戈帷杀 · 纯鸿蒙版</title>
+<script src="/gw_shell.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#16181B;color:#EDE6D6;font-family:-apple-system,"HarmonyOS Sans SC","PingFang SC",sans-serif;min-height:100vh;padding:28px 20px}
+.wrap{max-width:680px;margin:0 auto}
+.seal{display:inline-block;border:2px solid #B8322E;color:#B8322E;padding:5px 12px;letter-spacing:4px;font-weight:700;font-size:13px;border-radius:3px;margin-bottom:18px}
+h1{font-size:30px;letter-spacing:6px;color:#D4AF37;margin-bottom:8px}
+.sub{color:#9BA3A8;font-size:13px;line-height:1.8;margin-bottom:22px}
+.card{background:#1E2126;border:1px solid #333941;border-radius:10px;padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;color:#D4AF37;margin-bottom:10px;letter-spacing:2px}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed #2C3239}
+.row:last-child{border-bottom:0}
+.k{color:#8F989F}.v{color:#EDE6D6}
+button{width:100%;background:#B8322E;color:#FFF5E6;border:0;border-radius:8px;padding:14px;font-size:15px;letter-spacing:2px;font-weight:600;cursor:pointer}
+button:disabled{background:#4A3433;color:#999}
+.note{font-size:12px;color:#8F989F;line-height:1.8;margin-top:10px}
+.ok{color:#5FB3A2}.warn{color:#D4AF37}
+#log{white-space:pre-wrap;font-size:12px;color:#9BA3A8;margin-top:10px;min-height:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="seal">纯鸿蒙 · ARKWEB</div>
+  <h1>戈帷杀</h1>
+  <p class="sub">本体上游 libnoname/noname（GPL-3.0）· 不连三国杀官方（游卡）服务器与商业服务<br>社区公开扩展由玩家自行获取，素材版权归原作者</p>
+  <div class="card">
+    <h2>运行环境</h2>
+    <div class="row"><span class="k">壳层</span><span class="v">M44 纯鸿蒙 ArkWeb（零内核改动）</span></div>
+    <div class="row"><span class="k">桥接</span><span class="v" id="bridgeState">检测中…</span></div>
+    <div class="row"><span class="k">本体状态</span><span class="v" id="bodyState">检测中…</span></div>
+    <div class="row"><span class="k">沙箱目录</span><span class="v" id="rootState">—</span></div>
+  </div>
+  <div class="card" id="importCard">
+    <h2>首次导入本体</h2>
+    <p class="note">HAP 不内置 1.3G 本体与 30G 资源池。请选择已解压的无名杀本体目录（或夜雨 30G 整合包目录），导入到应用私有沙箱 <code>filesDir/noname/</code>；导入一次即可，后续不用重导。已导入则自动进入游戏。</p>
+    <div style="margin-top:14px"><button id="pickBtn">选择本体目录并导入</button></div>
+    <div id="log"></div>
+  </div>
+  <p class="note">本版为内测产物 · 待真机复核：ArkWeb Service Worker、30G 目录导入耗时与 M36–M43 全链路均需在 HarmonyOS 真机验证（NOT_MEASURED）。</p>
+</div>
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var st = { ready:false, root:'' };
+  try {
+    var r = JSON.parse(window.__gwNative.invoke('bootStatus','{}'));
+    st = r.ok ? r.data : {};
+  } catch(e) { $('log').textContent = '桥接读取失败：'+e.message; }
+  $('bridgeState').textContent = window.Capacitor && window.Capacitor.platform==='harmonyos' ? '已连接（原生 JSBridge）' : '未连接';
+  $('bridgeState').className = 'v ' + (window.Capacitor ? 'ok' : 'warn');
+  $('rootState').textContent = st.root || '—';
+  $('bodyState').textContent = st.ready ? '已就绪（进入游戏中…）' : '未导入';
+  $('bodyState').className = 'v ' + (st.ready ? 'ok' : 'warn');
+  if (st.ready) {
+    $('importCard').style.display = 'none';
+    setTimeout(function(){ location.replace('/index.html'); }, 300);
+    return;
+  }
+  $('pickBtn').onclick = function(){
+    if (typeof window.__gwNativePickDir === 'function') {
+      $('log').textContent = '已拉起系统目录选择器…';
+      $('pickBtn').disabled = true;
+      window.__gwNativePickDir();
+    } else {
+      $('log').textContent = '请通过系统文件管理把本体复制到沙箱 filesDir/noname/';
+    }
+  };
+  window.__gwBootLog = function(msg){ $('log').textContent = msg; };
+})();
+</script>
+</body>
+</html>

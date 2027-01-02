@@ -1,0 +1,8 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "geweisha-hos",
+  "version": "1.0.0",
+  "description": "戈帷杀纯鸿蒙版（ArkWeb 壳，本体零改动，M36-M43 全量桥接复用）",
+  "dependencies": {},
+  "devDependencies": {}
+}
